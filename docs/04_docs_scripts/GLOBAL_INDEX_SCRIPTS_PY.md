@@ -13,7 +13,7 @@
 
 </div>
 
-Fichier GENERE le 2026-11-28 18:47 par docs/04_docs_scripts/04_docs_scripts_SH/gen_global_index_scripts/gen_global_index_scripts.py. Ne pas modifier a la main : /histo le regenere et ecrase les modifications.
+Fichier GENERE le 2026-11-28 20:19 par docs/04_docs_scripts/04_docs_scripts_SH/gen_global_index_scripts/gen_global_index_scripts.py. Ne pas modifier a la main : /histo le regenere et ecrase les modifications.
 
 ## Difference entre les index SH, PY et YAML
 
@@ -24,7 +24,7 @@ Fichier GENERE le 2026-11-28 18:47 par docs/04_docs_scripts/04_docs_scripts_SH/g
 
 ## Controle
 
-- Scripts PY indexes : 34
+- Scripts PY indexes : 35
 - Scripts sans fiche dans 04_docs_scripts_SH_MD : 0
 - Scripts presents dans H:\.scripts avec un contenu different du local : 0
 - Les scripts 'absent de H:\.scripts' tournent sur le PC ou ne sont pas deployes : a lire avec la colonne Skill.
@@ -50,6 +50,7 @@ Fichier GENERE le 2026-11-28 18:47 par docs/04_docs_scripts/04_docs_scripts_SH/g
 | [Check_qualite_docs.py](04_docs_scripts_SH/Check_qualite_docs/Check_qualite_docs.py) | python | absent de H:\.scripts | - | - | histo, histo-final | [Check_qualite_docs.md](04_docs_scripts_SH_MD/Check_qualite_docs/Check_qualite_docs.md) | Check_qualite_docs |
 | [Check_sous_context_ia.py](04_docs_scripts_SH/Check_sous_context_ia/Check_sous_context_ia.py) | python | absent de H:\.scripts | - | - | - | [Check_sous_context_ia.md](04_docs_scripts_SH_MD/Check_sous_context_ia/Check_sous_context_ia.md) | Check_sous_context_ia |
 | [Check_XX_presents.py](04_docs_scripts_SH/Check_XX_presents/Check_XX_presents.py) | python | absent de H:\.scripts | - | - | ha-push-docs, ha-push-md, ha-push-yaml, hermes-aligne, histo | [Check_XX_presents.md](04_docs_scripts_SH_MD/Check_XX_presents/Check_XX_presents.md) | Check_XX_presents |
+| [controle_caracteres.py](04_docs_scripts_SH/controle_caracteres/controle_caracteres.py) | python | absent de H:\.scripts | - | - | - | [controle_caracteres.md](04_docs_scripts_SH_MD/controle_caracteres/controle_caracteres.md) | controle_caracteres |
 | [Copie_reference.py](04_docs_scripts_SH/Copie_reference/Copie_reference.py) | python | absent de H:\.scripts | - | - | histo | [Copie_reference.md](04_docs_scripts_SH_MD/Copie_reference/Copie_reference.md) | Copie_reference |
 | [Gen_GLOBAL_INDEX_automations.py](04_docs_scripts_SH/Gen_GLOBAL_INDEX_automations/Gen_GLOBAL_INDEX_automations.py) | python | absent de H:\.scripts | - | - | - | [Gen_GLOBAL_INDEX_automations.md](04_docs_scripts_SH_MD/Gen_GLOBAL_INDEX_automations/Gen_GLOBAL_INDEX_automations.md) | Gen_GLOBAL_INDEX_automations |
 | [Gen_GLOBAL_INDEX_ia.py](04_docs_scripts_SH/Gen_GLOBAL_INDEX_ia/Gen_GLOBAL_INDEX_ia.py) | python | absent de H:\.scripts | - | - | - | [Gen_GLOBAL_INDEX_ia.md](04_docs_scripts_SH_MD/Gen_GLOBAL_INDEX_ia/Gen_GLOBAL_INDEX_ia.md) | Gen_GLOBAL_INDEX_ia |

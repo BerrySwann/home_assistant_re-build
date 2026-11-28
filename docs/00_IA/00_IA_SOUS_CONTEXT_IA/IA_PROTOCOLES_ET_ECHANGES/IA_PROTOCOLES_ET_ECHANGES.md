@@ -177,7 +177,7 @@ wc -l /tmp/github_aliases.txt /tmp/local_autom_files.txt
 
 ---
 
-> **11. Controle typographique.** Avant de livrer un fichier que tu as ecrit (nouveau texte, pas les conventions historiques de ce document), passe-le au controleur `python -I "C:\Users\Berry Swann\AppData\Local\hermes\skills\autonomous-ai-agents\hermes-config-inspection\scripts\controle_caracteres.py" <fichier>` : lecture seule, code de sortie 1 si un caractere interdit est trouve. Ne pas l'appliquer a CLAUDE.md lui-meme (199 caracteres historiques, voir la portee de la regle 5). Le script n'est pas dans ReBuild : ne pas le copier ni le modifier sans demande d'Eric.
+> **11. Controle typographique.** Avant de livrer un fichier que tu as ecrit (nouveau texte, pas les conventions historiques de ce document), passe-le au controleur `python -I "C:\Users\Berry Swann\Documents\ReBuild\docs\04_docs_scripts\04_docs_scripts_SH\controle_caracteres\controle_caracteres.py" <fichier>` : lecture seule, code de sortie 1 si un caractere interdit est trouve. Ne pas l'appliquer a CLAUDE.md lui-meme (199 caracteres historiques, voir la portee de la regle 5). Le script n'est pas dans ReBuild : ne pas le copier ni le modifier sans demande d'Eric.
 
 ---
 
@@ -189,3 +189,5 @@ wc -l /tmp/github_aliases.txt /tmp/local_autom_files.txt
 
 <!-- annotations_log: [2026-11-28] creation par extraction de CLAUDE.md pour l'alleger (demande d'Eric), contenu inchange -->
 <!-- annotations_log: [2026-11-28] dedup_bak : menage des sauvegardes de TODO\ precise comme regle distincte du menage .bak de docs (accord d Eric 2026-11-28) -->
+<!-- annotations_log: [2026-11-28] regle 11 : chemin du controleur typographique corrige vers C:\Users\Berry Swann\AppData\Local\hermes\scripts\controle_caracteres.py, le skill hermes-config-inspection etant archive (option 1 choisie par Eric) -->
+<!-- annotations_log: [2026-11-28] regle 11 : chemin du controleur typographique repointe vers docs\04_docs_scripts\04_docs_scripts_SH\controle_caracteres\controle_caracteres.py (copie dans ReBuild, option 2 choisie par Eric, remplace le chemin hermes\scripts pose par Hermes a 20:10) -->

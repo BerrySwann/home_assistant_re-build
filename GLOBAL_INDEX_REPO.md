@@ -14,6 +14,7 @@
 </div>
 
 *Index unique de navigation - YAML, docs, entités, scripts*
+*Dernière mise à jour : 2026-11-28 (20h) - entrée controle_caracteres.py ajoutée (section 04 SCRIPTS) : script copié dans ReBuild, règle 11 de CLAUDE.md repointée dessus*
 *Dernière mise à jour : 2026-11-28 (19h) - entrée IA_PRISE_eCO.md retirée (fiche mise à la corbeille sur ordre d'Eric)*
 *Dernière mise à jour : 2026-11-28 (18h) - entrées ajoutées pour docs/00_IA après la refonte de CLAUDE.md en sous-contextes : DEPENDANCES_GLOBALES_CLAUDE_memoire, IA_AUDIT_ENERGETIQUE_ET_THERMIQUE, IA_BADGES_FICHES, IA_EQUIPEMENTS_REFERENTIELS, IA_FICHIERS_SAUVEGARDES_ET_ROUTAGE, IA_NOM_DES_REPERTOIRES_ET_FICHIERS, IA_PROTOCOLES_ET_ECHANGES, IA_REGLES_YAML_ET_P3, IA_SKILLS_INVENTAIRE*
 *Dernière mise à jour : 2026-11-28 (15h28) - libellés de 10 entrées alignés sur les noms réels des fichiers (les liens étaient déjà corrects), section 05 SKILLS : hermes-aligne ajouté (15 -> 16 skills), nom du script P1_Master_gestion_clim corrigé*
@@ -4402,6 +4403,15 @@ Pas de doc associée.
 </details>
 
 <details>
+<summary><code>controle_caracteres.py</code> &nbsp;|&nbsp; Contrôle typographique en lecture seule des fichiers texte (caractères hors écriture courante)</summary>
+<blockquote>
+⚙️ <a href="docs/04_docs_scripts/04_docs_scripts_SH/controle_caracteres/controle_caracteres.py">Script source</a><br>
+Lancé à la main (règle 11 de CLAUDE.md) avant de livrer un fichier écrit par l'IA ; code de sortie 1 si un caractère interdit est trouvé, ne corrige rien.<br>
+📄 <a href="docs/04_docs_scripts/04_docs_scripts_SH_MD/controle_caracteres/controle_caracteres.md">Doc</a>
+</blockquote>
+</details>
+
+<details>
 <summary><code>Verif_emplacements.py</code> &nbsp;|&nbsp; Contrôle en lecture seule des fichiers à plusieurs emplacements (local, prod racine, prod miroir, GitHub racine et docs/)</summary>
 <blockquote>
 ⚙️ <a href="docs/04_docs_scripts/04_docs_scripts_SH/Verif_emplacements/Verif_emplacements.py">Script source</a><br>
@@ -4862,3 +4872,4 @@ Total : **684 entites**. Origine de chacune : type, puis le nom de l integration
 <!-- annotations_log: [2026-11-28] GLOBAL_INDEX_REPO : libelles alignes sur les noms reels (10 entrees), skill hermes-aligne ajoute (16 skills), nom P1_Master_gestion_clim ; pas encore pousse en prod (2 emplacements) ; bak a cote bak_2026_11_28_15h28m57s.md -->
 <!-- annotations_log: [2026-11-28] index_repo : 9 entrees docs/00_IA ajoutees (refonte CLAUDE.md en sous-contextes), badge MaJ passe au 2026-11-28 (demande d Eric 2026-11-28) -->
 <!-- annotations_log: [2026-11-28] mise_a_jour : entree IA_PRISE_eCO.md retiree (fiche mise a la corbeille Windows sur ordre d Eric 2026-11-28) -->
+<!-- annotations_log: [2026-11-28] index_repo : entree controle_caracteres.py ajoutee (section 04 SCRIPTS) et ligne Derniere mise a jour, sur ordre d Eric (option 2) -->

@@ -13,7 +13,7 @@
 
 </div>
 
-Genere le 2026-11-28 15:27 par docs/04_docs_scripts/04_docs_scripts_SH/gen_moc_docs/gen_moc_docs.py (MOC_SCRIPTS). Ne pas modifier a la main : le script ecrase les modifications.
+Genere le 2026-11-28 20:20 par docs/04_docs_scripts/04_docs_scripts_SH/gen_moc_docs/gen_moc_docs.py (MOC_SCRIPTS). Ne pas modifier a la main : le script ecrase les modifications.
 
 Regle d'Eric (2026-10-28) : chaque script de docs/04_docs_scripts a sa fiche .md. Rapprochement par le nom du fichier, sinon par une fiche qui cite le nom du fichier ; fiche proche mais non rattachee = candidate (a valider, jamais comptee OK). Classement (Eric, 2026-10-28) : deux groupes. Home Assistant : les .sh, puis les .py, puis les scripts YAML (les scripts de Home Assistant). Audit interne : les .sh, puis les .py ; ces scripts ne font pas tourner Home Assistant. Un script est range en verification ou audit quand son nom commence par Audit, Check, Verif, Hermes_audit ou trigul_run. La colonne Appele par Home Assistant dit si le nom du fichier apparait dans les YAML de la prod (H:), lecture seule. Voir GLOBAL_INDEX_SCRIPTS_SH.md et GLOBAL_INDEX_SCRIPTS_YAML.md. Les liens sont relatifs a ce fichier.
 
@@ -109,6 +109,8 @@ Outils de controle, pour Eric, Claude et Hermes. Certains sont lances depuis un 
 <tr><td colspan="4">&nbsp;</td></tr>
 <tr><td>Check_XX_presents</td><td><a href="04_docs_scripts_SH/Check_XX_presents/Check_XX_presents.py">Check_XX_presents.py</a></td><td>Fiche OK <a href="04_docs_scripts_SH_MD/Check_XX_presents/Check_XX_presents.md">fiche</a></td><td>non trouve dans les YAML de la prod</td></tr>
 <tr><td colspan="4">&nbsp;</td></tr>
+<tr><td>controle_caracteres</td><td><a href="04_docs_scripts_SH/controle_caracteres/controle_caracteres.py">controle_caracteres.py</a></td><td>Fiche OK <a href="04_docs_scripts_SH_MD/controle_caracteres/controle_caracteres.md">fiche</a></td><td>non trouve dans les YAML de la prod</td></tr>
+<tr><td colspan="4">&nbsp;</td></tr>
 <tr><td>Copie_reference</td><td><a href="04_docs_scripts_SH/Copie_reference/Copie_reference.py">Copie_reference.py</a></td><td>Fiche OK <a href="04_docs_scripts_SH_MD/Copie_reference/Copie_reference.md">fiche</a></td><td>non trouve dans les YAML de la prod</td></tr>
 <tr><td colspan="4">&nbsp;</td></tr>
 <tr><td>Gen_GLOBAL_INDEX_automations</td><td><a href="04_docs_scripts_SH/Gen_GLOBAL_INDEX_automations/Gen_GLOBAL_INDEX_automations.py">Gen_GLOBAL_INDEX_automations.py</a></td><td>Fiche OK <a href="04_docs_scripts_SH_MD/Gen_GLOBAL_INDEX_automations/Gen_GLOBAL_INDEX_automations.md">fiche</a></td><td>non trouve dans les YAML de la prod</td></tr>
@@ -189,9 +191,9 @@ Outils de controle, pour Eric, Claude et Hermes. Certains sont lances depuis un 
 
 ## Controle des fiches
 
-- Scripts SH (bash et python) : 41 sources, 41 avec fiche, 0 sans fiche (dont 0 avec candidate a valider), 0 fiches sans source
+- Scripts SH (bash et python) : 42 sources, 42 avec fiche, 0 sans fiche (dont 0 avec candidate a valider), 0 fiches sans source
 - Scripts YAML (Home Assistant) : 12 sources, 12 avec fiche, 0 sans fiche (dont 0 avec candidate a valider), 1 fiches sans source
-- Repartition : 2 scripts bash, 0 scripts python, 12 scripts YAML Home Assistant, 5 verification ou audit en bash, 34 verification ou audit en python
+- Repartition : 2 scripts bash, 0 scripts python, 12 scripts YAML Home Assistant, 5 verification ou audit en bash, 35 verification ou audit en python
 
 - Sans fiche .md mais documentes dans leur en-tete (3 sections ou plus) : 0 ()
 
