@@ -39,3 +39,4 @@ Home Assistant notifications (Log started: 2026-10-23T21:59:10.211560+00:00)
 27/11 | Total: 13.6 kWh | HP: 11.0 | HC: 2.6 | Cout: 2.77
 28/11 | Total: 14.8 kWh | HP: 11.5 | HC: 3.3 | Cout: 2.99
 29/11 | Total: 21.3 kWh | HP: 16.3 | HC: 5.0 | Cout: 4.29
+30/11 | Total: 12.9 kWh | HP: 9.8 | HC: 3.1 | Cout: 2.59
