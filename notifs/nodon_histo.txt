@@ -94,3 +94,4 @@ Home Assistant notifications (Log started: 2026-08-31T18:02:51.906374+00:00)
 29/11 | Nodon : 21.3 kWh
 30/11 | Nodon : 12.9 kWh
 01/12 | Nodon : 12.4 kWh
+02/12 | Nodon : 14.5 kWh
