@@ -2,22 +2,23 @@
 # │ METEO. TEMPLATE : FOUDRE - DIRECTION LABEL 16 POINTS CARDINAUX             │
 # ╰────────────────────────────────────────────────────────────────────────────╯
 #
-# DESCRIPTION :
+# ## DESCRIPTION :
 # 1 sensor : label de direction de la foudre (16 points cardinaux FR).
 # Lit l'azimut Blitzortung et retourne un texte (Nord, Est-Sud-Est, etc.).
 #
+# ## CALCUL & SOURCES :
 # SOURCE     : sensor.maison_lightning_azimuth (azimut en degres)
 # unique_id  : direction_foudre_label
 # entity_id  : sensor.direction_foudre_label
 #
-# CHAINE :
+# ## CHAINE DE DEPENDANCES :
 # Blitzortung (sensor.maison_lightning_azimuth) -> direction_foudre_label -> L1C1 (label foudre)
 #
-# PIEGES :
+# ## IMPORTANT (PIEGES) :
 # - 16 tranches de 22.5 deg. Retourne "Non disponible" si azimut inconnu.
 # - Fichiers complementaires : direction_foudre_deg.yaml, distance_foudre_km.yaml.
 #
-# TABLEAU DE BORD (VIGNETTES PRINCIPALES) :
+# ## TABLEAU DE BORD (VIGNETTES PRINCIPALES) :
 # - L1C1 Meteo (label direction foudre windrose-card)
 
 - sensor:
@@ -49,3 +50,6 @@
           {% else %} Non disponible
           {% endif %}
         {% endif %}
+
+# annotations_log:
+# [2026-12-06] R89.3 : mise en conformite des 5 rubriques header

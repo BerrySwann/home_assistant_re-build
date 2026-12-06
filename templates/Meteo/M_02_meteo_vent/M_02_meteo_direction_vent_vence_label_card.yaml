@@ -2,22 +2,25 @@
 # │ METEO. TEMPLATE : VENT VENCE - DIRECTION LABEL 16 POINTS                   │
 # ╰────────────────────────────────────────────────────────────────────────────╯
 #
-# DESCRIPTION :
+# ## DESCRIPTION :
 # 1 sensor : direction du vent en texte 16 points cardinaux
 # (Nord, Nord-Nord-Est ... Calme). Affichage dashboard meteo.
 #
+# ## CALCUL & SOURCES :
 # SOURCE     : weather.vence | attribut wind_bearing (degres)
 # unique_id  : direction_vent_vence_label
 # entity_id  : sensor.direction_vent_vence_label
 #
-# CHAINE :
+# ## CHAINE DE DEPENDANCES :
 # weather.vence (wind_bearing) -> direction_vent_vence_label -> vignette vent dashboard
 #
-# PIEGES :
+# ## IMPORTANT (PIEGES) :
 # - Si wind_bearing None -> retourne "Calme" (pas d erreur).
 # - Non utilise par windrose-card (attend des degres, pas du texte).
 #
 # TABLEAU DE BORD : L1C1 Meteo (vignette label direction)
+# ## TABLEAU DE BORD (VIGNETTES PRINCIPALES) :
+# - N/A
 - sensor:
 # ┌───────────────────────────────────────────────────────────┐
 # │ windrose-card - LABEL DIRECTION VENT VENCE                │
@@ -50,3 +53,6 @@
           {% endif %}
         {% else %} Calme
         {% endif %}
+
+# annotations_log:
+# [2026-12-06] R89.3 : mise en conformite des 5 rubriques header

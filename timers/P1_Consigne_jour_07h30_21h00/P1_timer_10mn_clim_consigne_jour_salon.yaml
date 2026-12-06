@@ -1,18 +1,29 @@
-# ┌───────────────────────────────────────────────────────────┐
-# │ TIMER : CONSIGNE JOUR ANTI-DERIVE, Salon
-# └───────────────────────────────────────────────────────────┘
-# Duree du retour en arriere : l automatisation de jour ecrit
-# -1 dans clim_consigne_jour_salon, puis demarre ce timer.
-# A l expiration, la consigne repasse a 0.
+# ╭──────────────────────────────────────────────────────────────────────────╮
+# │ TIMER : CONSIGNE JOUR ANTI-DERIVE, Salon                                 │
+# ╰──────────────────────────────────────────────────────────────────────────╯
 #
-# 10 minutes, meme valeur que la nuit, validee par une mesure
-# sur la nuit du 11 au 12 : ecarts constates entre deux
-# declenchements de 11 a 157 minutes, aucun emballement.
+# ## DESCRIPTION :
+# Timer de 10 min ramenant clim_consigne_jour_salon de -1 a 0.
 #
-# restore: true pour que le decompte survive a un rechargement.
-
+# ## CALCUL & SOURCES :
+# duration 00:10:00, restore: true.
+#
+# ## CHAINE DE DEPENDANCES :
+# automation clim jour salon -> timer.clim_consigne_jour_salon_10mn -> remise a 0.
+#
+# ## IMPORTANT (PIEGES) :
+# - Include en merge_named : la cle est l identifiant, une liste ne monterait pas.
+#
+# ## TABLEAU DE BORD (VIGNETTES PRINCIPALES) :
+# - Aucune vignette (helper technique).
+#
+# --- clim_consigne_jour_salon_10mn ---
 clim_consigne_jour_salon_10mn:
   name: "Clim salon consigne jour 10 mn"
   duration: "00:10:00"
   restore: true
   icon: mdi:timer-sand
+
+# annotations_log:
+# [2026-12-06] R89.3 : boite arrondie et slug clim_consigne_jour_salon_10mn
+# [2026-12-06] R89.3 : mise en conformite des 5 rubriques header

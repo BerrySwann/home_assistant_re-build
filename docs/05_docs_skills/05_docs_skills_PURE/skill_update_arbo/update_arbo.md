@@ -27,7 +27,7 @@ after every session that changes the number of files.
 $base = "C:\Users\Berry Swann\Documents\ReBuild"
 
 $docs_total  = (Get-ChildItem "$base\docs" -Recurse -File).Count
-$histo_total = (Get-ChildItem "$base\historique" -File).Count
+$histo_total = (Get-ChildItem "$base\historique" -Recurse -File).Count
 $docs_01     = (Get-ChildItem "$base\docs\01_docs_config_system" -Recurse -File).Count
 $cfg_yaml    = (Get-ChildItem "$base\docs\01_docs_config_system\01_config_system_SH_PY_YAML" -Recurse -File).Count
 $cfg_md      = (Get-ChildItem "$base\docs\01_docs_config_system\01_config_system_MD" -Recurse -File).Count
@@ -149,3 +149,5 @@ Fichier LOCAL = PROD : OK
 ## Maintenance note
 
 This is the usable English copy of the skill (written in English to save tokens). Paths, file names, entity ids and report labels stay in French. The French explanation sheet is `docs/05_docs_skills/05_docs_skills_MD/skill_update_arbo/update_arbo.md`: when this file changes, re-read that sheet and update it. The installed skill `.claude/skills/update-arbo/SKILL.md` must stay identical to this copy.
+
+<!-- annotations_log: [2026-12-06] R104.12 : ajout -Recurse pour le comptage de historique/ -->

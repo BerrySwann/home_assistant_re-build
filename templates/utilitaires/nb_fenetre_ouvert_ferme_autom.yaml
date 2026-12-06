@@ -28,7 +28,7 @@
     # ┌───────────────────────────────────┐
     # │ 1. COMPTEURS                      │
     # └───────────────────────────────────┘
-    # --- nbre_de_fenetres_fermees ---
+    # --- nombre_de_fenetres_fermees ---
     - name: "Nombre de fenêtres fermées"
       unique_id: nombre_de_fenetres_fermees
       icon: mdi:window-shutter
@@ -42,7 +42,7 @@
           ].count(true)
         }}
 
-    # --- nbre_de_fenetres_ouvertes ---
+    # --- nombre_de_fenetres_ouvertes ---
     - name: "Nombre de fenêtres ouvertes"
       unique_id: nombre_de_fenetres_ouvertes
       icon: mdi:window-shutter-open
@@ -61,3 +61,4 @@
 # [L19-21] Boîte carrée secondaire portée à 37 chars.
 # [L22,36] Slugs tertiaires présents.
 # [L10] Ajout avertissement unique_id nbre vs nombre (cohérence automations.yaml).
+# [2026-12-06] R89.3 : alignement commentaire slug sur unique_id

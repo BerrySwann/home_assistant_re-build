@@ -183,7 +183,7 @@
           off
         {% endif %}
 
-    # --- sdb_soufflant_power_etat ---
+    # --- sdb_soufflant_etat ---
     - name: "SdB Soufflant Etat"
       unique_id: sdb_soufflant_etat
       state: >
@@ -277,3 +277,6 @@
         {% elif m == 'heat' %} Heat
         {% elif m == 'fan_only' %} Fan
         {% else %} Off {% endif %}
+
+# annotations_log:
+# [2026-12-06] R89.3 : alignement commentaire slug sur unique_id

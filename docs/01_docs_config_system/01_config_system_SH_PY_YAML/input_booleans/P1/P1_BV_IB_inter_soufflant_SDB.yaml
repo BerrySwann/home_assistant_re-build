@@ -49,6 +49,7 @@ inter_soufflant_salle_de_bain:
 # --- verrou_soufflant_salle_de_bain (ajoute le 2026-09-28) ---
 # Verrou de trente secondes tenu pendant le demarrage du soufflant (2 min jusqu au 2026-10-07).
 # Il bloque un nouvel ordre de marche comme un ordre d'arret (decision Berry 2026-09-28).
+# --- verrou_soufflant_salle_de_bain ---
 verrou_soufflant_salle_de_bain:
   name: "SDB Verrou soufflant (30 s)"
   icon: mdi:lock-clock
@@ -57,6 +58,10 @@ verrou_soufflant_salle_de_bain:
 # Helper NEUTRE : heater du generic_thermostat climate.soufflant_salle_de_bain.
 # Le thermostat ne sert plus que d affichage (voyant), il ne commande plus le soufflant.
 # Ne lire ni ecrire cette entite ailleurs.
+# --- voyant_thermostat_soufflant_salle_de_bain ---
 voyant_thermostat_soufflant_salle_de_bain:
   name: "SDB Voyant thermostat soufflant (neutre)"
   icon: mdi:thermostat
+
+# annotations_log:
+# [2026-12-06] R89.3 : ajout commentaires slug manquants

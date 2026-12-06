@@ -2,13 +2,13 @@
 # │ COMMAND_LINE : MÉTÉO FRANCE — TÉLÉCHARGEMENT IMAGES VIGILANCE (J0 / J1)  │
 # ╰──────────────────────────────────────────────────────────────────────────╯
 #
-# DESCRIPTION :
+# ## DESCRIPTION :
 # Télécharge les images de vigilance Météo France (aujourd'hui J0 et demain J1)
 # et les sauvegarde en PNG dans /config/www/weather/.
 # Inclus via : command_line: !include_dir_merge_list command_line/ (configuration.yaml)
 # Mise à jour du 2026-10-01 : la source n'est plus l'API officielle (voir PIÈGES).
 #
-# CALCUL & SOURCES :
+# ## CALCUL & SOURCES :
 # - 2 sensors command_line : today (J0) + tomorrow (J1)
 # - scan_interval: 14400 (toutes les 4h)
 # - Commande : sh /config/scripts/mf_vigilance_images.sh /config/www/weather J0 (ou J1)
@@ -66,7 +66,13 @@
 #   FAUX. Le `camera:` commenté de configuration.yaml ne dit rien de la config entry
 #   créée dans l'interface. Ne pas conclure depuis ce commentaire.
 #
-# TABLEAU DE BORD (VIGNETTES PRINCIPALES) :
+# ## CHAINE DE DEPENDANCES :
+# - /config/scripts/mf_vigilance_images.sh -> /config/www/weather/meteo_france_alerte_*.png -> camera.mf_alerte_*
+#
+# ## IMPORTANT (PIEGES) :
+# - L'API officielle DPVigilance repond 403, d'ou l'usage du script mf_vigilance_images.sh.
+#
+# ## TABLEAU DE BORD (VIGNETTES PRINCIPALES) :
 # - Sert à la remontée d'info pour la vignette : [L1C1 Météo — Pop-up #ALERT]
 
 # --- meteo_france_alertes_image_today ---
@@ -99,3 +105,4 @@
 # - [L50 & L76] suppression de la clé de météo france mise dans le fichier secret
 # - [L44] [L71] Suppression du `then` orphelin (ligne seule après `]; then`) — fix bug sh "unexpected then".
 #   Avant : `if [ ... ]; then\n        then`  →  Après : `if [ ... ]; then`
+# [2026-12-06] R89.3 : mise en conformite des 5 rubriques header

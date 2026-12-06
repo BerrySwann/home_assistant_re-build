@@ -1,4 +1,5 @@
 # 🌳 ARBORESCENCES COMPLÈTES & INDEX GITHUB
+*Derniere mise a jour : 2026-12-06 (nuit, /histo-final S2 : docs 2484 ; prod H:/docs 1297 fichiers ; historique 785 ; 01_docs_config_system 282, 02_docs_dashboard 503, 03_docs_automations 481, 04_docs_scripts 333, 99_docs_MD_system 9 ; GitHub API rate-limited, anciennes valeurs conservees). Session : R108.7 (--prod dans Verif_headers_yaml.py, garde-fous Samba dans ha-trigul), push 27 fichiers config R89.3 vers H:/, menage .bak definitif execute (45 renommes, 15 a la corbeille).*
 <div align="center">
 
 [![Statut](https://img.shields.io/badge/Statut-Actif-0f9d58?style=flat-square)](.)&nbsp;
@@ -115,7 +116,7 @@
 │ │   │                                         │                                                                                      │
 │ │   └── MOC_PRESENCE/                         │ (son .md et ses sauvegardes)                                                         │
 │ │                                             │                                                                                      │
-│ ├── historique/                               │ (698 dont 106 sauvegardes)                                                           │
+│ ├── historique/                               │ (778 dont 155 sauvegardes)                                                           │
 │ │   │                                         │                                                                                      │
 │ │   ├── JOURNAL_COMPLET/JOURNAL_FUSIONNE_*.md │ (journaux)                                                                           │
 │ │   │                                         │                                                                                      │
@@ -607,3 +608,4 @@ Exemples :
 <!-- annotations_log: [2026-11-17] /histo : comptages local, prod et GitHub mis a jour (update-arbo)
 [2026-11-21] /histo-final : comptages local, prod et GitHub mis a jour (update-arbo)
 [2026-11-23] /histo-final : comptages local, prod et GitHub mis a jour (update-arbo) -->
+<!-- annotations_log: [2026-12-06] R104.12 : comptage historique/ mis a jour avec -Recurse -->

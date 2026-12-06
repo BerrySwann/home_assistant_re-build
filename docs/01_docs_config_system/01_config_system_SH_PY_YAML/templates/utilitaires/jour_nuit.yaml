@@ -32,13 +32,13 @@
 # - Utilisé en condition dans de nombreuses automatisations (non visible directement).
 
 - binary_sensor:
-  # --- est_jour ---
+  # --- est_jour_7h30_21h ---
   - name: "Est Jour (7h30-21h)"
     unique_id: est_jour_7h30_21h
     state: >
       {{ today_at("07:30") <= now() < today_at("21:00") }}
 
-  # --- est_nuit ---
+  # --- est_nuit_21h_7h30 ---
   - name: "Est Nuit (21h-7h30)"
     unique_id: est_nuit_21h_7h30
     state: >
@@ -48,3 +48,4 @@
 # - [Création] Fichier créé avec en-tête de documentation conforme CLAUDE.md.
 # - [Nouveau] Fichier absent de CLAUDE.md — présent dans rebuild_tree.txt (HA live).
 # - [L32,37] today_at() utilisé pour comparaisons horaires sans boucle infinie.
+# [2026-12-06] R89.3 : alignement commentaire slug sur unique_id

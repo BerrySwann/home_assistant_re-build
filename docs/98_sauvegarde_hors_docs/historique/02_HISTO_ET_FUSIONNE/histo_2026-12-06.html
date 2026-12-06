@@ -5,8 +5,8 @@ pre{background:#1a2226;border:1px solid #2c383d;border-radius:4px;padding:10px 1
 code{background:#1a2226;border:1px solid #2c383d;border-radius:3px;padding:0 4px;font:13px ui-monospace,Consolas,monospace}
 ul{margin:4px 0 4px 20px;padding:0}li{margin:2px 0}nav{margin:10px 0}nav a{margin-right:12px}
 table{border-collapse:collapse;width:100%;background:#1a2226;border:1px solid #2c383d}th,td{padding:6px 8px;border-bottom:1px solid #2c383d;text-align:left}th{color:#93a3ab;font-weight:500;font-size:.8rem}</style></head><body>
-<h1>Journal de bord du 2026-12-06</h1><p class="mut">1 session(s)</p>
-<nav><a href="index.html">Liste des jours</a> <a href="#s1">Session S1</a></nav>
+<h1>Journal de bord du 2026-12-06</h1><p class="mut">2 session(s)</p>
+<nav><a href="index.html">Liste des jours</a> <a href="#s1">Session S1</a><a href="#s2">Session S2</a></nav>
 <section id="s1"><h2>Session S1</h2><p class="src">Source : histo_2026-12-06_s1.md</p>
 <h3>📓 Journal HA ReBuild - <strong>2026-12-06</strong> (Session <strong>S1</strong>)</h3>
 <ul>
@@ -36,6 +36,37 @@ table{border-collapse:collapse;width:100%;background:#1a2226;border:1px solid #2
 <h4>🎯 Prochaine action</h4>
 <ul>
 <li>Corriger le commentaire <code>#</code> en <code>{# ... #}</code> dans <code>P2_eCO_prises_config.yaml</code> ligne 43 (en local avec <code>.bak</code>, <code>annotations_log</code>, puis push prod) et vider le cache frontend (<code>Ctrl+F5</code> / Companion).</li>
+</ul>
+<p><em>Fin du journal</em></p>
+</section>
+<section id="s2"><h2>Session S2</h2><p class="src">Source : histo_2026-12-06_s2.md</p>
+<h3>📓 Journal HA ReBuild - <strong>2026-12-06</strong> (Session <strong>S2</strong>)</h3>
+<ul>
+<li>⏱️ <strong>Session</strong> : 22:00 - 22:50</li>
+<li>🌿 <strong>Branche active</strong> : <code>docs/</code></li>
+</ul>
+<h4>✅ Fichiers valides</h4>
+<ul>
+<li>🟢 <code>docs/04_docs_scripts/04_docs_scripts_SH/Verif_headers_yaml/Verif_headers_yaml.py</code> - ajout option lecture seule <code>--prod</code> (<code>R108.7</code>) + pousse sur <code>H:\docs</code> <strong>[v]</strong></li>
+<li>🟢 <code>docs/05_docs_skills/05_docs_skills_PURE/skill_ha_trigul/ha_trigul.md</code> - ajout garde-fous Samba, <code>py_compile</code>, <code>Exclus par conception</code> (<code>R108.7</code>, 3 copies alignees) + pousse sur <code>H:\docs</code> <strong>[v]</strong></li>
+<li>🟢 <code>H:/</code> (27 fichiers YAML config <code>R89.3</code>) - alignes sur le local apres detection par <code>Verif_headers_yaml.py --prod</code> (<code>P2_eCO_prises_config.yaml</code> exclu) <strong>[v]</strong></li>
+<li>🟢 <code>TODO/TODO.html</code> - cloture <code>FAIT</code> des taches <code>R78.2</code>, <code>R79.1</code>, <code>R89.5</code>, <code>R89.6</code>, <code>R11.1</code>, <code>R4.1</code>, <code>R4.2</code>, <code>R79.8</code>, <code>R89.1</code>, <code>R89.2</code>, <code>R103.1</code>-<code>R103.5</code>, <code>R103.7</code>-<code>R103.9</code>, <code>R104.10</code>-<code>R104.16</code>, <code>R108.7</code> <strong>[v]</strong></li>
+</ul>
+<h4>🟠 En cours</h4>
+<ul>
+<li>🟠 <code>docs/01_docs_config_system/config_system_SH_PY_YAML/templates/P2_prise/P2_eCO_prises/P2_eCO_prises_config.yaml</code> - diff local/prod (<code>#</code> ligne 48 en prod), en attente de decision d'Eric <strong>[a decider]</strong></li>
+</ul>
+<h4>🔴 Erreurs resolues</h4>
+<ul>
+<li>🔴 <code>Verif_headers_yaml.py --prod</code> : 27 fichiers config <code>R89.3</code> en prod racine <code>H:\</code> etaient restes en arriere -&gt; pousses depuis le local <strong>[resolu]</strong></li>
+</ul>
+<h4>📋 Taches backlog (TODO.html)</h4>
+<ul>
+<li>📌 <code>R108.7</code> cloture <code>FAIT</code> (<strong>2026-12-06</strong>) avec <code>--prod</code> et garde-fous Samba dans <code>ha-trigul</code></li>
+</ul>
+<h4>🎯 Prochaine action</h4>
+<ul>
+<li>Trancher l'ecart de commentaire sur <code>P2_eCO_prises_config.yaml</code> entre local et prod (<code>H:\</code>)</li>
 </ul>
 <p><em>Fin du journal</em></p>
 </section>

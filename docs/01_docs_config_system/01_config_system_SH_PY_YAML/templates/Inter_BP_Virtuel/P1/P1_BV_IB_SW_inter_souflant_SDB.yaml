@@ -51,6 +51,7 @@
     # --- voyant_thermostat_soufflant_salle_de_bain (ajoute le 2026-10-07) ---
     # Switch NEUTRE : sert de heater au generic_thermostat climate.soufflant_salle_de_bain.
     # Il ne pilote aucun materiel, il ne fait que suivre input_boolean.voyant_thermostat_soufflant_salle_de_bain.
+# --- voyant_thermostat_soufflant_salle_de_bain ---
     - name: "Voyant Thermostat Soufflant Salle de Bain"
       unique_id: voyant_thermostat_soufflant_salle_de_bain
       state: "{{ is_state('input_boolean.voyant_thermostat_soufflant_salle_de_bain', 'on') }}"
@@ -68,3 +69,4 @@
 # - [Standardisation] Alignement complet sur le format ReBuild (Somrig/Rodret).
 # - [Syntaxe] Remplacement de 'service' par 'action' (Norme HA 2026).
 # - [Structure] Maintien du bloc de documentation et des boîtes ASCII.
+# [2026-12-06] R89.3 : ajout commentaire slug voyant_thermostat_soufflant_salle_de_bain

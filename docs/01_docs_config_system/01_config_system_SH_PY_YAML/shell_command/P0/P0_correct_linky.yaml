@@ -8,6 +8,9 @@
 #   MANQUANT correspondantes dans linky_histo.txt.
 #   Utilise par l'automation rattrapage_linky_ecart (23h59:30).
 #
+# ## CALCUL & SOURCES :
+# - Parametres passes par automation : data_json ou date_j2 + value_j2.
+#
 # ## 🔗 CHAÎNE DE DÉPENDANCES :
 #   automation rattrapage_linky_ecart -> shell_command.correct_linky_log
 #     -> /config/.scripts/correct_linky.py
@@ -23,5 +26,11 @@
 #   - Les single quotes autour du JSON sont obligatoires (JSON contient des double quotes)
 #   - Le dossier /config/.scripts/ doit exister (mkdir -p /config/.scripts/)
 
+# ## TABLEAU DE BORD (VIGNETTES PRINCIPALES) :
+# - Aucune vignette (commande technique P0).
+#
 correct_linky_log: >-
   python3 /config/.scripts/correct_linky.py '{{ data_json if data_json is defined else "[{\"date\": \"" ~ date_j2 ~ "\", \"val\": " ~ value_j2 ~ "}]" }}'
+
+# annotations_log:
+# [2026-12-06] R89.3 : mise en conformite des 5 rubriques header

@@ -1,17 +1,23 @@
-# ┌───────────────────────────────────────────────────────────┐
-# │ CONSIGNE DE JOUR, ANTI-DERIVE, Salon
-# └───────────────────────────────────────────────────────────┘
-# Pendant du capteur de nuit. Les automatisations de jour y
-# ecrivent -1 pendant 10 minutes quand la piece depasse sa
-# cible plus l offset, puis le remettent a 0.
+# ╭──────────────────────────────────────────────────────────────────────────╮
+# │ CONSIGNE DE JOUR, ANTI-DERIVE, Salon                                     │
+# ╰──────────────────────────────────────────────────────────────────────────╯
 #
-# Il S AJOUTE a la cible dans temperature_corrige_salon, qui
-# vaut min(confort jour, plafond) + cet input. A 0, rien ne
-# change par rapport a avant.
+# ## DESCRIPTION :
+# Decalage anti-derive de jour pour la clim salon (-1 pendant 10 min puis retour a 0).
 #
-# Include en merge_named : la cle est l identifiant, la valeur
-# le bloc de configuration. Une liste ici ne serait pas montee.
-
+# ## CALCUL & SOURCES :
+# initial 0, min -5, max 5, pas 0.5 ; ajoute a la cible dans temperature_corrige.
+#
+# ## CHAINE DE DEPENDANCES :
+# automation clim jour salon -> input_number.clim_consigne_jour_salon -> temperature_corrige_salon.
+#
+# ## IMPORTANT (PIEGES) :
+# - Include en merge_named : la cle est l identifiant, une liste ne monterait pas.
+#
+# ## TABLEAU DE BORD (VIGNETTES PRINCIPALES) :
+# - L1C3 Commandes Clim (indirect).
+#
+# --- clim_consigne_jour_salon ---
 clim_consigne_jour_salon:
   name: "Clim salon decalage jour"
   initial: 0
@@ -20,3 +26,7 @@ clim_consigne_jour_salon:
   step: 0.5
   unit_of_measurement: "°C"
   icon: mdi:thermometer-chevron-down
+
+# annotations_log:
+# [2026-12-06] R89.3 : boite arrondie et slug clim_consigne_jour_salon
+# [2026-12-06] R89.3 : mise en conformite des 5 rubriques header

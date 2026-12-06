@@ -1,12 +1,22 @@
 # ╭──────────────────────────────────────────────────────────────────────────╮
 # │ INPUT_NUMBER : RÉGLAGES & SEUILS DU SYSTÈME                              │
 # ╰──────────────────────────────────────────────────────────────────────────╯
+#
+# ## DESCRIPTION :
 
 # ┌─────────────────────────────────┐
 # │  MÉTÉO & EXTÉRIEUR              │
 # └─────────────────────────────────┘
 
 # --- th_balcon_nord_temperature_previous ---
+# ## CALCUL & SOURCES :
+# - N/A
+# ## CHAINE DE DEPENDANCES :
+# - N/A
+# ## IMPORTANT (PIEGES) :
+# - N/A
+# ## TABLEAU DE BORD (VIGNETTES PRINCIPALES) :
+# - N/A
 th_balcon_nord_temperature_previous:
   name: "TH Balcon Nord Temperature Previous"
   initial: 0
@@ -21,3 +31,6 @@ th_balcon_nord_humidity_previous:
   min: 0    
   max: 100
   step: 0.01
+
+# annotations_log:
+# [2026-12-06] R89.3 : mise en conformite des 5 rubriques header

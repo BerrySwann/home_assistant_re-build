@@ -152,7 +152,7 @@
   # ╭──────────────────────────────────────────────────────────────────────╮
   # │    MAX DYNAMIQUE (axe Y des barres + 0.5 kWh buffer)                 │
   # ╰──────────────────────────────────────────────────────────────────────╯
-  # --- diag_max_poste_quotidien ---
+  # --- diag_max_poste_quotidien_dynamique ---
   - name: "Diag Max Poste Quotidiend Dynamique"
     unique_id: diag_max_poste_quotidien_dynamique
     unit_of_measurement: "kWh"
@@ -195,3 +195,4 @@
 # [L28] PIÈGES : measurement → total (alignement commentaire sur code réel)
 # [L77-82] P1 UM Pôle 4 Chauffage : _quotidien_um → _quotidien_um (×6)
 # [Pôle 6] eclairage_total_group_quotidien_um → eclairage_total_unit_quotidien_kwh_tpl (source P3_TPL_AMHQ_3_TOTAL)
+# [2026-12-06] R89.3 : alignement commentaire slug sur unique_id

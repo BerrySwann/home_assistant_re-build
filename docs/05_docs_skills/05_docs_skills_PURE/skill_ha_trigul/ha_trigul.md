@@ -127,6 +127,12 @@ Overlay: 567 paths, 402 SYNC, 160 to handle for 214 diff in total, 5 expected ga
 
 Second survey of 2026-10-18 (rerun of script 1 at 10h26, GitHub at commit c723097): 477 paths, 472 SYNC, 2 to handle (the two trigul scripts, LOCAL ahead), 3 expected gaps. `RESULTAT AUDIT : 468 fichiers - SYNC 466 - DIFF 2`. The 2 DIFF are the two trigul scripts modified in local and not yet pushed to prod (waiting for an order from Eric). Landmark too: read the report of the day.
 
+## Known false positives and safeguards
+
+- Samba cold start (`H:\`): if a large batch of files suddenly appears missing from prod or GitHub, first check that `H:\configuration.yaml` is readable before concluding there is an anomaly.
+- Modifying an audit script: always run `python -m py_compile <script>` then re-run the script and check its output before writing the report.
+- Explicit exclusions: always print an `Exclus par conception` line with counts (e.g. `01_MODIFS_IA`, `XX_`, `.bak`) so no exclusion is ever silent.
+
 ## Account to the user
 
 - Put at the top the ECHEC and ATTENTION lines of today's trace journal, if any.
@@ -142,3 +148,4 @@ Second survey of 2026-10-18 (rerun of script 1 at 10h26, GitHub at commit c72309
 
 This is the usable English copy of the skill (written in English to save tokens). Paths, file names, entity ids and report labels stay in French. The French explanation sheet is `docs/05_docs_skills/05_docs_skills_MD/skill_ha_trigul/ha_trigul.md`: when this file changes, re-read that sheet and update it. The installed skill `.claude/skills/ha-trigul/SKILL.md` must stay identical to this copy.
 <!-- annotations_log: [2026-11-28] corrections_refonte : renvois vers CLAUDE.md corriges (section deplacee dans un sous-contexte), meme correction que le skill de .claude (demande d Eric 2026-11-28) -->
+<!-- annotations_log: [2026-12-06] R108.7 : ajout section Known false positives and safeguards (Samba, py_compile, exclus par conception) -->

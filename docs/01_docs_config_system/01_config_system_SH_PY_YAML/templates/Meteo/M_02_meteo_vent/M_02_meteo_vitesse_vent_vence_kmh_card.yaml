@@ -2,24 +2,27 @@
 # │ METEO. TEMPLATE : VENT VENCE - VITESSE EN KM/H                             │
 # ╰────────────────────────────────────────────────────────────────────────────╯
 #
-# DESCRIPTION :
+# ## DESCRIPTION :
 # 1 sensor : vitesse du vent en km/h.
 # Conversion m/s -> km/h (valeur brute Meteo France x 3.6).
 #
+# ## CALCUL & SOURCES :
 # SOURCE     : weather.vence | attribut wind_speed (m/s)
 # unique_id  : vitesse_vent_vence_kmh
 # entity_id  : sensor.vitesse_vent_vence_kmh
 #
-# CHAINE :
+# ## CHAINE DE DEPENDANCES :
 # weather.vence (wind_speed m/s) -> vitesse_vent_vence_kmh -> windrose-card L1C1
 #
-# PIEGES :
+# ## IMPORTANT (PIEGES) :
 # - windrose-card attend la vitesse en km/h dans ce sensor.
 # - Si wind_speed None -> retourne 0.
 # - device_class wind_speed requis pour affichage correct dans HA.
 # - Fichier complementaire : M_02_meteo_direction_vent_vence_deg_card.yaml
 #
 # TABLEAU DE BORD : L1C1 Meteo (windrose-card vitesse)
+# ## TABLEAU DE BORD (VIGNETTES PRINCIPALES) :
+# - N/A
 - sensor:
 # ┌──────────────────────────────────┐
 # │ windrose-card - VITESSE VENT KMH │
@@ -37,3 +40,6 @@
         {% endif %}
       unit_of_measurement: "km/h"
       device_class: wind_speed
+
+# annotations_log:
+# [2026-12-06] R89.3 : mise en conformite des 5 rubriques header

@@ -25,6 +25,9 @@
 # - script       : !include scripts.yaml
 # - scene        : !include scenes.yaml
 #
+# ## 🔗 CHAÎNE DE DÉPENDANCES :
+# Point d'entree -> !include des sous-dossiers -> entites HA.
+#
 # ## ⚠️ IMPORTANT (PIÈGES) :
 # - Ne jamais supprimer default_config (charge les intégrations de base HA).
 # - recorder doit référencer mariadb_url via secrets.yaml (jamais en clair).
@@ -283,3 +286,4 @@ climate:
 #        unique_id: rpi_cooling_fan                                            # "[modif] supprimé"
 #        pin: 14                                                               # "[modif] supprimé"
 
+# [2026-12-06] R89.3 : mise en conformite des 5 rubriques header

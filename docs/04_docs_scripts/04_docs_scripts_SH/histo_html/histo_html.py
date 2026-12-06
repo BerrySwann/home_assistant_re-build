@@ -262,19 +262,29 @@ def lire(p):
         return f.read().decode('utf-8-sig', 'replace').replace('\r\n', '\n')
 
 
-def rendre_jour(jour, sessions):
-    nav, corps = '', ''
+def rendre_jour(jour, sessions, chemin_existant=None):
+    sections_html = {}
+    if chemin_existant and os.path.isfile(chemin_existant):
+        with open(chemin_existant, 'rb') as f:
+            ancien = f.read().decode('utf-8', 'replace')
+        if GEN in ancien:
+            for bloc_sec, sid in re.findall(r'(<section id="s(\d+)">.*?</section>)', ancien, re.S):
+                sections_html[int(sid)] = bloc_sec + '\n'
     for s in sorted(sessions):
         p, ext = sessions[s]
         titre = 'Session S%d' % s if s else 'Journal'
         ancre = 's%d' % s
-        nav += '<a href="#%s">%s</a>' % (ancre, titre)
         t = lire(p)
         bloc = rend_md(t) if ext == 'md' else rend_txt(t.splitlines())
-        corps += '<section id="%s"><h2>%s</h2><p class="src">Source : %s</p>\n%s\n</section>\n' % (
+        sections_html[s] = '<section id="%s"><h2>%s</h2><p class="src">Source : %s</p>\n%s\n</section>\n' % (
             ancre, titre, esc(os.path.basename(p)), bloc)
+    nav, corps = '', ''
+    for s in sorted(sections_html):
+        titre = 'Session S%d' % s if s else 'Journal'
+        nav += '<a href="#s%d">%s</a>' % (s, titre)
+        corps += sections_html[s]
     page = (tete('Journal de bord ' + jour) + '<h1>Journal de bord du %s</h1><p class="mut">%d session(s)</p>\n'
-            '<nav><a href="index.html">Liste des jours</a> %s</nav>\n%s</body></html>\n' % (jour, len(sessions), nav, corps))
+            '<nav><a href="index.html">Liste des jours</a> %s</nav>\n%s</body></html>\n' % (jour, len(sections_html), nav, corps))
     return page
 
 
@@ -330,7 +340,8 @@ def main(a):
             print('%s : AUCUN JOURNAL histo_%s*.md ou .txt' % (j, j))
             code = 1
             continue
-        etat = ecrire_page(os.path.join(sorties, 'histo_%s.html' % j), rendre_jour(j, jours[j]))
+        cible_html = os.path.join(sorties, 'histo_%s.html' % j)
+        etat = ecrire_page(cible_html, rendre_jour(j, jours[j], cible_html))
         print('histo_%s.html : %s' % (j, etat))
     for p in ecartes:
         print('ECARTE (doublon d un .md ou d un .txt) : ' + p)
@@ -354,3 +365,6 @@ def main(a):
 
 if __name__ == '__main__':
     sys.exit(main(sys.argv[1:]))
+
+# annotations_log:
+# [2026-12-06] R104.11 : conservation des <section id="sN"> existantes dans histo_AAAA-MM-JJ.html lors de l'ajout d'une nouvelle session

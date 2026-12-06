@@ -2,20 +2,21 @@
 # │ METEO. TEMPLATE : FOUDRE - DISTANCE EN KM                                  │
 # ╰────────────────────────────────────────────────────────────────────────────╯
 #
-# DESCRIPTION :
+# ## DESCRIPTION :
 # 1 sensor : distance du dernier impact de foudre en km.
 #
+# ## CALCUL & SOURCES :
 # SOURCE     : sensor.maison_lightning_distance (km)
 # unique_id  : distance_foudre_km
 # entity_id  : sensor.distance_foudre_km
 #
-# CHAINE :
+# ## CHAINE DE DEPENDANCES :
 # Blitzortung (sensor.maison_lightning_distance) -> distance_foudre_km -> L1C1 (info foudre)
 #
-# PIEGES :
+# ## IMPORTANT (PIEGES) :
 # - Retourne 0 si sensor inconnu ou indisponible.
 #
-# TABLEAU DE BORD (VIGNETTES PRINCIPALES) :
+# ## TABLEAU DE BORD (VIGNETTES PRINCIPALES) :
 # - L1C1 Meteo (distance dernier impact foudre)
 
 - sensor:
@@ -28,3 +29,6 @@
         {% if distance_km in ['unknown', 'unavailable'] %} 0
         {% else %} {{ (distance_km | float (0)) | round(1) }}
         {% endif %}
+
+# annotations_log:
+# [2026-12-06] R89.3 : mise en conformite des 5 rubriques header

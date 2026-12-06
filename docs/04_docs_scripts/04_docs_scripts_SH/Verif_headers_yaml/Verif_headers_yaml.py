@@ -210,15 +210,56 @@ def analyser_ids(l, rel, S, prefixe):
             S.append(("AVIS", "SLUG_ORPHELIN", rel, j + 1, sl))
 
 
+def _md5_bytes(chemin):
+    import hashlib
+    h = hashlib.md5()
+    with open(chemin, "rb") as f:
+        for chunk in iter(lambda: f.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _rel_prod_root(rel):
+    p = rel.replace("\\", "/").split("/")
+    if p[0] == "command_line" and len(p) == 4 and p[2].endswith("_yaml"):
+        return "/".join([p[0], p[1], p[3]])
+    return rel.replace("\\", "/")
+
+
+def comparer_prod(liste_fichiers, racine_locale):
+    prod_root = r"H:\\"
+    prod_docs = r"H:\docs\01_docs_config_system\01_config_system_SH_PY_YAML"
+    sync, diff, absents = 0, [], []
+    for plein, rel in liste_fichiers:
+        h_loc = _md5_bytes(plein)
+        c_root = os.path.join(prod_root, _rel_prod_root(rel).replace("/", "\\"))
+        c_docs = os.path.join(prod_docs, rel.replace("/", "\\"))
+        h_r = _md5_bytes(c_root) if os.path.isfile(c_root) else None
+        h_d = _md5_bytes(c_docs) if os.path.isfile(c_docs) else None
+        if h_r is None or h_d is None:
+            absents.append((rel, h_r is None, h_d is None))
+        elif h_r != h_loc or h_d != h_loc:
+            diff.append((rel, h_loc[:8], h_r[:8], h_d[:8]))
+        else:
+            sync += 1
+    for rel, mr, md in absents:
+        print("  [PROD][ABSENT] %s (racine=%s, docs=%s)" % (rel, "ABSENT" if mr else "OK", "ABSENT" if md else "OK"))
+    for rel, hl, hr, hd in diff:
+        print("  [PROD][DIFF] %s (L=%s, PR=%s, PM=%s)" % (rel, hl, hr, hd))
+    print("controle prod: fichiers=%d sync=%d diff=%d absents=%d" % (len(liste_fichiers), sync, len(diff), len(absents)))
+    return len(diff) > 0
+
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     seulement_erreurs = "--erreurs" in sys.argv
     prefixe = "--prefixe" in sys.argv
+    verif_prod = "--prod" in sys.argv
     chemin = args[0] if args else DEFAUT
     if not os.path.exists(chemin):
         print("chemin introuvable : %s" % chemin)
         return 2
-    S, n = [], 0
+    S, n, vus = [], 0, []
     for base, nom in fichiers(chemin):
         plein = os.path.join(base, nom)
         rel = os.path.relpath(plein, chemin if os.path.isdir(chemin) else base).replace("\\", "/")
@@ -228,6 +269,7 @@ def main():
             S.append(("ERREUR", "ILLISIBLE", rel, 0, str(e)))
             continue
         n += 1
+        vus.append((plein, rel))
         analyser_boites(l, rel, S)
         analyser_entete(l, rel, S)
         analyser_ids(l, rel, S, prefixe)
@@ -242,8 +284,12 @@ def main():
     for (niv, typ), c in sorted(comptes.items()):
         print("  %s %s : %d" % (niv, typ, c))
     print("controle verif_headers: fichiers=%d erreurs=%d avis=%d" % (n, len(er), len(av)))
-    return 1 if er else 0
+    prod_ko = comparer_prod(vus, chemin) if verif_prod else False
+    return 1 if (er or prod_ko) else 0
 
 
 if __name__ == "__main__":
     sys.exit(main())
+
+# annotations_log:
+# [2026-12-06] R108.7 : ajout option --prod en lecture seule (comparaison MD5 local vs H:\ et H:\docs)

@@ -8,6 +8,7 @@
 # Utilise par la carte "Analyse de Precision" (dashboard tablette, vue Energie).
 # Inclus via : command_line: !include_dir_merge_list command_line/ (configuration.yaml)
 #
+# ## CALCUL & SOURCES :
 # ## FORMAT DES FICHIERS SOURCES :
 # linky_histo.txt : "DD/MM | Linky : 7.10 kWh (RATTRAPÉ)" ou "DD/MM | Linky :  MANQUANT"
 # nodon_histo.txt : "DD/MM | Nodon : 9.52 kWh"
@@ -33,6 +34,9 @@
 # - Python3 doit etre disponible dans le container HA (toujours vrai).
 # - Les lignes sont filtrees sur "| Linky :" / "| Nodon :" pour ignorer header/separateur.
 # - Le suffixe "(RATTRAPÉ)" ou autre est ignore : seul le 1er token numerique est lu.
+#
+# ## IMPORTANT (PIEGES) :
+# - Fichiers ecrits 1x/jour par les automations P0.
 #
 # ## TABLEAU DE BORD :
 # - Vue Energie (vue index 11), carte "Analyse de Precision"
@@ -134,3 +138,6 @@
       - j6_date
       - j6_val
       - count
+
+# annotations_log:
+# [2026-12-06] R89.3 : mise en conformite des 5 rubriques header
