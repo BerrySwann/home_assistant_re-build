@@ -25305,3 +25305,4 @@ Home Assistant notifications (Log started: 2025-12-20T19:43:03.751958+00:00)
 [2] en [WIFI] | 06/12 19:45 | Hyg:1.55 | Cuis:1.82 | Froid:0.7 | Chauff:6.34 | Avg 4:321.1 | Multi:4.36 | Lum:0.67 | Autres:0.27 | Ti:21.0°C | Ext:9.1°C | DUT S/R/B/C:5.0/0.6/7.1/6.5
 [2] en [WIFI] | 06/12 20:00 | Hyg:1.55 | Cuis:1.91 | Froid:0.71 | Chauff:6.49 | Avg 4:324.5 | Multi:4.36 | Lum:0.68 | Autres:0.27 | Ti:21.0°C | Ext:9.1°C | DUT S/R/B/C:5.2/0.6/7.2/6.6
 [2] en [WIFI] | 06/12 20:15 | Hyg:1.55 | Cuis:1.91 | Froid:0.71 | Chauff:6.59 | Avg 4:325.6 | Multi:4.56 | Lum:0.7 | Autres:0.27 | Ti:21.0°C | Ext:9.1°C | DUT S/R/B/C:5.3/0.6/7.3/6.6
+[2] en [WIFI] | 06/12 20:45 | Hyg:1.55 | Cuis:1.91 | Froid:0.73 | Chauff:6.81 | Avg 4:328.3 | Multi:4.66 | Lum:0.71 | Autres:0.27 | Ti:21.1°C | Ext:9.1°C | DUT S/R/B/C:5.7/0.6/7.4/6.8
