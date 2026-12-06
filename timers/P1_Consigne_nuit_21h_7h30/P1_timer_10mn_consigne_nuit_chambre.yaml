@@ -1,5 +1,5 @@
 # ╭──────────────────────────────────────────────────────────────────────────╮
-# │ POLE 1. TIMER : CONSIGNE NUIT CHAMBRE (10 MIN), PALIER 18 -> 19        │
+# │ POLE 1. TIMER : CONSIGNE NUIT CHAMBRE (10 MIN), PALIER 18 -> 19          │
 # ╰──────────────────────────────────────────────────────────────────────────╯
 #
 # ## DESCRIPTION :
@@ -43,3 +43,6 @@ clim_consigne_nuit_chambre_10mn:
   duration: "00:10:00"
   restore: true
   icon: mdi:timer-sand
+
+# annotations_log:
+# [2026-12-06] R89.3 : alignement boite ASCII (largeur 78)

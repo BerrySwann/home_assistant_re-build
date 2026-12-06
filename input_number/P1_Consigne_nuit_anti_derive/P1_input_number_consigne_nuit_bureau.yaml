@@ -1,6 +1,6 @@
-# ╭──────────────────────────────────────────────────────────────────────────┐
-# │ INPUT_NUMBER : CONSIGNE DE NUIT BUREAU, ANTI-DERIVE DE LA CLIM        │
-# ╰──────────────────────────────────────────────────────────────────────────┘
+# ╭──────────────────────────────────────────────────────────────────────────╮
+# │ INPUT_NUMBER : CONSIGNE DE NUIT BUREAU, ANTI-DERIVE DE LA CLIM           │
+# ╰──────────────────────────────────────────────────────────────────────────╯
 #
 # ## DESCRIPTION :
 # Decalage applique a la consigne de nuit de la piece bureau. Elle vaut 0
@@ -45,3 +45,6 @@ clim_consigne_nuit_bureau:
   step: 0.5
   unit_of_measurement: "°C"
   icon: mdi:thermometer-chevron-down
+
+# annotations_log:
+# [2026-12-06] R89.3 : alignement boite ASCII (largeur 78)

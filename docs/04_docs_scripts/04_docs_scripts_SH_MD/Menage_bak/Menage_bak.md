@@ -3,8 +3,8 @@
 <div align="center">
 
 [![Statut](https://img.shields.io/badge/Statut-Actif-0f9d58?style=flat-square)](.)&nbsp;
-[![MàJ](https://img.shields.io/badge/MàJ-2026--11--09-44739e?style=flat-square)](.)&nbsp;
-[![HA](https://img.shields.io/badge/HA-2026.10.4-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
+[![MàJ](https://img.shields.io/badge/MàJ-2026--12--06-44739e?style=flat-square)](.)&nbsp;
+[![HA](https://img.shields.io/badge/HA-2026.12.0-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
 [![IA Partner](https://img.shields.io/badge/IA_Partner-Claude_Sonnet_5.5-blueviolet?style=flat-square)](.)&nbsp;
 [![Source](https://img.shields.io/badge/Source-Interne-2196f3?style=flat-square)](.)&nbsp;
 [![Modifs](https://img.shields.io/badge/Modifs-Autorisees-0f9d58?style=flat-square)](.)&nbsp;
@@ -22,10 +22,13 @@
 
 ## Ce qu il fait
 
-Applique la REGLE DE SAUVEGARDE de `CLAUDE.md` sur deux plafonds :
+Applique la REGLE DE SAUVEGARDE de `CLAUDE.md` et `histo_ref_menage.md` :
 
-- **`.bak` horodates du jour** (`fichier.bak_AAAA_MM_JJ_HHhMMmSSs.ext`) : 10 au maximum par fichier d origine. Le 11e envoie le plus ancien a la corbeille.
+- **Normalisation** : si un backup porte l'extension avant `.bak_` (`fichier.ext.bak_AAAA_MM_JJ...`), il est regroupe avec `fichier` et renomme en `fichier.bak_AAAA_MM_JJ.ext`.
+- **`.bak` horodates du jour** (`fichier.bak_AAAA_MM_JJ_HHhMMmSSs.ext`) : 10 au maximum par fichier d'origine (le 11e envoie le plus ancien a la corbeille). Avec `--definitif`, le plus recent du jour est renomme en `.bak_AAAA_MM_JJ[.ext]` et les autres du jour partent a la corbeille.
+- **Consolidation des jours passes** : pour chaque jour passe ayant des `.bak` horodates, le plus recent est renomme en `.bak_AAAA_MM_JJ[.ext]` et les autres partent a la corbeille. En cas de collision (cible `.bak_AAAA_MM_JJ[.ext]` deja presente), l'horodate part a la corbeille si la cible est identique en MD5 ou plus recente ; si l'horodate est plus recent et different, l'ancienne cible part a la corbeille et l'horodate le remplace.
 - **`.bak` dates des jours passes** (`fichier.bak_AAAA_MM_JJ.ext`) : 3 jours differents au maximum par fichier. Au-dela, les `.bak` des jours les plus anciens partent.
+- **Badge `Trash`** : avant envoi a la corbeille, tout `.md` portant une banniere de badges (hors `05_docs_skills_PURE`) recoit `Statut-Trash-f44336`. En fin d'execution `--go`, lance `Check_badges_fiches.py --bak --fix`.
 
 **Aucune suppression definitive.** Tout passe par la CORBEILLE WINDOWS (`SHFileOperationW` avec `FOF_ALLOWUNDO`), donc tout est restaurable. Le script ne vide JAMAIS la corbeille : c est une action separee et volontaire.
 
@@ -43,8 +46,11 @@ Les `.bak` du jour ne sont jamais touches a la main : seuls les depassements les
 # dry-run : affiche le plan, ne touche a rien
 python -I -X utf8 Menage_bak.py
 
-# execution : envoie a la corbeille
+# execution (menage courant)
 python -I -X utf8 Menage_bak.py --go
+
+# execution definitive (cloture du jour / /histo-final)
+python -I -X utf8 Menage_bak.py --definitif --go
 ```
 
 Codes de sortie : 0 = rien a faire ou tout fait, 1 = echec.
@@ -62,3 +68,8 @@ Etape 5 (BACKUP CLEANUP), a la place du menage refait a la main. Le dry-run s af
 ## Historique
 
 - **2026-11-08** : creation. Premier dry-run sur le depot reel : 448 fichiers porteurs, 1103 `.bak`, 20 a envoyer a la corbeille, 16 noms hors format.
+- **2026-12-06** : ajout consolidation des jours passes en `.bak_AAAA_MM_JJ[.ext]`, mode `--definitif`, resolution des collisions (identique en MD5 ou cible plus recente -> corbeille), badge `Trash` sur `.md` avant corbeille et appel `Check_badges_fiches.py --bak --fix`.
+
+<!-- annotations_log:
+[2026-12-06] Mise a jour de la doc Menage_bak (consolidation jours passes, --definitif, collisions, badge Trash, normalisation extension)
+-->
