@@ -52,12 +52,11 @@
       unique_id: alerte_vent_violent                   # "[L39] modif"
       state: >-
         {% set wa = state_attr('sensor.06_weather_alert', 'Vent violent') %}
+        {% set map = {'Vert': 'Vert', 'Jaune': 'Jaune', 'Orange': 'Orange', 'Rouge': 'Rouge', 'green': 'Vert', 'yellow': 'Jaune', 'orange': 'Orange', 'red': 'Rouge'} %}
         {% if wa is none %}
           H. saison
-        {% elif wa in ['Vert', 'Jaune', 'Orange', 'Rouge'] %}
-          {{ wa }}
         {% else %}
-          Vert
+          {{ map.get(wa | string, 'Vert') }}
         {% endif %}
       icon: mdi:weather-windy
 
@@ -66,12 +65,11 @@
       unique_id: alerte_inondation                     # "[L60] modif"
       state: >-
         {% set wa = state_attr('sensor.06_weather_alert', 'Inondation') %}
+        {% set map = {'Vert': 'Vert', 'Jaune': 'Jaune', 'Orange': 'Orange', 'Rouge': 'Rouge', 'green': 'Vert', 'yellow': 'Jaune', 'orange': 'Orange', 'red': 'Rouge'} %}
         {% if wa is none %}
           H. saison
-        {% elif wa in ['Vert', 'Jaune', 'Orange', 'Rouge'] %}
-          {{ wa }}
         {% else %}
-          Vert
+          {{ map.get(wa | string, 'Vert') }}
         {% endif %}
       icon: mdi:home-flood
 
@@ -80,12 +78,11 @@
       unique_id: alerte_orages                         # "[L81] modif"
       state: >-
         {% set wa = state_attr('sensor.06_weather_alert', 'Orages') %}
+        {% set map = {'Vert': 'Vert', 'Jaune': 'Jaune', 'Orange': 'Orange', 'Rouge': 'Rouge', 'green': 'Vert', 'yellow': 'Jaune', 'orange': 'Orange', 'red': 'Rouge'} %}
         {% if wa is none %}
           H. saison
-        {% elif wa in ['Vert', 'Jaune', 'Orange', 'Rouge'] %}
-          {{ wa }}
         {% else %}
-          Vert
+          {{ map.get(wa | string, 'Vert') }}
         {% endif %}
       icon: mdi:weather-lightning
 
@@ -94,12 +91,11 @@
       unique_id: alerte_pluie_inondation               # "[L102] modif"
       state: >-
         {% set wa = state_attr('sensor.06_weather_alert', 'Pluie-inondation') %}
+        {% set map = {'Vert': 'Vert', 'Jaune': 'Jaune', 'Orange': 'Orange', 'Rouge': 'Rouge', 'green': 'Vert', 'yellow': 'Jaune', 'orange': 'Orange', 'red': 'Rouge'} %}
         {% if wa is none %}
           H. saison
-        {% elif wa in ['Vert', 'Jaune', 'Orange', 'Rouge'] %}
-          {{ wa }}
         {% else %}
-          Vert
+          {{ map.get(wa | string, 'Vert') }}
         {% endif %}
       icon: mdi:weather-pouring
 
@@ -108,12 +104,11 @@
       unique_id: alerte_neige_verglas                  # "[L123] modif"
       state: >-
         {% set wa = state_attr('sensor.06_weather_alert', 'Neige-verglas') %}
+        {% set map = {'Vert': 'Vert', 'Jaune': 'Jaune', 'Orange': 'Orange', 'Rouge': 'Rouge', 'green': 'Vert', 'yellow': 'Jaune', 'orange': 'Orange', 'red': 'Rouge'} %}
         {% if wa is none %}
           H. saison
-        {% elif wa in ['Vert', 'Jaune', 'Orange', 'Rouge'] %}
-          {{ wa }}
         {% else %}
-          Vert
+          {{ map.get(wa | string, 'Vert') }}
         {% endif %}
       icon: mdi:weather-snowy-heavy
 
@@ -122,12 +117,11 @@
       unique_id: alerte_grand_froid
       state: >-
         {% set wa = state_attr('sensor.06_weather_alert', 'Grand-froid') %}
+        {% set map = {'Vert': 'Vert', 'Jaune': 'Jaune', 'Orange': 'Orange', 'Rouge': 'Rouge', 'green': 'Vert', 'yellow': 'Jaune', 'orange': 'Orange', 'red': 'Rouge'} %}
         {% if wa is none %}
           H. saison
-        {% elif wa in ['Vert', 'Jaune', 'Orange', 'Rouge'] %}
-          {{ wa }}
         {% else %}
-          Vert
+          {{ map.get(wa | string, 'Vert') }}
         {% endif %}
       icon: mdi:snowflake
 
@@ -136,12 +130,11 @@
       unique_id: alerte_canicule
       state: >-
         {% set wa = state_attr('sensor.06_weather_alert', 'Canicule') %}
+        {% set map = {'Vert': 'Vert', 'Jaune': 'Jaune', 'Orange': 'Orange', 'Rouge': 'Rouge', 'green': 'Vert', 'yellow': 'Jaune', 'orange': 'Orange', 'red': 'Rouge'} %}
         {% if wa is none %}
           H. saison
-        {% elif wa in ['Vert', 'Jaune', 'Orange', 'Rouge'] %}
-          {{ wa }}
         {% else %}
-          Vert
+          {{ map.get(wa | string, 'Vert') }}
         {% endif %}
       icon: mdi:weather-sunny
 
@@ -150,12 +143,11 @@
       unique_id: alerte_avalanches                     # "[L174] modif"
       state: >-
         {% set wa = state_attr('sensor.06_weather_alert', 'Avalanches') %}
+        {% set map = {'Vert': 'Vert', 'Jaune': 'Jaune', 'Orange': 'Orange', 'Rouge': 'Rouge', 'green': 'Vert', 'yellow': 'Jaune', 'orange': 'Orange', 'red': 'Rouge'} %}
         {% if wa is none %}
           H. saison
-        {% elif wa in ['Vert', 'Jaune', 'Orange', 'Rouge'] %}
-          {{ wa }}
         {% else %}
-          Vert
+          {{ map.get(wa | string, 'Vert') }}
         {% endif %}
       icon: mdi:terrain
 
@@ -164,12 +156,11 @@
       unique_id: alerte_vagues_submersion              # "[L195] modif"
       state: >-
         {% set wa = state_attr('sensor.06_weather_alert', 'Vagues-submersion') %}
+        {% set map = {'Vert': 'Vert', 'Jaune': 'Jaune', 'Orange': 'Orange', 'Rouge': 'Rouge', 'green': 'Vert', 'yellow': 'Jaune', 'orange': 'Orange', 'red': 'Rouge'} %}
         {% if wa is none %}
           H. saison
-        {% elif wa in ['Vert', 'Jaune', 'Orange', 'Rouge'] %}
-          {{ wa }}
         {% else %}
-          Vert
+          {{ map.get(wa | string, 'Vert') }}
         {% endif %}
       icon: mdi:waves
 
@@ -178,12 +169,8 @@
       unique_id: alerte_meteo                          # "[L216] modif"
       state: >-
         {% set wa = states('sensor.06_weather_alert') %}
-        {% if wa is not none and wa in ['Vert', 'Jaune', 'Orange', 'Rouge'] %}
-          {% set al = wa %}
-        {% else %}
-          {% set al = 'unknown' %}
-        {% endif %}
-        {{ al }}
+        {% set map = {'Vert': 'Vert', 'Jaune': 'Jaune', 'Orange': 'Orange', 'Rouge': 'Rouge', 'green': 'Vert', 'yellow': 'Jaune', 'orange': 'Orange', 'red': 'Rouge'} %}
+        {{ map.get(wa, 'unknown') }}
       attributes:
         Vent Violent: "{{ states('sensor.alerte_vent_violent') }}"
         Inondation: "{{ states('sensor.alerte_inondation') }}"
@@ -203,3 +190,4 @@
 #   Règle CLAUDE.md : unique_id ne doit PAS contenir 'sensor.' (slug seul).
 # - 2026-11-28 : capteur alerte_avalanches inhibe (bloc commente) puis REACTIVE le meme jour a la demande d Eric (la tuile Avalanches du pop-up Meteo disparaissait) ; bloc de nouveau actif, templates recharges (capteur a Jaune a 13h34)
 # [2026-11-28] M_01_meteo_alertes_card : local recale sur la prod (Eric a reactive le bloc alerte_avalanches a 13:34 en prod, prod avant=cf86ec4e) + commentaire annotations_log mis a jour (inhibe puis reactive) ; bak _2026_11_28_13h42m23s ; pousse H:\templates (commentaire seul, rien a recharger) et H:\docs
+# [2026-12-06] L1C1 Meteo : support des etats Meteo-France 2026.12.0 (green/yellow/orange/red -> Vert/Jaune/Orange/Rouge) sur les 9 capteurs et alerte_meteo
