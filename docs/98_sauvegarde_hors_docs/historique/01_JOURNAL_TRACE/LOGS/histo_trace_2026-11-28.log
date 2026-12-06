@@ -17,3 +17,22 @@
 18:50:46.432 | DEBUT      | export_5B          | 
 18:50:46.523 | FIN        | export_5B          | OK controle racine H: fait
 18:50:46.578 | DEBUT      | push_docs          | 
+18:52:17.350 | FIN        | push_docs          | OK Push_5C exec + Check_XX
+18:52:35.183 | DEBUT      | controles_6B       | 
+18:52:35.957 | FIN        | controles_6B       | OK check_sous_context_ia
+18:52:36.013 | DEBUT      | controles_6C       | 
+18:52:36.393 | FIN        | controles_6C       | OK check_global_index
+18:52:36.450 | DEBUT      | controles_6D       | 
+18:52:39.057 | FIN        | controles_6D       | OK Verif_emplacements
+18:52:39.112 | DEBUT      | controles_6E       | 
+18:52:39.253 | FIN        | controles_6E       | OK Verif_integrations_file
+18:52:55.570 | DEBUT      | controles_6F       | 
+18:52:59.352 | FIN        | controles_6F       | OK 6F checks
+18:52:59.410 | DEBUT      | controles_6G       | 
+18:52:59.595 | FIN        | controles_6G       | OK Check_DEPENDANCES
+18:52:59.653 | DEBUT      | controles_6H       | 
+18:53:12.214 | FIN        | controles_6H       | OK Check_prod_fonctionnelle
+18:53:36.096 | DEBUT      | tree               | 
+18:53:37.441 | FIN        | tree               | OK comptages local/prod releves
+18:53:37.496 | NOTE       | tokens             | fin : inconnu (compteur non visible)
+18:53:37.553 | SEQ_FIN    | SEQUENCE           | fin de sequence

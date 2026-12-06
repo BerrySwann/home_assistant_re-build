@@ -1,0 +1,35 @@
+20:56:15.468 | SEQ_DEBUT  | SEQUENCE           | histo
+20:56:15.532 | NOTE       | regles             | CLAUDE.md lu (MD5 072d7571), skill et refs lus
+20:56:15.589 | NOTE       | menage             | definitif : non (histo seul)
+20:56:15.646 | NOTE       | tokens             | inconnu (compteur non visible)
+20:56:15.703 | DEBUT      | journal            | 
+20:56:30.843 | FIN        | journal            | OK histo_2026-12-06_s1.md (2186 o)
+20:56:30.904 | DEBUT      | sync_index         | 
+20:56:48.178 | FIN        | sync_index         | OK 4 index + Recap_index + DEPENDANCES a jour
+20:56:48.237 | DEBUT      | fusionne           | 
+20:57:14.698 | FIN        | fusionne           | OK JOURNAL_FUSIONNE_2026-07-15_2026-12-06.md
+20:57:14.754 | DEBUT      | obsidian           | 
+20:57:16.017 | FIN        | obsidian           | OK 2 copies MD5 identiques
+20:57:16.073 | DEBUT      | pages_html         | 
+20:57:25.731 | FIN        | pages_html         | OK 2 HTML crees, 2 originaux a la corbeille
+20:57:25.789 | DEBUT      | menage             | 
+20:57:25.848 | FIN        | menage             | OK non definitif (histo seul)
+20:57:25.910 | DEBUT      | export_5B          | 
+20:57:25.994 | FIN        | export_5B          | OK racine H: 1 export(s)
+20:57:32.373 | DEBUT      | push_docs          | 
+20:58:04.425 | FIN        | push_docs          | OK Check_qualite + Copie_reference + Push_5C exec + XX_
+20:58:11.821 | DEBUT      | controles_6B       | 
+20:58:12.603 | FIN        | controles_6B       | OK
+20:58:12.661 | DEBUT      | controles_6C       | 
+20:58:13.037 | FIN        | controles_6C       | OK
+20:58:13.097 | DEBUT      | controles_6D       | 
+20:58:15.890 | FIN        | controles_6D       | OK
+20:58:15.950 | DEBUT      | controles_6E       | 
+20:58:16.096 | FIN        | controles_6E       | OK
+20:58:24.232 | DEBUT      | controles_6F       | 
+20:58:30.121 | FIN        | controles_6F       | OK
+20:58:30.178 | DEBUT      | controles_6G       | 
+20:58:30.364 | FIN        | controles_6G       | OK
+20:58:30.425 | DEBUT      | controles_6H       | 
+20:58:42.977 | FIN        | controles_6H       | OK
+20:58:52.209 | DEBUT      | push_docs          | rattrapage etape 6

@@ -1,0 +1,42 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="generator" content="histo_html.py"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Journal de bord 2026-12-06</title><style>body{font-family:system-ui,Arial,sans-serif;margin:0 auto;padding:20px 16px;max-width:1000px;background:#12181b;color:#e4eaed;font-size:15px;line-height:1.55}
+h1{margin:0 0 4px}h2{margin:34px 0 6px;border-bottom:1px solid #2c383d;padding-bottom:4px}h3{margin:18px 0 4px}h4{margin:16px 0 4px;color:#4fb8c9}
+p{margin:6px 0}.mut,.src{color:#93a3ab;font-size:.85rem}a{color:#4fb8c9}hr{border:0;border-top:1px solid #2c383d;margin:14px 0}
+pre{background:#1a2226;border:1px solid #2c383d;border-radius:4px;padding:10px 12px;white-space:pre-wrap;word-break:break-word;font:13px/1.5 ui-monospace,Consolas,monospace;margin:6px 0}
+code{background:#1a2226;border:1px solid #2c383d;border-radius:3px;padding:0 4px;font:13px ui-monospace,Consolas,monospace}
+ul{margin:4px 0 4px 20px;padding:0}li{margin:2px 0}nav{margin:10px 0}nav a{margin-right:12px}
+table{border-collapse:collapse;width:100%;background:#1a2226;border:1px solid #2c383d}th,td{padding:6px 8px;border-bottom:1px solid #2c383d;text-align:left}th{color:#93a3ab;font-weight:500;font-size:.8rem}</style></head><body>
+<h1>Journal de bord du 2026-12-06</h1><p class="mut">1 session(s)</p>
+<nav><a href="index.html">Liste des jours</a> <a href="#s1">Session S1</a></nav>
+<section id="s1"><h2>Session S1</h2><p class="src">Source : histo_2026-12-06_s1.md</p>
+<h3>📓 Journal HA ReBuild - <strong>2026-12-06</strong> (Session <strong>S1</strong>)</h3>
+<ul>
+<li>⏱️ <strong>Session</strong> : ~1h35 (19:18 -&gt; 20:56)</li>
+<li>🌿 <strong>Branche active</strong> : <code>docs/</code></li>
+</ul>
+<h4>✅ Fichiers valides</h4>
+<ul>
+<li>🟢 <code>docs/01_docs_config_system/01_config_system_SH_PY_YAML/templates/Meteo/M_01_meteo_alerte/M_01_meteo_alertes_card.yaml</code> - <code>sensor.alerte_meteo</code> et 9 <code>sensor.alerte_*</code> (L1C1 Meteo) : mapping <code>green/yellow/orange/red</code> vers <code>Vert/Jaune/Orange/Rouge</code> pour compatibilite HA <code>2026.12.0</code> (prod racine alignee, <code>.bak_2026_12_06_20h11m18s</code>, <code>template.reload</code> OK) <strong>[v]</strong></li>
+<li>🟢 <code>historique/03_RAPPORTS/01_MODIFS_IA/MEMO_CLAUDE_HERMES_antigravity.md</code> - synthese par date et IA (<code>claude</code>, <code>hermes</code>) des MODIFS du <code>2026-11-21</code> au <code>2026-11-28</code> <strong>[v]</strong></li>
+<li>🟢 <code>historique/03_RAPPORTS/01_MODIFS_IA/MODIFS_2026-12-06_antigravity.md</code> - journal MODIFS du jour <strong>[v]</strong></li>
+</ul>
+<h4>🟠 En cours</h4>
+<ul>
+<li>🟠 <code>docs/01_docs_config_system/01_config_system_SH_PY_YAML/templates/P2_prise/P2_eCO_prises/P2_eCO_prises_config.yaml</code> - ligne 43 : <code>TemplateSyntaxError: unexpected char '#'</code> dans bloc Jinja (<code>#{'entity': 'light.hue_smart_eco_pc_bureau', ...}</code>) <strong>[a corriger]</strong></li>
+<li>🟠 <code>update.bureau_pve_software_update</code> - Proxmox PVE <code>9.2.41 -&gt; 9.3.1-p24-d8</code> (hors HA) <strong>[EN COURS]</strong></li>
+</ul>
+<h4>🔴 Erreurs resolues</h4>
+<ul>
+<li>🔴 <code>sensor.06_weather_alert</code> / <code>M_01_meteo_alertes_card.yaml</code> : passage HA <code>2026.12.0</code> change <code>Vert/Jaune/Orange/Rouge</code> en <code>green/yellow/orange/red</code> -&gt; mapping preventif ajoute, <code>sensor.alerte_meteo</code> reste a <code>Vert</code> <strong>[resolu]</strong></li>
+<li>🔴 <code>meross_lan</code> (<code>v6.0.2</code> sous HA <code>2026.12.0</code>) : 7 erreurs <code>Error adding entity None ... with platform meross_lan</code> -&gt; MAJ vers <code>v6.0.4</code> + redemarrage HA, 0 erreur <code>meross_lan</code> dans les logs <strong>[resolu]</strong></li>
+</ul>
+<h4>📋 Taches backlog (TODO.html)</h4>
+<ul>
+<li>🔵 Sauvegarde complete HA <code>29b56b63</code> creee avant MAJ ; Core <code>2026.11.3 -&gt; 2026.12.0</code>, <code>ha-mcp 9.3.0 -&gt; 9.4.0</code>, <code>Tailscale 0.30.7 -&gt; 0.31.1</code>, <code>OpenThread Border Router 3.4.0 -&gt; 3.5.0</code> et 7 depots HACS/Marketplace mis a jour.</li>
+</ul>
+<h4>🎯 Prochaine action</h4>
+<ul>
+<li>Corriger le commentaire <code>#</code> en <code>{# ... #}</code> dans <code>P2_eCO_prises_config.yaml</code> ligne 43 (en local avec <code>.bak</code>, <code>annotations_log</code>, puis push prod) et vider le cache frontend (<code>Ctrl+F5</code> / Companion).</li>
+</ul>
+<p><em>Fin du journal</em></p>
+</section>
+</body></html>

@@ -2,8 +2,8 @@
 <div align="center">
 
 [![Statut](https://img.shields.io/badge/Statut-Actif-0f9d58?style=flat-square)](.)&nbsp;
-[![Modifie](https://img.shields.io/badge/MàJ-2026--11--23-44739e?style=flat-square)](.)&nbsp;
-[![HA](https://img.shields.io/badge/HA-2026.10.4-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
+[![Modifie](https://img.shields.io/badge/MàJ-2026--12--06-44739e?style=flat-square)](.)&nbsp;
+[![HA](https://img.shields.io/badge/HA-2026.12.0-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
 [![IA Partner](https://img.shields.io/badge/IA_Partner-Claude_Sonnet_5.5-blueviolet?style=flat-square)](.)&nbsp;
 [![Source](https://img.shields.io/badge/Source-Interne-2196f3?style=flat-square)](.)&nbsp;
 [![Modifs](https://img.shields.io/badge/Modifs-Autorisees-0f9d58?style=flat-square)](.)&nbsp;
@@ -12,7 +12,7 @@
 
 </div>
 
-*Derniere mise a jour : 2026-11-23 22h09 (histo-final du soir : automation A_0 clim jour, declencheur CONSIGNE JOUR anti-derive ajoute sur sensor.temperature_corrige_salon/bureau/chambre (id sensor_update, avant SAISON), pousse en prod et relu ; 3 fiches P1_Master_gestion_clim creees ; Dashboard_2026_11_22 copie en local ; GLOBAL_INDEX_REPO : balise details en double retiree).*
+*Derniere mise a jour : 2026-12-06 20h56 (MAJ HA Core 2026.11.3 -> 2026.12.0 + ha-mcp 9.4.0 + apps + HACS ; M_01_meteo_alertes_card.yaml adapte pour green/yellow/orange/red -> Vert/Jaune/Orange/Rouge).*
 *Derniere mise a jour : 2026-11-23 19h04 (histo-final de rattrapage, export local et fiche de Track_Clim ajoutes, d apres les journaux des modifs de claude des 2026-11-21 et 2026-11-22. Clim : cibles jour par groupe 2/3/4 essayees puis retirees sur demande d Eric ; script p1_master_gestion_clim : eco groupe_1 chauffage corrige (eco_hc_*), notification = cible reelle ; automations J, K, L : condition not groupe_1 ; automations A_0 et B_0 : declencheur SAISON id force_run sur sensor.mode_ete_hiver (la clim restait OFF au retour de heat/cool). Nouvelle automation (P) (CLIM) Track_Clim journal des consignes, id 1795272726443 : toutes les 15 min et a chaque changement de sensor.groupe, ecrit dans notify.track_clim (fichier notifs/Track_Clim.txt). input_number.clim_decalage_groupe_3 cree, inutilise par le script. L6C1 : 4 cartes PM2.5 et tCOV bureau et chambre deployees. Etat constate le 2026-11-23 : template P1_01_clim_logique_system_autom.yaml identique en prod racine, local et miroir (MD5 a47f7718), il porte les capteurs correction_script_* du complement du 2026-11-22 ci-dessous. Copie plate perimee du miroir docs realignee sur la prod. A verifier avec Eric : deux agents ont modifie les memes fichiers clim les 2026-11-21 et 2026-11-22.)*
 *Derniere mise a jour : 2026-11-17 07h13 (journee de correctifs eco_prises et clim, fiches realignees. Automatisations J a O : sensor.offset_nuit_* remplace par sensor.offset_* (06h30). Automation eco_prises : seconde condition qui ignore les transitions vers unavailable pendant un rechargement des templates (06h36). sensor.eco_prises_spy : garde de disponibilite (06h41). sensor.eco_prises_spy_pc_tv : entite absente toleree, duree = min(veille, prise) (06h52). Fiche master clim : capteurs correction_temperature_salon/bureau/chambre aux valeurs 1 / 2 / 2 relevees dans HA. 40 fichiers .bak retires de H:/docs, copies en local.)*
 *Derniere mise a jour : 2026-11-17 06h30 (clim : restauration du calcul de la consigne de nuit. Le script lisait sensor.seuil_non_chauffage, renomme en seuil_chauffage le 13/11, avec un float sans repli : les trois consignes de nuit echouaient et le salon chauffait a 20 au lieu de 18. Presence : la condition exigeait network_type == wifi, un telephone sur VPN etait vu absent alors que son SSID est celui de la maison ; le groupe tombait en groupe_1. 68 automations en prod, 68 identiques en logique apres realignement de quatre fiches locales.)*

@@ -1,0 +1,7 @@
+# MODIFS 2026-12-06 - antigravity
+2026-12-06 20:14:11 | antigravity | MODIFIE | C:\Users\Berry Swann\Documents\ReBuild\docs\01_docs_config_system\01_config_system_SH_PY_YAML\templates\Meteo\M_01_meteo_alerte\M_01_meteo_alertes_card.yaml | avant=2fac79c6 apres=d2a715c5 | L1C1 Meteo : support green/yellow/orange/red 2026.12.0 ; bak : M_01_meteo_alertes_card.yaml.bak_2026_12_06_20h11m18s
+2026-12-06 20:14:11 | antigravity | POUSSE | H:\templates\Meteo\M_01_meteo_alerte\M_01_meteo_alertes_card.yaml | avant=fd9cf77d apres=d2a715c5 | depuis local M_01_meteo_alertes_card.yaml
+2026-12-06 20:14:11 | antigravity | POUSSE | H:\docs\01_docs_config_system\01_config_system_SH_PY_YAML\templates\Meteo\M_01_meteo_alerte\M_01_meteo_alertes_card.yaml | avant=2fac79c6 apres=d2a715c5 | depuis local M_01_meteo_alertes_card.yaml
+2026-12-06 20:19:32 | antigravity | CREE | C:\Users\Berry Swann\Documents\ReBuild\historique\03_RAPPORTS\01_MODIFS_IA\MEMO_CLAUDE_HERMES_antigravity.md | avant=- apres=6f3788a7 | synthese par date et IA (claude, hermes) des MODIFS du 2026-11-21 au 2026-11-28
+2026-12-06 20:57:25 | antigravity | SUPPRIME | C:\Users\Berry Swann\Documents\ReBuild\historique\02_HISTO_ET_FUSIONNE\histo_2026-12-06_s1.md | avant=2b66c577 apres=- | corbeille Windows apres generation HTML (etape 4B /histo)
+2026-12-06 20:57:25 | antigravity | SUPPRIME | C:\Users\Berry Swann\Documents\ReBuild\historique\02_HISTO_ET_FUSIONNE\FUSIONNE\JOURNAL_FUSIONNE_2026-07-15_2026-11-28.md | avant=aca3fad7 apres=- | corbeille Windows apres generation HTML (etape 4B /histo)
