@@ -7013,3 +7013,23 @@ CAD = Consigne Anti Dérive
 | 2026_12_08 09:08:26 | T° Salon   Réel =  20.3° | Groupe_3 | CNC_Salon   =  23.0° - CT_Salon    1.0° - CAD  0.0° = CRE_Salon   =  18.0° |
 | 2026_12_08 09:08:26 | T° Bureau  Réel =  21.0° | Groupe_3 | CNC_Bureau  =  21.0° - CT_Bureau   1.0° - CAD  0.0° = CRE_Bureau  =  18.0° |
 | 2026_12_08 09:08:26 | T° Chambre Réel =  20.4° | Groupe_3 | CNC_Chambre =  21.0° - CT_Chambre  1.0° - CAD  0.0° = CRE_Chambre =  18.0° |
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+| 2026_12_08 09:15:00 | T° Salon   Réel =  20.3° | Groupe_3 | CNC_Salon   =  23.0° - CT_Salon    1.0° - CAD  0.0° = CRE_Salon   =  19.0° |
+| 2026_12_08 09:15:00 | T° Bureau  Réel =  21.2° | Groupe_3 | CNC_Bureau  =  21.0° - CT_Bureau   1.0° - CAD  0.0° = CRE_Bureau  =  19.0° |
+| 2026_12_08 09:15:00 | T° Chambre Réel =  20.6° | Groupe_3 | CNC_Chambre =  21.0° - CT_Chambre  1.0° - CAD  0.0° = CRE_Chambre =  19.0° |
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+| 2026_12_08 09:24:03 | T° Salon   Réel =  20.5° | Groupe_1 | CNC_Salon   =  19.0° - CT_Salon    1.0° - CAD  0.0° = CRE_Salon   =  19.0° |
+| 2026_12_08 09:24:03 | T° Bureau  Réel =  21.4° | Groupe_1 | CNC_Bureau  =  19.0° - CT_Bureau   1.0° - CAD  0.0° = CRE_Bureau  =  19.0° |
+| 2026_12_08 09:24:03 | T° Chambre Réel =  20.8° | Groupe_1 | CNC_Chambre =  19.0° - CT_Chambre  1.0° - CAD  0.0° = CRE_Chambre =  19.0° |
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+| 2026_12_08 09:30:00 | T° Salon   Réel =  20.5° | Groupe_1 | CNC_Salon   =  18.0° - CT_Salon    1.0° - CAD  0.0° = CRE_Salon   =  17.0° |
+| 2026_12_08 09:30:00 | T° Bureau  Réel =  21.2° | Groupe_1 | CNC_Bureau  =  18.0° - CT_Bureau   1.0° - CAD  0.0° = CRE_Bureau  =  17.0° |
+| 2026_12_08 09:30:00 | T° Chambre Réel =  20.6° | Groupe_1 | CNC_Chambre =  18.0° - CT_Chambre  1.0° - CAD  0.0° = CRE_Chambre =  17.0° |
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+| 2026_12_08 09:45:00 | T° Salon   Réel =  20.3° | Groupe_1 | CNC_Salon   =  18.0° - CT_Salon    1.0° - CAD  0.0° = CRE_Salon   =  17.0° |
+| 2026_12_08 09:45:00 | T° Bureau  Réel =  20.8° | Groupe_1 | CNC_Bureau  =  18.0° - CT_Bureau   1.0° - CAD  0.0° = CRE_Bureau  =  17.0° |
+| 2026_12_08 09:45:00 | T° Chambre Réel =  20.2° | Groupe_1 | CNC_Chambre =  18.0° - CT_Chambre  1.0° - CAD  0.0° = CRE_Chambre =  17.0° |
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+| 2026_12_08 10:00:00 | T° Salon   Réel =  20.3° | Groupe_1 | CNC_Salon   =  18.0° - CT_Salon    1.0° - CAD  0.0° = CRE_Salon   =  17.0° |
+| 2026_12_08 10:00:00 | T° Bureau  Réel =  20.6° | Groupe_1 | CNC_Bureau  =  18.0° - CT_Bureau   1.0° - CAD  0.0° = CRE_Bureau  =  17.0° |
+| 2026_12_08 10:00:00 | T° Chambre Réel =  20.2° | Groupe_1 | CNC_Chambre =  18.0° - CT_Chambre  1.0° - CAD  0.0° = CRE_Chambre =  17.0° |
