@@ -1,10 +1,10 @@
 # ╭──────────────────────────────────────────────────────────────────────────╮
-# │ TEMPLATES : SÉRIE 03_08. CLIM — MESSAGE PERSONNALISÉ (21h00 <-> 7h30)    │
+# │ TEMPLATES : SÉRIE 03_08. CLIM — MESSAGE PERSONNALISÉ (21h00 <-> 6h00)    │
 # ╰──────────────────────────────────────────────────────────────────────────╯
 #
 # ## 📝 DESCRIPTION :
 # Template sensor générant le message texte envoyé via notification mobile lors des
-# changements d'état de la clim en plage nuit (21h00 → 7h30). Logique simplifiée par
+# changements d'état de la clim en plage nuit (21h00 → 6h00). Logique simplifiée par
 # rapport à la version jour : en présence, toutes les clims ciblent la température
 # de nuit uniforme. En absence, logique éco-heat identique au mode jour.
 #
@@ -27,7 +27,7 @@
 # ## ⚠️ IMPORTANT (PIÈGES) :
 # - Ce fichier produit : sensor.message_clim_personnalise_21h00_7h30
 # - Disponibilité conditionnée à la présence des 4 capteurs réseau/T°.
-# - Ne pas confondre avec le fichier jour (7h30 → 21h00) qui gère 4 groupes distincts.
+# - Ne pas confondre avec le fichier jour (6h00 → 21h00) qui gère 4 groupes distincts.
 # - Nuit : pas de logique groupe_2/3/4 individualisée — température nuit uniforme.
 # - Labels pré-calculés s_*/b_*/c_* AVANT le bloc groupe → [OFF] si prise coupée.
 # - Les branches groupe/mode reflètent EXACTEMENT t_*_target du script
@@ -35,7 +35,7 @@
 #   être répercutée ici (et dans le fichier jour P1_02).
 #
 # ## 🖥️ TABLEAU DE BORD (VIGNETTES PRINCIPALES) :
-# - Déclenché par automation L1C3 (notification clim 21h-7h30)
+# - Déclenché par automation L1C3 (notification clim 21h-6h00)
 # - Indirect : remonte dans la notification mobile via automation E_notif_temp_nuit.yaml
 
 - sensor:
@@ -44,7 +44,7 @@
 # └────────────────────────────────────────────────────────────┘
 
 # --- message_clim_personnalise_21h00_7h30 ---
-    - name: "Message Clim personnalisé 21h00 <-> 7h30"
+    - name: "Message Clim personnalisé 21h00 <-> 6h00"
       unique_id: message_clim_personnalise_21h00_7h30
       state: >
         {%- if states('sensor.mamour_network_type') in ['unknown', 'unavailable'] or
@@ -156,3 +156,4 @@
 #          le script). Ajout temp_eco_ete + labels *_eco_e ; suppression temp_cible (plus affiché).
 # [COSM]   2026-07-20 : préfixe "Mode: " sur toutes les étiquettes de mode + deux-points pièces
 #          (Salon:/Bureau:/Chambre:) — chaînes d'affichage uniquement, aligné sur P1_02.
+# [2026-12-08] P1_01_Clim_chauffage : titre, commentaires et name alignes sur 21h00 <-> 6h00 (unique_id conserve)

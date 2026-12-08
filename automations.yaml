@@ -617,16 +617,16 @@
       entity_id: switch.prise_seche_serviette_salle_de_bain_nous
   mode: single
 - id: '1767373340706'
-  alias: (A - 0) 2026-01-11 AUTOMATISATION CLIM JOUR (07H30 <-> 21H00)
+  alias: (A - 0) 2026-01-11 AUTOMATISATION CLIM JOUR (06H00 <-> 21H00)
   description: Pilotage clims jour - délègue au script P1_MASTER_gestion_clim
   triggers:
   - alias: 'SYSTEM : REDÉMARRAGE HOME ASSISTANT'
     trigger: homeassistant
     event: start
     id: ha_restart
-  - alias: 'HORAIRE : DÉMARRAGE 07H30'
+  - alias: 'HORAIRE : DÉMARRAGE 06H00'
     trigger: time
-    at: 07:30:00
+    at: 06:00:00
     id: force_run
   - alias: 'RÉSEAU : CHANGEMENT WIFI <-> CELLULAR'
     trigger: state
@@ -681,7 +681,7 @@
     id: force_run
   conditions:
   - condition: time
-    after: 07:30:00
+    after: 06:00:00
     before: '21:00:00'
   actions:
   - action: script.p1_master_gestion_clim
@@ -694,7 +694,7 @@
   max: 5
   max_exceeded: silent
 - id: '1767373801871'
-  alias: (B - 0) 2026-01-11 AUTOMATISATION CLIM NUIT (21H00 <-> 07H30)
+  alias: (B - 0) 2026-01-11 AUTOMATISATION CLIM NUIT (21H00 <-> 06H00)
   description: Pilotage clims nuit - délègue au script P1_MASTER_gestion_clim
   triggers:
   - alias: 'SYSTEM : REDÉMARRAGE HOME ASSISTANT'
@@ -759,7 +759,7 @@
   conditions:
   - condition: time
     after: '21:00:00'
-    before: 07:30:00
+    before: 06:00:00
   actions:
   - action: script.p1_master_gestion_clim
     data:
@@ -878,23 +878,23 @@
     action: input_datetime.set_datetime
   mode: single
 - id: '1775243646439'
-  alias: (C) Notification température Up ou Down de (7h30 -> 21h00)
+  alias: (C) Notification température Up ou Down de (6h00 -> 21h00)
   description: 'Envoie le message personnalisé de clim si le texte change, OU au réveil
-    à 07h30.
+    à 06h00.
 
     '
   triggers:
   - alias: 'DÉCLENCHEUR : CAPTEUR TEMPÉRATURE'
     trigger: state
     entity_id: sensor.th_balcon_nord_temperature
-  - alias: 'DÉCLENCHEUR : HORAIRE FIXE 07H30'
+  - alias: 'DÉCLENCHEUR : HORAIRE FIXE 06H00'
     trigger: time
-    at: 07:30:00
+    at: 06:00:00
   conditions: []
   actions:
   - alias: 'CONDITION : PÉRIODE DIURNE'
     condition: time
-    after: 07:30:00
+    after: 06:00:00
     before: '21:00:00'
   - alias: 'ACTION : PAUSE 2 SECONDES'
     delay: 00:00:02
@@ -922,7 +922,7 @@
         message: '{{ states(''sensor.message_clim_personnalise_7h30_21h00'') }}'
   mode: queued
 - id: '1775243679316'
-  alias: (D) Notification température Up ou Down de (21h00 -> 7h30)
+  alias: (D) Notification température Up ou Down de (21h00 -> 6h00)
   description: 'Envoie le message personnalisé de clim si le texte change, OU au début
     de la nuit à 21h00.
 
@@ -939,7 +939,7 @@
   - alias: 'CONDITION : PÉRIODE NOCTURNE'
     condition: time
     after: '21:00:00'
-    before: 07:30:00
+    before: 06:00:00
   - alias: 'ACTION : PAUSE 2 SECONDES'
     delay: 00:00:02
   - alias: 'LOGIQUE : VÉRIFICATION CAPTEURS'
@@ -1076,7 +1076,7 @@
         endif %}\n"
   - if:
     - condition: time
-      after: 07:30:00
+      after: 06:00:00
       before: '21:00:00'
     then:
     - action: notify.mobile_app_eric
@@ -2930,7 +2930,7 @@
         id: mesure
       - condition: time
         after: '21:00:00'
-        before: 07:30:00
+        before: 06:00:00
       - condition: template
         value_template: "{% set thst = states('sensor.th_salon_temperature') | float(none)
           %} {% set tcns = states('sensor.temperature_consigne_nuit_salon') | float(none)
@@ -2979,7 +2979,7 @@
         id: mesure
       - condition: time
         after: '21:00:00'
-        before: 07:30:00
+        before: 06:00:00
       - condition: template
         value_template: "{% set thbt = states('sensor.th_bureau_temperature') | float(none)
           %} {% set tcnb = states('sensor.temperature_consigne_nuit_bureau') | float(none)
@@ -3028,7 +3028,7 @@
         id: mesure
       - condition: time
         after: '21:00:00'
-        before: 07:30:00
+        before: 06:00:00
       - condition: template
         value_template: "{% set thct = states('sensor.th_chambre_temperature') | float(none)
           %} {% set tcnc = states('sensor.temperature_consigne_nuit_chambre') | float(none)
@@ -3079,7 +3079,7 @@
       - condition: trigger
         id: mesure
       - condition: time
-        after: 07:30:00
+        after: 06:00:00
         before: '21:00:00'
       - condition: template
         value_template: '{{ states(''sensor.th_salon_temperature'') | float(0) | round(1,
@@ -3129,7 +3129,7 @@
       - condition: trigger
         id: mesure
       - condition: time
-        after: 07:30:00
+        after: 06:00:00
         before: '21:00:00'
       - condition: template
         value_template: '{{ states(''sensor.th_bureau_temperature'') | float(0) |
@@ -3179,7 +3179,7 @@
       - condition: trigger
         id: mesure
       - condition: time
-        after: 07:30:00
+        after: 06:00:00
         before: '21:00:00'
       - condition: template
         value_template: '{{ states(''sensor.th_chambre_temperature'') | float(0) |
@@ -3228,7 +3228,7 @@
     - alias: 'NUIT : CNC = consigne nuit'
       conditions:
       - after: '21:00:00'
-        before: 07:30:00
+        before: 06:00:00
         condition: time
       sequence:
       - action: notify.send_message

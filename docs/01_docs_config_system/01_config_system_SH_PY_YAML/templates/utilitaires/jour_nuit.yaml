@@ -1,5 +1,5 @@
 # ╭──────────────────────────────────────────────────────────────────────────╮
-# │ UTILITAIRES. TEMPLATES : CYCLE JOUR/NUIT — 7h30-21h / 21h-7h30           │
+# │ UTILITAIRES. TEMPLATES : CYCLE JOUR/NUIT — 6h00-21h / 21h-6h00           │
 # ╰──────────────────────────────────────────────────────────────────────────╯
 #
 # ## 📝 DESCRIPTION :
@@ -10,8 +10,8 @@
 # Créé par Eric (BerrySwann) le 2026-03-11.
 #
 # ## 🧮 CALCUL & SOURCES :
-# - Jour  : actif de 07h30 à 21h00 (today_at() pour comparaison optimisée).
-# - Nuit  : actif de 21h00 à 07h30.
+# - Jour  : actif de 06h00 à 21h00 (today_at() pour comparaison optimisée).
+# - Nuit  : actif de 21h00 à 06h00.
 # - Utilise today_at() pour éviter les boucles infinies dans les templates HA.
 #
 #
@@ -19,7 +19,7 @@
 #
 # | MATÉRIEL       | CAPTEUR BRUT (source)                              | CE FICHIER (unique_id)                             | AVAL                               |
 # |:---------------|:---------------------------------------------------|:---------------------------------------------------|:-----------------------------------|
-# | [calculé] (horloge système) | today_at("07:30") / today_at("21:00") — PAS sun.sun (voir PIÈGES) | est_jour_7h30_21h / est_nuit_21h_7h30               | Automations générales / stores (condition, non visible dashboard) |
+# | [calculé] (horloge système) | today_at("06:00") / today_at("21:00") — PAS sun.sun (voir PIÈGES) | est_jour_7h30_21h / est_nuit_21h_7h30               | Automations générales / stores (condition, non visible dashboard) |
 #
 # ## ⚠️ IMPORTANT (PIÈGES) :
 # - Ces capteurs sont INDÉPENDANTS du soleil (lever/coucher). Pour les
@@ -33,19 +33,20 @@
 
 - binary_sensor:
   # --- est_jour_7h30_21h ---
-  - name: "Est Jour (7h30-21h)"
+  - name: "Est Jour (6h00-21h)"
     unique_id: est_jour_7h30_21h
     state: >
-      {{ today_at("07:30") <= now() < today_at("21:00") }}
+      {{ today_at("06:00") <= now() < today_at("21:00") }}
 
   # --- est_nuit_21h_7h30 ---
-  - name: "Est Nuit (21h-7h30)"
+  - name: "Est Nuit (21h-6h00)"
     unique_id: est_nuit_21h_7h30
     state: >
-      {{ not (today_at("07:30") <= now() < today_at("21:00")) }}
+      {{ not (today_at("06:00") <= now() < today_at("21:00")) }}
 
 # annotations_log:
 # - [Création] Fichier créé avec en-tête de documentation conforme CLAUDE.md.
 # - [Nouveau] Fichier absent de CLAUDE.md — présent dans rebuild_tree.txt (HA live).
 # - [L32,37] today_at() utilisé pour comparaisons horaires sans boucle infinie.
 # [2026-12-06] R89.3 : alignement commentaire slug sur unique_id
+# [2026-12-08] bascule jour/nuit passee de 07h30 a 06h00 (06h00 <-> 21h00), unique_id conserve
