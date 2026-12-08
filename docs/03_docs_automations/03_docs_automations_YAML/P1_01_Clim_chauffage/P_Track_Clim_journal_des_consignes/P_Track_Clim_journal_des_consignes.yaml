@@ -20,7 +20,7 @@ actions:
   - alias: 'NUIT : CNC = consigne nuit'
     conditions:
     - after: '21:00:00'
-      before: 07:30:00
+      before: 06:00:00
       condition: time
     sequence:
     - action: notify.send_message
@@ -78,3 +78,4 @@ max: 5
 mode: queued
 # annotations_log:
 # [2026-11-23] Export local de l'automation prod 1795272726443 (creee en prod le 2026-11-21/22, sans export local jusque la) : realignement du local sur la prod, histo-final
+# [2026-12-08] P1_01_Clim_chauffage : bascule jour/nuit passee de 07h30 a 06h00 (06h00 <-> 21h00)

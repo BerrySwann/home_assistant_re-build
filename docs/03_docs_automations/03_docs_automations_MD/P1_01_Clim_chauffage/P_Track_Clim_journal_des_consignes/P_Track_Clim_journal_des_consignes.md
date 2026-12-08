@@ -3,7 +3,7 @@
 <div align="center">
 
 [![Statut](https://img.shields.io/badge/Statut-Actif-0f9d58?style=flat-square)](.)&nbsp;
-[![MàJ](https://img.shields.io/badge/MàJ-2026--11--23-44739e?style=flat-square)](.)&nbsp;
+[![MàJ](https://img.shields.io/badge/MàJ-2026--12--08-44739e?style=flat-square)](.)&nbsp;
 [![HA](https://img.shields.io/badge/HA-2026.10.4-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
 [![IA Partner](https://img.shields.io/badge/IA_Partner-Claude_Sonnet_5.5-blueviolet?style=flat-square)](.)&nbsp;
 [![Source](https://img.shields.io/badge/Source-Interne-2196f3?style=flat-square)](.)&nbsp;
@@ -40,7 +40,7 @@ L'automation a été créée directement dans HA (21 et 22 novembre 2026). Cet e
 
 ## Actions
 
-1. Entre 21h00 et 07h30 : message de nuit (CNC = consigne nuit) envoyé à `notify.track_clim`.
+1. Entre 21h00 et 06h00 : message de nuit (CNC = consigne nuit) envoyé à `notify.track_clim`.
 2. Sinon : message de jour (CNC = température corrigée) envoyé à `notify.track_clim`.
 
 ---
@@ -65,3 +65,4 @@ Fiche de l'intégration File : `docs/01_docs_config_system/01_config_system_MD/i
 
 <!-- annotations_log:
 [2026-11-23] Fiche créée par l'histo-final (export local de l'automation prod, palier 1 du contrôle prod fonctionnelle) -->
+<!-- annotations_log: [2026-12-08] P1_01_Clim_chauffage : bascule jour/nuit passee de 07h30 a 06h00 (06h00 <-> 21h00) -->

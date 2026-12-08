@@ -20,7 +20,7 @@ actions:
     - condition: trigger
       id: mesure
     - condition: time
-      after: 07:30:00
+      after: 06:00:00
       before: '21:00:00'
     - condition: template
       value_template: '{{ states(''sensor.th_salon_temperature'') | float(0) | round(1, ''floor'') > (states(''sensor.temperature_corrige_salon'')
@@ -46,3 +46,6 @@ actions:
       data:
         value: 0
 mode: single
+
+# annotations_log:
+# [2026-12-08] P1_01_Clim_chauffage : bascule jour/nuit passee de 07h30 a 06h00 (06h00 <-> 21h00)

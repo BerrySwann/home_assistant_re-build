@@ -59,3 +59,34 @@
 22:52:51.822 | DEBUT      | export_5B          | 
 22:52:52.367 | FIN        | export_5B          | OK exports=1
 22:52:52.423 | DEBUT      | push_docs          | 
+22:53:30.755 | FIN        | push_docs          | OK Push_5C exec + Check_XX_presents
+22:53:38.681 | DEBUT      | tree               | 
+22:53:48.434 | FIN        | tree               | OK IA_ARBO_DETAIL mis a jour (docs=2484, prod=1297, GitHub API rate-limit)
+22:53:53.721 | DEBUT      | controles_6B       | 
+22:53:54.636 | FIN        | controles_6B       | OK
+22:53:54.693 | DEBUT      | controles_6C       | 
+22:53:55.070 | FIN        | controles_6C       | OK
+22:53:55.127 | DEBUT      | controles_6D       | 
+22:53:56.749 | FIN        | controles_6D       | OK
+22:53:56.806 | DEBUT      | controles_6E       | 
+22:53:56.947 | FIN        | controles_6E       | OK
+22:54:02.337 | DEBUT      | controles_6F       | 
+22:54:03.463 | FIN        | controles_6F       | OK
+22:54:03.520 | DEBUT      | controles_6G       | 
+22:54:03.701 | FIN        | controles_6G       | OK
+22:54:13.141 | DEBUT      | push_docs          | rattrapage
+22:54:13.323 | FIN        | push_docs          | OK rattrapage 3 fichiers
+22:54:17.844 | DEBUT      | controles_6H       | 
+22:54:29.890 | FIN        | controles_6H       | ATTENTION exit=1
+22:54:29.953 | DEBUT      | verif_headers      | 
+22:54:30.130 | FIN        | verif_headers      | OK exit=0
+22:54:38.993 | NOTE       | tokens             | fin : inconnu (compteur non visible)
+22:54:39.116 | DEBUT      | notification       | 
+22:54:55.361 | FIN        | notification       | OK notify.mobile_app_eric 22:59
+22:55:03.569 | DEBUT      | lumieres           | 
+22:55:20.501 | FIN        | lumieres           | OK 3 Hue Play off (mode normal)
+22:55:20.559 | DEBUT      | automation_on      | 
+22:55:34.243 | FIN        | automation_on      | OK automation.nouvelle_automatisation on
+22:55:34.298 | DEBUT      | arret_pc           | 
+22:55:34.356 | FIN        | arret_pc           | OK arret programme
+22:55:34.412 | SEQ_FIN    | SEQUENCE           | fin de sequence

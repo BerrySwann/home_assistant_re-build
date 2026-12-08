@@ -1,4 +1,4 @@
-# (D) Notification température Up ou Down de (21h00 -> 7h30)
+# (D) Notification température Up ou Down de (21h00 -> 6h00)
 
 <div align="center">
 
@@ -14,7 +14,7 @@
 </div>
 
 > **Catégorie :** P1_01_Clim_chauffage
-> **Alias HA :** `(D) Notification température Up ou Down de (21h00 -> 7h30)`
+> **Alias HA :** `(D) Notification température Up ou Down de (21h00 -> 6h00)`
 > **ID HA :** `1775243679316`
 > **Fichier :** `P1_01_Clim_chauffage/D_notification_temperature_up_ou_down_21h00_7h30/D_notification_temperature_up_ou_down_21h00_7h30.yaml`
 > **Empreinte relevée le 2026-11-04 :** MD5 `250a022d`, 1552 octets
@@ -47,3 +47,4 @@ Envoie le message personnalisé de clim si le texte change, OU au début de la n
 ## Points d'attention
 
 Fiche produite le 2026-11-04 à partir du YAML local, pour combler l absence de fiche signalée par R63.4. Les sections Déclencheurs, Actions et Entités sont extraites du fichier, pas rédigées : à enrichir à la main si le comportement mérite une explication.
+<!-- annotations_log: [2026-12-08] P1_01_Clim_chauffage : bascule jour/nuit passee de 07h30 a 06h00 (06h00 <-> 21h00) -->

@@ -3,7 +3,7 @@
 <div align="center">
 
 [![Statut](https://img.shields.io/badge/Statut-Actif-0f9d58?style=flat-square)](.)&nbsp;
-[![MàJ](https://img.shields.io/badge/MàJ-2026--11--17-44739e?style=flat-square)](.)&nbsp;
+[![MàJ](https://img.shields.io/badge/MàJ-2026--12--08-44739e?style=flat-square)](.)&nbsp;
 [![HA](https://img.shields.io/badge/HA-2026.10.4-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
 [![IA Partner](https://img.shields.io/badge/IA_Partner-Claude_Sonnet_5.5-blueviolet?style=flat-square)](.)&nbsp;
 [![Source](https://img.shields.io/badge/Source-Interne-2196f3?style=flat-square)](.)&nbsp;
@@ -26,7 +26,7 @@ la consigne demandee. Plutot que de lui envoyer une consigne fausse en permanenc
 fait taire pendant 10 minutes quand la piece depasse vraiment sa cible de jour.
 
 Quand `sensor.th_chambre_temperature` arrondi au plancher depasse `sensor.temperature_corrige_chambre` plus
-`sensor.offset_chambre`, entre 7h30 et 21h et hors `groupe_1`, elle ecrit `-1` dans
+`sensor.offset_chambre`, entre 6h00 et 21h et hors `groupe_1`, elle ecrit `-1` dans
 `input_number.clim_consigne_jour_chambre` et demarre `timer.clim_consigne_jour_chambre_10mn`. A la fin du
 timer, elle remet `0`.
 
@@ -43,7 +43,7 @@ timer, elle remet `0`.
 
 ## ⚙️ Actions
 
-Si le déclencheur est `mesure`, qu on est entre 7h30 et 21h, que le groupe n est pas `groupe_1` et que
+Si le déclencheur est `mesure`, qu on est entre 6h00 et 21h, que le groupe n est pas `groupe_1` et que
 la pièce dépasse sa cible plus l offset : elle écrit `-1` dans l `input_number`, puis démarre le timer
 de 10 minutes.
 
@@ -81,3 +81,4 @@ Si le déclencheur est `fin_timer` : elle remet `0`, la cible repasse à sa vale
 
 <!-- annotations_log:
 [2026-11-17] offset_nuit_chambre remplace par offset_chambre (rename du 06h30) ; etat de l automation passe de unavailable a on (releve HA). -->
+<!-- annotations_log: [2026-12-08] P1_01_Clim_chauffage : bascule jour/nuit passee de 07h30 a 06h00 (06h00 <-> 21h00) -->

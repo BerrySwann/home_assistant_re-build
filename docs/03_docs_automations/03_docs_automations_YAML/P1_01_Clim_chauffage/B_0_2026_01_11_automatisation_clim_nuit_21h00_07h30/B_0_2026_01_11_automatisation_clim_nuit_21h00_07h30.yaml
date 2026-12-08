@@ -1,5 +1,5 @@
 id: '1767373801871'
-alias: (B - 0) 2026-01-11 AUTOMATISATION CLIM NUIT (21H00 <-> 07H30)
+alias: (B - 0) 2026-01-11 AUTOMATISATION CLIM NUIT (21H00 <-> 06H00)
 description: Pilotage clims nuit - délègue au script P1_MASTER_gestion_clim
 triggers:
 - alias: 'SYSTEM : REDÉMARRAGE HOME ASSISTANT'
@@ -64,7 +64,7 @@ triggers:
 conditions:
 - condition: time
   after: '21:00:00'
-  before: 07:30:00
+  before: 06:00:00
 actions:
 - action: script.p1_master_gestion_clim
   data:
@@ -74,3 +74,6 @@ actions:
 mode: queued
 max: 5
 max_exceeded: silent
+
+# annotations_log:
+# [2026-12-08] P1_01_Clim_chauffage : bascule jour/nuit passee de 07h30 a 06h00 (06h00 <-> 21h00)

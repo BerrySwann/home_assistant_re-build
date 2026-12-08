@@ -1,0 +1,21 @@
+21:48:03.836 | SEQ_DEBUT  | SEQUENCE           | histo-final
+21:48:03.895 | NOTE       | regles             | CLAUDE.md lu (MD5 072d7571), skill et refs lus
+21:48:03.953 | NOTE       | menage             | definitif : oui (histo-final)
+21:48:04.011 | NOTE       | tokens             | inconnu (compteur non visible)
+21:48:04.067 | DEBUT      | automation_off     | 
+21:48:21.441 | FIN        | automation_off     | OK
+21:48:21.504 | DEBUT      | journal            | 
+21:48:30.892 | FIN        | journal            | OK
+21:48:30.949 | DEBUT      | sync_index         | 
+21:48:45.052 | FIN        | sync_index         | OK
+21:48:45.122 | DEBUT      | fusionne           | 
+21:49:20.236 | FIN        | fusionne           | OK
+21:49:20.300 | DEBUT      | obsidian           | 
+21:49:29.605 | FIN        | obsidian           | OK
+21:49:29.669 | DEBUT      | pages_html         | 
+21:49:41.537 | FIN        | pages_html         | OK
+21:49:41.594 | DEBUT      | menage             | 
+21:50:41.384 | FIN        | menage             | OK
+21:50:41.442 | DEBUT      | export_5B          | 
+21:50:53.316 | FIN        | export_5B          | OK
+21:50:53.371 | DEBUT      | push_docs          | 

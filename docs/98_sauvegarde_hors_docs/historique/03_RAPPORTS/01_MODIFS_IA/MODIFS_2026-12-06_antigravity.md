@@ -74,3 +74,10 @@
 2026-12-06 22:48:32 | antigravity | POUSSE | H:/docs/05_docs_skills/05_docs_skills_PURE/skill_ha_trigul/ha_trigul.md | avant=inconnu apres=4b1a2490 | R108.7 push prod
 2026-12-06 22:48:32 | antigravity | POUSSE | H:/ (27 fichiers config R89.3) | avant=lot apres=lot | R108.7 alignement PR sur local detecte par --prod (P2_eCO_prises_config.yaml exclu)
 2026-12-06 22:48:32 | antigravity | MODIFIE | TODO/TODO.html | avant=d3226e5a apres=899d0a2f | R108.7 cloture FAIT
+2026-12-06 22:55:34 | antigravity | MODIFIE | historique/02_HISTO_ET_FUSIONNE/FUSIONNE/JOURNAL_FUSIONNE_2026-07-15_2026-12-06.md | avant=lot apres=8274675e | histo-final S2
+2026-12-06 22:55:34 | antigravity | LOT | historique/03_RAPPORTS/02_MENAGE_BAK/pages_html_2026-12-06.txt | avant=lot apres=lot | histo_html S2 corbeille .md
+2026-12-06 22:55:34 | antigravity | LOT | historique/03_RAPPORTS/02_MENAGE_BAK/menage_dry_run_2026-12-06.txt | avant=lot apres=lot | Menage_bak --definitif (45 ren, 15 corb)
+2026-12-06 22:55:34 | antigravity | MODIFIE | docs/00_IA/00_IA_SOUS_CONTEXT_IA/IA_ARBO_DETAIL/IA_ARBO_DETAIL.md | avant=lot apres=f0e53ba9 | update-arbo + push H:/docs
+2026-12-06 22:55:34 | antigravity | MODIFIE | docs/00_IA/00_IA_DEPENDANCES_GLOBALES_CLAUDE_memoire/DEPENDANCES_GLOBALES_CLAUDE_memoire.md | avant=lot apres=4815698c | maj entete + push H:/docs
+2026-12-06 22:55:34 | antigravity | MODIFIE | docs/00_IA/00_IA_GLOBAL_INDEX_memoire/IA_GLOBAL_INDEX_memoire.md | avant=lot apres=0d887ef5 | regenere + push H:/docs
+2026-12-06 22:55:34 | antigravity | ACTION | PC | arret programme (histo-final)

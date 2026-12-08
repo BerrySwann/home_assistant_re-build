@@ -1,5 +1,5 @@
 id: '1775243679316'
-alias: (D) Notification température Up ou Down de (21h00 -> 7h30)
+alias: (D) Notification température Up ou Down de (21h00 -> 6h00)
 description: 'Envoie le message personnalisé de clim si le texte change, OU au début
   de la nuit à 21h00.
 
@@ -16,7 +16,7 @@ actions:
 - alias: 'CONDITION : PÉRIODE NOCTURNE'
   condition: time
   after: '21:00:00'
-  before: 07:30:00
+  before: 06:00:00
 - alias: 'ACTION : PAUSE 2 SECONDES'
   delay: 00:00:02
 - alias: 'LOGIQUE : VÉRIFICATION CAPTEURS'
@@ -41,3 +41,6 @@ actions:
       title: '[Automa. Notif. Nuit]'
       message: '{{ states(''sensor.message_clim_personnalise_21h00_7h30'') }}'
 mode: queued
+
+# annotations_log:
+# [2026-12-08] P1_01_Clim_chauffage : bascule jour/nuit passee de 07h30 a 06h00 (06h00 <-> 21h00)

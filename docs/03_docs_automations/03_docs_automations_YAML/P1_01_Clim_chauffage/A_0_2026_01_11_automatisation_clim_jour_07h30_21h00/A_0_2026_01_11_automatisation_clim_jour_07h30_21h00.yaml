@@ -1,14 +1,14 @@
 id: '1767373340706'
-alias: (A - 0) 2026-01-11 AUTOMATISATION CLIM JOUR (07H30 <-> 21H00)
+alias: (A - 0) 2026-01-11 AUTOMATISATION CLIM JOUR (06H00 <-> 21H00)
 description: "Pilotage clims jour - délègue au script P1_MASTER_gestion_clim"
 triggers:
 - alias: 'SYSTEM : REDÉMARRAGE HOME ASSISTANT'
   trigger: homeassistant
   event: start
   id: ha_restart
-- alias: 'HORAIRE : DÉMARRAGE 07H30'
+- alias: 'HORAIRE : DÉMARRAGE 06H00'
   trigger: time
-  at: 07:30:00
+  at: 06:00:00
   id: force_run
 - alias: 'RÉSEAU : CHANGEMENT WIFI <-> CELLULAR'
   trigger: state
@@ -63,7 +63,7 @@ triggers:
   id: force_run
 conditions:
 - condition: time
-  after: 07:30:00
+  after: 06:00:00
   before: '21:00:00'
 actions:
 - action: script.p1_master_gestion_clim
@@ -77,3 +77,4 @@ max_exceeded: silent
 
 # annotations_log:
 # [2026-11-23] ajout du declencheur CONSIGNE JOUR (sensor.temperature_corrige_salon/bureau/chambre, id sensor_update) apres ENVIRONNEMENT, symetrique de B_0 : un changement de consigne jour par piece relance le pilotage sans rallumer une clim eteinte.
+# [2026-12-08] P1_01_Clim_chauffage : bascule jour/nuit passee de 07h30 a 06h00 (06h00 <-> 21h00)

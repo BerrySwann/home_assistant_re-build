@@ -23,7 +23,7 @@
         endif %}\n"
   - if:
     - condition: time
-      after: 07:30:00
+      after: 06:00:00
       before: '21:00:00'
     then:
     - action: notify.mobile_app_eric
@@ -35,3 +35,6 @@
           %}\n  {% set piece = 'de la Chambre' %}\n{% endif %}  La prise extérieure
           {{ piece }} vient d'être éteinte.\n"
   mode: parallel
+
+# annotations_log:
+# [2026-12-08] P1_01_Clim_chauffage : bascule jour/nuit passee de 07h30 a 06h00 (06h00 <-> 21h00)

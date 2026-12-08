@@ -1,9 +1,9 @@
-# (C) NOTIFICATION TEMPÉRATURE - JOUR (07H30 → 21H00)
+# (C) NOTIFICATION TEMPÉRATURE - JOUR (06H00 → 21H00)
 
 <div align="center">
 
 [![Statut](https://img.shields.io/badge/Statut-Actif-0f9d58?style=flat-square)](.)&nbsp;
-[![MàJ](https://img.shields.io/badge/MàJ-2026--10--30-44739e?style=flat-square)](.)&nbsp;
+[![MàJ](https://img.shields.io/badge/MàJ-2026--12--08-44739e?style=flat-square)](.)&nbsp;
 [![HA](https://img.shields.io/badge/HA-2026.10.4-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
 [![IA Partner](https://img.shields.io/badge/IA_Partner-Claude_Sonnet_5.5-blueviolet?style=flat-square)](.)&nbsp;
 [![Source](https://img.shields.io/badge/Source-Interne-2196f3?style=flat-square)](.)&nbsp;
@@ -31,13 +31,13 @@ de disponibilité des capteurs avant envoi.
 | Type | Entité |
 |:---|:---|
 | `state` | `sensor.th_balcon_nord_temperature` |
-| `time` | 07:30:00 (envoi forcé au réveil) |
+| `time` | 06:00:00 (envoi forcé au réveil) |
 
 ---
 
 ## 🔒 Conditions
 
-- Plage horaire inline : `after 07:30 before 21:00`
+- Plage horaire inline : `after 06:00 before 21:00`
 
 ---
 
@@ -66,3 +66,4 @@ de disponibilité des capteurs avant envoi.
 |:---|:---|
 | `[ANJ] Erreur Capteurs` | Capteur indisponible |
 | `[Automa. Notif. Jrs]` | Normal - contenu du sensor message |
+<!-- annotations_log: [2026-12-08] P1_01_Clim_chauffage : bascule jour/nuit passee de 07h30 a 06h00 (06h00 <-> 21h00) -->

@@ -1,9 +1,9 @@
-# (A-0) AUTOMATISATION CLIM JOUR (07H30 ↔ 21H00)
+# (A-0) AUTOMATISATION CLIM JOUR (06H00 ↔ 21H00)
 
 <div align="center">
 
 [![Statut](https://img.shields.io/badge/Statut-Actif-0f9d58?style=flat-square)](.)&nbsp;
-[![MàJ](https://img.shields.io/badge/MàJ-2026--11--28-44739e?style=flat-square)](.)&nbsp;
+[![MàJ](https://img.shields.io/badge/MàJ-2026--12--08-44739e?style=flat-square)](.)&nbsp;
 [![HA](https://img.shields.io/badge/HA-2026.11.3-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
 [![IA Partner](https://img.shields.io/badge/IA_Partner-Claude_Sonnet_5.5-blueviolet?style=flat-square)](.)&nbsp;
 [![Source](https://img.shields.io/badge/Source-Interne-2196f3?style=flat-square)](.)&nbsp;
@@ -21,7 +21,7 @@
 
 ## 📝 Description
 
-Automation wrapper diurne (07h30–21h00). Surveille tous les événements pertinents
+Automation wrapper diurne (06h00–21h00). Surveille tous les événements pertinents
 et délègue **intégralement** la logique à `script.p1_master_gestion_clim` avec
 `periode: "jour"`. Plus de logique inline - tout est centralisé dans le script.
 
@@ -32,7 +32,7 @@ et délègue **intégralement** la logique à `script.p1_master_gestion_clim` av
 | ID trigger | Type | Entité / Horaire |
 |:---|:---|:---|
 | `ha_restart` | `homeassistant` | Démarrage HA |
-| `force_run` | `time` | 07:30:00 |
+| `force_run` | `time` | 06:00:00 |
 | `force_run` | `state` | `sensor.mamour_network_type`, `sensor.eric_network_type` |
 | `force_run` | `state` | `switch.clim_salon_nous`, `switch.clim_bureau_nous`, `switch.clim_chambre_nous` |
 | `window_open` | `state` | 4 capteurs fenêtres → `off` → `on` |
@@ -48,7 +48,7 @@ et délègue **intégralement** la logique à `script.p1_master_gestion_clim` av
 
 ## 🔒 Conditions globales
 
-- Plage horaire : `after 07:30 before 21:00`
+- Plage horaire : `after 06:00 before 21:00`
 
 ---
 
@@ -104,3 +104,4 @@ Une seule action :
 [2026-11-22] declencheurs realignes sur la prod : ajout du declencheur SAISON (sensor.mode_ete_hiver, id force_run) ; sensor.mode_ete_hiver retire du declencheur ENVIRONNEMENT.
 [2026-11-23] ajout du declencheur CONSIGNE JOUR (sensor.temperature_corrige_salon/bureau/chambre, id sensor_update) : symetrique du declencheur CONSIGNE NUIT de B_0 ; pousse en prod (hash 9dc24b95753d556a -> 0618d1589aa1ff01). -->
 <!-- annotations_log: [2026-11-28] A_0_2026_01_11_automatisation_clim_jour_ : lot 3 verif fiches: chemin du YAML corrige en casse, ligne Derniere mise a jour completee (declencheur CONSIGNE JOUR 2026-11-23) -->
+<!-- annotations_log: [2026-12-08] P1_01_Clim_chauffage : bascule jour/nuit passee de 07h30 a 06h00 (06h00 <-> 21h00) -->

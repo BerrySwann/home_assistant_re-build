@@ -3,7 +3,7 @@
 <div align="center">
 
 [![Statut](https://img.shields.io/badge/Statut-Actif-0f9d58?style=flat-square)](.)&nbsp;
-[![MàJ](https://img.shields.io/badge/MàJ-2026--11--17-44739e?style=flat-square)](.)&nbsp;
+[![MàJ](https://img.shields.io/badge/MàJ-2026--12--08-44739e?style=flat-square)](.)&nbsp;
 [![HA](https://img.shields.io/badge/HA-2026.10.4-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
 [![IA Partner](https://img.shields.io/badge/IA_Partner-Claude_Sonnet_5.5-blueviolet?style=flat-square)](.)&nbsp;
 [![Source](https://img.shields.io/badge/Source-Interne-2196f3?style=flat-square)](.)&nbsp;
@@ -169,7 +169,7 @@ ne pas la supprimer.
 
 ## 7. Les consignes de nuit et l anti-derive
 
-Dispositif distinct du precedent, actif de 21h00 a 7h30.
+Dispositif distinct du precedent, actif de 21h00 a 6h00.
 
 Trois capteurs de consigne, un par piece :
 
@@ -242,7 +242,7 @@ En chauffage et en `groupe_1`, le script soustrait la correction de la piece a l
 
 C est lui qui pilote. Le template ne fait que fournir des nombres.
 
-Appele par l automation A0 le matin a 7h30 avec `periode: jour`, par B0 le soir a 21h00 avec `periode: nuit`.
+Appele par l automation A0 le matin a 6h00 avec `periode: jour`, par B0 le soir a 21h00 avec `periode: nuit`.
 
 Son deroulement, en huit etapes :
 
@@ -291,8 +291,8 @@ Six automatisations, toutes sur le meme modele. J, K et L pour la nuit, M, N et 
 
 | Periode | Automatisations | Fenetre | Capteur de consigne | Input ecrit |
 |:--|:--|:--|:--|:--|
-| nuit | J, K, L | 21h00 a 7h30 | `temperature_consigne_nuit_*` | `clim_consigne_nuit_*` |
-| jour | M, N, O | 7h30 a 21h00 | `temperature_corrige_*` | `clim_consigne_jour_*` |
+| nuit | J, K, L | 21h00 a 6h00 | `temperature_consigne_nuit_*` | `clim_consigne_nuit_*` |
+| jour | M, N, O | 6h00 a 21h00 | `temperature_corrige_*` | `clim_consigne_jour_*` |
 
 Chacune se declenche sur le changement d etat de la sonde de sa piece, et sur la fin de son timer de
 dix minutes. Quand la piece depasse sa cible plus l offset, elle ecrit -1 dans l `input_number` et lance
@@ -363,3 +363,4 @@ copies ne veut rien dire, il faut comparer le YAML relu.
 [2026-11-22] section 9 : eco groupe_1 chauffage moins la correction de la piece, plancher min_temp (script p1_master_gestion_clim).
 [2026-11-22] cibles de jour groupes 2/3/4 alignees sur le code (salon g3 = cible bureau ramenee au salon, bureau g2 = eco en chauffage).
 [2026-11-22] paliers de confort alignes sur la prod (chauffage consigne + 1 / + 2 / + 3 = 20 / 21 / 22 ; clim jusqu a 32 = consigne - 1 = 25) : tableaux sections 4, 5, 6 et 12 recalcules (releve live ext 15,7 : confort 20, salon 21, bureau 19, chambre 19). -->
+<!-- annotations_log: [2026-12-08] P1_01_Clim_chauffage : bascule jour/nuit passee de 07h30 a 06h00 (06h00 <-> 21h00) -->

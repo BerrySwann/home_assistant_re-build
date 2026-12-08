@@ -1,21 +1,21 @@
 id: '1775243646439'
-alias: (C) Notification température Up ou Down de (7h30 -> 21h00)
+alias: (C) Notification température Up ou Down de (6h00 -> 21h00)
 description: 'Envoie le message personnalisé de clim si le texte change, OU au réveil
-  à 07h30.
+  à 06h00.
 
   '
 triggers:
 - alias: 'DÉCLENCHEUR : CAPTEUR TEMPÉRATURE'
   trigger: state
   entity_id: sensor.th_balcon_nord_temperature
-- alias: 'DÉCLENCHEUR : HORAIRE FIXE 07H30'
+- alias: 'DÉCLENCHEUR : HORAIRE FIXE 06H00'
   trigger: time
-  at: 07:30:00
+  at: 06:00:00
 conditions: []
 actions:
 - alias: 'CONDITION : PÉRIODE DIURNE'
   condition: time
-  after: 07:30:00
+  after: 06:00:00
   before: '21:00:00'
 - alias: 'ACTION : PAUSE 2 SECONDES'
   delay: 00:00:02
@@ -42,3 +42,6 @@ actions:
       title: '[Automa. Notif. Jrs]'
       message: '{{ states(''sensor.message_clim_personnalise_7h30_21h00'') }}'
 mode: queued
+
+# annotations_log:
+# [2026-12-08] P1_01_Clim_chauffage : bascule jour/nuit passee de 07h30 a 06h00 (06h00 <-> 21h00)

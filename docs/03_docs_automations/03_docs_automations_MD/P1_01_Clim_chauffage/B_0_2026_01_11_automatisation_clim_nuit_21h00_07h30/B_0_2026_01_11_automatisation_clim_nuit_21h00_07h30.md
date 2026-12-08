@@ -1,9 +1,9 @@
-# (B-0) AUTOMATISATION CLIM NUIT (21H00 ↔ 07H30)
+# (B-0) AUTOMATISATION CLIM NUIT (21H00 ↔ 06H00)
 
 <div align="center">
 
 [![Statut](https://img.shields.io/badge/Statut-Actif-0f9d58?style=flat-square)](.)&nbsp;
-[![MàJ](https://img.shields.io/badge/MàJ-2026--11--28-44739e?style=flat-square)](.)&nbsp;
+[![MàJ](https://img.shields.io/badge/MàJ-2026--12--08-44739e?style=flat-square)](.)&nbsp;
 [![HA](https://img.shields.io/badge/HA-2026.11.3-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
 [![IA Partner](https://img.shields.io/badge/IA_Partner-Claude_Sonnet_5.5-blueviolet?style=flat-square)](.)&nbsp;
 [![Source](https://img.shields.io/badge/Source-Interne-2196f3?style=flat-square)](.)&nbsp;
@@ -22,7 +22,7 @@
 
 ## 📝 Description
 
-Automation wrapper nocturne (21h00–07h30). Miroir de A0, délègue entièrement la
+Automation wrapper nocturne (21h00–06h00). Miroir de A0, délègue entièrement la
 logique à `script.p1_master_gestion_clim` avec `periode: "nuit"`.
 La nuit, les 3 pièces utilisent une cible uniforme `temp_nuit` (sauf groupe_1 → eco).
 
@@ -46,7 +46,7 @@ La nuit, les 3 pièces utilisent une cible uniforme `temp_nuit` (sauf groupe_1 �
 
 ## 🔒 Conditions globales
 
-- Plage horaire : `after 21:00 before 07:30`
+- Plage horaire : `after 21:00 before 06:00`
 
 ---
 
@@ -99,3 +99,4 @@ Une seule action :
 <!-- annotations_log:
 [2026-11-22] declencheurs realignes sur la prod : ajout du declencheur SAISON (sensor.mode_ete_hiver, id force_run) ; sensor.mode_ete_hiver retire du declencheur ENVIRONNEMENT. -->
 <!-- annotations_log: [2026-11-28] B_0_2026_01_11_automatisation_clim_nuit_ : lot 3 verif fiches: chemin du YAML corrige en casse, ligne Derniere mise a jour completee -->
+<!-- annotations_log: [2026-12-08] P1_01_Clim_chauffage : bascule jour/nuit passee de 07h30 a 06h00 (06h00 <-> 21h00) -->
