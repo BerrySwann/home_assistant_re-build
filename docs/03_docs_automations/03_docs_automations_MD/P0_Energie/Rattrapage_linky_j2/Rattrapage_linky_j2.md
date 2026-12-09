@@ -3,7 +3,7 @@
 <div align="center">
 
 [![Statut](https://img.shields.io/badge/Statut-Actif-0f9d58?style=flat-square)](.)&nbsp;
-[![MàJ](https://img.shields.io/badge/MàJ-2026--11--28-44739e?style=flat-square)](.)&nbsp;
+[![MàJ](https://img.shields.io/badge/MàJ-2026--12--09-44739e?style=flat-square)](.)&nbsp;
 [![HA](https://img.shields.io/badge/HA-2026.11.3-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
 [![IA Partner](https://img.shields.io/badge/IA_Partner-Claude_Sonnet_5.5-blueviolet?style=flat-square)](.)&nbsp;
 [![Source](https://img.shields.io/badge/Source-Interne-2196f3?style=flat-square)](.)&nbsp;
@@ -20,7 +20,7 @@
 
 ## Description
 
-Tourne à 23h59:00 (juste après les 2 automatisations histo du soir). Si `day_2` > 0 : appelle le script Python `/config/.scripts/correct_linky.py` avec la date J-2 et la valeur `day_2`.
+Tourne à 23h59:30 (juste après les 2 automatisations histo du soir). Si `day_2` > 0 : appelle le script Python `/config/.scripts/correct_linky.py` avec la date J-2 et la valeur `day_2`.
 
 Le script corrige la ligne `(MANQUANT)` de `linky_histo.txt` si elle existe :
 - Lit `nodon_histo.txt` pour trouver la valeur Nodon correspondante
@@ -31,7 +31,7 @@ Différence avec `RATTRAPAGE_LINKY_ECART.md` : celle-ci traite **J-2 uniquement*
 
 ## Déclencheurs
 
-- `time` 23:59:00 (alias : HORAIRE : EXECUTION 23H59)
+- `time` 23:59:30 (alias : HORAIRE : EXECUTION 23H59:30)
 
 ## Conditions
 
@@ -61,3 +61,4 @@ Variables passées au script : `date_j2` (`now() - 2 jours` au format `JJ/MM`), 
 *Doc créée le 2026-09-10 (audit huissier : automation active dans HA sans fiche) — Discordance relevée : la description HA annonce "23h59:30" alors que le trigger est `23:59:00`.*
 *Corrections 2026-10-23 : alias HA renomme avec une lettre d ordre d execution (A a D), aligne sur la prod.*
 <!-- annotations_log: [2026-11-28] Rattrapage_linky_j2 : lot 1 verif fiches: chemin YAML: copie docs actuelle -->
+<!-- annotations_log: [2026-12-09] Rattrapage_linky_j2 : horaire ajuste a 23:59:30 apres Histo_linky_quotidien (L2C1) -->

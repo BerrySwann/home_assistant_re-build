@@ -1,0 +1,26 @@
+# ha_mcp_backup
+schema_version: 1
+domain: entity
+entity_id: sensor.linky_25481620821301_consumption_history
+captured: '2026-12-09T20:01:32.720241+00:00'
+tool: ha_remove_entity
+config:
+  id: dcbca5b3d3f518c3f76eca7da9a538ae
+  entity_id: sensor.linky_25481620821301_consumption_history
+  name: null
+  icon: null
+  area_id: null
+  device_class: null
+  aliases:
+  - null
+  labels: []
+  categories: {}
+  hidden_by: null
+  disabled_by: null
+  options:
+    sensor:
+      suggested_display_precision: 2
+    conversation:
+      should_expose: false
+    cloud.alexa:
+      should_expose: false

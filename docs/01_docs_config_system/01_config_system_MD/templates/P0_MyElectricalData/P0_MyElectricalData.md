@@ -3,7 +3,7 @@
 <div align="center">
 
 [![Statut](https://img.shields.io/badge/Statut-Actif-0f9d58?style=flat-square)](.)&nbsp;
-[![MàJ](https://img.shields.io/badge/MàJ-2026--11--04-44739e?style=flat-square)](.)&nbsp;
+[![MàJ](https://img.shields.io/badge/MàJ-2026--12--09-44739e?style=flat-square)](.)&nbsp;
 [![HA](https://img.shields.io/badge/HA-2026.10.4-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
 [![IA Partner](https://img.shields.io/badge/IA_Partner-Claude_Sonnet_5.5-blueviolet?style=flat-square)](.)&nbsp;
 [![Source](https://img.shields.io/badge/Source-Interne-2196f3?style=flat-square)](.)&nbsp;
@@ -16,9 +16,9 @@
 > **Fichier :** `P0_MyElectricalData.yaml`
 > **Emplacement prod :** `/config/templates/P0_energie_total_diag/P0_Linky/P0_MyElectricalData.yaml` (et miroir `/config/docs/01_docs_config_system/01_config_system_SH_PY_YAML/...`)
 > **Emplacement local :** `docs/01_docs_config_system/01_config_system_SH_PY_YAML/templates/P0_energie_total_diag/P0_Linky/P0_MyElectricalData.yaml`
-> **Empreinte relevée le 2026-11-04 :** MD5 `df450d1a`, 98662 octets, copie locale identique à la prod
+> **Empreinte relevée le 2026-12-09 :** MD5 `35f9cce4`, copie locale identique à la prod
 > **Inclus par :** `configuration.yaml` (`template: !include_dir_merge_list templates/`)
-> **Dernière modification :** 2026-11-04 (changement d'intégration de tarifs : `tarif_edf` -> `tarifelecinfo`)
+> **Dernière modification :** 2026-12-09 (compatibilite MyElectricalData V2 : `dailyweek`, `dailyweek_HP`, `dailyweek_HC`, `dailyweek_cost` au format chaine)
 
 ---
 
@@ -88,3 +88,4 @@ montants se lisent sur les capteurs, qui changent au 1er fevrier et au 1er aout.
 
 **Ce qui n'est PAS touche** : les capteurs TEMPO (`sensor.rte_tempo_today`,
 `sensor.edf_tempo_days_blue`) sont en `platform: mqtt`, ils n'ont jamais dependu de `tarif_edf`.
+<!-- annotations_log: [2026-12-09] P0_MyElectricalData : compatibilite MyElectricalData V2 (parsing dailyweek/dailyweek_HP/HC/cost en chaine) sur L2C1 -->

@@ -78,10 +78,15 @@
       unique_id: linky_jour_1
       state: >-
         {% set mc = 'sensor.linky_25481620821301_consumption' %}
-        {% set lhp = state_attr(mc, 'day_1_HP') | float(0) / 1000 %}
-        {% set lhc = state_attr(mc, 'day_1_HC') | float(0) / 1000 %}
-        {% set dw = state_attr(mc, 'dailyweek') %}
-        {% set ds = dw[0] | string if (dw and dw | length > 0) else '' %}
+        {% set dwhp_raw = state_attr(mc, 'dailyweek_HP') %}
+        {% set dwhc_raw = state_attr(mc, 'dailyweek_HC') %}
+        {% set dwhp = dwhp_raw.split(',') if dwhp_raw is string else (dwhp_raw or []) %}
+        {% set dwhc = dwhc_raw.split(',') if dwhc_raw is string else (dwhc_raw or []) %}
+        {% set lhp = ((dwhp[0] | float(0)) / 1000) if (dwhp | length > 0 and (dwhp[0] | float(-1)) > 0) else (state_attr(mc, 'day_1_HP') | float(0) / 1000) %}
+        {% set lhc = ((dwhc[0] | float(0)) / 1000) if (dwhc | length > 0 and (dwhc[0] | float(-1)) > 0) else (state_attr(mc, 'day_1_HC') | float(0) / 1000) %}
+        {% set dw_raw = state_attr(mc, 'dailyweek') %}
+        {% set dw = dw_raw.split(',') if dw_raw is string else (dw_raw or []) %}
+        {% set ds = (dw[0] | string).split('T')[0] if (dw and dw | length > 0) else '' %}
         {% set key = (ds.split('-')[2] ~ '/' ~ ds.split('-')[1]) if '-' in ds else ((ds.split('/')[0] ~ '/' ~ ds.split('/')[1]) if '/' in ds else '') %}
         {% set hist = state_attr('sensor.histo_energie_nodon_complet', 'data') or {} %}
         {% set ns = namespace(t=0, hp=0, hc=0, c=0) %}
@@ -112,10 +117,15 @@
         jour: >-
           {% set jours = {'Monday':'Lundi','Tuesday':'Mardi','Wednesday':'Mercredi','Thursday':'Jeudi','Friday':'Vendredi','Saturday':'Samedi','Sunday':'Dimanche'} %}
           {% set mc = 'sensor.linky_25481620821301_consumption' %}
-          {% set lhp = state_attr(mc, 'day_1_HP') | float(0) / 1000 %}
-          {% set lhc = state_attr(mc, 'day_1_HC') | float(0) / 1000 %}
-          {% set dw = state_attr(mc, 'dailyweek') %}
-          {% set ds = dw[0] | string if (dw and dw | length > 0) else '' %}
+          {% set dwhp_raw = state_attr(mc, 'dailyweek_HP') %}
+          {% set dwhc_raw = state_attr(mc, 'dailyweek_HC') %}
+          {% set dwhp = dwhp_raw.split(',') if dwhp_raw is string else (dwhp_raw or []) %}
+          {% set dwhc = dwhc_raw.split(',') if dwhc_raw is string else (dwhc_raw or []) %}
+          {% set lhp = ((dwhp[0] | float(0)) / 1000) if (dwhp | length > 0 and (dwhp[0] | float(-1)) > 0) else (state_attr(mc, 'day_1_HP') | float(0) / 1000) %}
+          {% set lhc = ((dwhc[0] | float(0)) / 1000) if (dwhc | length > 0 and (dwhc[0] | float(-1)) > 0) else (state_attr(mc, 'day_1_HC') | float(0) / 1000) %}
+          {% set dw_raw = state_attr(mc, 'dailyweek') %}
+          {% set dw = dw_raw.split(',') if dw_raw is string else (dw_raw or []) %}
+          {% set ds = (dw[0] | string).split('T')[0] if (dw and dw | length > 0) else '' %}
           {% set key = (ds.split('-')[2] ~ '/' ~ ds.split('-')[1]) if '-' in ds else ((ds.split('/')[0] ~ '/' ~ ds.split('/')[1]) if '/' in ds else '') %}
           {% set hist = state_attr('sensor.histo_energie_nodon_complet', 'data') or {} %}
           {% set ns = namespace(t=0, hp=0, hc=0, c=0) %}
@@ -140,7 +150,7 @@
           {% endif %}
           {% set rep = ns.t > 0 %}
           {% if dw and dw | length > 0 %}
-            {% set date_str = dw[0] %}
+            {% set date_str = (dw[0] | string).split('T')[0] %}
             {% if '-' in date_str %}
               {% set eng = as_timestamp(date_str) | timestamp_custom('%A', true) %}
             {% elif '/' in date_str %}
@@ -155,10 +165,15 @@
           {% endif %}
         hp: >-
           {% set mc = 'sensor.linky_25481620821301_consumption' %}
-          {% set lhp = state_attr(mc, 'day_1_HP') | float(0) / 1000 %}
-          {% set lhc = state_attr(mc, 'day_1_HC') | float(0) / 1000 %}
-          {% set dw = state_attr(mc, 'dailyweek') %}
-          {% set ds = dw[0] | string if (dw and dw | length > 0) else '' %}
+          {% set dwhp_raw = state_attr(mc, 'dailyweek_HP') %}
+          {% set dwhc_raw = state_attr(mc, 'dailyweek_HC') %}
+          {% set dwhp = dwhp_raw.split(',') if dwhp_raw is string else (dwhp_raw or []) %}
+          {% set dwhc = dwhc_raw.split(',') if dwhc_raw is string else (dwhc_raw or []) %}
+          {% set lhp = ((dwhp[0] | float(0)) / 1000) if (dwhp | length > 0 and (dwhp[0] | float(-1)) > 0) else (state_attr(mc, 'day_1_HP') | float(0) / 1000) %}
+          {% set lhc = ((dwhc[0] | float(0)) / 1000) if (dwhc | length > 0 and (dwhc[0] | float(-1)) > 0) else (state_attr(mc, 'day_1_HC') | float(0) / 1000) %}
+          {% set dw_raw = state_attr(mc, 'dailyweek') %}
+          {% set dw = dw_raw.split(',') if dw_raw is string else (dw_raw or []) %}
+          {% set ds = (dw[0] | string).split('T')[0] if (dw and dw | length > 0) else '' %}
           {% set key = (ds.split('-')[2] ~ '/' ~ ds.split('-')[1]) if '-' in ds else ((ds.split('/')[0] ~ '/' ~ ds.split('/')[1]) if '/' in ds else '') %}
           {% set hist = state_attr('sensor.histo_energie_nodon_complet', 'data') or {} %}
           {% set ns = namespace(t=0, hp=0, hc=0, c=0) %}
@@ -185,10 +200,15 @@
           {{ (ns.hp if rep else lhp) | round(1) }}
         hc: >-
           {% set mc = 'sensor.linky_25481620821301_consumption' %}
-          {% set lhp = state_attr(mc, 'day_1_HP') | float(0) / 1000 %}
-          {% set lhc = state_attr(mc, 'day_1_HC') | float(0) / 1000 %}
-          {% set dw = state_attr(mc, 'dailyweek') %}
-          {% set ds = dw[0] | string if (dw and dw | length > 0) else '' %}
+          {% set dwhp_raw = state_attr(mc, 'dailyweek_HP') %}
+          {% set dwhc_raw = state_attr(mc, 'dailyweek_HC') %}
+          {% set dwhp = dwhp_raw.split(',') if dwhp_raw is string else (dwhp_raw or []) %}
+          {% set dwhc = dwhc_raw.split(',') if dwhc_raw is string else (dwhc_raw or []) %}
+          {% set lhp = ((dwhp[0] | float(0)) / 1000) if (dwhp | length > 0 and (dwhp[0] | float(-1)) > 0) else (state_attr(mc, 'day_1_HP') | float(0) / 1000) %}
+          {% set lhc = ((dwhc[0] | float(0)) / 1000) if (dwhc | length > 0 and (dwhc[0] | float(-1)) > 0) else (state_attr(mc, 'day_1_HC') | float(0) / 1000) %}
+          {% set dw_raw = state_attr(mc, 'dailyweek') %}
+          {% set dw = dw_raw.split(',') if dw_raw is string else (dw_raw or []) %}
+          {% set ds = (dw[0] | string).split('T')[0] if (dw and dw | length > 0) else '' %}
           {% set key = (ds.split('-')[2] ~ '/' ~ ds.split('-')[1]) if '-' in ds else ((ds.split('/')[0] ~ '/' ~ ds.split('/')[1]) if '/' in ds else '') %}
           {% set hist = state_attr('sensor.histo_energie_nodon_complet', 'data') or {} %}
           {% set ns = namespace(t=0, hp=0, hc=0, c=0) %}
@@ -215,10 +235,15 @@
           {{ (ns.hc if rep else lhc) | round(1) }}
         total: >-
           {% set mc = 'sensor.linky_25481620821301_consumption' %}
-          {% set lhp = state_attr(mc, 'day_1_HP') | float(0) / 1000 %}
-          {% set lhc = state_attr(mc, 'day_1_HC') | float(0) / 1000 %}
-          {% set dw = state_attr(mc, 'dailyweek') %}
-          {% set ds = dw[0] | string if (dw and dw | length > 0) else '' %}
+          {% set dwhp_raw = state_attr(mc, 'dailyweek_HP') %}
+          {% set dwhc_raw = state_attr(mc, 'dailyweek_HC') %}
+          {% set dwhp = dwhp_raw.split(',') if dwhp_raw is string else (dwhp_raw or []) %}
+          {% set dwhc = dwhc_raw.split(',') if dwhc_raw is string else (dwhc_raw or []) %}
+          {% set lhp = ((dwhp[0] | float(0)) / 1000) if (dwhp | length > 0 and (dwhp[0] | float(-1)) > 0) else (state_attr(mc, 'day_1_HP') | float(0) / 1000) %}
+          {% set lhc = ((dwhc[0] | float(0)) / 1000) if (dwhc | length > 0 and (dwhc[0] | float(-1)) > 0) else (state_attr(mc, 'day_1_HC') | float(0) / 1000) %}
+          {% set dw_raw = state_attr(mc, 'dailyweek') %}
+          {% set dw = dw_raw.split(',') if dw_raw is string else (dw_raw or []) %}
+          {% set ds = (dw[0] | string).split('T')[0] if (dw and dw | length > 0) else '' %}
           {% set key = (ds.split('-')[2] ~ '/' ~ ds.split('-')[1]) if '-' in ds else ((ds.split('/')[0] ~ '/' ~ ds.split('/')[1]) if '/' in ds else '') %}
           {% set hist = state_attr('sensor.histo_energie_nodon_complet', 'data') or {} %}
           {% set ns = namespace(t=0, hp=0, hc=0, c=0) %}
@@ -245,10 +270,15 @@
           {{ ns.t | round(1) if rep else ((lhp + lhc) | round(1)) }}
         cout: >-
           {% set mc = 'sensor.linky_25481620821301_consumption' %}
-          {% set lhp = state_attr(mc, 'day_1_HP') | float(0) / 1000 %}
-          {% set lhc = state_attr(mc, 'day_1_HC') | float(0) / 1000 %}
-          {% set dw = state_attr(mc, 'dailyweek') %}
-          {% set ds = dw[0] | string if (dw and dw | length > 0) else '' %}
+          {% set dwhp_raw = state_attr(mc, 'dailyweek_HP') %}
+          {% set dwhc_raw = state_attr(mc, 'dailyweek_HC') %}
+          {% set dwhp = dwhp_raw.split(',') if dwhp_raw is string else (dwhp_raw or []) %}
+          {% set dwhc = dwhc_raw.split(',') if dwhc_raw is string else (dwhc_raw or []) %}
+          {% set lhp = ((dwhp[0] | float(0)) / 1000) if (dwhp | length > 0 and (dwhp[0] | float(-1)) > 0) else (state_attr(mc, 'day_1_HP') | float(0) / 1000) %}
+          {% set lhc = ((dwhc[0] | float(0)) / 1000) if (dwhc | length > 0 and (dwhc[0] | float(-1)) > 0) else (state_attr(mc, 'day_1_HC') | float(0) / 1000) %}
+          {% set dw_raw = state_attr(mc, 'dailyweek') %}
+          {% set dw = dw_raw.split(',') if dw_raw is string else (dw_raw or []) %}
+          {% set ds = (dw[0] | string).split('T')[0] if (dw and dw | length > 0) else '' %}
           {% set key = (ds.split('-')[2] ~ '/' ~ ds.split('-')[1]) if '-' in ds else ((ds.split('/')[0] ~ '/' ~ ds.split('/')[1]) if '/' in ds else '') %}
           {% set hist = state_attr('sensor.histo_energie_nodon_complet', 'data') or {} %}
           {% set ns = namespace(t=0, hp=0, hc=0, c=0) %}
@@ -272,11 +302,12 @@
             {% endif %}
           {% endif %}
           {% set rep = ns.t > 0 %}
-          {% set dwc = state_attr(mc, 'dailyweek_cost') %}
+          {% set dwc_raw = state_attr(mc, 'dailyweek_cost') %}
+          {% set dwc = dwc_raw.split(',') if dwc_raw is string else (dwc_raw or []) %}
           {% if rep %}
             {{ ns.c | round(2) }}
-          {% elif dwc and dwc | length > 0 %}
-            {{ (dwc[0] | float(0)) | round(1) }}
+          {% elif dwc and dwc | length > 0 and (dwc[0] | float(-1)) >= 0 %}
+            {{ (dwc[0] | float(0)) | round(2) }}
           {% else %}
             0.0
           {% endif %}
@@ -285,10 +316,15 @@
       unique_id: linky_jour_2
       state: >-
         {% set mc = 'sensor.linky_25481620821301_consumption' %}
-        {% set lhp = state_attr(mc, 'day_2_HP') | float(0) / 1000 %}
-        {% set lhc = state_attr(mc, 'day_2_HC') | float(0) / 1000 %}
-        {% set dw = state_attr(mc, 'dailyweek') %}
-        {% set ds = dw[1] | string if (dw and dw | length > 1) else '' %}
+        {% set dwhp_raw = state_attr(mc, 'dailyweek_HP') %}
+        {% set dwhc_raw = state_attr(mc, 'dailyweek_HC') %}
+        {% set dwhp = dwhp_raw.split(',') if dwhp_raw is string else (dwhp_raw or []) %}
+        {% set dwhc = dwhc_raw.split(',') if dwhc_raw is string else (dwhc_raw or []) %}
+        {% set lhp = ((dwhp[1] | float(0)) / 1000) if (dwhp | length > 1 and (dwhp[1] | float(-1)) > 0) else (state_attr(mc, 'day_2_HP') | float(0) / 1000) %}
+        {% set lhc = ((dwhc[1] | float(0)) / 1000) if (dwhc | length > 1 and (dwhc[1] | float(-1)) > 0) else (state_attr(mc, 'day_2_HC') | float(0) / 1000) %}
+        {% set dw_raw = state_attr(mc, 'dailyweek') %}
+        {% set dw = dw_raw.split(',') if dw_raw is string else (dw_raw or []) %}
+        {% set ds = (dw[1] | string).split('T')[0] if (dw and dw | length > 1) else '' %}
         {% set key = (ds.split('-')[2] ~ '/' ~ ds.split('-')[1]) if '-' in ds else ((ds.split('/')[0] ~ '/' ~ ds.split('/')[1]) if '/' in ds else '') %}
         {% set hist = state_attr('sensor.histo_energie_nodon_complet', 'data') or {} %}
         {% set ns = namespace(t=0, hp=0, hc=0, c=0) %}
@@ -319,10 +355,15 @@
         jour: >-
           {% set jours = {'Monday':'Lundi','Tuesday':'Mardi','Wednesday':'Mercredi','Thursday':'Jeudi','Friday':'Vendredi','Saturday':'Samedi','Sunday':'Dimanche'} %}
           {% set mc = 'sensor.linky_25481620821301_consumption' %}
-          {% set lhp = state_attr(mc, 'day_2_HP') | float(0) / 1000 %}
-          {% set lhc = state_attr(mc, 'day_2_HC') | float(0) / 1000 %}
-          {% set dw = state_attr(mc, 'dailyweek') %}
-          {% set ds = dw[1] | string if (dw and dw | length > 1) else '' %}
+          {% set dwhp_raw = state_attr(mc, 'dailyweek_HP') %}
+          {% set dwhc_raw = state_attr(mc, 'dailyweek_HC') %}
+          {% set dwhp = dwhp_raw.split(',') if dwhp_raw is string else (dwhp_raw or []) %}
+          {% set dwhc = dwhc_raw.split(',') if dwhc_raw is string else (dwhc_raw or []) %}
+          {% set lhp = ((dwhp[1] | float(0)) / 1000) if (dwhp | length > 1 and (dwhp[1] | float(-1)) > 0) else (state_attr(mc, 'day_2_HP') | float(0) / 1000) %}
+          {% set lhc = ((dwhc[1] | float(0)) / 1000) if (dwhc | length > 1 and (dwhc[1] | float(-1)) > 0) else (state_attr(mc, 'day_2_HC') | float(0) / 1000) %}
+          {% set dw_raw = state_attr(mc, 'dailyweek') %}
+          {% set dw = dw_raw.split(',') if dw_raw is string else (dw_raw or []) %}
+          {% set ds = (dw[1] | string).split('T')[0] if (dw and dw | length > 1) else '' %}
           {% set key = (ds.split('-')[2] ~ '/' ~ ds.split('-')[1]) if '-' in ds else ((ds.split('/')[0] ~ '/' ~ ds.split('/')[1]) if '/' in ds else '') %}
           {% set hist = state_attr('sensor.histo_energie_nodon_complet', 'data') or {} %}
           {% set ns = namespace(t=0, hp=0, hc=0, c=0) %}
@@ -347,7 +388,7 @@
           {% endif %}
           {% set rep = ns.t > 0 %}
           {% if dw and dw | length > 1 %}
-            {% set date_str = dw[1] %}
+            {% set date_str = (dw[1] | string).split('T')[0] %}
             {% if '-' in date_str %}
               {% set eng = as_timestamp(date_str) | timestamp_custom('%A', true) %}
             {% elif '/' in date_str %}
@@ -362,10 +403,15 @@
           {% endif %}
         hp: >-
           {% set mc = 'sensor.linky_25481620821301_consumption' %}
-          {% set lhp = state_attr(mc, 'day_2_HP') | float(0) / 1000 %}
-          {% set lhc = state_attr(mc, 'day_2_HC') | float(0) / 1000 %}
-          {% set dw = state_attr(mc, 'dailyweek') %}
-          {% set ds = dw[1] | string if (dw and dw | length > 1) else '' %}
+          {% set dwhp_raw = state_attr(mc, 'dailyweek_HP') %}
+          {% set dwhc_raw = state_attr(mc, 'dailyweek_HC') %}
+          {% set dwhp = dwhp_raw.split(',') if dwhp_raw is string else (dwhp_raw or []) %}
+          {% set dwhc = dwhc_raw.split(',') if dwhc_raw is string else (dwhc_raw or []) %}
+          {% set lhp = ((dwhp[1] | float(0)) / 1000) if (dwhp | length > 1 and (dwhp[1] | float(-1)) > 0) else (state_attr(mc, 'day_2_HP') | float(0) / 1000) %}
+          {% set lhc = ((dwhc[1] | float(0)) / 1000) if (dwhc | length > 1 and (dwhc[1] | float(-1)) > 0) else (state_attr(mc, 'day_2_HC') | float(0) / 1000) %}
+          {% set dw_raw = state_attr(mc, 'dailyweek') %}
+          {% set dw = dw_raw.split(',') if dw_raw is string else (dw_raw or []) %}
+          {% set ds = (dw[1] | string).split('T')[0] if (dw and dw | length > 1) else '' %}
           {% set key = (ds.split('-')[2] ~ '/' ~ ds.split('-')[1]) if '-' in ds else ((ds.split('/')[0] ~ '/' ~ ds.split('/')[1]) if '/' in ds else '') %}
           {% set hist = state_attr('sensor.histo_energie_nodon_complet', 'data') or {} %}
           {% set ns = namespace(t=0, hp=0, hc=0, c=0) %}
@@ -392,10 +438,15 @@
           {{ (ns.hp if rep else lhp) | round(1) }}
         hc: >-
           {% set mc = 'sensor.linky_25481620821301_consumption' %}
-          {% set lhp = state_attr(mc, 'day_2_HP') | float(0) / 1000 %}
-          {% set lhc = state_attr(mc, 'day_2_HC') | float(0) / 1000 %}
-          {% set dw = state_attr(mc, 'dailyweek') %}
-          {% set ds = dw[1] | string if (dw and dw | length > 1) else '' %}
+          {% set dwhp_raw = state_attr(mc, 'dailyweek_HP') %}
+          {% set dwhc_raw = state_attr(mc, 'dailyweek_HC') %}
+          {% set dwhp = dwhp_raw.split(',') if dwhp_raw is string else (dwhp_raw or []) %}
+          {% set dwhc = dwhc_raw.split(',') if dwhc_raw is string else (dwhc_raw or []) %}
+          {% set lhp = ((dwhp[1] | float(0)) / 1000) if (dwhp | length > 1 and (dwhp[1] | float(-1)) > 0) else (state_attr(mc, 'day_2_HP') | float(0) / 1000) %}
+          {% set lhc = ((dwhc[1] | float(0)) / 1000) if (dwhc | length > 1 and (dwhc[1] | float(-1)) > 0) else (state_attr(mc, 'day_2_HC') | float(0) / 1000) %}
+          {% set dw_raw = state_attr(mc, 'dailyweek') %}
+          {% set dw = dw_raw.split(',') if dw_raw is string else (dw_raw or []) %}
+          {% set ds = (dw[1] | string).split('T')[0] if (dw and dw | length > 1) else '' %}
           {% set key = (ds.split('-')[2] ~ '/' ~ ds.split('-')[1]) if '-' in ds else ((ds.split('/')[0] ~ '/' ~ ds.split('/')[1]) if '/' in ds else '') %}
           {% set hist = state_attr('sensor.histo_energie_nodon_complet', 'data') or {} %}
           {% set ns = namespace(t=0, hp=0, hc=0, c=0) %}
@@ -422,10 +473,15 @@
           {{ (ns.hc if rep else lhc) | round(1) }}
         total: >-
           {% set mc = 'sensor.linky_25481620821301_consumption' %}
-          {% set lhp = state_attr(mc, 'day_2_HP') | float(0) / 1000 %}
-          {% set lhc = state_attr(mc, 'day_2_HC') | float(0) / 1000 %}
-          {% set dw = state_attr(mc, 'dailyweek') %}
-          {% set ds = dw[1] | string if (dw and dw | length > 1) else '' %}
+          {% set dwhp_raw = state_attr(mc, 'dailyweek_HP') %}
+          {% set dwhc_raw = state_attr(mc, 'dailyweek_HC') %}
+          {% set dwhp = dwhp_raw.split(',') if dwhp_raw is string else (dwhp_raw or []) %}
+          {% set dwhc = dwhc_raw.split(',') if dwhc_raw is string else (dwhc_raw or []) %}
+          {% set lhp = ((dwhp[1] | float(0)) / 1000) if (dwhp | length > 1 and (dwhp[1] | float(-1)) > 0) else (state_attr(mc, 'day_2_HP') | float(0) / 1000) %}
+          {% set lhc = ((dwhc[1] | float(0)) / 1000) if (dwhc | length > 1 and (dwhc[1] | float(-1)) > 0) else (state_attr(mc, 'day_2_HC') | float(0) / 1000) %}
+          {% set dw_raw = state_attr(mc, 'dailyweek') %}
+          {% set dw = dw_raw.split(',') if dw_raw is string else (dw_raw or []) %}
+          {% set ds = (dw[1] | string).split('T')[0] if (dw and dw | length > 1) else '' %}
           {% set key = (ds.split('-')[2] ~ '/' ~ ds.split('-')[1]) if '-' in ds else ((ds.split('/')[0] ~ '/' ~ ds.split('/')[1]) if '/' in ds else '') %}
           {% set hist = state_attr('sensor.histo_energie_nodon_complet', 'data') or {} %}
           {% set ns = namespace(t=0, hp=0, hc=0, c=0) %}
@@ -452,10 +508,15 @@
           {{ ns.t | round(1) if rep else ((lhp + lhc) | round(1)) }}
         cout: >-
           {% set mc = 'sensor.linky_25481620821301_consumption' %}
-          {% set lhp = state_attr(mc, 'day_2_HP') | float(0) / 1000 %}
-          {% set lhc = state_attr(mc, 'day_2_HC') | float(0) / 1000 %}
-          {% set dw = state_attr(mc, 'dailyweek') %}
-          {% set ds = dw[1] | string if (dw and dw | length > 1) else '' %}
+          {% set dwhp_raw = state_attr(mc, 'dailyweek_HP') %}
+          {% set dwhc_raw = state_attr(mc, 'dailyweek_HC') %}
+          {% set dwhp = dwhp_raw.split(',') if dwhp_raw is string else (dwhp_raw or []) %}
+          {% set dwhc = dwhc_raw.split(',') if dwhc_raw is string else (dwhc_raw or []) %}
+          {% set lhp = ((dwhp[1] | float(0)) / 1000) if (dwhp | length > 1 and (dwhp[1] | float(-1)) > 0) else (state_attr(mc, 'day_2_HP') | float(0) / 1000) %}
+          {% set lhc = ((dwhc[1] | float(0)) / 1000) if (dwhc | length > 1 and (dwhc[1] | float(-1)) > 0) else (state_attr(mc, 'day_2_HC') | float(0) / 1000) %}
+          {% set dw_raw = state_attr(mc, 'dailyweek') %}
+          {% set dw = dw_raw.split(',') if dw_raw is string else (dw_raw or []) %}
+          {% set ds = (dw[1] | string).split('T')[0] if (dw and dw | length > 1) else '' %}
           {% set key = (ds.split('-')[2] ~ '/' ~ ds.split('-')[1]) if '-' in ds else ((ds.split('/')[0] ~ '/' ~ ds.split('/')[1]) if '/' in ds else '') %}
           {% set hist = state_attr('sensor.histo_energie_nodon_complet', 'data') or {} %}
           {% set ns = namespace(t=0, hp=0, hc=0, c=0) %}
@@ -479,11 +540,12 @@
             {% endif %}
           {% endif %}
           {% set rep = ns.t > 0 %}
-          {% set dwc = state_attr(mc, 'dailyweek_cost') %}
+          {% set dwc_raw = state_attr(mc, 'dailyweek_cost') %}
+          {% set dwc = dwc_raw.split(',') if dwc_raw is string else (dwc_raw or []) %}
           {% if rep %}
             {{ ns.c | round(2) }}
-          {% elif dwc and dwc | length > 1 %}
-            {{ (dwc[1] | float(0)) | round(1) }}
+          {% elif dwc and dwc | length > 1 and (dwc[1] | float(-1)) >= 0 %}
+            {{ (dwc[1] | float(0)) | round(2) }}
           {% else %}
             0.0
           {% endif %}
@@ -492,10 +554,15 @@
       unique_id: linky_jour_3
       state: >-
         {% set mc = 'sensor.linky_25481620821301_consumption' %}
-        {% set lhp = state_attr(mc, 'day_3_HP') | float(0) / 1000 %}
-        {% set lhc = state_attr(mc, 'day_3_HC') | float(0) / 1000 %}
-        {% set dw = state_attr(mc, 'dailyweek') %}
-        {% set ds = dw[2] | string if (dw and dw | length > 2) else '' %}
+        {% set dwhp_raw = state_attr(mc, 'dailyweek_HP') %}
+        {% set dwhc_raw = state_attr(mc, 'dailyweek_HC') %}
+        {% set dwhp = dwhp_raw.split(',') if dwhp_raw is string else (dwhp_raw or []) %}
+        {% set dwhc = dwhc_raw.split(',') if dwhc_raw is string else (dwhc_raw or []) %}
+        {% set lhp = ((dwhp[2] | float(0)) / 1000) if (dwhp | length > 2 and (dwhp[2] | float(-1)) > 0) else (state_attr(mc, 'day_3_HP') | float(0) / 1000) %}
+        {% set lhc = ((dwhc[2] | float(0)) / 1000) if (dwhc | length > 2 and (dwhc[2] | float(-1)) > 0) else (state_attr(mc, 'day_3_HC') | float(0) / 1000) %}
+        {% set dw_raw = state_attr(mc, 'dailyweek') %}
+        {% set dw = dw_raw.split(',') if dw_raw is string else (dw_raw or []) %}
+        {% set ds = (dw[2] | string).split('T')[0] if (dw and dw | length > 2) else '' %}
         {% set key = (ds.split('-')[2] ~ '/' ~ ds.split('-')[1]) if '-' in ds else ((ds.split('/')[0] ~ '/' ~ ds.split('/')[1]) if '/' in ds else '') %}
         {% set hist = state_attr('sensor.histo_energie_nodon_complet', 'data') or {} %}
         {% set ns = namespace(t=0, hp=0, hc=0, c=0) %}
@@ -526,10 +593,15 @@
         jour: >-
           {% set jours = {'Monday':'Lundi','Tuesday':'Mardi','Wednesday':'Mercredi','Thursday':'Jeudi','Friday':'Vendredi','Saturday':'Samedi','Sunday':'Dimanche'} %}
           {% set mc = 'sensor.linky_25481620821301_consumption' %}
-          {% set lhp = state_attr(mc, 'day_3_HP') | float(0) / 1000 %}
-          {% set lhc = state_attr(mc, 'day_3_HC') | float(0) / 1000 %}
-          {% set dw = state_attr(mc, 'dailyweek') %}
-          {% set ds = dw[2] | string if (dw and dw | length > 2) else '' %}
+          {% set dwhp_raw = state_attr(mc, 'dailyweek_HP') %}
+          {% set dwhc_raw = state_attr(mc, 'dailyweek_HC') %}
+          {% set dwhp = dwhp_raw.split(',') if dwhp_raw is string else (dwhp_raw or []) %}
+          {% set dwhc = dwhc_raw.split(',') if dwhc_raw is string else (dwhc_raw or []) %}
+          {% set lhp = ((dwhp[2] | float(0)) / 1000) if (dwhp | length > 2 and (dwhp[2] | float(-1)) > 0) else (state_attr(mc, 'day_3_HP') | float(0) / 1000) %}
+          {% set lhc = ((dwhc[2] | float(0)) / 1000) if (dwhc | length > 2 and (dwhc[2] | float(-1)) > 0) else (state_attr(mc, 'day_3_HC') | float(0) / 1000) %}
+          {% set dw_raw = state_attr(mc, 'dailyweek') %}
+          {% set dw = dw_raw.split(',') if dw_raw is string else (dw_raw or []) %}
+          {% set ds = (dw[2] | string).split('T')[0] if (dw and dw | length > 2) else '' %}
           {% set key = (ds.split('-')[2] ~ '/' ~ ds.split('-')[1]) if '-' in ds else ((ds.split('/')[0] ~ '/' ~ ds.split('/')[1]) if '/' in ds else '') %}
           {% set hist = state_attr('sensor.histo_energie_nodon_complet', 'data') or {} %}
           {% set ns = namespace(t=0, hp=0, hc=0, c=0) %}
@@ -554,7 +626,7 @@
           {% endif %}
           {% set rep = ns.t > 0 %}
           {% if dw and dw | length > 2 %}
-            {% set date_str = dw[2] %}
+            {% set date_str = (dw[2] | string).split('T')[0] %}
             {% if '-' in date_str %}
               {% set eng = as_timestamp(date_str) | timestamp_custom('%A', true) %}
             {% elif '/' in date_str %}
@@ -569,10 +641,15 @@
           {% endif %}
         hp: >-
           {% set mc = 'sensor.linky_25481620821301_consumption' %}
-          {% set lhp = state_attr(mc, 'day_3_HP') | float(0) / 1000 %}
-          {% set lhc = state_attr(mc, 'day_3_HC') | float(0) / 1000 %}
-          {% set dw = state_attr(mc, 'dailyweek') %}
-          {% set ds = dw[2] | string if (dw and dw | length > 2) else '' %}
+          {% set dwhp_raw = state_attr(mc, 'dailyweek_HP') %}
+          {% set dwhc_raw = state_attr(mc, 'dailyweek_HC') %}
+          {% set dwhp = dwhp_raw.split(',') if dwhp_raw is string else (dwhp_raw or []) %}
+          {% set dwhc = dwhc_raw.split(',') if dwhc_raw is string else (dwhc_raw or []) %}
+          {% set lhp = ((dwhp[2] | float(0)) / 1000) if (dwhp | length > 2 and (dwhp[2] | float(-1)) > 0) else (state_attr(mc, 'day_3_HP') | float(0) / 1000) %}
+          {% set lhc = ((dwhc[2] | float(0)) / 1000) if (dwhc | length > 2 and (dwhc[2] | float(-1)) > 0) else (state_attr(mc, 'day_3_HC') | float(0) / 1000) %}
+          {% set dw_raw = state_attr(mc, 'dailyweek') %}
+          {% set dw = dw_raw.split(',') if dw_raw is string else (dw_raw or []) %}
+          {% set ds = (dw[2] | string).split('T')[0] if (dw and dw | length > 2) else '' %}
           {% set key = (ds.split('-')[2] ~ '/' ~ ds.split('-')[1]) if '-' in ds else ((ds.split('/')[0] ~ '/' ~ ds.split('/')[1]) if '/' in ds else '') %}
           {% set hist = state_attr('sensor.histo_energie_nodon_complet', 'data') or {} %}
           {% set ns = namespace(t=0, hp=0, hc=0, c=0) %}
@@ -599,10 +676,15 @@
           {{ (ns.hp if rep else lhp) | round(1) }}
         hc: >-
           {% set mc = 'sensor.linky_25481620821301_consumption' %}
-          {% set lhp = state_attr(mc, 'day_3_HP') | float(0) / 1000 %}
-          {% set lhc = state_attr(mc, 'day_3_HC') | float(0) / 1000 %}
-          {% set dw = state_attr(mc, 'dailyweek') %}
-          {% set ds = dw[2] | string if (dw and dw | length > 2) else '' %}
+          {% set dwhp_raw = state_attr(mc, 'dailyweek_HP') %}
+          {% set dwhc_raw = state_attr(mc, 'dailyweek_HC') %}
+          {% set dwhp = dwhp_raw.split(',') if dwhp_raw is string else (dwhp_raw or []) %}
+          {% set dwhc = dwhc_raw.split(',') if dwhc_raw is string else (dwhc_raw or []) %}
+          {% set lhp = ((dwhp[2] | float(0)) / 1000) if (dwhp | length > 2 and (dwhp[2] | float(-1)) > 0) else (state_attr(mc, 'day_3_HP') | float(0) / 1000) %}
+          {% set lhc = ((dwhc[2] | float(0)) / 1000) if (dwhc | length > 2 and (dwhc[2] | float(-1)) > 0) else (state_attr(mc, 'day_3_HC') | float(0) / 1000) %}
+          {% set dw_raw = state_attr(mc, 'dailyweek') %}
+          {% set dw = dw_raw.split(',') if dw_raw is string else (dw_raw or []) %}
+          {% set ds = (dw[2] | string).split('T')[0] if (dw and dw | length > 2) else '' %}
           {% set key = (ds.split('-')[2] ~ '/' ~ ds.split('-')[1]) if '-' in ds else ((ds.split('/')[0] ~ '/' ~ ds.split('/')[1]) if '/' in ds else '') %}
           {% set hist = state_attr('sensor.histo_energie_nodon_complet', 'data') or {} %}
           {% set ns = namespace(t=0, hp=0, hc=0, c=0) %}
@@ -629,10 +711,15 @@
           {{ (ns.hc if rep else lhc) | round(1) }}
         total: >-
           {% set mc = 'sensor.linky_25481620821301_consumption' %}
-          {% set lhp = state_attr(mc, 'day_3_HP') | float(0) / 1000 %}
-          {% set lhc = state_attr(mc, 'day_3_HC') | float(0) / 1000 %}
-          {% set dw = state_attr(mc, 'dailyweek') %}
-          {% set ds = dw[2] | string if (dw and dw | length > 2) else '' %}
+          {% set dwhp_raw = state_attr(mc, 'dailyweek_HP') %}
+          {% set dwhc_raw = state_attr(mc, 'dailyweek_HC') %}
+          {% set dwhp = dwhp_raw.split(',') if dwhp_raw is string else (dwhp_raw or []) %}
+          {% set dwhc = dwhc_raw.split(',') if dwhc_raw is string else (dwhc_raw or []) %}
+          {% set lhp = ((dwhp[2] | float(0)) / 1000) if (dwhp | length > 2 and (dwhp[2] | float(-1)) > 0) else (state_attr(mc, 'day_3_HP') | float(0) / 1000) %}
+          {% set lhc = ((dwhc[2] | float(0)) / 1000) if (dwhc | length > 2 and (dwhc[2] | float(-1)) > 0) else (state_attr(mc, 'day_3_HC') | float(0) / 1000) %}
+          {% set dw_raw = state_attr(mc, 'dailyweek') %}
+          {% set dw = dw_raw.split(',') if dw_raw is string else (dw_raw or []) %}
+          {% set ds = (dw[2] | string).split('T')[0] if (dw and dw | length > 2) else '' %}
           {% set key = (ds.split('-')[2] ~ '/' ~ ds.split('-')[1]) if '-' in ds else ((ds.split('/')[0] ~ '/' ~ ds.split('/')[1]) if '/' in ds else '') %}
           {% set hist = state_attr('sensor.histo_energie_nodon_complet', 'data') or {} %}
           {% set ns = namespace(t=0, hp=0, hc=0, c=0) %}
@@ -659,10 +746,15 @@
           {{ ns.t | round(1) if rep else ((lhp + lhc) | round(1)) }}
         cout: >-
           {% set mc = 'sensor.linky_25481620821301_consumption' %}
-          {% set lhp = state_attr(mc, 'day_3_HP') | float(0) / 1000 %}
-          {% set lhc = state_attr(mc, 'day_3_HC') | float(0) / 1000 %}
-          {% set dw = state_attr(mc, 'dailyweek') %}
-          {% set ds = dw[2] | string if (dw and dw | length > 2) else '' %}
+          {% set dwhp_raw = state_attr(mc, 'dailyweek_HP') %}
+          {% set dwhc_raw = state_attr(mc, 'dailyweek_HC') %}
+          {% set dwhp = dwhp_raw.split(',') if dwhp_raw is string else (dwhp_raw or []) %}
+          {% set dwhc = dwhc_raw.split(',') if dwhc_raw is string else (dwhc_raw or []) %}
+          {% set lhp = ((dwhp[2] | float(0)) / 1000) if (dwhp | length > 2 and (dwhp[2] | float(-1)) > 0) else (state_attr(mc, 'day_3_HP') | float(0) / 1000) %}
+          {% set lhc = ((dwhc[2] | float(0)) / 1000) if (dwhc | length > 2 and (dwhc[2] | float(-1)) > 0) else (state_attr(mc, 'day_3_HC') | float(0) / 1000) %}
+          {% set dw_raw = state_attr(mc, 'dailyweek') %}
+          {% set dw = dw_raw.split(',') if dw_raw is string else (dw_raw or []) %}
+          {% set ds = (dw[2] | string).split('T')[0] if (dw and dw | length > 2) else '' %}
           {% set key = (ds.split('-')[2] ~ '/' ~ ds.split('-')[1]) if '-' in ds else ((ds.split('/')[0] ~ '/' ~ ds.split('/')[1]) if '/' in ds else '') %}
           {% set hist = state_attr('sensor.histo_energie_nodon_complet', 'data') or {} %}
           {% set ns = namespace(t=0, hp=0, hc=0, c=0) %}
@@ -686,11 +778,12 @@
             {% endif %}
           {% endif %}
           {% set rep = ns.t > 0 %}
-          {% set dwc = state_attr(mc, 'dailyweek_cost') %}
+          {% set dwc_raw = state_attr(mc, 'dailyweek_cost') %}
+          {% set dwc = dwc_raw.split(',') if dwc_raw is string else (dwc_raw or []) %}
           {% if rep %}
             {{ ns.c | round(2) }}
-          {% elif dwc and dwc | length > 2 %}
-            {{ (dwc[2] | float(0)) | round(1) }}
+          {% elif dwc and dwc | length > 2 and (dwc[2] | float(-1)) >= 0 %}
+            {{ (dwc[2] | float(0)) | round(2) }}
           {% else %}
             0.0
           {% endif %}
@@ -699,10 +792,15 @@
       unique_id: linky_jour_4
       state: >-
         {% set mc = 'sensor.linky_25481620821301_consumption' %}
-        {% set lhp = state_attr(mc, 'day_4_HP') | float(0) / 1000 %}
-        {% set lhc = state_attr(mc, 'day_4_HC') | float(0) / 1000 %}
-        {% set dw = state_attr(mc, 'dailyweek') %}
-        {% set ds = dw[3] | string if (dw and dw | length > 3) else '' %}
+        {% set dwhp_raw = state_attr(mc, 'dailyweek_HP') %}
+        {% set dwhc_raw = state_attr(mc, 'dailyweek_HC') %}
+        {% set dwhp = dwhp_raw.split(',') if dwhp_raw is string else (dwhp_raw or []) %}
+        {% set dwhc = dwhc_raw.split(',') if dwhc_raw is string else (dwhc_raw or []) %}
+        {% set lhp = ((dwhp[3] | float(0)) / 1000) if (dwhp | length > 3 and (dwhp[3] | float(-1)) > 0) else (state_attr(mc, 'day_4_HP') | float(0) / 1000) %}
+        {% set lhc = ((dwhc[3] | float(0)) / 1000) if (dwhc | length > 3 and (dwhc[3] | float(-1)) > 0) else (state_attr(mc, 'day_4_HC') | float(0) / 1000) %}
+        {% set dw_raw = state_attr(mc, 'dailyweek') %}
+        {% set dw = dw_raw.split(',') if dw_raw is string else (dw_raw or []) %}
+        {% set ds = (dw[3] | string).split('T')[0] if (dw and dw | length > 3) else '' %}
         {% set key = (ds.split('-')[2] ~ '/' ~ ds.split('-')[1]) if '-' in ds else ((ds.split('/')[0] ~ '/' ~ ds.split('/')[1]) if '/' in ds else '') %}
         {% set hist = state_attr('sensor.histo_energie_nodon_complet', 'data') or {} %}
         {% set ns = namespace(t=0, hp=0, hc=0, c=0) %}
@@ -733,10 +831,15 @@
         jour: >-
           {% set jours = {'Monday':'Lundi','Tuesday':'Mardi','Wednesday':'Mercredi','Thursday':'Jeudi','Friday':'Vendredi','Saturday':'Samedi','Sunday':'Dimanche'} %}
           {% set mc = 'sensor.linky_25481620821301_consumption' %}
-          {% set lhp = state_attr(mc, 'day_4_HP') | float(0) / 1000 %}
-          {% set lhc = state_attr(mc, 'day_4_HC') | float(0) / 1000 %}
-          {% set dw = state_attr(mc, 'dailyweek') %}
-          {% set ds = dw[3] | string if (dw and dw | length > 3) else '' %}
+          {% set dwhp_raw = state_attr(mc, 'dailyweek_HP') %}
+          {% set dwhc_raw = state_attr(mc, 'dailyweek_HC') %}
+          {% set dwhp = dwhp_raw.split(',') if dwhp_raw is string else (dwhp_raw or []) %}
+          {% set dwhc = dwhc_raw.split(',') if dwhc_raw is string else (dwhc_raw or []) %}
+          {% set lhp = ((dwhp[3] | float(0)) / 1000) if (dwhp | length > 3 and (dwhp[3] | float(-1)) > 0) else (state_attr(mc, 'day_4_HP') | float(0) / 1000) %}
+          {% set lhc = ((dwhc[3] | float(0)) / 1000) if (dwhc | length > 3 and (dwhc[3] | float(-1)) > 0) else (state_attr(mc, 'day_4_HC') | float(0) / 1000) %}
+          {% set dw_raw = state_attr(mc, 'dailyweek') %}
+          {% set dw = dw_raw.split(',') if dw_raw is string else (dw_raw or []) %}
+          {% set ds = (dw[3] | string).split('T')[0] if (dw and dw | length > 3) else '' %}
           {% set key = (ds.split('-')[2] ~ '/' ~ ds.split('-')[1]) if '-' in ds else ((ds.split('/')[0] ~ '/' ~ ds.split('/')[1]) if '/' in ds else '') %}
           {% set hist = state_attr('sensor.histo_energie_nodon_complet', 'data') or {} %}
           {% set ns = namespace(t=0, hp=0, hc=0, c=0) %}
@@ -761,7 +864,7 @@
           {% endif %}
           {% set rep = ns.t > 0 %}
           {% if dw and dw | length > 3 %}
-            {% set date_str = dw[3] %}
+            {% set date_str = (dw[3] | string).split('T')[0] %}
             {% if '-' in date_str %}
               {% set eng = as_timestamp(date_str) | timestamp_custom('%A', true) %}
             {% elif '/' in date_str %}
@@ -776,10 +879,15 @@
           {% endif %}
         hp: >-
           {% set mc = 'sensor.linky_25481620821301_consumption' %}
-          {% set lhp = state_attr(mc, 'day_4_HP') | float(0) / 1000 %}
-          {% set lhc = state_attr(mc, 'day_4_HC') | float(0) / 1000 %}
-          {% set dw = state_attr(mc, 'dailyweek') %}
-          {% set ds = dw[3] | string if (dw and dw | length > 3) else '' %}
+          {% set dwhp_raw = state_attr(mc, 'dailyweek_HP') %}
+          {% set dwhc_raw = state_attr(mc, 'dailyweek_HC') %}
+          {% set dwhp = dwhp_raw.split(',') if dwhp_raw is string else (dwhp_raw or []) %}
+          {% set dwhc = dwhc_raw.split(',') if dwhc_raw is string else (dwhc_raw or []) %}
+          {% set lhp = ((dwhp[3] | float(0)) / 1000) if (dwhp | length > 3 and (dwhp[3] | float(-1)) > 0) else (state_attr(mc, 'day_4_HP') | float(0) / 1000) %}
+          {% set lhc = ((dwhc[3] | float(0)) / 1000) if (dwhc | length > 3 and (dwhc[3] | float(-1)) > 0) else (state_attr(mc, 'day_4_HC') | float(0) / 1000) %}
+          {% set dw_raw = state_attr(mc, 'dailyweek') %}
+          {% set dw = dw_raw.split(',') if dw_raw is string else (dw_raw or []) %}
+          {% set ds = (dw[3] | string).split('T')[0] if (dw and dw | length > 3) else '' %}
           {% set key = (ds.split('-')[2] ~ '/' ~ ds.split('-')[1]) if '-' in ds else ((ds.split('/')[0] ~ '/' ~ ds.split('/')[1]) if '/' in ds else '') %}
           {% set hist = state_attr('sensor.histo_energie_nodon_complet', 'data') or {} %}
           {% set ns = namespace(t=0, hp=0, hc=0, c=0) %}
@@ -806,10 +914,15 @@
           {{ (ns.hp if rep else lhp) | round(1) }}
         hc: >-
           {% set mc = 'sensor.linky_25481620821301_consumption' %}
-          {% set lhp = state_attr(mc, 'day_4_HP') | float(0) / 1000 %}
-          {% set lhc = state_attr(mc, 'day_4_HC') | float(0) / 1000 %}
-          {% set dw = state_attr(mc, 'dailyweek') %}
-          {% set ds = dw[3] | string if (dw and dw | length > 3) else '' %}
+          {% set dwhp_raw = state_attr(mc, 'dailyweek_HP') %}
+          {% set dwhc_raw = state_attr(mc, 'dailyweek_HC') %}
+          {% set dwhp = dwhp_raw.split(',') if dwhp_raw is string else (dwhp_raw or []) %}
+          {% set dwhc = dwhc_raw.split(',') if dwhc_raw is string else (dwhc_raw or []) %}
+          {% set lhp = ((dwhp[3] | float(0)) / 1000) if (dwhp | length > 3 and (dwhp[3] | float(-1)) > 0) else (state_attr(mc, 'day_4_HP') | float(0) / 1000) %}
+          {% set lhc = ((dwhc[3] | float(0)) / 1000) if (dwhc | length > 3 and (dwhc[3] | float(-1)) > 0) else (state_attr(mc, 'day_4_HC') | float(0) / 1000) %}
+          {% set dw_raw = state_attr(mc, 'dailyweek') %}
+          {% set dw = dw_raw.split(',') if dw_raw is string else (dw_raw or []) %}
+          {% set ds = (dw[3] | string).split('T')[0] if (dw and dw | length > 3) else '' %}
           {% set key = (ds.split('-')[2] ~ '/' ~ ds.split('-')[1]) if '-' in ds else ((ds.split('/')[0] ~ '/' ~ ds.split('/')[1]) if '/' in ds else '') %}
           {% set hist = state_attr('sensor.histo_energie_nodon_complet', 'data') or {} %}
           {% set ns = namespace(t=0, hp=0, hc=0, c=0) %}
@@ -836,10 +949,15 @@
           {{ (ns.hc if rep else lhc) | round(1) }}
         total: >-
           {% set mc = 'sensor.linky_25481620821301_consumption' %}
-          {% set lhp = state_attr(mc, 'day_4_HP') | float(0) / 1000 %}
-          {% set lhc = state_attr(mc, 'day_4_HC') | float(0) / 1000 %}
-          {% set dw = state_attr(mc, 'dailyweek') %}
-          {% set ds = dw[3] | string if (dw and dw | length > 3) else '' %}
+          {% set dwhp_raw = state_attr(mc, 'dailyweek_HP') %}
+          {% set dwhc_raw = state_attr(mc, 'dailyweek_HC') %}
+          {% set dwhp = dwhp_raw.split(',') if dwhp_raw is string else (dwhp_raw or []) %}
+          {% set dwhc = dwhc_raw.split(',') if dwhc_raw is string else (dwhc_raw or []) %}
+          {% set lhp = ((dwhp[3] | float(0)) / 1000) if (dwhp | length > 3 and (dwhp[3] | float(-1)) > 0) else (state_attr(mc, 'day_4_HP') | float(0) / 1000) %}
+          {% set lhc = ((dwhc[3] | float(0)) / 1000) if (dwhc | length > 3 and (dwhc[3] | float(-1)) > 0) else (state_attr(mc, 'day_4_HC') | float(0) / 1000) %}
+          {% set dw_raw = state_attr(mc, 'dailyweek') %}
+          {% set dw = dw_raw.split(',') if dw_raw is string else (dw_raw or []) %}
+          {% set ds = (dw[3] | string).split('T')[0] if (dw and dw | length > 3) else '' %}
           {% set key = (ds.split('-')[2] ~ '/' ~ ds.split('-')[1]) if '-' in ds else ((ds.split('/')[0] ~ '/' ~ ds.split('/')[1]) if '/' in ds else '') %}
           {% set hist = state_attr('sensor.histo_energie_nodon_complet', 'data') or {} %}
           {% set ns = namespace(t=0, hp=0, hc=0, c=0) %}
@@ -866,10 +984,15 @@
           {{ ns.t | round(1) if rep else ((lhp + lhc) | round(1)) }}
         cout: >-
           {% set mc = 'sensor.linky_25481620821301_consumption' %}
-          {% set lhp = state_attr(mc, 'day_4_HP') | float(0) / 1000 %}
-          {% set lhc = state_attr(mc, 'day_4_HC') | float(0) / 1000 %}
-          {% set dw = state_attr(mc, 'dailyweek') %}
-          {% set ds = dw[3] | string if (dw and dw | length > 3) else '' %}
+          {% set dwhp_raw = state_attr(mc, 'dailyweek_HP') %}
+          {% set dwhc_raw = state_attr(mc, 'dailyweek_HC') %}
+          {% set dwhp = dwhp_raw.split(',') if dwhp_raw is string else (dwhp_raw or []) %}
+          {% set dwhc = dwhc_raw.split(',') if dwhc_raw is string else (dwhc_raw or []) %}
+          {% set lhp = ((dwhp[3] | float(0)) / 1000) if (dwhp | length > 3 and (dwhp[3] | float(-1)) > 0) else (state_attr(mc, 'day_4_HP') | float(0) / 1000) %}
+          {% set lhc = ((dwhc[3] | float(0)) / 1000) if (dwhc | length > 3 and (dwhc[3] | float(-1)) > 0) else (state_attr(mc, 'day_4_HC') | float(0) / 1000) %}
+          {% set dw_raw = state_attr(mc, 'dailyweek') %}
+          {% set dw = dw_raw.split(',') if dw_raw is string else (dw_raw or []) %}
+          {% set ds = (dw[3] | string).split('T')[0] if (dw and dw | length > 3) else '' %}
           {% set key = (ds.split('-')[2] ~ '/' ~ ds.split('-')[1]) if '-' in ds else ((ds.split('/')[0] ~ '/' ~ ds.split('/')[1]) if '/' in ds else '') %}
           {% set hist = state_attr('sensor.histo_energie_nodon_complet', 'data') or {} %}
           {% set ns = namespace(t=0, hp=0, hc=0, c=0) %}
@@ -893,11 +1016,12 @@
             {% endif %}
           {% endif %}
           {% set rep = ns.t > 0 %}
-          {% set dwc = state_attr(mc, 'dailyweek_cost') %}
+          {% set dwc_raw = state_attr(mc, 'dailyweek_cost') %}
+          {% set dwc = dwc_raw.split(',') if dwc_raw is string else (dwc_raw or []) %}
           {% if rep %}
             {{ ns.c | round(2) }}
-          {% elif dwc and dwc | length > 3 %}
-            {{ (dwc[3] | float(0)) | round(1) }}
+          {% elif dwc and dwc | length > 3 and (dwc[3] | float(-1)) >= 0 %}
+            {{ (dwc[3] | float(0)) | round(2) }}
           {% else %}
             0.0
           {% endif %}
@@ -906,10 +1030,15 @@
       unique_id: linky_jour_5
       state: >-
         {% set mc = 'sensor.linky_25481620821301_consumption' %}
-        {% set lhp = state_attr(mc, 'day_5_HP') | float(0) / 1000 %}
-        {% set lhc = state_attr(mc, 'day_5_HC') | float(0) / 1000 %}
-        {% set dw = state_attr(mc, 'dailyweek') %}
-        {% set ds = dw[4] | string if (dw and dw | length > 4) else '' %}
+        {% set dwhp_raw = state_attr(mc, 'dailyweek_HP') %}
+        {% set dwhc_raw = state_attr(mc, 'dailyweek_HC') %}
+        {% set dwhp = dwhp_raw.split(',') if dwhp_raw is string else (dwhp_raw or []) %}
+        {% set dwhc = dwhc_raw.split(',') if dwhc_raw is string else (dwhc_raw or []) %}
+        {% set lhp = ((dwhp[4] | float(0)) / 1000) if (dwhp | length > 4 and (dwhp[4] | float(-1)) > 0) else (state_attr(mc, 'day_5_HP') | float(0) / 1000) %}
+        {% set lhc = ((dwhc[4] | float(0)) / 1000) if (dwhc | length > 4 and (dwhc[4] | float(-1)) > 0) else (state_attr(mc, 'day_5_HC') | float(0) / 1000) %}
+        {% set dw_raw = state_attr(mc, 'dailyweek') %}
+        {% set dw = dw_raw.split(',') if dw_raw is string else (dw_raw or []) %}
+        {% set ds = (dw[4] | string).split('T')[0] if (dw and dw | length > 4) else '' %}
         {% set key = (ds.split('-')[2] ~ '/' ~ ds.split('-')[1]) if '-' in ds else ((ds.split('/')[0] ~ '/' ~ ds.split('/')[1]) if '/' in ds else '') %}
         {% set hist = state_attr('sensor.histo_energie_nodon_complet', 'data') or {} %}
         {% set ns = namespace(t=0, hp=0, hc=0, c=0) %}
@@ -940,10 +1069,15 @@
         jour: >-
           {% set jours = {'Monday':'Lundi','Tuesday':'Mardi','Wednesday':'Mercredi','Thursday':'Jeudi','Friday':'Vendredi','Saturday':'Samedi','Sunday':'Dimanche'} %}
           {% set mc = 'sensor.linky_25481620821301_consumption' %}
-          {% set lhp = state_attr(mc, 'day_5_HP') | float(0) / 1000 %}
-          {% set lhc = state_attr(mc, 'day_5_HC') | float(0) / 1000 %}
-          {% set dw = state_attr(mc, 'dailyweek') %}
-          {% set ds = dw[4] | string if (dw and dw | length > 4) else '' %}
+          {% set dwhp_raw = state_attr(mc, 'dailyweek_HP') %}
+          {% set dwhc_raw = state_attr(mc, 'dailyweek_HC') %}
+          {% set dwhp = dwhp_raw.split(',') if dwhp_raw is string else (dwhp_raw or []) %}
+          {% set dwhc = dwhc_raw.split(',') if dwhc_raw is string else (dwhc_raw or []) %}
+          {% set lhp = ((dwhp[4] | float(0)) / 1000) if (dwhp | length > 4 and (dwhp[4] | float(-1)) > 0) else (state_attr(mc, 'day_5_HP') | float(0) / 1000) %}
+          {% set lhc = ((dwhc[4] | float(0)) / 1000) if (dwhc | length > 4 and (dwhc[4] | float(-1)) > 0) else (state_attr(mc, 'day_5_HC') | float(0) / 1000) %}
+          {% set dw_raw = state_attr(mc, 'dailyweek') %}
+          {% set dw = dw_raw.split(',') if dw_raw is string else (dw_raw or []) %}
+          {% set ds = (dw[4] | string).split('T')[0] if (dw and dw | length > 4) else '' %}
           {% set key = (ds.split('-')[2] ~ '/' ~ ds.split('-')[1]) if '-' in ds else ((ds.split('/')[0] ~ '/' ~ ds.split('/')[1]) if '/' in ds else '') %}
           {% set hist = state_attr('sensor.histo_energie_nodon_complet', 'data') or {} %}
           {% set ns = namespace(t=0, hp=0, hc=0, c=0) %}
@@ -968,7 +1102,7 @@
           {% endif %}
           {% set rep = ns.t > 0 %}
           {% if dw and dw | length > 4 %}
-            {% set date_str = dw[4] %}
+            {% set date_str = (dw[4] | string).split('T')[0] %}
             {% if '-' in date_str %}
               {% set eng = as_timestamp(date_str) | timestamp_custom('%A', true) %}
             {% elif '/' in date_str %}
@@ -983,10 +1117,15 @@
           {% endif %}
         hp: >-
           {% set mc = 'sensor.linky_25481620821301_consumption' %}
-          {% set lhp = state_attr(mc, 'day_5_HP') | float(0) / 1000 %}
-          {% set lhc = state_attr(mc, 'day_5_HC') | float(0) / 1000 %}
-          {% set dw = state_attr(mc, 'dailyweek') %}
-          {% set ds = dw[4] | string if (dw and dw | length > 4) else '' %}
+          {% set dwhp_raw = state_attr(mc, 'dailyweek_HP') %}
+          {% set dwhc_raw = state_attr(mc, 'dailyweek_HC') %}
+          {% set dwhp = dwhp_raw.split(',') if dwhp_raw is string else (dwhp_raw or []) %}
+          {% set dwhc = dwhc_raw.split(',') if dwhc_raw is string else (dwhc_raw or []) %}
+          {% set lhp = ((dwhp[4] | float(0)) / 1000) if (dwhp | length > 4 and (dwhp[4] | float(-1)) > 0) else (state_attr(mc, 'day_5_HP') | float(0) / 1000) %}
+          {% set lhc = ((dwhc[4] | float(0)) / 1000) if (dwhc | length > 4 and (dwhc[4] | float(-1)) > 0) else (state_attr(mc, 'day_5_HC') | float(0) / 1000) %}
+          {% set dw_raw = state_attr(mc, 'dailyweek') %}
+          {% set dw = dw_raw.split(',') if dw_raw is string else (dw_raw or []) %}
+          {% set ds = (dw[4] | string).split('T')[0] if (dw and dw | length > 4) else '' %}
           {% set key = (ds.split('-')[2] ~ '/' ~ ds.split('-')[1]) if '-' in ds else ((ds.split('/')[0] ~ '/' ~ ds.split('/')[1]) if '/' in ds else '') %}
           {% set hist = state_attr('sensor.histo_energie_nodon_complet', 'data') or {} %}
           {% set ns = namespace(t=0, hp=0, hc=0, c=0) %}
@@ -1013,10 +1152,15 @@
           {{ (ns.hp if rep else lhp) | round(1) }}
         hc: >-
           {% set mc = 'sensor.linky_25481620821301_consumption' %}
-          {% set lhp = state_attr(mc, 'day_5_HP') | float(0) / 1000 %}
-          {% set lhc = state_attr(mc, 'day_5_HC') | float(0) / 1000 %}
-          {% set dw = state_attr(mc, 'dailyweek') %}
-          {% set ds = dw[4] | string if (dw and dw | length > 4) else '' %}
+          {% set dwhp_raw = state_attr(mc, 'dailyweek_HP') %}
+          {% set dwhc_raw = state_attr(mc, 'dailyweek_HC') %}
+          {% set dwhp = dwhp_raw.split(',') if dwhp_raw is string else (dwhp_raw or []) %}
+          {% set dwhc = dwhc_raw.split(',') if dwhc_raw is string else (dwhc_raw or []) %}
+          {% set lhp = ((dwhp[4] | float(0)) / 1000) if (dwhp | length > 4 and (dwhp[4] | float(-1)) > 0) else (state_attr(mc, 'day_5_HP') | float(0) / 1000) %}
+          {% set lhc = ((dwhc[4] | float(0)) / 1000) if (dwhc | length > 4 and (dwhc[4] | float(-1)) > 0) else (state_attr(mc, 'day_5_HC') | float(0) / 1000) %}
+          {% set dw_raw = state_attr(mc, 'dailyweek') %}
+          {% set dw = dw_raw.split(',') if dw_raw is string else (dw_raw or []) %}
+          {% set ds = (dw[4] | string).split('T')[0] if (dw and dw | length > 4) else '' %}
           {% set key = (ds.split('-')[2] ~ '/' ~ ds.split('-')[1]) if '-' in ds else ((ds.split('/')[0] ~ '/' ~ ds.split('/')[1]) if '/' in ds else '') %}
           {% set hist = state_attr('sensor.histo_energie_nodon_complet', 'data') or {} %}
           {% set ns = namespace(t=0, hp=0, hc=0, c=0) %}
@@ -1043,10 +1187,15 @@
           {{ (ns.hc if rep else lhc) | round(1) }}
         total: >-
           {% set mc = 'sensor.linky_25481620821301_consumption' %}
-          {% set lhp = state_attr(mc, 'day_5_HP') | float(0) / 1000 %}
-          {% set lhc = state_attr(mc, 'day_5_HC') | float(0) / 1000 %}
-          {% set dw = state_attr(mc, 'dailyweek') %}
-          {% set ds = dw[4] | string if (dw and dw | length > 4) else '' %}
+          {% set dwhp_raw = state_attr(mc, 'dailyweek_HP') %}
+          {% set dwhc_raw = state_attr(mc, 'dailyweek_HC') %}
+          {% set dwhp = dwhp_raw.split(',') if dwhp_raw is string else (dwhp_raw or []) %}
+          {% set dwhc = dwhc_raw.split(',') if dwhc_raw is string else (dwhc_raw or []) %}
+          {% set lhp = ((dwhp[4] | float(0)) / 1000) if (dwhp | length > 4 and (dwhp[4] | float(-1)) > 0) else (state_attr(mc, 'day_5_HP') | float(0) / 1000) %}
+          {% set lhc = ((dwhc[4] | float(0)) / 1000) if (dwhc | length > 4 and (dwhc[4] | float(-1)) > 0) else (state_attr(mc, 'day_5_HC') | float(0) / 1000) %}
+          {% set dw_raw = state_attr(mc, 'dailyweek') %}
+          {% set dw = dw_raw.split(',') if dw_raw is string else (dw_raw or []) %}
+          {% set ds = (dw[4] | string).split('T')[0] if (dw and dw | length > 4) else '' %}
           {% set key = (ds.split('-')[2] ~ '/' ~ ds.split('-')[1]) if '-' in ds else ((ds.split('/')[0] ~ '/' ~ ds.split('/')[1]) if '/' in ds else '') %}
           {% set hist = state_attr('sensor.histo_energie_nodon_complet', 'data') or {} %}
           {% set ns = namespace(t=0, hp=0, hc=0, c=0) %}
@@ -1073,10 +1222,15 @@
           {{ ns.t | round(1) if rep else ((lhp + lhc) | round(1)) }}
         cout: >-
           {% set mc = 'sensor.linky_25481620821301_consumption' %}
-          {% set lhp = state_attr(mc, 'day_5_HP') | float(0) / 1000 %}
-          {% set lhc = state_attr(mc, 'day_5_HC') | float(0) / 1000 %}
-          {% set dw = state_attr(mc, 'dailyweek') %}
-          {% set ds = dw[4] | string if (dw and dw | length > 4) else '' %}
+          {% set dwhp_raw = state_attr(mc, 'dailyweek_HP') %}
+          {% set dwhc_raw = state_attr(mc, 'dailyweek_HC') %}
+          {% set dwhp = dwhp_raw.split(',') if dwhp_raw is string else (dwhp_raw or []) %}
+          {% set dwhc = dwhc_raw.split(',') if dwhc_raw is string else (dwhc_raw or []) %}
+          {% set lhp = ((dwhp[4] | float(0)) / 1000) if (dwhp | length > 4 and (dwhp[4] | float(-1)) > 0) else (state_attr(mc, 'day_5_HP') | float(0) / 1000) %}
+          {% set lhc = ((dwhc[4] | float(0)) / 1000) if (dwhc | length > 4 and (dwhc[4] | float(-1)) > 0) else (state_attr(mc, 'day_5_HC') | float(0) / 1000) %}
+          {% set dw_raw = state_attr(mc, 'dailyweek') %}
+          {% set dw = dw_raw.split(',') if dw_raw is string else (dw_raw or []) %}
+          {% set ds = (dw[4] | string).split('T')[0] if (dw and dw | length > 4) else '' %}
           {% set key = (ds.split('-')[2] ~ '/' ~ ds.split('-')[1]) if '-' in ds else ((ds.split('/')[0] ~ '/' ~ ds.split('/')[1]) if '/' in ds else '') %}
           {% set hist = state_attr('sensor.histo_energie_nodon_complet', 'data') or {} %}
           {% set ns = namespace(t=0, hp=0, hc=0, c=0) %}
@@ -1100,11 +1254,12 @@
             {% endif %}
           {% endif %}
           {% set rep = ns.t > 0 %}
-          {% set dwc = state_attr(mc, 'dailyweek_cost') %}
+          {% set dwc_raw = state_attr(mc, 'dailyweek_cost') %}
+          {% set dwc = dwc_raw.split(',') if dwc_raw is string else (dwc_raw or []) %}
           {% if rep %}
             {{ ns.c | round(2) }}
-          {% elif dwc and dwc | length > 4 %}
-            {{ (dwc[4] | float(0)) | round(1) }}
+          {% elif dwc and dwc | length > 4 and (dwc[4] | float(-1)) >= 0 %}
+            {{ (dwc[4] | float(0)) | round(2) }}
           {% else %}
             0.0
           {% endif %}
@@ -1113,10 +1268,15 @@
       unique_id: linky_jour_6
       state: >-
         {% set mc = 'sensor.linky_25481620821301_consumption' %}
-        {% set lhp = state_attr(mc, 'day_6_HP') | float(0) / 1000 %}
-        {% set lhc = state_attr(mc, 'day_6_HC') | float(0) / 1000 %}
-        {% set dw = state_attr(mc, 'dailyweek') %}
-        {% set ds = dw[5] | string if (dw and dw | length > 5) else '' %}
+        {% set dwhp_raw = state_attr(mc, 'dailyweek_HP') %}
+        {% set dwhc_raw = state_attr(mc, 'dailyweek_HC') %}
+        {% set dwhp = dwhp_raw.split(',') if dwhp_raw is string else (dwhp_raw or []) %}
+        {% set dwhc = dwhc_raw.split(',') if dwhc_raw is string else (dwhc_raw or []) %}
+        {% set lhp = ((dwhp[5] | float(0)) / 1000) if (dwhp | length > 5 and (dwhp[5] | float(-1)) > 0) else (state_attr(mc, 'day_6_HP') | float(0) / 1000) %}
+        {% set lhc = ((dwhc[5] | float(0)) / 1000) if (dwhc | length > 5 and (dwhc[5] | float(-1)) > 0) else (state_attr(mc, 'day_6_HC') | float(0) / 1000) %}
+        {% set dw_raw = state_attr(mc, 'dailyweek') %}
+        {% set dw = dw_raw.split(',') if dw_raw is string else (dw_raw or []) %}
+        {% set ds = (dw[5] | string).split('T')[0] if (dw and dw | length > 5) else '' %}
         {% set key = (ds.split('-')[2] ~ '/' ~ ds.split('-')[1]) if '-' in ds else ((ds.split('/')[0] ~ '/' ~ ds.split('/')[1]) if '/' in ds else '') %}
         {% set hist = state_attr('sensor.histo_energie_nodon_complet', 'data') or {} %}
         {% set ns = namespace(t=0, hp=0, hc=0, c=0) %}
@@ -1148,10 +1308,15 @@
           {# Correction forcée : Index 5 = Jour J-6 #}
           {% set jours = {'Monday':'Lundi','Tuesday':'Mardi','Wednesday':'Mercredi','Thursday':'Jeudi','Friday':'Vendredi','Saturday':'Samedi','Sunday':'Dimanche'} %}
           {% set mc = 'sensor.linky_25481620821301_consumption' %}
-          {% set lhp = state_attr(mc, 'day_6_HP') | float(0) / 1000 %}
-          {% set lhc = state_attr(mc, 'day_6_HC') | float(0) / 1000 %}
-          {% set dw = state_attr(mc, 'dailyweek') %}
-          {% set ds = dw[5] | string if (dw and dw | length > 5) else '' %}
+          {% set dwhp_raw = state_attr(mc, 'dailyweek_HP') %}
+          {% set dwhc_raw = state_attr(mc, 'dailyweek_HC') %}
+          {% set dwhp = dwhp_raw.split(',') if dwhp_raw is string else (dwhp_raw or []) %}
+          {% set dwhc = dwhc_raw.split(',') if dwhc_raw is string else (dwhc_raw or []) %}
+          {% set lhp = ((dwhp[5] | float(0)) / 1000) if (dwhp | length > 5 and (dwhp[5] | float(-1)) > 0) else (state_attr(mc, 'day_6_HP') | float(0) / 1000) %}
+          {% set lhc = ((dwhc[5] | float(0)) / 1000) if (dwhc | length > 5 and (dwhc[5] | float(-1)) > 0) else (state_attr(mc, 'day_6_HC') | float(0) / 1000) %}
+          {% set dw_raw = state_attr(mc, 'dailyweek') %}
+          {% set dw = dw_raw.split(',') if dw_raw is string else (dw_raw or []) %}
+          {% set ds = (dw[5] | string).split('T')[0] if (dw and dw | length > 5) else '' %}
           {% set key = (ds.split('-')[2] ~ '/' ~ ds.split('-')[1]) if '-' in ds else ((ds.split('/')[0] ~ '/' ~ ds.split('/')[1]) if '/' in ds else '') %}
           {% set hist = state_attr('sensor.histo_energie_nodon_complet', 'data') or {} %}
           {% set ns = namespace(t=0, hp=0, hc=0, c=0) %}
@@ -1176,7 +1341,7 @@
           {% endif %}
           {% set rep = ns.t > 0 %}
           {% if dw and dw | length > 5 %}
-            {% set date_str = dw[5] %}
+            {% set date_str = (dw[5] | string).split('T')[0] %}
             {% if '-' in date_str %}
               {% set eng = as_timestamp(date_str) | timestamp_custom('%A', true) %}
             {% elif '/' in date_str %}
@@ -1191,10 +1356,15 @@
           {% endif %}
         hp: >-
           {% set mc = 'sensor.linky_25481620821301_consumption' %}
-          {% set lhp = state_attr(mc, 'day_6_HP') | float(0) / 1000 %}
-          {% set lhc = state_attr(mc, 'day_6_HC') | float(0) / 1000 %}
-          {% set dw = state_attr(mc, 'dailyweek') %}
-          {% set ds = dw[5] | string if (dw and dw | length > 5) else '' %}
+          {% set dwhp_raw = state_attr(mc, 'dailyweek_HP') %}
+          {% set dwhc_raw = state_attr(mc, 'dailyweek_HC') %}
+          {% set dwhp = dwhp_raw.split(',') if dwhp_raw is string else (dwhp_raw or []) %}
+          {% set dwhc = dwhc_raw.split(',') if dwhc_raw is string else (dwhc_raw or []) %}
+          {% set lhp = ((dwhp[5] | float(0)) / 1000) if (dwhp | length > 5 and (dwhp[5] | float(-1)) > 0) else (state_attr(mc, 'day_6_HP') | float(0) / 1000) %}
+          {% set lhc = ((dwhc[5] | float(0)) / 1000) if (dwhc | length > 5 and (dwhc[5] | float(-1)) > 0) else (state_attr(mc, 'day_6_HC') | float(0) / 1000) %}
+          {% set dw_raw = state_attr(mc, 'dailyweek') %}
+          {% set dw = dw_raw.split(',') if dw_raw is string else (dw_raw or []) %}
+          {% set ds = (dw[5] | string).split('T')[0] if (dw and dw | length > 5) else '' %}
           {% set key = (ds.split('-')[2] ~ '/' ~ ds.split('-')[1]) if '-' in ds else ((ds.split('/')[0] ~ '/' ~ ds.split('/')[1]) if '/' in ds else '') %}
           {% set hist = state_attr('sensor.histo_energie_nodon_complet', 'data') or {} %}
           {% set ns = namespace(t=0, hp=0, hc=0, c=0) %}
@@ -1221,10 +1391,15 @@
           {{ (ns.hp if rep else lhp) | round(1) }}
         hc: >-
           {% set mc = 'sensor.linky_25481620821301_consumption' %}
-          {% set lhp = state_attr(mc, 'day_6_HP') | float(0) / 1000 %}
-          {% set lhc = state_attr(mc, 'day_6_HC') | float(0) / 1000 %}
-          {% set dw = state_attr(mc, 'dailyweek') %}
-          {% set ds = dw[5] | string if (dw and dw | length > 5) else '' %}
+          {% set dwhp_raw = state_attr(mc, 'dailyweek_HP') %}
+          {% set dwhc_raw = state_attr(mc, 'dailyweek_HC') %}
+          {% set dwhp = dwhp_raw.split(',') if dwhp_raw is string else (dwhp_raw or []) %}
+          {% set dwhc = dwhc_raw.split(',') if dwhc_raw is string else (dwhc_raw or []) %}
+          {% set lhp = ((dwhp[5] | float(0)) / 1000) if (dwhp | length > 5 and (dwhp[5] | float(-1)) > 0) else (state_attr(mc, 'day_6_HP') | float(0) / 1000) %}
+          {% set lhc = ((dwhc[5] | float(0)) / 1000) if (dwhc | length > 5 and (dwhc[5] | float(-1)) > 0) else (state_attr(mc, 'day_6_HC') | float(0) / 1000) %}
+          {% set dw_raw = state_attr(mc, 'dailyweek') %}
+          {% set dw = dw_raw.split(',') if dw_raw is string else (dw_raw or []) %}
+          {% set ds = (dw[5] | string).split('T')[0] if (dw and dw | length > 5) else '' %}
           {% set key = (ds.split('-')[2] ~ '/' ~ ds.split('-')[1]) if '-' in ds else ((ds.split('/')[0] ~ '/' ~ ds.split('/')[1]) if '/' in ds else '') %}
           {% set hist = state_attr('sensor.histo_energie_nodon_complet', 'data') or {} %}
           {% set ns = namespace(t=0, hp=0, hc=0, c=0) %}
@@ -1251,10 +1426,15 @@
           {{ (ns.hc if rep else lhc) | round(1) }}
         total: >-
           {% set mc = 'sensor.linky_25481620821301_consumption' %}
-          {% set lhp = state_attr(mc, 'day_6_HP') | float(0) / 1000 %}
-          {% set lhc = state_attr(mc, 'day_6_HC') | float(0) / 1000 %}
-          {% set dw = state_attr(mc, 'dailyweek') %}
-          {% set ds = dw[5] | string if (dw and dw | length > 5) else '' %}
+          {% set dwhp_raw = state_attr(mc, 'dailyweek_HP') %}
+          {% set dwhc_raw = state_attr(mc, 'dailyweek_HC') %}
+          {% set dwhp = dwhp_raw.split(',') if dwhp_raw is string else (dwhp_raw or []) %}
+          {% set dwhc = dwhc_raw.split(',') if dwhc_raw is string else (dwhc_raw or []) %}
+          {% set lhp = ((dwhp[5] | float(0)) / 1000) if (dwhp | length > 5 and (dwhp[5] | float(-1)) > 0) else (state_attr(mc, 'day_6_HP') | float(0) / 1000) %}
+          {% set lhc = ((dwhc[5] | float(0)) / 1000) if (dwhc | length > 5 and (dwhc[5] | float(-1)) > 0) else (state_attr(mc, 'day_6_HC') | float(0) / 1000) %}
+          {% set dw_raw = state_attr(mc, 'dailyweek') %}
+          {% set dw = dw_raw.split(',') if dw_raw is string else (dw_raw or []) %}
+          {% set ds = (dw[5] | string).split('T')[0] if (dw and dw | length > 5) else '' %}
           {% set key = (ds.split('-')[2] ~ '/' ~ ds.split('-')[1]) if '-' in ds else ((ds.split('/')[0] ~ '/' ~ ds.split('/')[1]) if '/' in ds else '') %}
           {% set hist = state_attr('sensor.histo_energie_nodon_complet', 'data') or {} %}
           {% set ns = namespace(t=0, hp=0, hc=0, c=0) %}
@@ -1281,10 +1461,15 @@
           {{ ns.t | round(1) if rep else ((lhp + lhc) | round(1)) }}
         cout: >-
           {% set mc = 'sensor.linky_25481620821301_consumption' %}
-          {% set lhp = state_attr(mc, 'day_6_HP') | float(0) / 1000 %}
-          {% set lhc = state_attr(mc, 'day_6_HC') | float(0) / 1000 %}
-          {% set dw = state_attr(mc, 'dailyweek') %}
-          {% set ds = dw[5] | string if (dw and dw | length > 5) else '' %}
+          {% set dwhp_raw = state_attr(mc, 'dailyweek_HP') %}
+          {% set dwhc_raw = state_attr(mc, 'dailyweek_HC') %}
+          {% set dwhp = dwhp_raw.split(',') if dwhp_raw is string else (dwhp_raw or []) %}
+          {% set dwhc = dwhc_raw.split(',') if dwhc_raw is string else (dwhc_raw or []) %}
+          {% set lhp = ((dwhp[5] | float(0)) / 1000) if (dwhp | length > 5 and (dwhp[5] | float(-1)) > 0) else (state_attr(mc, 'day_6_HP') | float(0) / 1000) %}
+          {% set lhc = ((dwhc[5] | float(0)) / 1000) if (dwhc | length > 5 and (dwhc[5] | float(-1)) > 0) else (state_attr(mc, 'day_6_HC') | float(0) / 1000) %}
+          {% set dw_raw = state_attr(mc, 'dailyweek') %}
+          {% set dw = dw_raw.split(',') if dw_raw is string else (dw_raw or []) %}
+          {% set ds = (dw[5] | string).split('T')[0] if (dw and dw | length > 5) else '' %}
           {% set key = (ds.split('-')[2] ~ '/' ~ ds.split('-')[1]) if '-' in ds else ((ds.split('/')[0] ~ '/' ~ ds.split('/')[1]) if '/' in ds else '') %}
           {% set hist = state_attr('sensor.histo_energie_nodon_complet', 'data') or {} %}
           {% set ns = namespace(t=0, hp=0, hc=0, c=0) %}
@@ -1308,11 +1493,12 @@
             {% endif %}
           {% endif %}
           {% set rep = ns.t > 0 %}
-          {% set dwc = state_attr(mc, 'dailyweek_cost') %}
+          {% set dwc_raw = state_attr(mc, 'dailyweek_cost') %}
+          {% set dwc = dwc_raw.split(',') if dwc_raw is string else (dwc_raw or []) %}
           {% if rep %}
             {{ ns.c | round(2) }}
-          {% elif dwc and dwc | length > 5 %}
-            {{ (dwc[5] | float(0)) | round(1) }}
+          {% elif dwc and dwc | length > 5 and (dwc[5] | float(-1)) >= 0 %}
+            {{ (dwc[5] | float(0)) | round(2) }}
           {% else %}
             0.0
           {% endif %}
@@ -1321,10 +1507,15 @@
       unique_id: linky_jour_7
       state: >-
         {% set mc = 'sensor.linky_25481620821301_consumption' %}
-        {% set lhp = state_attr(mc, 'day_7_HP') | float(0) / 1000 %}
-        {% set lhc = state_attr(mc, 'day_7_HC') | float(0) / 1000 %}
-        {% set dw = state_attr(mc, 'dailyweek') %}
-        {% set ds = dw[6] | string if (dw and dw | length > 6) else '' %}
+        {% set dwhp_raw = state_attr(mc, 'dailyweek_HP') %}
+        {% set dwhc_raw = state_attr(mc, 'dailyweek_HC') %}
+        {% set dwhp = dwhp_raw.split(',') if dwhp_raw is string else (dwhp_raw or []) %}
+        {% set dwhc = dwhc_raw.split(',') if dwhc_raw is string else (dwhc_raw or []) %}
+        {% set lhp = ((dwhp[6] | float(0)) / 1000) if (dwhp | length > 6 and (dwhp[6] | float(-1)) > 0) else (state_attr(mc, 'day_7_HP') | float(0) / 1000) %}
+        {% set lhc = ((dwhc[6] | float(0)) / 1000) if (dwhc | length > 6 and (dwhc[6] | float(-1)) > 0) else (state_attr(mc, 'day_7_HC') | float(0) / 1000) %}
+        {% set dw_raw = state_attr(mc, 'dailyweek') %}
+        {% set dw = dw_raw.split(',') if dw_raw is string else (dw_raw or []) %}
+        {% set ds = (dw[6] | string).split('T')[0] if (dw and dw | length > 6) else '' %}
         {% set key = (ds.split('-')[2] ~ '/' ~ ds.split('-')[1]) if '-' in ds else ((ds.split('/')[0] ~ '/' ~ ds.split('/')[1]) if '/' in ds else '') %}
         {% set hist = state_attr('sensor.histo_energie_nodon_complet', 'data') or {} %}
         {% set ns = namespace(t=0, hp=0, hc=0, c=0) %}
@@ -1356,10 +1547,15 @@
           {# Correction forcée : Index 6 = Jour J-7 #}
           {% set jours = {'Monday':'Lundi','Tuesday':'Mardi','Wednesday':'Mercredi','Thursday':'Jeudi','Friday':'Vendredi','Saturday':'Samedi','Sunday':'Dimanche'} %}
           {% set mc = 'sensor.linky_25481620821301_consumption' %}
-          {% set lhp = state_attr(mc, 'day_7_HP') | float(0) / 1000 %}
-          {% set lhc = state_attr(mc, 'day_7_HC') | float(0) / 1000 %}
-          {% set dw = state_attr(mc, 'dailyweek') %}
-          {% set ds = dw[6] | string if (dw and dw | length > 6) else '' %}
+          {% set dwhp_raw = state_attr(mc, 'dailyweek_HP') %}
+          {% set dwhc_raw = state_attr(mc, 'dailyweek_HC') %}
+          {% set dwhp = dwhp_raw.split(',') if dwhp_raw is string else (dwhp_raw or []) %}
+          {% set dwhc = dwhc_raw.split(',') if dwhc_raw is string else (dwhc_raw or []) %}
+          {% set lhp = ((dwhp[6] | float(0)) / 1000) if (dwhp | length > 6 and (dwhp[6] | float(-1)) > 0) else (state_attr(mc, 'day_7_HP') | float(0) / 1000) %}
+          {% set lhc = ((dwhc[6] | float(0)) / 1000) if (dwhc | length > 6 and (dwhc[6] | float(-1)) > 0) else (state_attr(mc, 'day_7_HC') | float(0) / 1000) %}
+          {% set dw_raw = state_attr(mc, 'dailyweek') %}
+          {% set dw = dw_raw.split(',') if dw_raw is string else (dw_raw or []) %}
+          {% set ds = (dw[6] | string).split('T')[0] if (dw and dw | length > 6) else '' %}
           {% set key = (ds.split('-')[2] ~ '/' ~ ds.split('-')[1]) if '-' in ds else ((ds.split('/')[0] ~ '/' ~ ds.split('/')[1]) if '/' in ds else '') %}
           {% set hist = state_attr('sensor.histo_energie_nodon_complet', 'data') or {} %}
           {% set ns = namespace(t=0, hp=0, hc=0, c=0) %}
@@ -1384,7 +1580,7 @@
           {% endif %}
           {% set rep = ns.t > 0 %}
           {% if dw and dw | length > 6 %}
-            {% set date_str = dw[6] %}
+            {% set date_str = (dw[6] | string).split('T')[0] %}
             {% if '-' in date_str %}
               {% set eng = as_timestamp(date_str) | timestamp_custom('%A', true) %}
             {% elif '/' in date_str %}
@@ -1399,10 +1595,15 @@
           {% endif %}
         hp: >-
           {% set mc = 'sensor.linky_25481620821301_consumption' %}
-          {% set lhp = state_attr(mc, 'day_7_HP') | float(0) / 1000 %}
-          {% set lhc = state_attr(mc, 'day_7_HC') | float(0) / 1000 %}
-          {% set dw = state_attr(mc, 'dailyweek') %}
-          {% set ds = dw[6] | string if (dw and dw | length > 6) else '' %}
+          {% set dwhp_raw = state_attr(mc, 'dailyweek_HP') %}
+          {% set dwhc_raw = state_attr(mc, 'dailyweek_HC') %}
+          {% set dwhp = dwhp_raw.split(',') if dwhp_raw is string else (dwhp_raw or []) %}
+          {% set dwhc = dwhc_raw.split(',') if dwhc_raw is string else (dwhc_raw or []) %}
+          {% set lhp = ((dwhp[6] | float(0)) / 1000) if (dwhp | length > 6 and (dwhp[6] | float(-1)) > 0) else (state_attr(mc, 'day_7_HP') | float(0) / 1000) %}
+          {% set lhc = ((dwhc[6] | float(0)) / 1000) if (dwhc | length > 6 and (dwhc[6] | float(-1)) > 0) else (state_attr(mc, 'day_7_HC') | float(0) / 1000) %}
+          {% set dw_raw = state_attr(mc, 'dailyweek') %}
+          {% set dw = dw_raw.split(',') if dw_raw is string else (dw_raw or []) %}
+          {% set ds = (dw[6] | string).split('T')[0] if (dw and dw | length > 6) else '' %}
           {% set key = (ds.split('-')[2] ~ '/' ~ ds.split('-')[1]) if '-' in ds else ((ds.split('/')[0] ~ '/' ~ ds.split('/')[1]) if '/' in ds else '') %}
           {% set hist = state_attr('sensor.histo_energie_nodon_complet', 'data') or {} %}
           {% set ns = namespace(t=0, hp=0, hc=0, c=0) %}
@@ -1429,10 +1630,15 @@
           {{ (ns.hp if rep else lhp) | round(1) }}
         hc: >-
           {% set mc = 'sensor.linky_25481620821301_consumption' %}
-          {% set lhp = state_attr(mc, 'day_7_HP') | float(0) / 1000 %}
-          {% set lhc = state_attr(mc, 'day_7_HC') | float(0) / 1000 %}
-          {% set dw = state_attr(mc, 'dailyweek') %}
-          {% set ds = dw[6] | string if (dw and dw | length > 6) else '' %}
+          {% set dwhp_raw = state_attr(mc, 'dailyweek_HP') %}
+          {% set dwhc_raw = state_attr(mc, 'dailyweek_HC') %}
+          {% set dwhp = dwhp_raw.split(',') if dwhp_raw is string else (dwhp_raw or []) %}
+          {% set dwhc = dwhc_raw.split(',') if dwhc_raw is string else (dwhc_raw or []) %}
+          {% set lhp = ((dwhp[6] | float(0)) / 1000) if (dwhp | length > 6 and (dwhp[6] | float(-1)) > 0) else (state_attr(mc, 'day_7_HP') | float(0) / 1000) %}
+          {% set lhc = ((dwhc[6] | float(0)) / 1000) if (dwhc | length > 6 and (dwhc[6] | float(-1)) > 0) else (state_attr(mc, 'day_7_HC') | float(0) / 1000) %}
+          {% set dw_raw = state_attr(mc, 'dailyweek') %}
+          {% set dw = dw_raw.split(',') if dw_raw is string else (dw_raw or []) %}
+          {% set ds = (dw[6] | string).split('T')[0] if (dw and dw | length > 6) else '' %}
           {% set key = (ds.split('-')[2] ~ '/' ~ ds.split('-')[1]) if '-' in ds else ((ds.split('/')[0] ~ '/' ~ ds.split('/')[1]) if '/' in ds else '') %}
           {% set hist = state_attr('sensor.histo_energie_nodon_complet', 'data') or {} %}
           {% set ns = namespace(t=0, hp=0, hc=0, c=0) %}
@@ -1459,10 +1665,15 @@
           {{ (ns.hc if rep else lhc) | round(1) }}
         total: >-
           {% set mc = 'sensor.linky_25481620821301_consumption' %}
-          {% set lhp = state_attr(mc, 'day_7_HP') | float(0) / 1000 %}
-          {% set lhc = state_attr(mc, 'day_7_HC') | float(0) / 1000 %}
-          {% set dw = state_attr(mc, 'dailyweek') %}
-          {% set ds = dw[6] | string if (dw and dw | length > 6) else '' %}
+          {% set dwhp_raw = state_attr(mc, 'dailyweek_HP') %}
+          {% set dwhc_raw = state_attr(mc, 'dailyweek_HC') %}
+          {% set dwhp = dwhp_raw.split(',') if dwhp_raw is string else (dwhp_raw or []) %}
+          {% set dwhc = dwhc_raw.split(',') if dwhc_raw is string else (dwhc_raw or []) %}
+          {% set lhp = ((dwhp[6] | float(0)) / 1000) if (dwhp | length > 6 and (dwhp[6] | float(-1)) > 0) else (state_attr(mc, 'day_7_HP') | float(0) / 1000) %}
+          {% set lhc = ((dwhc[6] | float(0)) / 1000) if (dwhc | length > 6 and (dwhc[6] | float(-1)) > 0) else (state_attr(mc, 'day_7_HC') | float(0) / 1000) %}
+          {% set dw_raw = state_attr(mc, 'dailyweek') %}
+          {% set dw = dw_raw.split(',') if dw_raw is string else (dw_raw or []) %}
+          {% set ds = (dw[6] | string).split('T')[0] if (dw and dw | length > 6) else '' %}
           {% set key = (ds.split('-')[2] ~ '/' ~ ds.split('-')[1]) if '-' in ds else ((ds.split('/')[0] ~ '/' ~ ds.split('/')[1]) if '/' in ds else '') %}
           {% set hist = state_attr('sensor.histo_energie_nodon_complet', 'data') or {} %}
           {% set ns = namespace(t=0, hp=0, hc=0, c=0) %}
@@ -1489,10 +1700,15 @@
           {{ ns.t | round(1) if rep else ((lhp + lhc) | round(1)) }}
         cout: >-
           {% set mc = 'sensor.linky_25481620821301_consumption' %}
-          {% set lhp = state_attr(mc, 'day_7_HP') | float(0) / 1000 %}
-          {% set lhc = state_attr(mc, 'day_7_HC') | float(0) / 1000 %}
-          {% set dw = state_attr(mc, 'dailyweek') %}
-          {% set ds = dw[6] | string if (dw and dw | length > 6) else '' %}
+          {% set dwhp_raw = state_attr(mc, 'dailyweek_HP') %}
+          {% set dwhc_raw = state_attr(mc, 'dailyweek_HC') %}
+          {% set dwhp = dwhp_raw.split(',') if dwhp_raw is string else (dwhp_raw or []) %}
+          {% set dwhc = dwhc_raw.split(',') if dwhc_raw is string else (dwhc_raw or []) %}
+          {% set lhp = ((dwhp[6] | float(0)) / 1000) if (dwhp | length > 6 and (dwhp[6] | float(-1)) > 0) else (state_attr(mc, 'day_7_HP') | float(0) / 1000) %}
+          {% set lhc = ((dwhc[6] | float(0)) / 1000) if (dwhc | length > 6 and (dwhc[6] | float(-1)) > 0) else (state_attr(mc, 'day_7_HC') | float(0) / 1000) %}
+          {% set dw_raw = state_attr(mc, 'dailyweek') %}
+          {% set dw = dw_raw.split(',') if dw_raw is string else (dw_raw or []) %}
+          {% set ds = (dw[6] | string).split('T')[0] if (dw and dw | length > 6) else '' %}
           {% set key = (ds.split('-')[2] ~ '/' ~ ds.split('-')[1]) if '-' in ds else ((ds.split('/')[0] ~ '/' ~ ds.split('/')[1]) if '/' in ds else '') %}
           {% set hist = state_attr('sensor.histo_energie_nodon_complet', 'data') or {} %}
           {% set ns = namespace(t=0, hp=0, hc=0, c=0) %}
@@ -1516,15 +1732,17 @@
             {% endif %}
           {% endif %}
           {% set rep = ns.t > 0 %}
-          {% set dwc = state_attr(mc, 'dailyweek_cost') %}
+          {% set dwc_raw = state_attr(mc, 'dailyweek_cost') %}
+          {% set dwc = dwc_raw.split(',') if dwc_raw is string else (dwc_raw or []) %}
           {% if rep %}
             {{ ns.c | round(2) }}
-          {% elif dwc and dwc | length > 6 %}
-            {{ (dwc[6] | float(0)) | round(1) }}
+          {% elif dwc and dwc | length > 6 and (dwc[6] | float(-1)) >= 0 %}
+            {{ (dwc[6] | float(0)) | round(2) }}
           {% else %}
             0.0
           {% endif %}
 # annotations_log:
+# [2026-12-09] Compatibilite MyElectricalData V2 : parsing dailyweek/dailyweek_HP/HC/cost en chaine (split(','), split('T')[0]) sur L2C1 (linky_jour_1..7)
 # - [L12]  modif : source J0 → sensor.genelec_appart_quotidien_um (UM daily total)
 # - [L33] modif : state J0 Nodon SEM-4-1-00 → genelec_appart_quotidien_um
 # - [L38]  modif : hp → "N/A" (plus de split HP/HC disponible)

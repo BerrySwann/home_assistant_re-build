@@ -1,0 +1,38 @@
+# ha_mcp_backup
+schema_version: 1
+domain: device
+entity_id: c018eda23f19dbff6beeaee58526f2c7
+captured: '2026-12-09T19:57:39.337951+00:00'
+tool: ha_set_device
+config:
+  area_id: bureau
+  configuration_url: null
+  config_entries:
+  - 01M5CA44NT5N65TFFA4Y742JK7
+  config_entries_subentries:
+    01M5CA44NT5N65TFFA4Y742JK7:
+    - null
+  config_entry_id: 01M5CA44NT5N65TFFA4Y742JK7
+  config_subentry_id: null
+  connections: []
+  created_at: 1771772334.055399
+  disabled_by: null
+  entry_type: null
+  hw_version: null
+  id: c018eda23f19dbff6beeaee58526f2c7
+  identifiers:
+  - - mqtt
+    - '25481620821301'
+  labels: []
+  manufacturer: MyElectricalData
+  model: linky 25481620821301
+  model_id: null
+  modified_at: 1796840488.185655
+  name_by_user: null
+  name: Linky 25481620821301
+  next_name_part: area
+  parent_device_id: null
+  primary_config_entry: 01M5CA44NT5N65TFFA4Y742JK7
+  serial_number: null
+  sw_version: 1.8.0
+  via_device_id: null

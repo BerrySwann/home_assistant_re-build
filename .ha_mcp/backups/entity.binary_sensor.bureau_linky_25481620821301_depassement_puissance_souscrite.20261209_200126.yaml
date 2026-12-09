@@ -1,0 +1,24 @@
+# ha_mcp_backup
+schema_version: 1
+domain: entity
+entity_id: binary_sensor.bureau_linky_25481620821301_depassement_puissance_souscrite
+captured: '2026-12-09T20:01:26.226104+00:00'
+tool: ha_set_entity
+config:
+  id: 386ba1f8d6f619c2eed4a7034603ec76
+  entity_id: binary_sensor.bureau_linky_25481620821301_depassement_puissance_souscrite
+  name: null
+  icon: null
+  area_id: null
+  device_class: null
+  aliases:
+  - null
+  labels: []
+  categories: {}
+  hidden_by: null
+  disabled_by: null
+  options:
+    cloud.alexa:
+      should_expose: false
+    conversation:
+      should_expose: false
