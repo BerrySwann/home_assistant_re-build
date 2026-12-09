@@ -1,0 +1,21 @@
+21:44:21.691 | SEQ_DEBUT  | SEQUENCE           | histo-final
+21:44:21.755 | NOTE       | regles             | CLAUDE.md lu (MD5 072d7571), skill et refs lus
+21:44:21.812 | NOTE       | menage             | definitif : oui (histo-final)
+21:44:21.870 | NOTE       | tokens             | debut : inconnu (compteur non visible)
+21:44:21.926 | DEBUT      | automation_off     | 
+21:44:29.959 | FIN        | automation_off     | OK etat off verifie
+21:44:30.018 | DEBUT      | journal            | 
+21:44:51.889 | FIN        | journal            | OK histo_2026-12-09_s1.md cree
+21:44:51.945 | DEBUT      | sync_index         | 
+21:45:31.960 | FIN        | sync_index         | OK 4 generateurs + Recap_index + GLOBAL_INDEX_REPO pushes
+21:45:32.024 | DEBUT      | fusionne           | 
+21:46:43.107 | FIN        | fusionne           | OK JOURNAL_FUSIONNE_2026-07-15_2026-12-09.md (5683 lignes)
+21:46:43.171 | DEBUT      | obsidian           | 
+21:46:44.612 | FIN        | obsidian           | OK 2 fichiers copies, MD5 identiques
+21:46:44.669 | DEBUT      | pages_html         | 
+21:46:58.850 | FIN        | pages_html         | OK 2 HTML crees, 2 originaux a la corbeille
+21:46:58.908 | DEBUT      | menage             | 
+21:48:03.348 | FIN        | menage             | OK docs: 17 renommes, 19 corbeille; badges .bak: 16 corriges, 2 a_revoir; TODO/hist: 10/4
+21:48:03.410 | DEBUT      | export_5B          | 
+21:48:12.542 | FIN        | export_5B          | OK Dashboard_2026_11_22.yaml deja present
+21:48:12.607 | DEBUT      | push_docs          | 

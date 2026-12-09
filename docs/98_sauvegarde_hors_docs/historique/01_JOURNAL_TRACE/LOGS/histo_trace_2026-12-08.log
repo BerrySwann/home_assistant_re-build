@@ -19,3 +19,30 @@
 21:50:41.442 | DEBUT      | export_5B          | 
 21:50:53.316 | FIN        | export_5B          | OK
 21:50:53.371 | DEBUT      | push_docs          | 
+21:51:34.962 | FIN        | push_docs          | OK 49 pousses, 0 MD5 diff
+21:51:35.026 | DEBUT      | tree               | 
+21:51:36.719 | FIN        | tree               | OK
+21:51:36.773 | DEBUT      | controles_6B       | 
+21:51:37.392 | FIN        | controles_6B       | OK
+21:51:37.447 | DEBUT      | controles_6C       | 
+21:51:37.818 | FIN        | controles_6C       | OK
+21:51:37.873 | DEBUT      | controles_6D       | 
+21:51:41.493 | FIN        | controles_6D       | OK
+21:51:41.549 | DEBUT      | controles_6E       | 
+21:51:41.686 | FIN        | controles_6E       | OK
+21:51:50.447 | DEBUT      | controles_6F       | 
+21:51:51.198 | FIN        | controles_6F       | OK
+21:51:51.254 | DEBUT      | controles_6G       | 
+21:51:51.441 | FIN        | controles_6G       | ATTENTION exit=1
+21:51:51.497 | DEBUT      | controles_6H       | 
+21:52:03.660 | FIN        | controles_6H       | ATTENTION exit=1
+21:52:03.716 | DEBUT      | verif_headers      | 
+21:52:03.879 | FIN        | verif_headers      | OK
+21:52:18.276 | DEBUT      | notification       | 
+21:52:18.332 | FIN        | notification       | OK
+21:52:18.387 | DEBUT      | lumieres           | 
+21:52:36.002 | DEBUT      | automation_on      | 
+21:52:48.578 | FIN        | lumieres           | OK
+21:52:48.634 | FIN        | automation_on      | OK
+21:52:48.690 | FIN        | arret_pc           | OK arret programme
+21:52:48.746 | SEQ_FIN    | SEQUENCE           | fin de sequence

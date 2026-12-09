@@ -10,12 +10,14 @@ actions:
   target:
     entity_id: notify.log_ecart_energie
   data:
-    message: '{% set l   = states(''sensor.linky_25481620821301_consumption_history'')
+    message: '{% set l   = state_attr(''sensor.linky_25481620821301_consumption'', ''yesterday'')
       | float(0) %} {% set um  = state_attr(''sensor.genelec_appart_quotidien_um'',
       ''last_period'') | float(0) %} {% set d   = (l - um) | round(3) %} {% set
       p   = ((d / l * 100) | round(1)) if l > 0 else 0 %} {% set age = ((now().timestamp()
-      - as_timestamp(states[''sensor.linky_25481620821301_consumption_history''].last_changed))
+      - as_timestamp(states[''sensor.linky_25481620821301_consumption''].last_changed))
       / 3600) | round(1) %} {% set t   = now().strftime(''%d/%m %H:%M'') %} {{t}}
       | Linky: {{l}} kWh (age: {{age}}h) | UM: {{um}} kWh | Ecart: {{d}} ({{p}}%)
 
       '
+# annotations_log:
+# [2026-12-09] Compatibilite MyElectricalData V2 : lecture yesterday sur sensor.linky_25481620821301_consumption (L2C1)

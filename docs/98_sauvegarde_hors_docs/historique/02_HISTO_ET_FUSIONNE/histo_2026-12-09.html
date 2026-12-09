@@ -1,0 +1,48 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="generator" content="histo_html.py"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Journal de bord 2026-12-09</title><style>body{font-family:system-ui,Arial,sans-serif;margin:0 auto;padding:20px 16px;max-width:1000px;background:#12181b;color:#e4eaed;font-size:15px;line-height:1.55}
+h1{margin:0 0 4px}h2{margin:34px 0 6px;border-bottom:1px solid #2c383d;padding-bottom:4px}h3{margin:18px 0 4px}h4{margin:16px 0 4px;color:#4fb8c9}
+p{margin:6px 0}.mut,.src{color:#93a3ab;font-size:.85rem}a{color:#4fb8c9}hr{border:0;border-top:1px solid #2c383d;margin:14px 0}
+pre{background:#1a2226;border:1px solid #2c383d;border-radius:4px;padding:10px 12px;white-space:pre-wrap;word-break:break-word;font:13px/1.5 ui-monospace,Consolas,monospace;margin:6px 0}
+code{background:#1a2226;border:1px solid #2c383d;border-radius:3px;padding:0 4px;font:13px ui-monospace,Consolas,monospace}
+ul{margin:4px 0 4px 20px;padding:0}li{margin:2px 0}nav{margin:10px 0}nav a{margin-right:12px}
+table{border-collapse:collapse;width:100%;background:#1a2226;border:1px solid #2c383d}th,td{padding:6px 8px;border-bottom:1px solid #2c383d;text-align:left}th{color:#93a3ab;font-weight:500;font-size:.8rem}</style></head><body>
+<h1>Journal de bord du 2026-12-09</h1><p class="mut">1 session(s)</p>
+<nav><a href="index.html">Liste des jours</a> <a href="#s1">Session S1</a></nav>
+<section id="s1"><h2>Session S1</h2><p class="src">Source : histo_2026-12-09_s1.md</p>
+<h3>📓 Journal HA ReBuild - <strong>2026-12-09</strong> (Session <strong>S1</strong>)</h3>
+<ul>
+<li>⏱️ <strong>Session</strong> : ~3h40 (18h05 -&gt; 21h45)</li>
+<li>🌿 <strong>Branche active</strong> : <code>docs/</code></li>
+</ul>
+<h4>✅ Fichiers valides</h4>
+<ul>
+<li>🟢 <code>docs/01_docs_config_system/01_config_system_SH_PY_YAML/templates/P0_energie_total_diag/P0_Linky/P0_MyElectricalData.yaml</code> - <code>sensor.linky_jour_1</code> a <code>7</code> (L2C1, parsing V2 <code>dailyweek</code>/<code>dailyweek_HP</code>/<code>HC</code>/<code>cost</code>) <strong>[v]</strong></li>
+<li>🟢 <code>docs/01_docs_config_system/01_config_system_MD/templates/P0_MyElectricalData/P0_MyElectricalData.md</code> - fiche template mise a jour (MD5 <code>35f9cce4</code>) <strong>[v]</strong></li>
+<li>🟢 <code>docs/03_docs_automations/03_docs_automations_YAML/P0_Energie/Histo_linky_quotidien/Histo_linky_quotidien.yaml</code> (+ <code>.md</code>) - lecture <code>yesterday</code> avec repli <code>day_1</code> (L2C1) <strong>[v]</strong></li>
+<li>🟢 <code>docs/03_docs_automations/03_docs_automations_YAML/P0_Energie/Rattrapage_linky_ecart/Rattrapage_linky_ecart.yaml</code> (+ <code>.md</code>) - lecture <code>daily</code> + <code>dailyweek.split(',')</code> sur 31j max, rattrapage 26/11..07/12 execute (L2C1) <strong>[v]</strong></li>
+<li>🟢 <code>docs/03_docs_automations/03_docs_automations_YAML/P0_Energie/Rattrapage_linky_j2_ecart/Rattrapage_linky_j2_ecart.yaml</code> (+ <code>Rattrapage_linky_j2.md</code>) - trigger ajuste a <code>23:59:30</code> (L2C1) <strong>[v]</strong></li>
+<li>🟢 <code>docs/03_docs_automations/03_docs_automations_YAML/P0_Energie/Log_ecart_linky_vs_nodon/Log_ecart_linky_vs_nodon.yaml</code> (+ <code>.md</code>) - lecture <code>yesterday</code> sur <code>sensor.linky_25481620821301_consumption</code> (L2C1) <strong>[v]</strong></li>
+<li>🟢 <code>docs/98_sauvegarde_hors_docs/Infra_Proxmox/docs/proxmox/proxmox_infra.md</code> - CT 202 note MyElectricalData V2 (<code>myelectricaldata-v2</code>, port 5000, nginx CSP iframe) <strong>[v]</strong></li>
+<li>🟢 <code>dashboard-tablette</code> (vue 12 <code>Temps Reel</code>) - <code>max:</code> individuel sur les 40 entites (historique 12 mois, frigo <code>57 W</code> hors demarrage, congelateur <code>299 W</code> degivrage, lampes a 100%) <strong>[v]</strong></li>
+<li>🟢 CT 200 Z2M (<code>General Electric Appart.</code>, <code>0x180df9fffe544972</code>) - reporting <code>activePower</code> passe de <code>10s/3600s/250W</code> a <code>5s/60s/15W</code> <strong>[v]</strong></li>
+</ul>
+<h4>🟠 En cours</h4>
+<ul>
+<li>🟠 <code>myelectricaldata-v2</code> (CT 202) : synchro <code>consumption / detailed</code> (courbe 30 min) en attente de reinitialisation du quota Enedis (<code>HTTP 429</code>), puis reimport complet Energy Dashboard (bug amont Issue #251 sur fallback <code>daily</code>) <strong>[a tester]</strong></li>
+</ul>
+<h4>🔴 Erreurs resolues</h4>
+<ul>
+<li>🔴 MyElectricalData V2 MQTT/HA : <code>[Errno -2]</code> (<code>mqtt.10.32.243</code> -&gt; <code>10.32.154.243</code>), <code>[code:135] Not authorized</code> (identifiants MQTT ajoutes), <code>[Errno 111]</code> (<code>ha_url</code> complete en <code>http://10.32.154.243:8123</code>), <code>403 Forbidden</code> (<code>10.32.154.245</code> retire de <code>H:\ip_bans.yaml</code> + restart HA) <strong>[resolu]</strong></li>
+<li>🔴 HA Energie + Entites Linky : appareil <code>Linky 25481620821301</code> deplace vers <code>Appartement</code>, 6 anciennes entites V1 supprimees, <code>depassement_puissance_souscrite</code> renomme sans <code>_bureau_</code> <strong>[resolu]</strong></li>
+<li>🔴 <code>apexcharts-card</code> (<code>v2.2.4</code> -&gt; <code>v2.3.0</code>) : mis a jour dans HA, avertissement Marketplace valide pour le compte <code>ha-mcp</code> <strong>[resolu]</strong></li>
+</ul>
+<h4>📋 Taches backlog (TODO.html)</h4>
+<ul>
+<li>📌 Suivi <code>R145.1..R145.5</code> et bascule Energy Dashboard HA vers <code>HC + HP</code> V2 apres synchro <code>detailed</code></li>
+</ul>
+<h4>🎯 Prochaine action</h4>
+<ul>
+<li>Verifier la synchro <code>detailed</code> (30 min) dans MyElectricalData V2, relancer un import Energy Dashboard complet et basculer Energie HA sur <code>myelectricaldata:consumption_25481620821301_hc</code> + <code>_hp</code> (+ couts)</li>
+</ul>
+<p><em>Fin du journal</em></p>
+</section>
+</body></html>

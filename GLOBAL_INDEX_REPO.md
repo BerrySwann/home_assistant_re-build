@@ -1194,12 +1194,11 @@ déplacées vers natives.
 </details>
 
 <details>
-<summary><i>Entités natives HA / intégrations externes (4)</i></summary>
+<summary><i>Entités natives HA / intégrations externes (3)</i></summary>
 <blockquote><ul>
 <li><code>sensor.general_electric_appart_energy</code></li>
 <li><code>sensor.general_electric_appart_power</code></li>
 <li><code>sensor.linky_25481620821301_consumption</code></li>
-<li><code>sensor.linky_25481620821301_consumption_history</code></li>
 </ul></blockquote>
 </details>
 
@@ -4815,12 +4814,12 @@ n'est presente dans HA aujourd'hui : le Pi 4 4 Go est hors tension et le bloc GP
 
 ## Recapitulatif des entites citees par cet index
 
-Total : **684 entites**. Origine de chacune : type, puis le nom de l integration telle qu elle apparait dans Appareils et services.
+Total : **683 entites**. Origine de chacune : type, puis le nom de l integration telle qu elle apparait dans Appareils et services.
 
 | origine | nombre | explication |
 |:---|---:|:---|
 | CREE template | 248 | creee par un YAML du depot, dossier `template`, sans aucune integration dans Appareils et services |
-| NAT mqtt | 128 | chaine a trois maillons, verifiee le 2026-11-03 : Zigbee2MQTT (conteneur 200, Proxmox 10.32.154.244) publie vers le broker `core-mosquitto` (add-on Mosquitto, port 1883), que consomme l integration `mqtt` d Appareils et services. Si un des trois manque, les entites tombent |
+| NAT mqtt | 127 | chaine a trois maillons, verifiee le 2026-11-03 : Zigbee2MQTT (conteneur 200, Proxmox 10.32.154.244) publie vers le broker `core-mosquitto` (add-on Mosquitto, port 1883), que consomme l integration `mqtt` d Appareils et services. Si un des trois manque, les entites tombent |
 | CREE utility_meter | 76 | creee par un YAML du depot, dossier `utility_meter`, sans aucune integration dans Appareils et services |
 | NAT mobile_app | 49 | integration `mobile_app` du coeur de Home Assistant, installee et visible dans Appareils et services |
 | NAT hue | 35 | integration `hue` du coeur de Home Assistant, installee et visible dans Appareils et services |

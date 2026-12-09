@@ -15,10 +15,10 @@ triggers:
 conditions: []
 actions:
 - variables:
-    linky_j1: '{{ state_attr(''sensor.linky_25481620821301_consumption'', ''day_1'')
-      | float(0) }}
-
-      '
+    linky_j1: '{{ (state_attr(''sensor.linky_25481620821301_consumption'', ''yesterday'')
+      | float(0)) if state_attr(''sensor.linky_25481620821301_consumption'', ''yesterday'')
+      is not none else (state_attr(''sensor.linky_25481620821301_consumption'', ''day_1'')
+      | float(0)) }}'
     nodon_j1: '{{ state_attr(''sensor.genelec_appart_quotidien_um'', ''last_period'')
       | float(0) | round(2) }}
 
@@ -58,3 +58,5 @@ actions:
 
         '
 mode: single
+# annotations_log:
+# [2026-12-09] Compatibilite MyElectricalData V2 : lecture yesterday (fallback day_1) pour L2C1 Analyse de Precision

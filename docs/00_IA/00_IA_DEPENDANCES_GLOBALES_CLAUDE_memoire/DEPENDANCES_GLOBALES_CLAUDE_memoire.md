@@ -2,8 +2,8 @@
 <div align="center">
 
 [![Statut](https://img.shields.io/badge/Statut-Actif-0f9d58?style=flat-square)](.)&nbsp;
-[![Modifie](https://img.shields.io/badge/MàJ-2026--12--06-44739e?style=flat-square)](.)&nbsp;
-[![HA](https://img.shields.io/badge/HA-2026.12.0-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
+[![Modifie](https://img.shields.io/badge/MàJ-2026--12--09-44739e?style=flat-square)](.)&nbsp;
+[![HA](https://img.shields.io/badge/HA-2026.12.1-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
 [![IA Partner](https://img.shields.io/badge/IA_Partner-Claude_Sonnet_5.5-blueviolet?style=flat-square)](.)&nbsp;
 [![Source](https://img.shields.io/badge/Source-Interne-2196f3?style=flat-square)](.)&nbsp;
 [![Modifs](https://img.shields.io/badge/Modifs-Autorisees-0f9d58?style=flat-square)](.)&nbsp;
@@ -12,6 +12,7 @@
 
 </div>
 
+*Derniere mise a jour : 2026-12-09 21h45 (Migration MyElectricalData V2 sur CT 202 : P0_MyElectricalData.yaml et 4 automations P0 adaptes au format V2 yesterday/daily/dailyweek sur L2C1 ; 6 anciennes entites V1 supprimees ; binary_sensor.linky_25481620821301_depassement_puissance_souscrite renomme ; L2C1 Temps Reel max par appareil + NodOn SEM-4-1-00 reporting 5s/60s/15W ; apexcharts-card v2.3.0).*
 *Derniere mise a jour : 2026-12-06 22h54 (R89.3: 33 YAML config nettoyes des commentaires en fin de bloc ; R108.7: --prod dans Verif_headers_yaml.py, garde-fous Samba dans ha-trigul).*
 *Derniere mise a jour : 2026-12-06 20h56 (MAJ HA Core 2026.11.3 -> 2026.12.0 + ha-mcp 9.4.0 + apps + HACS ; M_01_meteo_alertes_card.yaml adapte pour green/yellow/orange/red -> Vert/Jaune/Orange/Rouge).*
 *Derniere mise a jour : 2026-11-23 19h04 (histo-final de rattrapage, export local et fiche de Track_Clim ajoutes, d apres les journaux des modifs de claude des 2026-11-21 et 2026-11-22. Clim : cibles jour par groupe 2/3/4 essayees puis retirees sur demande d Eric ; script p1_master_gestion_clim : eco groupe_1 chauffage corrige (eco_hc_*), notification = cible reelle ; automations J, K, L : condition not groupe_1 ; automations A_0 et B_0 : declencheur SAISON id force_run sur sensor.mode_ete_hiver (la clim restait OFF au retour de heat/cool). Nouvelle automation (P) (CLIM) Track_Clim journal des consignes, id 1795272726443 : toutes les 15 min et a chaque changement de sensor.groupe, ecrit dans notify.track_clim (fichier notifs/Track_Clim.txt). input_number.clim_decalage_groupe_3 cree, inutilise par le script. L6C1 : 4 cartes PM2.5 et tCOV bureau et chambre deployees. Etat constate le 2026-11-23 : template P1_01_clim_logique_system_autom.yaml identique en prod racine, local et miroir (MD5 a47f7718), il porte les capteurs correction_script_* du complement du 2026-11-22 ci-dessous. Copie plate perimee du miroir docs realignee sur la prod. A verifier avec Eric : deux agents ont modifie les memes fichiers clim les 2026-11-21 et 2026-11-22.)*

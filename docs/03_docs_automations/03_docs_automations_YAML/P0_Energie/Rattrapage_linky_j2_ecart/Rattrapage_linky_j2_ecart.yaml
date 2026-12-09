@@ -11,9 +11,9 @@ description: 'A 23h59:30 (apres les 2 autos histo), si day_2 > 0 : appelle le sc
 
   '
 triggers:
-- alias: 'HORAIRE : EXECUTION 23H59'
+- alias: 'HORAIRE : EXECUTION 23H59:30'
   trigger: time
-  at: '23:59:00'
+  at: '23:59:30'
 conditions:
 - condition: template
   value_template: '{{ state_attr(''sensor.linky_25481620821301_consumption'', ''day_2'')
@@ -32,3 +32,5 @@ actions:
     date_j2: '{{ date_j2 }}'
     value_j2: '{{ value_j2 }}'
 mode: single
+# annotations_log:
+# [2026-12-09] Horaire ajuste a 23:59:30 apres Histo_linky_quotidien (L2C1 Analyse de Precision)

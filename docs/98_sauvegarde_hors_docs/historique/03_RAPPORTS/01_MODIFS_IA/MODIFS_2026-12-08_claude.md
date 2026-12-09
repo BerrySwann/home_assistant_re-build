@@ -54,3 +54,5 @@
 2026-12-08 20:50:00 | claude | MODIFIE | c:\Users\Berry Swann\Documents\ReBuild\docs\98_sauvegarde_hors_docs\Infra_Proxmox\docs\proxmox\proxmox_infra.md | avant=6314e030 apres=9e350e9a | ajout stockage backups 150 Go, local 14.6%, 5 jobs sur backups keep-last=5 (bak : proxmox_infra.bak_2026_12_08_20h49m50s.md)
 
 2026-12-08 21:47:55 | claude | MODIFIE | c:\Users\Berry Swann\Documents\ReBuild\docs\98_sauvegarde_hors_docs\TODO\TODO.html | avant=9063650f apres=60dd54c0 | ajout R145.1 a R145.5 (bak : TODO.bak_2026_12_08_21h47m55s.html)
+
+2026-12-08 21:52:45 | claude | ACTION | PC | arret programme (histo-final)
