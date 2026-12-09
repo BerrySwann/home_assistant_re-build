@@ -100,3 +100,4 @@ Home Assistant notifications (Log started: 2026-08-31T18:24:31.482888+00:00)
 05/12 | Linky : 14.69 kWh (RATTRAPÉ)
 06/12 | Linky : 19.20 kWh (RATTRAPÉ)
 07/12 | Linky : 15.56 kWh (RATTRAPÉ)
+08/12 | Linky : 13.91 kWh
