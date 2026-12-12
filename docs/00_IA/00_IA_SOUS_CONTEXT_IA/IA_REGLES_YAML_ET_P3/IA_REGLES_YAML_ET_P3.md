@@ -129,6 +129,9 @@ Cycles : `quotidien` | `hebdomadaire` | `mensuel` | `annuel`
 - `GitHub` s'écrit toujours `GitHub` (G et H majuscules) : toute autre écriture (`github`, `Github`, `GITHUB`) devient `GitHub` dans un nom de dossier ou de fichier de `docs` ; cette règle l'emporte sur la règle de la première lettre (exemple : `Github_maintenance` devient `GitHub_maintenance`, `GITHUB` devient `GitHub`)
 - `GLOBAL_INDEX` s'écrit toujours en majuscules dans un nom de dossier ou de fichier de `docs`, sauvegardes `.bak` comprises (exemple : `Gen_global_index_ia.py` devient `Gen_GLOBAL_INDEX_ia.py`)
 - Les dossiers de type de fichiers (md, yaml, sh...) enfants d'un dossier racine `0x_` de `docs` reprennent son numéro : `03_docs_automations_MD` (et non `docs_automations_md`) ; détail dans le fichier des règles de nommage (2026-10-17)
+- Le dossier racine `docs` s'ecrit toujours en minuscules (`docs`)
+- Sans pole ni abrevation speciale, la premiere lettre d'un dossier ou d'un fichier de `docs` est en majuscule
+- Les dossiers de skills (`05_docs_skills_MD` et `05_docs_skills_PURE`) s'ecrivent `skill_<nom_en_minuscules_avec_underscores>` (exemple : `skill_ha_push_docs`)
 - Aucun accent dans les noms de dossiers et de fichiers de `docs`
 - Caracteres dans les noms de dossiers et de fichiers de `docs` (decide par Eric le 2026-10-25, 9 regles) :
   1. Base : un espace devient `_` ; `-` devient `_` ; `&` devient `_et_` (toujours en minuscules) ; `(` et `)` sont supprimes.
@@ -237,3 +240,4 @@ Agrégats multi-zones dans le même fichier : `appart_2`, `appart_3`
 
 <!-- annotations_log: [2026-11-28] creation par extraction de CLAUDE.md pour l'alleger (demande d'Eric), contenu inchange -->
 <!-- annotations_log: [2026-11-28] corrections_refonte : texte corrige : contre-exemple de la regle des dossiers de type (docs_automations_md) et nombre de regles du bloc caracteres (9 et non 8), a la demande d'Eric 2026-11-28 -->
+<!-- annotations_log: [2026-12-12] R114 : ajout des 3 regles de nommage (docs en minuscules, premiere lettre majuscule, dossiers skill_<nom>) sur ordre d Eric -->

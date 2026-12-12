@@ -130,7 +130,7 @@ def verdict_trois(lp, pr, lr):
     return V_TROIS
 
 def par_ext(keys):
-    n = {'md': 0, 'yaml': 0, 'sh': 0, 'py': 0, 'svg': 0, 'autres': 0}
+    n = {'md': 0, 'yaml': 0, 'sh': 0, 'py': 0, 'svg': 0, 'js': 0, 'autres': 0}
     for k in keys:
         e = os.path.splitext(k)[1].lower()
         if e == '.md':
@@ -143,6 +143,8 @@ def par_ext(keys):
             n['py'] += 1
         elif e == '.svg':
             n['svg'] += 1
+        elif e == '.js':
+            n['js'] += 1
         else:
             n['autres'] += 1
     return n
@@ -150,16 +152,16 @@ def par_ext(keys):
 
 def ligne_res(nom, keys):
     n = par_ext(keys)
-    return 'RESULTAT %-7s : %d fichiers (%d .md, %d .yaml, %d .sh, %d .py, %d .svg, %d autres)' % (nom, len(keys), n['md'], n['yaml'], n['sh'], n['py'], n['svg'], n['autres'])
+    return 'RESULTAT %-7s : %d fichiers (%d .md, %d .yaml, %d .sh, %d .py, %d .svg, %d .js, %d autres)' % (nom, len(keys), n['md'], n['yaml'], n['sh'], n['py'], n['svg'], n['js'], n['autres'])
 
 
 def ligne_audit(aud):
-    a = [(p, c) for p, c in aud if os.path.splitext(p)[1].lower() in ('.md', '.yaml', '.yml', '.sh', '.py', '.svg')]
+    a = [(p, c) for p, c in aud if os.path.splitext(p)[1].lower() in ('.md', '.yaml', '.yml', '.sh', '.py', '.svg', '.js')]
     n = par_ext([p for p, c in a])
     k = collections.Counter(c for p, c in a)
-    txt = ('RESULTAT AUDIT : %d fichiers (%d .md - %d .yaml - %d .sh - %d .py - %d .svg) - SYNC %d - fin de ligne seule %d - DIFF %d - CASSE %d'
+    txt = ('RESULTAT AUDIT : %d fichiers (%d .md - %d .yaml - %d .sh - %d .py - %d .svg - %d .js) - SYNC %d - fin de ligne seule %d - DIFF %d - CASSE %d'
            ' - ABSENT GITHUB %d - ABSENT PROD %d - ABSENT LOCAL %d - ABSENT 2 NIVEAUX %d') % (
-        len(a), n['md'], n['yaml'], n['sh'], n['py'], n['svg'], k['SYNC'], k['EOL'], k['DIFF'], k['CASSE'],
+        len(a), n['md'], n['yaml'], n['sh'], n['py'], n['svg'], n['js'], k['SYNC'], k['EOL'], k['DIFF'], k['CASSE'],
         k['ABS_R'], k['ABS_P'], k['ABS_L'], k['ABS2'])
     ok = sum(k.values()) == len(a)
     return txt, ok
@@ -463,7 +465,7 @@ def main():
         A('  - ' + x)
     A('')
     ltxt, lok = ligne_audit(aud)
-    A('== AUDIT (perimetre de l audit MD5 docs cote HA : .md .yaml .sh, plus .py et .svg ajoutes le 2026-10-18 a la demande d Eric ; sur les 3 niveaux, hors modifs/) ==')
+    A('== AUDIT (perimetre de l audit MD5 docs cote HA : .md .yaml .sh, plus .py et .svg ajoutes le 2026-10-18, plus .js ajoute le 2026-12-12 a la demande d Eric ; sur les 3 niveaux, hors modifs/) ==')
     A(ltxt)
     A('')
     A('== COMPTES PAR NIVEAU (perimetre docs/ + README racine, hors .bak, archives et modifs/) ==')
@@ -560,3 +562,6 @@ def main():
 
 if __name__ == '__main__':
     sys.exit(main())
+
+# annotations_log:
+# [2026-12-12] R122 : ajout extension .js dans par_ext, ligne_res, ligne_audit et en-tete AUDIT (demande d Eric)

@@ -34,6 +34,7 @@ Règles de nommage des répertoires et des fichiers du dossier `docs`.
 - Le renommage du 2026-10-16 n'a changé que la casse : jamais de lettre, d'accent, d'espace ni d'extension.
 - Aucun accent dans les noms (règle du 2026-10-17, paragraphe 6.3).
 - Le numéro du dossier racine `0x_` descend devant le nom des dossiers de type de fichiers qu'il contient (règle du 2026-10-17, paragraphe 6.15).
+- Les dossiers de skills (`05_docs_skills_MD` et `05_docs_skills_PURE`) s'ecrivent `skill_<nom_en_minuscules_avec_underscores>` (exemple : `skill_ha_push_docs`).
 
 ## 2. Exemples
 - `p3_salon_bouton_ikea_inter_salon` devient `P3_Salon_bouton_ikea_inter_salon`.
@@ -2337,3 +2338,4 @@ La colonne de droite donne la règle appliquée à l'entrée, ou l'écart avec l
 <!-- annotations_log: [2026-11-28] corrections_refonte : paragraphe 6.2 (dossiers LxCx) et exemples du paragraphe 2 remplaces par la regle du 2026-10-25 sans numero, verifiee sur disque (19 dossiers) ; exemple ligne 40 et ligne 338 retablis d'apres le maitre historique du 2026-10-17 (deduit) ; renvoi CLAUDE.md section 3 -> IA_REGLES_YAML_ET_P3 (demande d'Eric 2026-11-28) -->
 <!-- annotations_log: [2026-11-28] titre_6.2 : titre du paragraphe 6.2 aligne sur la regle du 2026-10-25 (demande d'Eric 2026-11-28) -->
 <!-- annotations_log: [2026-11-28] mise_a_jour : renvois au present corriges (CLAUDE.md -> IA_REGLES_YAML_ET_P3, 3 lignes), badge MaJ (demande d Eric 2026-11-28) -->
+<!-- annotations_log: [2026-12-12] R114 : ajout regle dossiers skill_<nom> en section 1 sur ordre d Eric -->

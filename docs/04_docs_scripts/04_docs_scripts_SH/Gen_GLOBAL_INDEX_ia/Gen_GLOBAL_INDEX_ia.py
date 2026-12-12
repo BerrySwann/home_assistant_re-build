@@ -25,7 +25,7 @@ DRY = "--dry" in sys.argv
 DESC = {
  "00_IA_SOUS_CONTEXT_IA/IA_NOM_DES_REPERTOIRES_ET_FICHIERS/IA_NOM_DES_REPERTOIRES_ET_FICHIERS.md": (
   "Claude et Hermes (qui s'aligne dessus) pour nommer les dossiers et fichiers de docs ; Eric pour valider les regles",
-  "Regles de nommage des repertoires et des fichiers du dossier docs (poles, abreviations, accents, niveaux, releve des ecarts a renommer). Copie du maitre historique/IA_NOM_DES_REPERTOIRES_ET_FICHIERS.md ; statut brouillon a valider par Eric.",
+  "Regles de nommage des repertoires et des fichiers du dossier docs (poles, abreviations, accents, niveaux, releve des ecarts a renommer). Maitre unique dans docs/00_IA ; statut brouillon a valider par Eric.",
   "Avant de creer, renommer ou deplacer un fichier ou un dossier de docs ; pour savoir quels noms sont encore en ecart."),
  "00_IA_CONTEXT_BASE/IA_CONTEXT_BASE.md": (
   "Claude (c'est son CLAUDE.md local), Hermes et toute IA du projet ; Eric pour relire les regles. Tenu identique en 3 emplacements (voir son en-tete)",
@@ -343,3 +343,4 @@ if __name__ == "__main__":
 # annotations_log:
 # [2026-11-28] gen_global_index_ia : DESC : 4 entrees ajoutees (IA_FICHIERS_SAUVEGARDES_ET_ROUTAGE, IA_PROTOCOLES_ET_ECHANGES, IA_REGLES_YAML_ET_P3, IA_EQUIPEMENTS_REFERENTIELS), descriptions reprises de leurs en-tetes et de la table de CLAUDE.md (demande d Eric 2026-11-28)
 # [2026-11-28] gen_global_index_ia : DESC : entree IA_PRISE_eCO retiree (fiche mise a la corbeille sur ordre d Eric)
+# [2026-12-12] gen_global_index_ia : DESC : R104.5 mention Copie du maitre historique retiree pour IA_NOM_DES_REPERTOIRES_ET_FICHIERS.md (maitre unique dans docs/00_IA)

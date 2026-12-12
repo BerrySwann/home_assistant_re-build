@@ -1,0 +1,41 @@
+# ╭──────────────────────────────────────────────────────────────────────────╮
+# │ POLE 2. TEMPLATE : VEILLE PC BUREAU (DETECTION PUISSANCE 25-70 W)        │
+# ╰──────────────────────────────────────────────────────────────────────────╯
+#
+# ## DESCRIPTION :
+# Capteur binaire detectant la mise en veille du PC du bureau a partir de la
+# puissance de la prise IKEA du bureau. Migre du helper UI vers YAML le
+# 2026-12-12 (regle Zero Helper UI, R142.5).
+#
+# ## CALCUL & SOURCES :
+# - Source : sensor.prise_bureau_pc_ikea_power (prise IKEA bureau, W).
+# - Seuil : 25 < puissance < 70 W -> veille detectee (on) ; sinon off.
+# - Borne basse relevee de 1 a 25 W pour exclure le residu au repos
+#   (18 a 20 W : mini PC ~13 W + switch ~7 W). Veille PC mesuree a 33-37 W,
+#   PC actif a ~175-215 W.
+#
+# ## CHAINE DE DEPENDANCES :
+#
+# | MATERIEL       | CAPTEUR BRUT (source)                   | CE FICHIER (unique_id) | AVAL                                       |
+# |:---------------|:----------------------------------------|:-----------------------|:-------------------------------------------|
+# | IKEA (Z2M)     | sensor.prise_bureau_pc_ikea_power       | veille_pc_bureau       | Automations coupure prise PC apres veille  |
+#
+# ## IMPORTANT (PIEGES) :
+# - Si le mini PC ou le switch du bureau change de consommation de base au
+#   repos au-dela de 25 W, ajuster la borne basse.
+# - Si sensor.prise_bureau_pc_ikea_power est unavailable, float(0) donne 0 W
+#   donc off.
+#
+# ## TABLEAU DE BORD (VIGNETTES PRINCIPALES) :
+# - Aucune vignette dediee ; consomme par les automations du bureau.
+
+- binary_sensor:
+  # --- veille_pc_bureau ---
+  - name: "Veille PC Bureau"
+    unique_id: veille_pc_bureau
+    state: >
+      {% set p = states('sensor.prise_bureau_pc_ikea_power') | float(0) %}
+      {{ p > 25 and p < 70 }}
+
+# annotations_log:
+# [2026-12-12] R142.5 : creation YAML (migration depuis helper UI 01M37SMYKPMRZT0W14F8AE1TGY, borne basse 1 -> 25 W)
