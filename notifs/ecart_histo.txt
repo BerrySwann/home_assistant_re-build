@@ -101,3 +101,4 @@
 08/12 | Linky: 13.91 kWh | Nodon: 13.73 kWh | Ecart: 0.18 (1.3%)
 09/12 | Linky: 14.8 kWh | Nodon: 14.65 kWh | Ecart: 0.15 (1.0%)
 10/12 | Linky: 12.73 kWh | Nodon: 12.64 kWh | Ecart: 0.09 (0.7%)
+11/12 | Linky: 16.07 kWh | Nodon: 16.07 kWh | Ecart: 0.0 (0.0%)
