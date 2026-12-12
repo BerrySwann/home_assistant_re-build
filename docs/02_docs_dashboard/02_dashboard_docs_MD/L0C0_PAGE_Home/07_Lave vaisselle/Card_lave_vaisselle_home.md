@@ -1,7 +1,7 @@
 <div align="center">
 
 [![Statut](https://img.shields.io/badge/Statut-Actif-0f9d58?style=flat-square)](.)&nbsp;
-[![Modifié](https://img.shields.io/badge/MàJ-2026--10--11-44739e?style=flat-square)](.)&nbsp;
+[![Modifié](https://img.shields.io/badge/MàJ-2026--12--12-44739e?style=flat-square)](.)&nbsp;
 [![HA](https://img.shields.io/badge/HA-2026.10.0-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
 [![IA Partner](https://img.shields.io/badge/IA_Partner-Claude_Sonnet_5.5-blueviolet?style=flat-square)](.)&nbsp;
 [![Source](https://img.shields.io/badge/Source-Interne-2196f3?style=flat-square)](.)&nbsp;
@@ -41,6 +41,7 @@ Carte HACS utilisée : `custom:mushroom-entity-card`, mise en forme par `card_mo
 - Carte : entité = `sensor.prise_lave_vaisselle_nous_power`, nom "Lave Vaisselle", icône `mdi:dishwasher`, tap = `more-info`.
 - Taille : 12 colonnes, 2 lignes (pleine largeur).
 - Le bloc `visibility` se trouve à la fin du fichier YAML (ligne 273 environ).
+- Si `sensor.lave_vaisselle_temps_restant` est `unknown` ou `unavailable`, repli automatique sur `sensor.lave_vaisselle_temps_ecoule` (affiche `+Xh Ym` et progression sur `max_time = 120`).
 
 ---
 
@@ -60,3 +61,5 @@ Carte HACS utilisée : `custom:mushroom-entity-card`, mise en forme par `card_mo
 - YAML : `card_lave_vaisselle_home.yaml` (dossier `07_Lave Vaisselle` côté YAML)
 - Page : [PAGE_HOME.md](../02_page/PAGE_HOME.md), carte 6
 - Carte jumelle : lave-linge (`06_Lave Linge`)
+
+<!-- annotations_log: [2026-12-12] L0C0_PAGE_Home (R128.15) : ajout documentation repli sensor.lave_vaisselle_temps_ecoule -->

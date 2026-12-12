@@ -161,7 +161,7 @@ def check_entites(t, F):
            and e.rsplit(".", 1)[-1].lower() not in EXT]
     return [e for e in vus if e not in F["entites"]]
 
-CLAUDE_MD = os.path.join(BASE, "Claude md SAVE", "CLAUDE.md")
+CLAUDE_MD = os.path.join(BASE, "Antigravity md SAVE", "ANTIGRAVITY.md")
 RX_CLAUDE = re.compile(r"docs/00_IA/[A-Za-z0-9_./-]*[A-Za-z0-9_]\.md")
 
 def existe_casse(rel):

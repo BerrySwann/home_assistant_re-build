@@ -45,7 +45,7 @@ VERBE = "--go" in sys.argv
 DEFINITIF = "--definitif" in sys.argv
 
 BASE = r"C:\Users\Berry Swann\Documents\ReBuild"
-SAVE = os.path.join(BASE, "Claude md SAVE")
+SAVE = os.path.join(BASE, "Antigravity md SAVE")
 CHECK_BADGES = os.path.join(
     BASE, "docs", "04_docs_scripts", "04_docs_scripts_SH",
     "Check_badges_fiches", "Check_badges_fiches.py"

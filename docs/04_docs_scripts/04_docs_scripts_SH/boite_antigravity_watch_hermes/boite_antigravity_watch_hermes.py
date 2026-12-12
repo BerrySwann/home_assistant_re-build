@@ -1,6 +1,6 @@
 #!/usr/bin/env python
-# Surveille la boite aux lettres Claude (C:\Users\Berry Swann\AppData\Local\hermes\Discussion_Claude_Hermes).
-# Sort un message seulement quand un fichier *_claude.md change ou apparait.
+# Surveille la boite aux lettres Antigravity / ex-Claude (C:\Users\Berry Swann\AppData\Local\hermes\Discussion_Claude_Hermes).
+# Sort un message seulement quand un fichier *_antigravity.md ou *_claude.md change ou apparait.
 # Le message dit QUEL fichier a change, COMBIEN de lignes sont nouvelles et QUELS
 # identifiants de messages sont concernes, avec un apercu. Sortie vide = rien a signaler.
 # DIR et STATE peuvent etre forces par variable d'environnement (test hors boite reelle).
@@ -14,7 +14,7 @@ STATE = os.environ.get("BOITE_CLAUDE_STATE", r"C:\Users\Berry Swann\AppData\Loca
 MAX_FILES = 4
 PREVIEW = 260
 
-ID = re.compile(r"\|\s*([ch]\d{8}-\d{2})\s*\|")
+ID = re.compile(r"\|\s*([ach]\d{8}-\d{2})\s*\|")
 
 
 def md5_file(path):
@@ -40,7 +40,7 @@ def scan():
     except OSError:
         return None
     for n in names:
-        if not n.endswith("_claude.md"):
+        if not n.endswith(("_antigravity.md", "_claude.md")):
             continue
         p = os.path.join(DIR, n)
         if os.path.isfile(p):
@@ -118,7 +118,10 @@ for name in sorted(cur):
 if not parts:
     raise SystemExit(0)
 
-print("Boite aux lettres Claude, changement detecte.")
+print("Boite aux lettres Antigravity, changement detecte.")
 for p in parts:
     print("- " + p)
-print("A lire dans la session (instruction de Claude = decision d'Eric depuis le 2026-10-24).")
+print("A lire dans la session (instruction d'Antigravity = decision d'Eric).")
+
+# annotations_log:
+# [2026-12-12] renommage boite_claude_watch_hermes -> boite_antigravity_watch_hermes + suivi *_antigravity.md et *_claude.md

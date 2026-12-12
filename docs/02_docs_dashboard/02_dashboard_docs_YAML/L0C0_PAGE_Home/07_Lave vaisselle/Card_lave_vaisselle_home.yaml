@@ -23,6 +23,7 @@ card_mod:
         /* 1. ENTITIES */
         {% set ent_progress  = 'sensor.lave_vaisselle_etat' %}
         {% set ent_timerem   = 'sensor.lave_vaisselle_temps_restant' %}
+        {% set ent_elapsed   = 'sensor.lave_vaisselle_temps_ecoule' %}
         {% set max_time = 120 %}
         {% set ent_power     = 'sensor.prise_lave_vaisselle_nous_power' %} 
         
@@ -42,9 +43,15 @@ card_mod:
 
         /* --- DETECT TIME REMAINING FORAMT --- */
         {% set raw_val = states(ent_timerem) | string %}
+        {% set using_elapsed = false %}
+
+        /* Fallback sur temps_ecoule (en secondes) si temps_restant indisponible */
+        {% if raw_val | lower in ['unknown', 'unavailable', 'none', ''] %}
+          {% set using_elapsed = true %}
+          {% set time_rem = (states(ent_elapsed) | float(0) / 60) | int %}
 
         /* Check if Timestamp */
-        {% if '-' in raw_val and ':' in raw_val %}
+        {% elif '-' in raw_val and ':' in raw_val %}
           {% set end_ts = raw_val | as_datetime %}
           {% if end_ts %}
              {% set time_rem = ((end_ts - now()).total_seconds() / 60) | int %}
@@ -87,10 +94,10 @@ card_mod:
             {% set power_text = '' %}
         {% endif %}
 
-        /* Format Time (min -> Xh Ym) */
+        /* Format Time (min -> Xh Ym, prefixe + si temps ecoule) */
         {% set hours = (time_rem / 60) | int %}
         {% set mins = time_rem % 60 %}
-        {% set time_formatted = '%dh %02dm' | format(hours, mins) %}
+        {% set time_formatted = ('+' if using_elapsed else '') ~ ('%dh %02dm' | format(hours, mins)) %}
 
         /* --- PROGRESS CALCULATION --- */
         {% if status | lower in ['idle', 'off', 'standby', 'unknown', 'unavailable'] %}
@@ -105,7 +112,11 @@ card_mod:
            {% else %}
               /* Fallback: Calculate based on max_time */
               {% set max_cycle_time = max_time %}
-              {% set calc_prog = ((max_cycle_time - time_rem) / max_cycle_time * 100) | int %}
+              {% if using_elapsed %}
+                {% set calc_prog = (time_rem / max_cycle_time * 100) | int %}
+              {% else %}
+                {% set calc_prog = ((max_cycle_time - time_rem) / max_cycle_time * 100) | int %}
+              {% endif %}
               {% set progress = [5, [calc_prog, 100] | min] | max %}
            {% endif %}
 
@@ -274,3 +285,6 @@ visibility:
   - condition: numeric_state
     above: 2
     entity: sensor.prise_lave_vaisselle_nous_power
+
+# annotations_log:
+# [2026-12-12] L0C0_PAGE_Home (R128.15) : ajout repli sur sensor.lave_vaisselle_temps_ecoule quand temps_restant est unknown/unavailable

@@ -84,7 +84,7 @@
 │ │                                             │                                                                                      │
 │ ├── prompt/                                   │ (travaux et conteneurs)                                                              │
 │ │                                             │                                                                                      │
-│ ├── Claude outputs/                           │ (travaux et conteneurs)                                                              │
+│ ├── Antigravity outputs/                      │ (travaux et conteneurs)                                                              │
 │ │                                             │                                                                                      │
 │ ├── energie/                                  │ (travaux et conteneurs)                                                              │
 │ │                                             │                                                                                      │
@@ -610,3 +610,4 @@ Exemples :
 <!-- annotations_log: [2026-12-09] /histo-final : comptages local, prod H:\docs et GitHub mis a jour (update-arbo) -->
 <!-- annotations_log: [2026-12-12] R125.7 /update-arbo : comptages local, prod H:\docs et GitHub mis a jour + retrait mention obsolete modifs/ L505 -->
 <!-- annotations_log: [2026-12-12] R126.7 : retrait _old_avant_staging/ L89 et mise a jour L210 (archives absentes local et prod) -->
+<!-- annotations_log: [2026-12-12] renommage Claude outputs/ -> Antigravity outputs/ L87 -->
