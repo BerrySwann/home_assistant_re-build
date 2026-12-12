@@ -1,0 +1,26 @@
+# ha_mcp_backup
+schema_version: 1
+domain: entity
+entity_id: sensor.seuil_non_clim
+captured: '2026-12-12T08:28:05.787410+00:00'
+tool: ha_remove_entity
+config:
+  id: d0926e5e03fc98b89b864b3eef063dba
+  entity_id: sensor.seuil_non_clim
+  name: null
+  icon: null
+  area_id: null
+  device_class: null
+  aliases:
+  - null
+  labels: []
+  categories: {}
+  hidden_by: null
+  disabled_by: null
+  options:
+    cloud.alexa:
+      should_expose: false
+    conversation:
+      should_expose: false
+    sensor:
+      suggested_display_precision: 1

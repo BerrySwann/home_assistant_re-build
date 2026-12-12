@@ -1,0 +1,26 @@
+# ha_mcp_backup
+schema_version: 1
+domain: entity
+entity_id: sensor.maximum_chaud_2
+captured: '2026-12-12T08:28:06.067122+00:00'
+tool: ha_remove_entity
+config:
+  id: eeaedde1d1b9113ea60d699187ec9e34
+  entity_id: sensor.maximum_chaud_2
+  name: null
+  icon: null
+  area_id: null
+  device_class: null
+  aliases:
+  - null
+  labels: []
+  categories: {}
+  hidden_by: null
+  disabled_by: null
+  options:
+    cloud.alexa:
+      should_expose: false
+    sensor:
+      suggested_display_precision: 1
+    conversation:
+      should_expose: false

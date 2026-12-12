@@ -97,32 +97,32 @@ Claude ne dispose pas d'une facture de tokens. Seule mesure disponible : le comp
 - Backlog TODO.html si mentionne en session
 - Prochaine action prioritaire
 
-### Format de sortie obligatoire (Markdown mis en forme, depuis le 2026-10-08)
+### Format de sortie obligatoire (Markdown ASCII sans emoji, regle 5)
 
-Le journal est du vrai Markdown (titres, gras, pastilles de couleur, icones), pas un bloc de code. Gabarit :
+Le journal est du vrai Markdown (titres, gras, ASCII uniquement, aucun emoji ni pastille ni icone), pas un bloc de code. Gabarit :
 
 ```
-# 📓 Journal HA ReBuild - **[DATE]** (Session **S[N]**)
+# Journal HA ReBuild - **[DATE]** (Session **S[N]**)
 
-- ⏱️ **Session** : [duree estimee ou "N/A"]
-- 🌿 **Branche active** : `docs/`
+- **Session** : [duree estimee ou "N/A"]
+- **Branche active** : `docs/`
 
-## ✅ Fichiers valides
-- 🟢 `chemin/court/fichier.yaml` - [entite(s) concernee(s)] **[v]**
+## Fichiers valides
+- `chemin/court/fichier.yaml` - [entite(s) concernee(s)] **[v]**
 - ...
 
-## 🟠 En cours
-- 🟠 `fichier ou tache` - **[draft]** ou **[a tester]** ou **[a deployer]**
+## En cours
+- `fichier ou tache` - **[draft]** ou **[a tester]** ou **[a deployer]**
 - (aucun si session terminee proprement)
 
-## 🔴 Erreurs resolues
-- 🔴 `fichier` : [type erreur] -> [correction appliquee] **[resolu]**
+## Erreurs resolues
+- `fichier` : [type erreur] -> [correction appliquee] **[resolu]**
 - (aucune si session propre)
 
-## 📋 Taches backlog (TODO.html)
-- 📌 [items identifies en session, si applicable]
+## Taches backlog (TODO.html)
+- [items identifies en session, si applicable]
 
-## 🎯 Prochaine action
+## Prochaine action
 - [action prioritaire identifiee]
 
 *Fin du journal*
@@ -131,9 +131,9 @@ Le journal est du vrai Markdown (titres, gras, pastilles de couleur, icones), pa
 Regles de mise en forme :
 - Toute date est en gras (`**2026-10-08**`), dans le titre comme dans le texte.
 - Tout commentaire ou etat entre crochets est en gras : `**[v]**`, `**[a tester]**`, `**[draft]**`, `**[a deployer]**`, `**[resolu]**`, `**[EN COURS]**`.
-- Pastilles de couleur : 🟢 valide ou termine, 🟠 en cours ou a tester, 🔴 erreur, 🔵 information. Une icone par titre de rubrique comme dans le gabarit.
+- ASCII uniquement : aucun emoji, aucune pastille coloree, aucune icone (exception d'emojis du 2026-10-08 retiree le 2026-12-12 sur ordre d'Eric, alignement regle 5).
 - Chemins, IDs d'entites et commandes en code inline (accents graves).
-- Cette mise en forme s'applique uniquement aux NOUVEAUX journaux `histo_*.md`. Les anciens journaux, GLOBAL_INDEX_REPO.md et les autres fichiers restent inchanges et sans emoji (exception d'emojis accordee par Eric le 2026-10-08, limitee aux nouveaux journaux histo). Les nouveaux blocs de session du journal fusionne ont seulement le gras, sans emoji (etape 3).
+- Les nouveaux blocs de session du journal fusionne ont seulement le gras, sans emoji (etape 3).
 
 ### Sauvegarde obligatoire
 
@@ -216,3 +216,4 @@ Apres le menage. Lire `histo_ref_controles.md` (tree, controles 6B a 6H, badges,
 <!-- annotations_log: [2026-11-23] trace : controler le resultat avant d ecrire fin OK (demande d Eric) -->
 
 <!-- annotations_log: [2026-12-06] R104.16 : seq-fin avant histo_trace.py verifier -->
+<!-- annotations_log: [2026-12-12] R104.17 : emojis et pastilles retires du gabarit du journal (alignement regle 5 ASCII sur ordre d Eric) -->

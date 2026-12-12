@@ -4485,7 +4485,7 @@ Lance par le skill ha-verif-headers ; ne corrige rien. Complete check_yaml_forme
 <summary><code>hermes_audit_trigul_arbres.py</code> &nbsp;|&nbsp; Superposition en lecture seule des 3 arbres (GitHub, local, prod) pour le trigul</summary>
 <blockquote>
 ⚙️ <a href="docs/04_docs_scripts/04_docs_scripts_SH/Hermes_audit_md5_trigul_3md/hermes_audit_trigul_arbres.py">Script source</a><br>
-Lancé par trigul_run.py (étape A) ; écrit les rapports de historique/MD5/00_Verif_Final_trigul_arbres.<br>
+Lancé par trigul_run.py (étape A) ; écrit les rapports de historique/03_RAPPORTS/06_MD5/00_Verif_Final_trigul_arbres.<br>
 📄 <a href="docs/04_docs_scripts/04_docs_scripts_SH_MD/Hermes_audit_trigul_arbres/Hermes_audit_trigul_arbres.md">Doc</a>
 </blockquote>
 </details>
@@ -4494,7 +4494,7 @@ Lancé par trigul_run.py (étape A) ; écrit les rapports de historique/MD5/00_V
 <summary><code>Hermes_audit_md5_trigul_unitaire.py</code> &nbsp;|&nbsp; Étape profonde du trigul : automations et scripts YAML unité par unité</summary>
 <blockquote>
 ⚙️ <a href="docs/04_docs_scripts/04_docs_scripts_SH/Hermes_audit_md5_trigul_3md/Hermes_audit_md5_trigul_unitaire.py">Script source</a><br>
-Lancé par trigul_run.py (étape B1) ; écrit historique/MD5/01_trigul_profond.<br>
+Lancé par trigul_run.py (étape B1) ; écrit historique/03_RAPPORTS/06_MD5/01_trigul_profond.<br>
 📄 <a href="docs/04_docs_scripts/04_docs_scripts_SH_MD/Hermes_audit_md5_trigul_unitaire/Hermes_audit_md5_trigul_unitaire.md">Doc</a>
 </blockquote>
 </details>
@@ -4503,7 +4503,7 @@ Lancé par trigul_run.py (étape B1) ; écrit historique/MD5/01_trigul_profond.<
 <summary><code>trigul_run.py</code> &nbsp;|&nbsp; Lanceur du trigul avec journal de trace</summary>
 <blockquote>
 ⚙️ <a href="docs/04_docs_scripts/04_docs_scripts_SH/Hermes_audit_md5_trigul_3md/trigul_run.py">Script source</a><br>
-Enchaîne les étapes A, B1 et C et écrit historique/MD5/04_journal_trigul.<br>
+Enchaîne les étapes A, B1 et C et écrit historique/03_RAPPORTS/06_MD5/04_journal_trigul.<br>
 📄 <a href="docs/04_docs_scripts/04_docs_scripts_SH_MD/Trigul_run/Trigul_run.md">Doc</a>
 </blockquote>
 </details>
@@ -4698,7 +4698,7 @@ Pas de doc associée. Aucune automation de la prod ne l'appelle (vérifié le 20
 </details>
 
 <details>
-<summary><b>ha-trigul.md</b> &nbsp;|&nbsp; triangulation MD5 des docs local / prod / GitHub, rapports dans historique/MD5</summary>
+<summary><b>ha-trigul.md</b> &nbsp;|&nbsp; triangulation MD5 des docs local / prod / GitHub, rapports dans historique/03_RAPPORTS/06_MD5</summary>
 <blockquote>
 <a href="docs/05_docs_skills/05_docs_skills_PURE/skill_ha_trigul/ha_trigul.md">Doc</a>
 </blockquote>
@@ -4872,3 +4872,4 @@ Total : **683 entites**. Origine de chacune : type, puis le nom de l integration
 <!-- annotations_log: [2026-11-28] index_repo : 9 entrees docs/00_IA ajoutees (refonte CLAUDE.md en sous-contextes), badge MaJ passe au 2026-11-28 (demande d Eric 2026-11-28) -->
 <!-- annotations_log: [2026-11-28] mise_a_jour : entree IA_PRISE_eCO.md retiree (fiche mise a la corbeille Windows sur ordre d Eric 2026-11-28) -->
 <!-- annotations_log: [2026-11-28] index_repo : entree controle_caracteres.py ajoutee (section 04 SCRIPTS) et ligne Derniere mise a jour, sur ordre d Eric (option 2) -->
+<!-- annotations_log: [2026-12-12] R104.2 : 4 mentions historique/MD5 corrigees vers historique/03_RAPPORTS/06_MD5 -->

@@ -1,0 +1,26 @@
+# ha_mcp_backup
+schema_version: 1
+domain: entity
+entity_id: sensor.cible_jour_bureau_groupe_3
+captured: '2026-12-12T08:28:06.204968+00:00'
+tool: ha_remove_entity
+config:
+  id: c970d2caa89023d04e0b8b11d8c58241
+  entity_id: sensor.cible_jour_bureau_groupe_3
+  name: null
+  icon: null
+  area_id: null
+  device_class: null
+  aliases:
+  - null
+  labels: []
+  categories: {}
+  hidden_by: null
+  disabled_by: null
+  options:
+    cloud.alexa:
+      should_expose: false
+    sensor:
+      suggested_display_precision: 1
+    conversation:
+      should_expose: false

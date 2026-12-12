@@ -1,0 +1,26 @@
+# ha_mcp_backup
+schema_version: 1
+domain: entity
+entity_id: select.zigbee2mqtt_bridge_log_level
+captured: '2026-12-12T08:28:05.535492+00:00'
+tool: ha_remove_entity
+config:
+  id: 2d3b465d1139a67b303aec7006db31a5
+  entity_id: select.zigbee2mqtt_bridge_log_level
+  name: null
+  icon: null
+  area_id: null
+  device_class: null
+  aliases:
+  - null
+  labels: []
+  categories: {}
+  hidden_by: null
+  disabled_by: null
+  options:
+    conversation:
+      should_expose: false
+    cloud.google_assistant:
+      should_expose: false
+    cloud.alexa:
+      should_expose: false

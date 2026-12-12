@@ -1,0 +1,24 @@
+# ha_mcp_backup
+schema_version: 1
+domain: entity
+entity_id: sensor.correction_temperature_nuit_salon
+captured: '2026-12-12T08:28:05.902818+00:00'
+tool: ha_remove_entity
+config:
+  id: 71a880e08b4794d3bdf73266e5cb497b
+  entity_id: sensor.correction_temperature_nuit_salon
+  name: null
+  icon: null
+  area_id: null
+  device_class: null
+  aliases:
+  - null
+  labels: []
+  categories: {}
+  hidden_by: null
+  disabled_by: null
+  options:
+    cloud.alexa:
+      should_expose: false
+    conversation:
+      should_expose: false

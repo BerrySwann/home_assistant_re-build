@@ -1,0 +1,26 @@
+# ha_mcp_backup
+schema_version: 1
+domain: entity
+entity_id: sensor.minimum_froid_2
+captured: '2026-12-12T08:28:06.039294+00:00'
+tool: ha_remove_entity
+config:
+  id: be2bf2524257c1d64d29fe54749ec4eb
+  entity_id: sensor.minimum_froid_2
+  name: null
+  icon: null
+  area_id: null
+  device_class: null
+  aliases:
+  - null
+  labels: []
+  categories: {}
+  hidden_by: null
+  disabled_by: null
+  options:
+    cloud.alexa:
+      should_expose: false
+    sensor:
+      suggested_display_precision: 1
+    conversation:
+      should_expose: false

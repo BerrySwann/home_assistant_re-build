@@ -44,7 +44,7 @@
 
 ## 🎯 VUE D'ENSEMBLE
 
-Colonne de gauche de la page `/dashboard-tablette/maj`. Elle montre les versions et l'état de mise à jour du **serveur Home Assistant** (Core, OS, Supervisor) puis de **HACS**. Titre de la grille : `H.A. SERVER` (heading, icône `mdi:home-assistant`, tap = retour `/dashboard-tablette/0`).
+Colonne de gauche de la page `/dashboard-tablette/maj`. Elle montre les versions et l'état de mise à jour du **serveur Home Assistant** (Supervisor, Core, OS) puis de **Marketplace** (intégré au Core depuis 2026.11). Titre de la grille : `H.A. SERVER` (heading, icône `mdi:home-assistant`, tap = retour `/dashboard-tablette/0`).
 
 La colonne de droite (add-ons, HACS, Zigbee2MQTT, redémarrage) est documentée dans [`PAGE_MAJ_DROITE.md`](../03_page_droite/PAGE_MAJ_DROITE.md).
 
@@ -53,15 +53,14 @@ La colonne de droite (add-ons, HACS, Zigbee2MQTT, redémarrage) est documentée 
 │ H.A. SERVER                                                  │
 │                                                              │
 │ ■ Titre "Home Assistant Server"                              │
-│   Core vX - OS vX - Supervisor vX  + alerte "N MàJ sur 3"    │
+│   Supervisor vX / Core vX / OS vX  + alerte "N MàJ sur 3"    │
 │                                                              │
+│ ■ HA Supervisor  update-card + "Version Information"         │
 │ ■ HA Core        update-card + "Version Information"         │
 │ ■ HA OS          update-card + "Version Information"         │
-│ ■ HA Supervisor  update-card + "Version Information"         │
 │                                                              │
-│ ■ HACS           titre + alerte "HACS est à jour"            │
-│                  chips (changelog, installée, dernière)      │
-│                  auto-entities : update.hacs_update si "on"  │
+│ ■ Marketplace    titre + alerte "Marketplace : N MàJ sur N"  │
+│                  chip Release Changelog (notes Core)         │
 └──────────────────────────────────────────────────────────────┘
 ```
 
@@ -71,11 +70,11 @@ La colonne de droite (add-ons, HACS, Zigbee2MQTT, redémarrage) est documentée 
 
 | Bloc | Carte | Rôle |
 |:--|:--|:--|
-| Titre serveur | `custom:button-card` + `mushroom-title-card` + `markdown` | Versions installées (Core, OS, Supervisor) et alerte du nombre de MàJ sur les entités `update.home*` de l'intégration `hassio` |
+| Titre serveur | `custom:button-card` + `mushroom-title-card` + `markdown` | Versions installées (Supervisor, Core, OS sur 3 lignes) et alerte du nombre de MàJ sur les entités `update.home*` de l'intégration `hassio` |
+| HA Supervisor | `mushroom-update-card` + `mushroom-template-card` | Entité `update.home_assistant_supervisor_update` |
 | HA Core | `mushroom-update-card` + `mushroom-template-card` | Bouton de mise à jour et texte "Installed / Latest" (entité `update.home_assistant_core_update`) |
 | HA OS | idem | Entité `update.home_assistant_operating_system_update` |
-| HA Supervisor | idem | Entité `update.home_assistant_supervisor_update` |
-| HACS | `button-card` + `mushroom-chips-card` + `auto-entities` | Versions HACS, lien vers les releases GitHub, ligne de mise à jour si `update.hacs_update` est à `on` |
+| Marketplace | `button-card` + `mushroom-chips-card` | Titre `Marketplace` ("Intégré au core vX"), compteur des `update.*` de l'intégration `marketplace`, chip `Release Changelog` |
 
 ---
 
@@ -83,13 +82,13 @@ La colonne de droite (add-ons, HACS, Zigbee2MQTT, redémarrage) est documentée 
 
 | Entité | Source | Usage |
 |:--|:--|:--|
+| `update.home_assistant_supervisor_update` | HA natif | carte Supervisor |
 | `update.home_assistant_core_update` | HA natif | carte Core |
 | `update.home_assistant_operating_system_update` | HA natif | carte OS |
-| `update.home_assistant_supervisor_update` | HA natif | carte Supervisor |
-| `update.hacs_update` | HACS | bloc HACS |
+| `update.*` (intégration `marketplace`) | HA natif (Marketplace) | compteur "Marketplace : N MàJ sur total" (via `integration_entities('marketplace')`) |
 | `update.home*` (3 entités de l'intégration `hassio`) | HA natif | compteur "N MàJ sur 3" (via `integration_entities('hassio')`) |
 
-Valeurs relevées dans HA le 2026-10-11 : `update.hacs_update` est à `off` (à jour) ; aucune des 3 entités `hassio` n'est à `on` (le compteur de la page donne 0 MàJ sur 3).
+Note 2026-12-12 : HACS (et `update.hacs_update`) a été remplacé par Marketplace (intégré au Core depuis HA 2026.11). L'ordre d'affichage est désormais Supervisor, Core, OS ; les correctifs CSS R112 ont supprimé la barre de défilement verticale et les risques de chevauchement.
 
 ---
 
@@ -608,3 +607,4 @@ Constatés dans le YAML tel qu'exporté le 2026-10-11, **non corrigés** (le fic
 ---
 *Liens : [[DEPENDANCES_GLOBALES]]  [[L4C3_Vignette_MAJ_HA]]  [[PAGE_MAJ_DROITE]]*
 <!-- annotations_log: [2026-11-28] L4C3 : lot 2 verif fiches: chemin YAML cite mis au reel (L4C3_Page_MAJ_HA_gauche.yaml) -->
+<!-- annotations_log: [2026-12-12] L4C3 (R112) : bloc HACS remplace par Marketplace (integre au Core), ordre Supervisor/Core/OS et correctifs CSS -->

@@ -177,8 +177,7 @@ Affiche sur une seule vignette carrée : l'icône HA (colorisée selon l'état),
 | `update.home_assistant_core_update` | Natif HA | Automatique |
 | `update.home_assistant_operating_system_update` | Natif HA | Automatique |
 | `update.home_assistant_supervisor_update` | Natif HA | Automatique |
-| `update.hacs_update` | HACS | Paramètres > Intégrations |
-| `update.*` (add-ons, Z2M, etc.) | Natif HA / intégrations | Automatique |
+| `update.*` (Marketplace, add-ons, Z2M, etc.) | Natif HA / intégrations | Automatique |
 
 ---
 
@@ -228,8 +227,8 @@ Vérifier dans Outils développeur > États : filtrer `update.` et regarder si `
 | `custom:button-card` | HACS | ✅ Essentiel |
 | `custom:mushroom-update-card` | HACS | ✅ Essentiel (page MAJ) |
 | `custom:auto-entities` | HACS | ✅ Essentiel (page MAJ) |
-| `custom:mushroom-template-card` | HACS | ⚠️ Optionnel (versions texte) |
-| HACS | HACS | ⚠️ Optionnel (MAJ HACS uniquement) |
+| `custom:mushroom-template-card` | Marketplace | ⚠️ Optionnel (versions texte) |
+| Marketplace | Natif HA (2026.11+) | ⚠️ Remplace HACS |
 
 ---
 
@@ -255,3 +254,4 @@ Vérifier dans Outils développeur > États : filtrer `update.` et regarder si `
 ---
 *Liens : [[DEPENDANCES_GLOBALES]]  [[PAGE_MAJ_GAUCHE]]  [[PAGE_MAJ_DROITE]]  [[L4C1_VIGNETTE_empty]]  [[L4C2_VIGNETTE_MINI_PC]]*
 <!-- annotations_log: [2026-11-28] L4C3 : lot 1 verif fiches: suppression de 3 lignes d entites absentes (current_version, processor_use, memory_use_percent) -->
+<!-- annotations_log: [2026-12-12] L4C3 (R112) : update.hacs_update et HACS remplaces par Marketplace (integre au Core) -->

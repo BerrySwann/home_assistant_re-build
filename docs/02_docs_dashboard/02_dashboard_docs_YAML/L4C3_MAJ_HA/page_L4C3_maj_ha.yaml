@@ -62,9 +62,8 @@ cards:
                 %}  {% set
                 total=integration_entities('hassio')|select('search','update.')|reject('in',rejet)|list|count|int(2)
                 %}  {% if maj == 0 %} <ha-alert alert-type="success"
-                title="{{maj}} MàJ sur {{total}}" > {% elif maj == 1 %}
-                <ha-alert alert-type="warning" title="{{maj}} MàJ sur {{total}}"
-                > {% elif maj > 1 %} <ha-alert alert-type="warning"
+                title="{{maj}} MàJ sur {{total}}" ></ha-alert> {% elif maj == 1 %}
+                <ha-alert alert-type="warning" title="{{maj}} MàJ sur {{total}}"></ha-alert> {% elif maj > 1 %} <ha-alert alert-type="warning"
                 title="{{maj}} Màj sur {{total}}" ></ha-alert> {% else %} {%
                 endif %}
               card_mod:
@@ -77,8 +76,6 @@ cards:
                   ha-markdown.no-header {
                     padding: 0px !important;
                     margin: 0px !important;
-                    margin-right: 3em !important;
-                    margin-left: -3em !important;
                   }
                   ha-card {
                     font-size: 1rem;
@@ -135,10 +132,18 @@ cards:
                     - font-size: 0.9em
                     - font-weight: 450
                     - padding-top: 8px
+                    - max-width: 100%
+                    - overflow: hidden
+                    - text-overflow: ellipsis
+                    - white-space: nowrap
                   state:
                     - justify-self: start
                     - font-size: 0.75em
                     - padding-bottom: 0.7em
+                    - max-width: 100%
+                    - overflow: hidden
+                    - text-overflow: ellipsis
+                    - white-space: nowrap
                 custom_fields:
                   cardupload:
                     card:
@@ -226,9 +231,8 @@ cards:
                 %}  {% set
                 total=integration_entities('hacs')|select('search','update.')|reject('in','update.hacs_update')|list|count|int(2)
                 %}  {% if maj == 0 %} <ha-alert alert-type="success"
-                title="{{maj}} MàJ sur {{total}}" > {% elif maj == 1 %}
-                <ha-alert alert-type="warning" title="{{maj}} MàJ sur {{total}}"
-                > {% elif maj > 1 %} <ha-alert alert-type="warning"
+                title="{{maj}} MàJ sur {{total}}" ></ha-alert> {% elif maj == 1 %}
+                <ha-alert alert-type="warning" title="{{maj}} MàJ sur {{total}}"></ha-alert> {% elif maj > 1 %} <ha-alert alert-type="warning"
                 title="{{maj}}  màj sur {{total}}" ></ha-alert> {% else %} {%
                 endif %}
               card_mod:
@@ -241,8 +245,6 @@ cards:
                   ha-markdown.no-header {
                     padding: 0px !important;
                     margin: 0px !important;
-                    margin-right: 3em !important;
-                    margin-left: -3em !important;
                   }
                   ha-card {
                     font-size: 1rem;
@@ -318,7 +320,7 @@ cards:
                 styles:
                   grid:
                     - grid-template-areas: "\"i n n cardupload\" \"i s cardurl cardupload\""
-                    - grid-template-columns: 1fr 1fr 1fr 1.5fr;
+                    - grid-template-columns: 0.6fr 1.4fr 1.2fr 0.8fr;
                     - grid-template-rows: repeat(2, 50%);
                     - gap: 0px 0px;
                   card:
@@ -334,17 +336,24 @@ cards:
                     - font-size: 0.9em
                     - font-weight: 450
                     - padding-top: 8px
+                    - max-width: 100%
+                    - overflow: hidden
+                    - text-overflow: ellipsis
+                    - white-space: nowrap
                   state:
                     - justify-self: start
                     - font-size: 0.75em
                     - padding-bottom: 0.7em
-                    - padding-right: 8rem
+                    - max-width: 100%
+                    - overflow: hidden
+                    - text-overflow: ellipsis
+                    - white-space: nowrap
                   custom_fields:
                     cardurl:
                       - justify-self: center
                       - margin-bottom: 0.7em
-                      - margin-left: 2rem
-                      - margin-right: "-2rem"
+                      - max-width: 100%
+                      - overflow: hidden
                 custom_fields:
                   cardurl:
                     card:
@@ -352,10 +361,8 @@ cards:
                       show_icon: false
                       name: |
                         [[[
-                         if (variables.url == null)return ""
-                         else
-                          {return '<a style="color:white" href="'+[variables.url]+'">'+[variables.url.substr(8,18).toLowerCase()]+'</a>'}
-                         endif
+                         if (variables.url == null) return "";
+                         return '<a style="color:white" href="' + variables.url + '">' + variables.url.substr(8, 18).toLowerCase() + '</a>';
                         ]]]
                       tap_action:
                         action: url
@@ -366,7 +373,9 @@ cards:
                       styles:
                         card:
                           - background: rgba(100,150,255,0.5)
-                          - width: 13rem
+                          - width: 100%
+                          - max-width: 100%
+                          - overflow: hidden
                           - box-sizing: border-box
                           - padding: 0px
                         name:
@@ -460,9 +469,8 @@ cards:
                 %}  {% set
                 total=integration_entities('mqtt')|select('search','update.')|list|count|int(2)
                 %}  {% if maj == 0 %} <ha-alert alert-type="success"
-                title="{{maj}} MàJ sur {{total}}" > {% elif maj == 1 %}
-                <ha-alert alert-type="warning" title="{{maj}} Màj sur {{total}}"
-                > {% elif maj > 1 %} <ha-alert alert-type="warning"
+                title="{{maj}} MàJ sur {{total}}" ></ha-alert> {% elif maj == 1 %}
+                <ha-alert alert-type="warning" title="{{maj}} Màj sur {{total}}"></ha-alert> {% elif maj > 1 %} <ha-alert alert-type="warning"
                 title="{{maj}} mises a jour sur {{total}}" ></ha-alert> {% else
                 %} {% endif %}
               card_mod:
@@ -475,8 +483,6 @@ cards:
                   ha-markdown.no-header {
                     padding: 0px !important;
                     margin: 0px !important;
-                    margin-right: 3em !important;
-                    margin-left: -3em !important;
                   }
                   ha-card {
                     font-size: 1rem;
@@ -535,10 +541,18 @@ cards:
                     - font-size: 0.9em
                     - font-weight: 450
                     - padding-top: 8px
+                    - max-width: 100%
+                    - overflow: hidden
+                    - text-overflow: ellipsis
+                    - white-space: nowrap
                   state:
                     - justify-self: start
                     - font-size: 0.75em
                     - padding-bottom: 0.7em
+                    - max-width: 100%
+                    - overflow: hidden
+                    - text-overflow: ellipsis
+                    - white-space: nowrap
                 custom_fields:
                   cardupload:
                     card:
@@ -653,5 +667,6 @@ cards:
 
 # annotations_log:
 # [2026-06-15] Sauvegarde page L4C3 MàJ HA complète (Addons + HACS + Z2M + Core + Supervisor)
+# [2026-12-12] R112 : correction debordements/chevauchements (retrait margin-left -3em / margin-right 3em + </ha-alert>, retrait padding-right 8rem / width 13rem / margin-left/right / endif sur HACS, ajout overflow ellipsis)
 # NOTE : animation mdi:rotate-right (rotating 1s linear infinite) sur cardupload pendant install
 # NOTE : icone passe mdi:upload-circle → mdi:rotate-right quand in_progress != false
