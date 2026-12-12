@@ -2562,9 +2562,8 @@ cpu_package) n'existent dans aucun fichier <code>01_config_system_SH_PY_YAML/</c
 <blockquote>
 
 <details>
-<summary><i>Entités natives HA / intégrations externes (4)</i></summary>
+<summary><i>Entités natives HA / intégrations externes (3)</i></summary>
 <blockquote><ul>
-<li><code>update.hacs_update</code></li>
 <li><code>update.home_assistant_core_update</code></li>
 <li><code>update.home_assistant_operating_system_update</code></li>
 <li><code>update.home_assistant_supervisor_update</code></li>
@@ -2589,9 +2588,8 @@ cpu_package) n'existent dans aucun fichier <code>01_config_system_SH_PY_YAML/</c
 <blockquote>
 
 <details>
-<summary><i>Entités natives HA / intégrations externes (3)</i></summary>
+<summary><i>Entités natives HA / intégrations externes (2)</i></summary>
 <blockquote><ul>
-<li><code>update.hacs_update</code></li>
 <li><code>update.home_assistant_core_update</code></li>
 <li><code>update.home_assistant_supervisor_update</code></li>
 </ul></blockquote>
@@ -4873,3 +4871,4 @@ Total : **683 entites**. Origine de chacune : type, puis le nom de l integration
 <!-- annotations_log: [2026-11-28] mise_a_jour : entree IA_PRISE_eCO.md retiree (fiche mise a la corbeille Windows sur ordre d Eric 2026-11-28) -->
 <!-- annotations_log: [2026-11-28] index_repo : entree controle_caracteres.py ajoutee (section 04 SCRIPTS) et ligne Derniere mise a jour, sur ordre d Eric (option 2) -->
 <!-- annotations_log: [2026-12-12] R104.2 : 4 mentions historique/MD5 corrigees vers historique/03_RAPPORTS/06_MD5 -->
+<!-- annotations_log: [2026-12-12] R126.8 : retrait entite supprimee HACS update (L2567, L2594) -->

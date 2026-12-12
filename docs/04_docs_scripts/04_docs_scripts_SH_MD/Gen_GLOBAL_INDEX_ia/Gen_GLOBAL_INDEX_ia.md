@@ -3,7 +3,7 @@
 <div align="center">
 
 [![Statut](https://img.shields.io/badge/Statut-Actif-0f9d58?style=flat-square)](.)&nbsp;
-[![Modifie](https://img.shields.io/badge/MàJ-2026--10--29-44739e?style=flat-square)](.)&nbsp;
+[![Modifie](https://img.shields.io/badge/MàJ-2026--12--12-44739e?style=flat-square)](.)&nbsp;
 [![HA](https://img.shields.io/badge/HA-2026.10.4-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
 [![IA Partner](https://img.shields.io/badge/IA_Partner-Claude_Sonnet_5.5-blueviolet?style=flat-square)](.)&nbsp;
 [![Source](https://img.shields.io/badge/Source-Interne-2196f3?style=flat-square)](.)&nbsp;
@@ -31,7 +31,7 @@ $env:PYTHONIOENCODING='utf-8'; python -I Gen_GLOBAL_INDEX_ia.py [--dry]
 ```
 
 - Les descriptions (qui / but / quand) sont dans le dictionnaire `DESC` du script. Un fichier sans description est signale : il faut le lire, ajouter son entree dans `DESC` (apres sauvegarde du script) puis relancer. Ne jamais inventer une description.
-- `IA_SKILLS_INVENTAIRE` est dans `NON_POUSSES` (pas en prod tant qu'Eric ne le demande pas).
+- `NON_POUSSES` ne contient plus que les 3 anciens fichiers `.bak_*` sans extension (`IA_SKILLS_INVENTAIRE` et `DEPENDANCES_GLOBALES_CLAUDE_memoire` ont ete retires de `NON_POUSSES` le 2026-10-29 et sont pousses en prod).
 - Sortie console : `liens=N casses=M sans_description=K`. `casses` et `sans_description` doivent valoir 0.
 - Copie `.bak_AAAA_MM_JJ_HHhMMmSSs.md` avant ecrasement si le contenu change.
 
@@ -44,3 +44,5 @@ $env:PYTHONIOENCODING='utf-8'; python -I Gen_GLOBAL_INDEX_ia.py [--dry]
 ## Origine de cette fiche
 
 Creee le 2026-10-28 par Claude, a partir de la lecture du fichier source. Rien n'a ete execute pour l'ecrire.
+
+<!-- annotations_log: [2026-12-12] R125.8 : NON_POUSSES mis a jour (IA_SKILLS_INVENTAIRE et DEPENDANCES_GLOBALES_CLAUDE_memoire retires le 2026-10-29, pousses en prod) -->

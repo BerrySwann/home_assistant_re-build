@@ -1,5 +1,5 @@
 # 🌳 ARBORESCENCES COMPLÈTES & INDEX GITHUB
-*Derniere mise a jour : 2026-12-09 (nuit, /histo-final S1 : docs 2515 ; prod H:/docs 1312 fichiers ; historique 805 ; 01_docs_config_system 282, 02_docs_dashboard 502, 03_docs_automations 501, 04_docs_scripts 330, 99_docs_MD_system 10 ; GitHub commit f3c2e658 : 2564 objets dont 1665 dans docs/). Session : MyElectricalData V2 (CT 202 + HA + 4 automations P0 + P0_MyElectricalData.yaml), Temps Reel L2C1 (max par entite + reporting Z2M), menage .bak definitif (17 renommes, 19 corbeille), push 28 fichiers 5C.*
+*Derniere mise a jour : 2026-12-12 (/update-arbo R125.7 : docs 2531 dont 1150 .bak ; prod H:/docs 1313 fichiers ; historique 782 ; 00_IA 72, 01_docs_config_system 285, 02_docs_dashboard 507, 03_docs_automations 501, 04_docs_scripts 333, 05_docs_skills 111, 06_docs_technique 3, 98_sauvegarde_hors_docs 709, 99_docs_MD_system 10 ; GitHub commit ba1f103e : 2614 objets dont 1673 dans docs/).*
 <div align="center">
 
 [![Statut](https://img.shields.io/badge/Statut-Actif-0f9d58?style=flat-square)](.)&nbsp;
@@ -86,8 +86,6 @@
 │ │                                             │                                                                                      │
 │ ├── Claude outputs/                           │ (travaux et conteneurs)                                                              │
 │ │                                             │                                                                                      │
-│ ├── _old_avant_staging/                       │ (travaux et conteneurs)                                                              │
-│ │                                             │                                                                                      │
 │ ├── energie/                                  │ (travaux et conteneurs)                                                              │
 │ │                                             │                                                                                      │
 │ ├── Infra_Proxmox/                            │                                                                                      │
@@ -116,7 +114,7 @@
 │ │   │                                         │                                                                                      │
 │ │   └── MOC_PRESENCE/                         │ (son .md et ses sauvegardes)                                                         │
 │ │                                             │                                                                                      │
-│ ├── historique/                               │ (805 fichiers, -Recurse)                                                             │
+│ ├── historique/                               │ (782 fichiers, -Recurse)                                                             │
 │ │   │                                         │                                                                                      │
 │ │   ├── JOURNAL_COMPLET/JOURNAL_FUSIONNE_*.md │ (journaux)                                                                           │
 │ │   │                                         │                                                                                      │
@@ -128,9 +126,9 @@
 │ │   │                                         │                                                                                      │
 │ │   └── histo.md                              │ (= copie du skill + ses sauvegardes)                                                 │
 │ │                                             │                                                                                      │
-│ └── docs/                                     │ (2515 fichiers, -Recurse)                                                            │
+│ └── docs/                                     │ (2531 fichiers, -Recurse)                                                            │
 │     │                                         │                                                                                      │
-│     ├── 00_IA/                                │ (12 dont 9 sauvegardes hors 00_IA_SOUS_CONTEXT_IA/ ; les fichiers html, rapports d'audit,    │
+│     ├── 00_IA/                                │ (72 fichiers dont .bak ; 00_IA_SOUS_CONTEXT_IA inclus)                                       │
 │     │   │                                     │ grille tarifaire et png cites avant ne sont plus ici)                                │
 │     │   │                                     │                                                                                      │
 │     │   ├── 00_IA_CONTEXT_BASE/                  │ (dossier avec IA_CONTEXT_BASE.md et ses sauvegardes (regle du 2026-10-13))           │
@@ -140,7 +138,7 @@
 │     │ (43 dont 32 sauvegardes - 9 dossiers, un par fichier IA_*.md (IA_ARBO_DETAIL = index │ (41 dont 30 sauvegardes - 9 dossiers, un par fichier IA_*.md (IA_ARBO_DETAIL = index  │
 │     │                                         │ arbo), chacun avec son .md et ses sauvegardes dedans ; regle du 2026-10-13)          │
 │     │                                         │                                                                                      │
-│     ├── 01_docs_config_system/                │ (282 : 223 SH_PY_YAML, 59 MD)                                                        │
+│     ├── 01_docs_config_system/                │ (285 : 225 SH_PY_YAML, 60 MD)                                                        │
 │     │   │                                     │                                                                                      │
 │     │ (75 dont 62 sauvegardes - un dossier par fichier) │ (22 dont 9 sauvegardes - un dossier par fichier)                                     │
 │     │   │                                     │                                                                                      │
@@ -164,11 +162,11 @@
 │     │   │                                     │                                                                                      │
 │     │ (148 fichiers dont 52 sauvegardes - copie de /config) │ (140 fichiers dont 44 sauvegardes - copie de /config)                                │
 │     │                                         │                                                                                      │
-│     ├── 02_docs_dashboard/                    │ (502 fichiers)                                                                       │
+│     ├── 02_docs_dashboard/                    │ (507 fichiers)                                                                       │
 │     │   │                                     │                                                                                      │
-│     │   ├── 02_dashboard_docs_MD                 │ (113)                                                                                │
+│     │   ├── 02_dashboard_docs_MD                 │ (301)                                                                                │
 │     │   │                                     │                                                                                      │
-│     │   └── 02_dashboard_docs_YAML               │ (161)                                                                                │
+│     │   └── 02_dashboard_docs_YAML               │ (188)                                                                                │
 │     │                                         │                                                                                      │
 │     ├── 03_docs_automations/                  │ (501 fichiers)                                                                       │
 │     │   │                                     │                                                                                      │
@@ -176,7 +174,7 @@
 │     │   │                                     │                                                                                      │
 │     │   └── 03_docs_automations_YAML             │                                                                                      │
 │     │                                         │                                                                                      │
-│     ├── 04_docs_scripts/                      │ (330 fichiers)                                                                       │
+│     ├── 04_docs_scripts/                      │ (333 fichiers)                                                                       │
 │     │   ├── 04_docs_script_ORIGINAL/         │ (15)                                                                                 │
 │     │   │                                    │                                                                                      │
 │     │   ├── 04_docs_scripts_JSON/            │ (1)                                                                                  │
@@ -192,7 +190,7 @@
 │     │   └── 04_docs_scripts_YAML_MD/         │ (27)                                                                                 │
 │     ├── 99_docs_MD_system/                    │ (10 fichiers)                                                                        │
 │     │                                         │                                                                                      │
-│     ├── 05_docs_skills/                       │ (109 dont 73 sauvegardes ; releve 2026-11-23)                                        │
+│     ├── 05_docs_skills/                       │ (111 fichiers dont .bak ; releve 2026-12-12)                                         │
 │     │   │                                     │                                                                                      │
 │     │   ├── 05_docs_skills_PURE/              │ (15 skill_<nom>/ : copies utilisables en anglais, sans badges)                       │
 │     │   │                                     │                                                                                      │
@@ -207,7 +205,7 @@
 ```
 
 **Dossiers d'archive** (contenu sorti du flux, gardé pour l'historique) :
-`docs/02_docs_dashboard/02_dashboard_docs_MD/_ARCHIVE/` (n'existe plus en local, encore présent en prod ; les archives `DEPENDANCES_GLOBALES_archive_*.md` sont dans `docs/00_IA/00_IA_DEPENDANCES_GLOBALES_CLAUDE_memoire/`) · `docs/03_docs_automations/03_docs_automations_YAML/_old_avant_staging/` (supprimé en local le 2026-10-10, envoyé à la corbeille Windows après tri ; encore présent en prod et sur GitHub) · `_old_avant_staging/` à la racine du projet.
+Les anciens dossiers `docs/02_docs_dashboard/02_dashboard_docs_MD/_ARCHIVE/`, `docs/03_docs_automations/03_docs_automations_YAML/_old_avant_staging/` et `_old_avant_staging/` (racine) ont ete retires (absents en local et en prod) ; les archives `DEPENDANCES_GLOBALES_archive_*.md` restent dans `docs/00_IA/00_IA_DEPENDANCES_GLOBALES_CLAUDE_memoire/`.
 
 > ⛔ `TREE_CORRIGE/`, `TREE_ORIGINE/`, `Dashboard/`, `docs_dashboard/`, `docs_automations/`, `docs_scripts/`, `IA/` racine : **supprimés le 2026-07-14** - toute référence à ces chemins est morte.
 
@@ -502,9 +500,9 @@
 │ │                                               │                                                                                    │
 │ ├── deps/                                       │ (divers, hors périmètre docs HA)                                                   │
 │ │                                               │                                                                                    │
-│ └── docs/                                       │ (1312 - miroir pushé depuis local docs/ ; modifs/ supprimé de la prod)             │
+│ └── docs/                                       │ (1313 - miroir pushe depuis local docs/, sans .bak)                                │
 │     │                                           │                                                                                    │
-│     ├── 00_IA/                                  │ (16 fichiers - aucune sauvegarde .bak sur H:)                                      │
+│     ├── 00_IA/                                  │ (20 fichiers - aucune sauvegarde .bak sur H:)                                      │
 │     │   │                                       │                                                                                    │
 │     │   ├── 00_IA_CONTEXT_BASE/                    │                                                                                    │
 │     │   │   │                                   │                                                                                    │
@@ -512,7 +510,7 @@
 │     │   │                                       │                                                                                    │
 │     │   └── 00_IA_SOUS_CONTEXT_IA/                    │ (12 dossiers d'un fichier chacun, dont IA_SKILLS_INVENTAIRE)                       │
 │     │                                           │                                                                                    │
-│     ├── 01_docs_config_system/                  │ (117)                                                                              │
+│     ├── 01_docs_config_system/                  │ (118)                                                                              │
 │     │   │                                       │                                                                                    │
 │     │   ├── 01_config_system_MD/                   │ (11)                                                                               │
 │     │   │                                       │                                                                                    │
@@ -572,8 +570,8 @@
 - **Repo actif unique** : `BerrySwann/home_assistant_re-build` (ancien `home-assistant-config` supprimé le 2026-04-27)
 - **Contenu** : reflet exact de `/homeassistant/` - pushé par `.scripts/ha_git_backup.sh` (boutons page Système L5C3)
 - **Point d'entrée navigation** : [GLOBAL_INDEX_REPO.md](https://github.com/BerrySwann/home_assistant_re-build/blob/main/GLOBAL_INDEX_REPO.md) (copie de navigation a la racine, nom change le 2026-10-13 ; visible sur GitHub apres le prochain backup HA)
-- **Dernier relevé arbre (API git trees)** : 2026-12-09 - **2564 objets** dont 1665 dans docs/ ; dernier commit `f3c2e658` (2026-12-09T20:10:00Z)
-- Répartition : `docs/` 1665 · `templates/` 85 · `utility_meter/` 14 · `input_booleans/` 5 · `sensors/` 10
+- **Dernier relevé arbre (API git trees)** : 2026-12-12 - **2614 objets** dont 1673 dans docs/ ; dernier commit `ba1f103e` (2026-12-12T10:10:00Z)
+- Répartition : `docs/` 1673 · `templates/` 85 · `utility_meter/` 14 · `input_booleans/` 5 · `sensors/` 10
 
 **Patterns URLs :**
 
@@ -610,3 +608,5 @@ Exemples :
 [2026-11-23] /histo-final : comptages local, prod et GitHub mis a jour (update-arbo) -->
 <!-- annotations_log: [2026-12-06] R104.12 : comptage historique/ mis a jour avec -Recurse -->
 <!-- annotations_log: [2026-12-09] /histo-final : comptages local, prod H:\docs et GitHub mis a jour (update-arbo) -->
+<!-- annotations_log: [2026-12-12] R125.7 /update-arbo : comptages local, prod H:\docs et GitHub mis a jour + retrait mention obsolete modifs/ L505 -->
+<!-- annotations_log: [2026-12-12] R126.7 : retrait _old_avant_staging/ L89 et mise a jour L210 (archives absentes local et prod) -->
