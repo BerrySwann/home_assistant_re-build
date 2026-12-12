@@ -29,7 +29,7 @@ Fin de journee : le skill lance tout `/histo`, verifie que tout est ecrit et pou
 ## Les etapes
 
 1. Avant tout, lecture des regles (CLAUDE.md, le skill et ses fichiers de reference). Aucune question (Eric, 2026-11-23) : /histo-final est toujours definitif, le menage des `.bak` de `docs` et `Claude md SAVE` est toujours fait, avec la purge de la corbeille (elements de plus de 3 mois). Puis coupure de l'automation qui rallume les Play, et lancement de `/histo`.
-2. Verification que tout est ecrit : journal des modifs complet, aucun script encore en cours, MD5 de `GLOBAL_INDEX_REPO.md` et de `DEPENDANCES_GLOBALES_CLAUDE_memoire.md` identiques en local et en prod, rapport des emplacements et du push, `histo_trace.py verifier` sans echec.
+2. Verification que tout est ecrit : journal des modifs complet, aucun script encore en cours, MD5 de `GLOBAL_INDEX_REPO.md` et de `DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire.md` identiques en local et en prod, rapport des emplacements et du push, `histo_trace.py verifier` sans echec.
 3. Pas de question : enchainement direct.
 4. Notification sur le telephone (`notify.mobile_app_eric`), attente de 10 s, puis arret du flux Hue Sync par l'API du pont, attente du mode normal des 3 Play, `light.turn_off` sur les 3 Play, et remise en route de l'automation.
 5. Arret du PC : dernieres ecritures (journal des modifs, fermeture de la trace), message final a Eric, puis `shutdown /s /t 300` en tout dernier appel. Annulation possible avec `shutdown /a`.

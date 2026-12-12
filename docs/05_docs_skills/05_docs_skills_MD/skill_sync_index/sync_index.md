@@ -23,12 +23,12 @@
 
 ## A quoi ca sert
 
-Apres validation d'un fichier YAML (config, automation ou script), le skill met a jour la documentation de dependances pour garder le projet coherent : `DEPENDANCES_GLOBALES_CLAUDE_memoire.md` et la fiche `.md` de l'automation ou du script.
+Apres validation d'un fichier YAML (config, automation ou script), le skill met a jour la documentation de dependances pour garder le projet coherent : `DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire.md` et la fiche `.md` de l'automation ou du script.
 
 ## Les etapes
 
 1. Identifier le type (config, automation, script), le `unique_id` ou alias, le fichier source et les vignettes concernees.
-2. Mettre a jour `DEPENDANCES_GLOBALES_CLAUDE_memoire.md` (statuts, colonnes vides, date en tete) si une config ou une vignette est impactee.
+2. Mettre a jour `DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire.md` (statuts, colonnes vides, date en tete) si une config ou une vignette est impactee.
 3. Verifier ou mettre a jour la fiche `.md` de l'automation ou du script ; signaler une fiche absente.
 4. Repondre au format `SYNC_INDEX - [date]` avec la liste des mises a jour.
 
@@ -44,7 +44,7 @@ Apres validation d'un fichier YAML (config, automation ou script), le skill met 
 
 ## Points a verifier avec Eric
 
-- Corrige le 2026-10-31 dans la copie anglaise : le fichier d'index est `docs\00_IA\00_IA_DEPENDANCES_GLOBALES_CLAUDE_memoire\DEPENDANCES_GLOBALES_CLAUDE_memoire.md`.
+- Corrige le 2026-10-31 dans la copie anglaise : le fichier d'index est `docs\00_IA\00_IA_DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire\DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire.md`.
 - Aucun autre point ouvert.
 
 ## Quand modifier cette fiche

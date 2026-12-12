@@ -16,7 +16,7 @@
 *Index unique de navigation - YAML, docs, entités, scripts*
 *Dernière mise à jour : 2026-11-28 (20h) - entrée controle_caracteres.py ajoutée (section 04 SCRIPTS) : script copié dans ReBuild, règle 11 de CLAUDE.md repointée dessus*
 *Dernière mise à jour : 2026-11-28 (19h) - entrée IA_PRISE_eCO.md retirée (fiche mise à la corbeille sur ordre d'Eric)*
-*Dernière mise à jour : 2026-11-28 (18h) - entrées ajoutées pour docs/00_IA après la refonte de CLAUDE.md en sous-contextes : DEPENDANCES_GLOBALES_CLAUDE_memoire, IA_AUDIT_ENERGETIQUE_ET_THERMIQUE, IA_BADGES_FICHES, IA_EQUIPEMENTS_REFERENTIELS, IA_FICHIERS_SAUVEGARDES_ET_ROUTAGE, IA_NOM_DES_REPERTOIRES_ET_FICHIERS, IA_PROTOCOLES_ET_ECHANGES, IA_REGLES_YAML_ET_P3, IA_SKILLS_INVENTAIRE*
+*Dernière mise à jour : 2026-11-28 (18h) - entrées ajoutées pour docs/00_IA après la refonte de CLAUDE.md en sous-contextes : DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire, IA_AUDIT_ENERGETIQUE_ET_THERMIQUE, IA_BADGES_FICHES, IA_EQUIPEMENTS_REFERENTIELS, IA_FICHIERS_SAUVEGARDES_ET_ROUTAGE, IA_NOM_DES_REPERTOIRES_ET_FICHIERS, IA_PROTOCOLES_ET_ECHANGES, IA_REGLES_YAML_ET_P3, IA_SKILLS_INVENTAIRE*
 *Dernière mise à jour : 2026-11-28 (15h28) - libellés de 10 entrées alignés sur les noms réels des fichiers (les liens étaient déjà corrects), section 05 SKILLS : hermes-aligne ajouté (15 -> 16 skills), nom du script P1_Master_gestion_clim corrigé*
 *Dernière mise à jour : 2026-11-17 (07h25) - fiches realignees sur la prod : automatisations J a O (offset_* a la place de offset_nuit_*), eco_prises (filtre unavailable + garde du spy sensor.eco_prises_spy), spy PC/TV durci, master clim (correction 1/2/2). Aucune entree ajoutee ni retiree.*
 *Dernière mise à jour : 2026-11-23 (histo-final) - entrées ajoutées : input_number/P1_Consigne_groupe_3/ (decalage groupe 3) et CAHIER_DES_CHARGES_REBUILD_v1.html. Automation Track_Clim (id 1795272726443) : export local YAML et fiche crees le 2026-11-23, entree ajoutee apres (H).*
@@ -81,9 +81,9 @@
 </details>
 
 <details>
-<summary><b>DEPENDANCES_GLOBALES_CLAUDE_memoire.md</b> &nbsp;|&nbsp; Chaîne de dépendances du dashboard : vignettes, entités, fichiers et automations par domaine (tenue par Claude via /sync_index et /histo)</summary>
+<summary><b>DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire.md</b> &nbsp;|&nbsp; Chaîne de dépendances du dashboard : vignettes, entités, fichiers et automations par domaine (tenue par Claude via /sync_index et /histo)</summary>
 <blockquote>
-📄 <a href="docs/00_IA/00_IA_DEPENDANCES_GLOBALES_CLAUDE_memoire/DEPENDANCES_GLOBALES_CLAUDE_memoire.md">Doc</a>
+📄 <a href="docs/00_IA/00_IA_DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire/DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire.md">Doc</a>
 </blockquote>
 </details>
 
@@ -531,7 +531,7 @@ et <code>carte_meteo_france.yaml</code> étaient absents de "Fichiers sources" -
 <code>M_04_tendances_th_ext_card.yaml</code> était classé à tort ici - son entête déclare
 lui-même <code>AVAL : L1C2 Températures</code>, pas L1C1. Déplacé vers la section L1C2.
 Vérifié directement dans le corps de chaque fichier yaml, en cohérence avec
-DEPENDANCES_GLOBALES_HERMES_V1.md (carte vivante ; l'ancien DEPENDANCES_GLOBALES_CLAUDE_memoire.md a été archivé le 2026-09-28).
+DEPENDANCES_GLOBALES_HERMES_V1.md (carte vivante ; l'ancien DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire.md a été archivé le 2026-09-28).
 </blockquote>
 
 </blockquote>
@@ -4745,7 +4745,7 @@ Pas de doc associée. Aucune automation de la prod ne l'appelle (vérifié le 20
 </details>
 
 <details>
-<summary><b>sync-index.md</b> &nbsp;|&nbsp; met à jour DEPENDANCES_GLOBALES_CLAUDE_memoire.md et l'index après validation d'un YAML</summary>
+<summary><b>sync-index.md</b> &nbsp;|&nbsp; met à jour DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire.md et l'index après validation d'un YAML</summary>
 <blockquote>
 <a href="docs/05_docs_skills/05_docs_skills_PURE/skill_sync_index/sync_index.md">Doc</a>
 </blockquote>

@@ -114,7 +114,7 @@
 | `docs/00_IA/00_IA_SOUS_CONTEXT_IA/IA_INDEX_AUTOMATIONS/IA_INDEX_AUTOMATIONS.md` | Régénération de `INDEX_AUTOMATIONS.md`, ajout/suppression automation, mapping alias → docs/03 → docs, anomalies connues |
 | `docs/00_IA/00_IA_SOUS_CONTEXT_IA/IA_CMD_TERMINAL_HA/IA_CMD_TERMINAL_HA.md` | Commande tree prod, audit MD5, git backup, chemins `/homeassistant/`, logs HA |
 | `docs/00_IA/00_IA_SOUS_CONTEXT_IA/IA_AUDIT_ENERGETIQUE_ET_THERMIQUE/IA_AUDIT_ENERGETIQUE_ET_THERMIQUE.md` | Audit énergétique/thermique, analyse DUT par pièce, isolation/volets/rideaux, écart théorie YAML vs logs conso, caractéristiques physiques du logement |
-| `docs/00_IA/00_IA_DEPENDANCES_GLOBALES_CLAUDE_memoire/DEPENDANCES_GLOBALES_CLAUDE_memoire.md` | Dépendances d'une vignette, d'une automation ou d'un script (entités → fichiers), mise à jour après validation d'un YAML (`/sync_index`) |
+| `docs/00_IA/00_IA_DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire/DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire.md` | Dépendances d'une vignette, d'une automation ou d'un script (entités → fichiers), mise à jour après validation d'un YAML (`/sync_index`) |
 | `docs/00_IA/00_IA_GLOBAL_INDEX_memoire/IA_GLOBAL_INDEX_memoire.md` | Savoir quel fichier de `docs/00_IA` charger (qui s'en sert, son but, quand le lire) ; fichier généré par `Gen_GLOBAL_INDEX_ia.py`, ne pas l'éditer à la main |
 | `docs/00_IA/00_IA_SOUS_CONTEXT_IA/IA_FICHIERS_SAUVEGARDES_ET_ROUTAGE/IA_FICHIERS_SAUVEGARDES_ET_ROUTAGE.md` | modification de fichier (.bak, retour arriere), nom d'un fichier de travail, badges d'une fiche .md, suppression sur H:, TEMPO, corbeille, push vers H:, XX_ / 98_ / 99_, ou va quel fichier |
 | `docs/00_IA/00_IA_SOUS_CONTEXT_IA/IA_PROTOCOLES_ET_ECHANGES/IA_PROTOCOLES_ET_ECHANGES.md` | debut ou fin de session, audits MD5, /trigul, prod fonctionnelle, slash commands, todo, echange avec Hermes, controle typographique |
@@ -156,7 +156,7 @@ va dans l'autre sens, Claude bloque et demande a Eric avant de faire quoi que ce
 
 ## Cohérence Documentaire (anti-oubli)
 - À chaque modif YAML dans `docs/` → vérifier impact vignette (`docs/02_docs_dashboard/02_dashboard_docs_MD/L*`) + chaîne dépendances.
-- Si rupture cohérence → proposer update `docs/00_IA/00_IA_DEPENDANCES_GLOBALES_CLAUDE_memoire/DEPENDANCES_GLOBALES_CLAUDE_memoire.md` ou `/sync_index`.
+- Si rupture cohérence → proposer update `docs/00_IA/00_IA_DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire/DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire.md` ou `/sync_index`.
 - Tâche non terminée si code OK mais doc dépendances obsolète.
 - Règle d'Eric 2026-10-24 : quand un YAML est modifié (par Eric ou par Claude), Claude corrige dans la foulée, si nécessaire, le .md associé (fiche vignette ou page) en LOCAL, avec .bak, annotations_log et ligne du journal MODIFS, sans attendre qu'Eric le demande. Si le .md n'a pas à changer, le dire dans le rapport avec la raison. Le push vers H:\ reste sur ordre d'Eric.
 

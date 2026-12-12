@@ -596,7 +596,7 @@ Constatés dans le YAML tel qu'exporté le 2026-10-11, **non corrigés** (le fic
 
 - [`PAGE_MAJ_DROITE.md`](../03_page_droite/PAGE_MAJ_DROITE.md) - page droite (H.A. UPDATE)
 - [`L4C3_Vignette_MAJ_HA.md`](../01_vignette/L4C3_Vignette_MAJ_HA.md) - vignette
-- [`DEPENDANCES_GLOBALES_CLAUDE_memoire.md`](../../../../00_IA/) - chaîne complète L4C3
+- [`DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire.md`](../../../../00_IA/) - chaîne complète L4C3
 
 ---
 

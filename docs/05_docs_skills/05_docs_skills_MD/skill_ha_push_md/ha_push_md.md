@@ -44,7 +44,7 @@ Version restreinte de `ha-push-docs` : elle ne pousse que les fichiers `*.md` de
 
 ## Points a verifier avec Eric
 
-- Corrige le 2026-10-31 dans la copie anglaise : la regle sur `DEPENDANCES_GLOBALES_CLAUDE_memoire.md` suit la decision du 2026-10-30 (il part en prod avec le push general de `/histo`, etape 5C).
+- Corrige le 2026-10-31 dans la copie anglaise : la regle sur `DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire.md` suit la decision du 2026-10-30 (il part en prod avec le push general de `/histo`, etape 5C).
 - Reste a verifier : les chemins sources et les noms de dossiers cites par rapport a l'arborescence actuelle.
 
 ## Quand modifier cette fiche

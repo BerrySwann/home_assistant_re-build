@@ -2,7 +2,7 @@
 """Check_DEPENDANCES.py - controle en LECTURE SEULE de la fraicheur des 2 fichiers memoire de Claude.
 
 Fichiers controles (docs/00_IA) :
-  1. 00_IA_DEPENDANCES_GLOBALES_CLAUDE_memoire/DEPENDANCES_GLOBALES_CLAUDE_memoire.md
+  1. 00_IA_DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire/DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire.md
   2. 00_IA_GLOBAL_INDEX_memoire/IA_GLOBAL_INDEX_memoire.md
 Cree le 2026-10-29 sur demande d'Eric. Ne modifie, ne pousse et ne corrige rien.
 Usage : python -I Check_DEPENDANCES.py   (code retour 0 = rien a signaler, 1 = ecarts)
@@ -12,7 +12,7 @@ import os, re, sys, unicodedata, datetime
 ROOT = r"C:\Users\Berry Swann\Documents\ReBuild"
 DOCS = os.path.join(ROOT, "docs")
 IA = os.path.join(DOCS, "00_IA")
-DEP = os.path.join(IA, "00_IA_DEPENDANCES_GLOBALES_CLAUDE_memoire", "DEPENDANCES_GLOBALES_CLAUDE_memoire.md")
+DEP = os.path.join(IA, "00_IA_DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire", "DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire.md")
 IDX = os.path.join(IA, "00_IA_GLOBAL_INDEX_memoire", "IA_GLOBAL_INDEX_memoire.md")
 AUTO_PROD = r"H:\automations.yaml"
 YAML_DIRS = [
@@ -61,7 +61,7 @@ def fichiers_recents(base, depuis):
                 pass
     return out
 def controle_dep():
-    print("== 1. DEPENDANCES_GLOBALES_CLAUDE_memoire.md ==")
+    print("== 1. DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire.md ==")
     if not os.path.isfile(DEP):
         ecarts.append("DEP : fichier absent"); print("ABSENT :", DEP); return
     txt = lire(DEP); ntxt = norm(txt)

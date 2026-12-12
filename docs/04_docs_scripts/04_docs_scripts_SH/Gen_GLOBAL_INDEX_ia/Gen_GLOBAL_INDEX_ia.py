@@ -18,7 +18,7 @@ OUT_REL = "00_IA_GLOBAL_INDEX_memoire/IA_GLOBAL_INDEX_memoire.md"
 PROD = r"H:\docs\00_IA"
 CLAUDE_MD = os.path.join(ROOT, "Antigravity md SAVE", "ANTIGRAVITY.md")
 CHECK_PY = os.path.join(ROOT, "docs", "04_docs_scripts", "04_docs_scripts_SH", "check_sous_context_ia", "check_sous_context_ia.py")
-NON_POUSSES = {"DEPENDANCES_GLOBALES_CLAUDE_memoire.bak_2026_09_28", "DEPENDANCES_GLOBALES_CLAUDE_memoire.bak_2026_10_07", "DEPENDANCES_GLOBALES_CLAUDE_memoire.bak_2026_10_07(1)"}
+NON_POUSSES = {"DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire.bak_2026_09_28", "DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire.bak_2026_10_07", "DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire.bak_2026_10_07(1)"}
 DRY = "--dry" in sys.argv
 
 # chemin relatif a docs/00_IA (avec /) -> (qui, but, quand)
@@ -67,19 +67,19 @@ DESC = {
   "Claude, pour les automations et messages qui dependent de la presence",
   "Referentiel de la presence : logique de sensor.groupe (automatisation, reseau cible) et de sensor.presence (format dans les notifications).",
   "Automation clim, message notify avec presence, logique groupe WiFi."),
-  "00_IA_DEPENDANCES_GLOBALES_CLAUDE_memoire/DEPENDANCES_GLOBALES_CLAUDE_memoire.bak_2026_09_28.md": (
+  "00_IA_DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire/DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire.bak_2026_09_28.md": (
    "Personne en usage courant ; Eric pour retrouver un ancien etat",
    "Archive de la chaine de dependances au 2026-09-28, date de fin de la tenue manuelle annoncee dans son en-tete (la carte vivante etait alors DEPENDANCES_GLOBALES_HERMES_V1.md). Conservee pour son journal et ses constats.",
    "Seulement pour retrouver un ancien constat ou le journal d une date. Pas une reference technique."),
-  "00_IA_DEPENDANCES_GLOBALES_CLAUDE_memoire/DEPENDANCES_GLOBALES_CLAUDE_memoire.bak_2026_10_07.md": (
+  "00_IA_DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire/DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire.bak_2026_10_07.md": (
    "Personne en usage courant ; Eric pour retrouver un ancien etat",
    "Archive de la chaine de dependances, etat du 2026-10-07 18h13 (derniere mise a jour citee en tete : 2026-10-04 S3).",
    "Seulement pour retrouver un ancien constat ou le journal d une date. Pas une reference technique."),
-  "00_IA_DEPENDANCES_GLOBALES_CLAUDE_memoire/DEPENDANCES_GLOBALES_CLAUDE_memoire.bak_2026_10_07(1).md": (
+  "00_IA_DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire/DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire.bak_2026_10_07(1).md": (
    "Personne en usage courant ; Eric pour retrouver un ancien etat",
    "Archive de la chaine de dependances, etat du 2026-10-07 19h20 (derniere mise a jour citee en tete : 2026-10-07, automation D watchdog SdB).",
    "Seulement pour retrouver un ancien constat ou le journal d une date. Pas une reference technique."),
-  "00_IA_DEPENDANCES_GLOBALES_CLAUDE_memoire/DEPENDANCES_GLOBALES_CLAUDE_memoire.md": (
+  "00_IA_DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire/DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire.md": (
    "Claude (il la tient a jour via /sync_index et /histo) ; Hermes a sa propre version dans docs/99_docs_MD_system/DEPENDANCES_GLOBALES_HERMES",
    "Chaine de dependances du dashboard : matrice des 18 vignettes, entites, fichiers et automations par domaine, scripts, fichiers config racine. Citee par IA_CONTEXT_BASE, IA_ARBO_DETAIL, IA_INDEX_NAVIGATION et IA_NOM_DES_REPERTOIRES_ET_FICHIERS.",
    "Apres validation d un YAML, d une automation ou d une vignette ; pour savoir quelles entites et quels fichiers dependent d une vignette."),
@@ -226,7 +226,7 @@ def build(now):
     L.append(">")
     L.append("> - Un script est en `/config/.scripts/<fichier>` (aucun sous-dossier) ; un YAML command_line est en `/config/command_line/<categorie>/<fichier>` (un seul niveau).")
     L.append("> - Le rangement par dossier (`<nom>_<extension>`) existe UNIQUEMENT en local (ReBuild) et dans le miroir docs de la prod. NE JAMAIS pousser ces dossiers tels quels vers `/config` : les `shell_command` appellent des chemins absolus plats, et un YAML pousse en double serait charge deux fois.")
-    L.append("> - Avant tout push vers la prod racine : aplatir le chemin. Explication complete (arbre local trie, liste a plat, cascades bouton -> script -> fonction) : section SCRIPTS ET COMMAND_LINE de %s." % link("DEPENDANCES_GLOBALES_CLAUDE_memoire.md", "00_IA_DEPENDANCES_GLOBALES_CLAUDE_memoire/DEPENDANCES_GLOBALES_CLAUDE_memoire.md"))
+    L.append("> - Avant tout push vers la prod racine : aplatir le chemin. Explication complete (arbre local trie, liste a plat, cascades bouton -> script -> fonction) : section SCRIPTS ET COMMAND_LINE de %s." % link("DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire.md", "00_IA_DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire/DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire.md"))
     L.append("")
     L.append("## A quoi sert ce fichier")
     L.append("")
@@ -248,7 +248,7 @@ def build(now):
     for r in sous:
         L.append(ligne(r, prod_ok, claude_txt, manques))
     L.append("")
-    L.append("## Memoires de Claude (00_IA_DEPENDANCES_GLOBALES_CLAUDE_memoire)")
+    L.append("## Memoires de Claude (00_IA_DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire)")
     L.append("")
     L.append(ENTETE_T)
     for r in autres_fichiers:

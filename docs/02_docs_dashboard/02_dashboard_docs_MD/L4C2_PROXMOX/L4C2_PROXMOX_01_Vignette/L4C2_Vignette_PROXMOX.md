@@ -92,7 +92,7 @@ Vignette de supervision compacte du nœud Proxmox VE. Affiche la T° CPU package
 
 - `docs/02_docs_dashboard/02_dashboard_docs_YAML/L4C2_PROXMOX/L4C2_PROXMOX_01_Vignette/L4C2_Vignette_PROXMOX.yaml`
 - `docs/L4C2_PROXMOX/PAGE_PROXMOX.md`
-- `docs/00_IA/00_IA_DEPENDANCES_GLOBALES_CLAUDE_memoire/DEPENDANCES_GLOBALES_CLAUDE_memoire.md`
+- `docs/00_IA/00_IA_DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire/DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire.md`
 
 ---
 

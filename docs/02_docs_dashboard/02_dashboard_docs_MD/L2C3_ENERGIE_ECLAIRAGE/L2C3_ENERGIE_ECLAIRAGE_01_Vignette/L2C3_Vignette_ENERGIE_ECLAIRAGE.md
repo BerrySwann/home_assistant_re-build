@@ -361,7 +361,7 @@ Comportement voulu - `isEcoSensitive = true` maintient la couleur blanche en mod
 ### Documentation
 
 - [`PAGE_ENERGIE_ECLAIRAGE.md`](./PAGE_ENERGIE_ECLAIRAGE.md) - YAML complet de la page `/dashboard-tablette/energie-lampes`
-- [`docs/00_IA/00_IA_DEPENDANCES_GLOBALES_CLAUDE_memoire/DEPENDANCES_GLOBALES_CLAUDE_memoire.md`](../../../../00_IA/00_IA_DEPENDANCES_GLOBALES_CLAUDE_memoire/DEPENDANCES_GLOBALES_CLAUDE_memoire.md) - chaîne de dépendances L2C3
+- [`docs/00_IA/00_IA_DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire/DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire.md`](../../../../00_IA/00_IA_DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire/DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire.md) - chaîne de dépendances L2C3
 
 ---
 

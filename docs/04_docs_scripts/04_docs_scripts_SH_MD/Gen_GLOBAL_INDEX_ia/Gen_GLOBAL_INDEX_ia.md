@@ -31,18 +31,18 @@ $env:PYTHONIOENCODING='utf-8'; python -I Gen_GLOBAL_INDEX_ia.py [--dry]
 ```
 
 - Les descriptions (qui / but / quand) sont dans le dictionnaire `DESC` du script. Un fichier sans description est signale : il faut le lire, ajouter son entree dans `DESC` (apres sauvegarde du script) puis relancer. Ne jamais inventer une description.
-- `NON_POUSSES` ne contient plus que les 3 anciens fichiers `.bak_*` sans extension (`IA_SKILLS_INVENTAIRE` et `DEPENDANCES_GLOBALES_CLAUDE_memoire` ont ete retires de `NON_POUSSES` le 2026-10-29 et sont pousses en prod).
+- `NON_POUSSES` ne contient plus que les 3 anciens fichiers `.bak_*` sans extension (`IA_SKILLS_INVENTAIRE` et `DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire` ont ete retires de `NON_POUSSES` le 2026-10-29 et sont pousses en prod).
 - Sortie console : `liens=N casses=M sans_description=K`. `casses` et `sans_description` doivent valoir 0.
 - Copie `.bak_AAAA_MM_JJ_HHhMMmSSs.md` avant ecrasement si le contenu change.
 
 ## A savoir
 
 - Ne jamais modifier IA_GLOBAL_INDEX_memoire.md a la main.
-- Depuis le 2026-10-29, le script ecrit sous les lignes de comptage de l'en-tete un bandeau GYROPHARE ROUGE (dans Home Assistant tout est a plat) avec un lien vers la section SCRIPTS ET COMMAND_LINE de DEPENDANCES_GLOBALES_CLAUDE_memoire.md (demande d'Eric). Le texte est dans la fonction build du script.
+- Depuis le 2026-10-29, le script ecrit sous les lignes de comptage de l'en-tete un bandeau GYROPHARE ROUGE (dans Home Assistant tout est a plat) avec un lien vers la section SCRIPTS ET COMMAND_LINE de DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire.md (demande d'Eric). Le texte est dans la fonction build du script.
 - Le skill /histo cite encore l'ancien chemin en minuscules (`gen_global_index_ia/gen_global_index_ia.py`).
 
 ## Origine de cette fiche
 
 Creee le 2026-10-28 par Claude, a partir de la lecture du fichier source. Rien n'a ete execute pour l'ecrire.
 
-<!-- annotations_log: [2026-12-12] R125.8 : NON_POUSSES mis a jour (IA_SKILLS_INVENTAIRE et DEPENDANCES_GLOBALES_CLAUDE_memoire retires le 2026-10-29, pousses en prod) -->
+<!-- annotations_log: [2026-12-12] R125.8 : NON_POUSSES mis a jour (IA_SKILLS_INVENTAIRE et DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire retires le 2026-10-29, pousses en prod) -->

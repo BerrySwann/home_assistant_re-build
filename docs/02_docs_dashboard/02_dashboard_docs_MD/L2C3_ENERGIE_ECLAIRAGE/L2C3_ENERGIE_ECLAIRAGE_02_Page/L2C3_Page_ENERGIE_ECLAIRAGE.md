@@ -1506,7 +1506,7 @@ column_span: 3
 
 - [`L2C3_Vignette_ENERGIE_ECLAIRAGE.md`](./L2C3_Vignette_ENERGIE_ECLAIRAGE.md) - Vignette button-card → accès à cette page
 - [`docs/WIFI_PRESENCE (Home Page)/PAGE_HOME.md`](../WIFI_PRESENCE%20(Home%20Page)/PAGE_HOME.md) - vue d'ensemble des 18 vignettes
-- [`docs/00_IA/00_IA_DEPENDANCES_GLOBALES_CLAUDE_memoire/DEPENDANCES_GLOBALES_CLAUDE_memoire.md`](../../../../00_IA/00_IA_DEPENDANCES_GLOBALES_CLAUDE_memoire/DEPENDANCES_GLOBALES_CLAUDE_memoire.md) - chaîne de dépendances L2C3
+- [`docs/00_IA/00_IA_DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire/DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire.md`](../../../../00_IA/00_IA_DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire/DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire.md) - chaîne de dépendances L2C3
 
 ---
 

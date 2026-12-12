@@ -31,7 +31,7 @@ except ImportError:
 LOCAL = r"C:/Users/Berry Swann/Documents/ReBuild"
 PROD = "H:/"
 CONFIG_YAML = LOCAL + "/docs/01_docs_config_system/01_config_system_SH_PY_YAML"
-MATRICE = LOCAL + "/docs/00_IA/00_IA_DEPENDANCES_GLOBALES_CLAUDE_memoire/DEPENDANCES_GLOBALES_CLAUDE_memoire.md"
+MATRICE = LOCAL + "/docs/00_IA/00_IA_DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire/DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire.md"
 DASHBOARD_YAML = LOCAL + "/docs/02_docs_dashboard/02_dashboard_docs_YAML"
 OUT_DIR = os.path.join(os.environ.get("LOCALAPPDATA", "."), "Temp", "audit_huissier")
 

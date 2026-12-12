@@ -78,7 +78,7 @@ Regles : lecture seule sur H: et sur les YAML locaux ; le script n'ecrit que les
 
 ## Slash Commands
 - `/fix_file` → analyse erreur HA et retourne bloc YAML corrigé uniquement.
-- `/sync_index` → met à jour `DEPENDANCES_GLOBALES_CLAUDE_memoire.md` après validation YAML.
+- `/sync_index` → met à jour `DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire.md` après validation YAML.
 - `/ha_status` → résumé 3 points avancement du projet.
 - `/histo` → journal de bord compact, sauvegarde dans `historique/`.
 - `/ha_new_yaml` → génère un squelette YAML conforme (bordures ASCII, headers, slug, name/unique_id).
@@ -94,9 +94,9 @@ Regles : lecture seule sur H: et sur les YAML locaux ; le script n'ecrit que les
 Les 2 dernieres actions avant de fermer la session, dans cet ordre :
 
 1. `/histo` → journal de bord compact (Eric ne l'oublie pas)
-2. `/sync_index` → mettre a jour DEPENDANCES_GLOBALES_CLAUDE_memoire.md si un YAML ou une vignette a ete valide pendant la session
+2. `/sync_index` → mettre a jour DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire.md si un YAML ou une vignette a ete valide pendant la session
 
-> Raison : DEPENDANCES_GLOBALES_CLAUDE_memoire.md est construit manuellement session par session. Chaque session fermee sans `/sync_index` laisse des ecarts qui s'accumulent et deviennent couteux a corriger (70 chemins obsoletes detectes en session 2026-08-08, accumulation depuis juillet).
+> Raison : DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire.md est construit manuellement session par session. Chaque session fermee sans `/sync_index` laisse des ecarts qui s'accumulent et deviennent couteux a corriger (70 chemins obsoletes detectes en session 2026-08-08, accumulation depuis juillet).
 
 ---
 

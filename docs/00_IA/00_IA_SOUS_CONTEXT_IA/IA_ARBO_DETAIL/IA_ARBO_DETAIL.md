@@ -205,7 +205,7 @@
 ```
 
 **Dossiers d'archive** (contenu sorti du flux, gardé pour l'historique) :
-Les anciens dossiers `docs/02_docs_dashboard/02_dashboard_docs_MD/_ARCHIVE/`, `docs/03_docs_automations/03_docs_automations_YAML/_old_avant_staging/` et `_old_avant_staging/` (racine) ont ete retires (absents en local et en prod) ; les archives `DEPENDANCES_GLOBALES_archive_*.md` restent dans `docs/00_IA/00_IA_DEPENDANCES_GLOBALES_CLAUDE_memoire/`.
+Les anciens dossiers `docs/02_docs_dashboard/02_dashboard_docs_MD/_ARCHIVE/`, `docs/03_docs_automations/03_docs_automations_YAML/_old_avant_staging/` et `_old_avant_staging/` (racine) ont ete retires (absents en local et en prod) ; les archives `DEPENDANCES_GLOBALES_archive_*.md` restent dans `docs/00_IA/00_IA_DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire/`.
 
 > ⛔ `TREE_CORRIGE/`, `TREE_ORIGINE/`, `Dashboard/`, `docs_dashboard/`, `docs_automations/`, `docs_scripts/`, `IA/` racine : **supprimés le 2026-07-14** - toute référence à ces chemins est morte.
 

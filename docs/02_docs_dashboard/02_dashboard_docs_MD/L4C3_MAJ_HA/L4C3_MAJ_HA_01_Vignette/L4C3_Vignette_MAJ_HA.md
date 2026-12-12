@@ -243,7 +243,7 @@ Vérifier dans Outils développeur > États : filtrer `update.` et regarder si `
 - [`PAGE_MAJ_GAUCHE.md`](../02_page_gauche/PAGE_MAJ_GAUCHE.md) - page `/dashboard-tablette/maj`, grille H.A. SERVER
 - [`PAGE_MAJ_DROITE.md`](../03_page_droite/PAGE_MAJ_DROITE.md) - page `/dashboard-tablette/maj`, grille H.A. UPDATE
 - [`PAGE_HOME.md`](../../L0C0_PAGE_Home/02_page/PAGE_HOME.md) - page d'accueil
-- [`DEPENDANCES_GLOBALES_CLAUDE_memoire.md`](../../../../00_IA/) - chaîne de dépendances L4C3
+- [`DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire.md`](../../../../00_IA/) - chaîne de dépendances L4C3
 
 ---
 

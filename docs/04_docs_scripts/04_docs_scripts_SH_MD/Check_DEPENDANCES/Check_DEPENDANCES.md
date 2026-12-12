@@ -1,4 +1,4 @@
-# Check_DEPENDANCES.py - controle de fraicheur de DEPENDANCES_GLOBALES_CLAUDE_memoire.md et IA_GLOBAL_INDEX_memoire.md (lecture seule)
+# Check_DEPENDANCES.py - controle de fraicheur de DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire.md et IA_GLOBAL_INDEX_memoire.md (lecture seule)
 
 <div align="center">
 
@@ -24,7 +24,7 @@
 
 Demande d'Eric le 2026-10-29 : les deux fichiers memoire de Claude, qui servent a retrouver vite "le petit" en cas de souci, doivent etre IMPERATIVEMENT a jour. Le script controle, sans rien corriger :
 
-1. `DEPENDANCES_GLOBALES_CLAUDE_memoire.md` :
+1. `DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire.md` :
    - chaque automation de `H:\automations.yaml` doit avoir une section (recherche par nom d'alias, accents et prefixes ignores ; un nom different est signale "A VERIFIER", ce n'est pas une preuve d'absence) ;
    - les YAML de `docs/` (automations, scripts, dashboard, config) modifies apres la date de la ligne "Derniere mise a jour" en tete ;
    - `automations.yaml` modifie apres cette date ;

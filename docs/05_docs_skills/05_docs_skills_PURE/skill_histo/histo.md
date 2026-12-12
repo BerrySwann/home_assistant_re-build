@@ -1,6 +1,6 @@
 ---
 name: "histo"
-description: "Skill HA ReBuild - genere un journal de bord ultra-compact et le sauvegarde, puis enchaine automatiquement le sync_index (DEPENDANCES_GLOBALES_CLAUDE_memoire.md, docs impactees, GLOBAL_INDEX_REPO.md), le journal fusionne et la copie Obsidian et le menage des sauvegardes .bak puis la mise a jour du tree (IA_ARBO_DETAIL.md). Declencher OBLIGATOIREMENT quand l'utilisateur tape /histo, demande un journal de bord, genere l'histo, fais un resume a sauvegarder, cree un log de session, exporte l'historique. Usage typique : fin de session, avant de fermer Cowork."
+description: "Skill HA ReBuild - genere un journal de bord ultra-compact et le sauvegarde, puis enchaine automatiquement le sync_index (DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire.md, docs impactees, GLOBAL_INDEX_REPO.md), le journal fusionne et la copie Obsidian et le menage des sauvegardes .bak puis la mise a jour du tree (IA_ARBO_DETAIL.md). Declencher OBLIGATOIREMENT quand l'utilisateur tape /histo, demande un journal de bord, genere l'histo, fais un resume a sauvegarder, cree un log de session, exporte l'historique. Usage typique : fin de session, avant de fermer Cowork."
 ---
 
 # Skill : /histo - Journal de bord + sync_index (dont GLOBAL_INDEX_REPO) + journal fusionne + copie Obsidian + menage .bak + tree
@@ -19,7 +19,7 @@ description: "Skill HA ReBuild - genere un journal de bord ultra-compact et le s
 
 Six actions, plus les etapes 5B et 5C, enchainees sans interruption :
 1. Generer et sauvegarder le journal de bord de session
-2. Executer le sync_index (DEPENDANCES_GLOBALES_CLAUDE_memoire.md, docs impactees, GLOBAL_INDEX_REPO.md, GLOBAL_INDEX_AUTOMATIONS.md, GLOBAL_INDEX_VIGNETTES_PAGES.md, GLOBAL_INDEX_SCRIPTS_SH.md, GLOBAL_INDEX_SCRIPTS_PY.md, GLOBAL_INDEX_SCRIPTS_YAML.md, IA_GLOBAL_INDEX_memoire.md), puis le recapitulatif des entites en fin des index globaux, APRES les generateurs (`Recap_index.py`, regle d'Eric du 2026-11-03)
+2. Executer le sync_index (DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire.md, docs impactees, GLOBAL_INDEX_REPO.md, GLOBAL_INDEX_AUTOMATIONS.md, GLOBAL_INDEX_VIGNETTES_PAGES.md, GLOBAL_INDEX_SCRIPTS_SH.md, GLOBAL_INDEX_SCRIPTS_PY.md, GLOBAL_INDEX_SCRIPTS_YAML.md, IA_GLOBAL_INDEX_memoire.md), puis le recapitulatif des entites en fin des index globaux, APRES les generateurs (`Recap_index.py`, regle d'Eric du 2026-11-03)
 
 3. Mettre a jour le JOURNAL FUSIONNE (historique\02_HISTO_ET_FUSIONNE\FUSIONNE\) avec la session qui vient d'etre ecrite
 4. Copier le journal de session et le journal fusionne dans le coffre Obsidian
@@ -33,7 +33,7 @@ Six actions, plus les etapes 5B et 5C, enchainees sans interruption :
 6D. Controler les fichiers a plusieurs emplacements (lecture seule, rapport d'ecarts, etape 6 point 9)
 6E. Controler les integrations File (notify) de HA contre leur fiche (lecture seule, rapport d'ecarts, etape 6 point 10)
 6F. Verifier les fiches .md (une fiche par source) et la presence des 8 badges, creer les badges manquants dans la foulee (etape 6 point 11, ajoute par Eric le 2026-10-28)
-6G. Controler la fraicheur de DEPENDANCES_GLOBALES_CLAUDE_memoire.md et IA_GLOBAL_INDEX_memoire.md (lecture seule, corrections par Claude, etape 6 point 12)
+6G. Controler la fraicheur de DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire.md et IA_GLOBAL_INDEX_memoire.md (lecture seule, corrections par Claude, etape 6 point 12)
 6H. Controler la prod fonctionnelle : les fichiers vitaux de la prod (palier 1, 98 fichiers) doivent etre verts en prod racine, local et miroir docs ; la colonne GitHub est seulement notee (lecture seule, etape 6 point 14, ajoute par Eric le 2026-10-31, precise le 2026-11-03)
 6I. Reparer les ecarts NOUVEAUX apparus pendant la session, puis relancer le controle jusqu'a 0 ; les ecarts anterieurs vont dans le rapport (etape 6 point 15, regle 6 d'Eric du 2026-11-01)
 

@@ -167,8 +167,8 @@ Aucun `input_boolean`, `input_number` ou `input_select` pour la logique métier.
 
 À chaque création/modif d'une doc vignette (`docs/02_docs_dashboard/02_dashboard_docs_MD/L*`) :
 1. Remplir **ENTITÉS UTILISÉES - PROVENANCE COMPLÈTE** dans la doc.
-2. Mettre à jour `docs/00_IA/00_IA_DEPENDANCES_GLOBALES_CLAUDE_memoire/DEPENDANCES_GLOBALES_CLAUDE_memoire.md` (🔲 → ✅).
-3. Mettre à jour la date en haut de `DEPENDANCES_GLOBALES_CLAUDE_memoire.md`.
+2. Mettre à jour `docs/00_IA/00_IA_DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire/DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire.md` (🔲 → ✅).
+3. Mettre à jour la date en haut de `DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire.md`.
 
 ---
 

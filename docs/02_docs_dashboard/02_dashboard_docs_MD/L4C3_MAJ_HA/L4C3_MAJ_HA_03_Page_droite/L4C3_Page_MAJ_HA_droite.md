@@ -774,7 +774,7 @@ cards:
 
 - [`PAGE_MAJ_GAUCHE.md`](../02_page_gauche/PAGE_MAJ_GAUCHE.md) - page gauche (H.A. SERVER)
 - [`L4C3_Vignette_MAJ_HA.md`](../01_vignette/L4C3_Vignette_MAJ_HA.md) - vignette
-- [`DEPENDANCES_GLOBALES_CLAUDE_memoire.md`](../../../../00_IA/) - chaîne complète L4C3
+- [`DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire.md`](../../../../00_IA/) - chaîne complète L4C3
 
 ---
 

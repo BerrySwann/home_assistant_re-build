@@ -10,10 +10,10 @@ Right after saving the journal, run the complete sync_index.
 
 | Type of modified file | Index to update |
 |:---|:---|
-| Config YAML (sensors, templates, utility_meter...) | `DEPENDANCES_GLOBALES_CLAUDE_memoire.md` + `GLOBAL_INDEX_REPO.md` |
+| Config YAML (sensors, templates, utility_meter...) | `DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire.md` + `GLOBAL_INDEX_REPO.md` |
 | Automation | `docs/03_docs_automations/03_docs_automations_MD/{name}.md` + `GLOBAL_INDEX_REPO.md` |
 | Script | `docs/04_docs_scripts/04_docs_scripts_YAML_MD/{name}.md` + `GLOBAL_INDEX_REPO.md` |
-| Any type that impacts a tile | `DEPENDANCES_GLOBALES_CLAUDE_memoire.md` |
+| Any type that impacts a tile | `DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire.md` |
 | File added, renamed or deleted (helper, export, sheet) | `GLOBAL_INDEX_REPO.md` |
 | Project skill modified (`.claude/skills/<skill>/SKILL.md`) | copy `docs/05_docs_skills/05_docs_skills_PURE/skill_<name>/<name>.md` and its French sheet `docs/05_docs_skills/05_docs_skills_MD/skill_<name>/<name>.md` |
 
@@ -28,7 +28,7 @@ Right after saving the journal, run the complete sync_index.
 ### Protocol
 
 1. Identify the files modified during the session (from the session journal that was just generated).
-2. For each file that impacts DEPENDANCES_GLOBALES_CLAUDE_memoire.md: update the date at the top of the file. It goes to prod with the general push of step 5C (decided by Eric on 2026-10-30: all of `docs` except `XX_` and `.bak` goes to prod; this replaces the 2026-10-25 rule that kept it local only; since 2026-10-29 it lives in docs\00_IA\00_IA_DEPENDANCES_GLOBALES_CLAUDE_memoire\). `.bak` files stay local.
+2. For each file that impacts DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire.md: update the date at the top of the file. It goes to prod with the general push of step 5C (decided by Eric on 2026-10-30: all of `docs` except `XX_` and `.bak` goes to prod; this replaces the 2026-10-25 rule that kept it local only; since 2026-10-29 it lives in docs\00_IA\00_IA_DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire\). `.bak` files stay local.
 3. For each validated automation: check/update its `.md` in `03_docs_automations_MD/`.
 4. For each validated script: check/update its `.md` in `04_docs_scripts_YAML_MD/`.
 5. Update `GLOBAL_INDEX_REPO.md` (see below).

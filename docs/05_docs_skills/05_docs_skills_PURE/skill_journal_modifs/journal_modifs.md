@@ -7,7 +7,7 @@ description: "HA ReBuild skill - logs every file modification in a per-author jo
 
 ## Goal
 
-Avoid modifications without a trace or an author (observed on 2026-10-10: CLAUDE.md, DEPENDANCES_GLOBALES_CLAUDE_memoire.md and presence cards were modified without a journal). Each agent (Claude, Hermes) writes one line per modified file, at the time of the modification, in its own file of the day. The other agent reads it at the start of its session.
+Avoid modifications without a trace or an author (observed on 2026-10-10: CLAUDE.md, DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire.md and presence cards were modified without a journal). Each agent (Claude, Hermes) writes one line per modified file, at the time of the modification, in its own file of the day. The other agent reads it at the start of its session.
 
 ## Locations
 

@@ -3,8 +3,8 @@
 <div align="center">
 
 [![Statut](https://img.shields.io/badge/Statut-Actif-0f9d58?style=flat-square)](.)&nbsp;
-[![MàJ](https://img.shields.io/badge/MàJ-2026--12--08-44739e?style=flat-square)](.)&nbsp;
-[![HA](https://img.shields.io/badge/HA-2026.12.1-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
+[![MàJ](https://img.shields.io/badge/MàJ-2026--12--12-44739e?style=flat-square)](.)&nbsp;
+[![HA](https://img.shields.io/badge/HA-2026.12.2-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
 [![IA Partner](https://img.shields.io/badge/IA_Partner-Claude_Sonnet_5.5-blueviolet?style=flat-square)](.)&nbsp;
 [![Source](https://img.shields.io/badge/Source-Interne-2196f3?style=flat-square)](.)&nbsp;
 [![Modifs](https://img.shields.io/badge/Modifs-Autorisees-0f9d58?style=flat-square)](.)&nbsp;
@@ -13,7 +13,7 @@
 
 </div>
 
-Fichier GENERE le 2026-12-08 21:48 par docs/04_docs_scripts/04_docs_scripts_SH/gen_global_index_scripts/gen_global_index_scripts.py. Ne pas modifier a la main : /histo le regenere et ecrase les modifications.
+Fichier GENERE le 2026-12-12 13:10 par docs/04_docs_scripts/04_docs_scripts_SH/gen_global_index_scripts/gen_global_index_scripts.py. Ne pas modifier a la main : /histo le regenere et ecrase les modifications.
 
 ## Difference entre les index SH, PY et YAML
 
@@ -79,7 +79,7 @@ Fichier GENERE le 2026-12-08 21:48 par docs/04_docs_scripts/04_docs_scripts_SH/g
 |:-------|:-----|:-----------------------|:--------------------------|:----------------|:-----------|:------|:--------|
 | [audit_carte_docs_hermes.py](04_docs_scripts_SH/audit_carte_docs_hermes/audit_carte_docs_hermes.py) | python | absent de H:\.scripts | - | - | - | [audit_carte_docs_hermes.md](04_docs_scripts_SH_MD/audit_carte_docs_hermes/audit_carte_docs_hermes.md) | audit_carte_docs_hermes |
 | [audit_huissier_hermes.py](04_docs_scripts_SH/audit_huissier_hermes/audit_huissier_hermes.py) | python | absent de H:\.scripts | - | - | - | [audit_huissier_hermes.md](04_docs_scripts_SH_MD/audit_huissier_hermes/audit_huissier_hermes.md) | audit_huissier_hermes |
-| [boite_claude_watch_hermes.py](04_docs_scripts_SH/boite_claude_watch_hermes/boite_claude_watch_hermes.py) | python | absent de H:\.scripts | - | - | - | [boite_claude_watch_hermes.md](04_docs_scripts_SH_MD/boite_claude_watch_hermes/boite_claude_watch_hermes.md) | boite_claude_watch_hermes |
+| [boite_antigravity_watch_hermes.py](04_docs_scripts_SH/boite_antigravity_watch_hermes/boite_antigravity_watch_hermes.py) | python | absent de H:\.scripts | - | - | - | [boite_antigravity_watch_hermes.md](04_docs_scripts_SH_MD/boite_antigravity_watch_hermes/boite_antigravity_watch_hermes.md) | boite_antigravity_watch_hermes |
 | [check_xx_repertoires_hermes.py](04_docs_scripts_SH/check_xx_repertoires_hermes/check_xx_repertoires_hermes.py) | python | absent de H:\.scripts | - | - | - | [check_xx_repertoires_hermes.md](04_docs_scripts_SH_MD/check_xx_repertoires_hermes/check_xx_repertoires_hermes.md) | check_xx_repertoires_hermes |
 | [edition_tracee_hermes.py](04_docs_scripts_SH/edition_tracee_hermes/edition_tracee_hermes.py) | python | absent de H:\.scripts | - | - | - | [edition_tracee_hermes.md](04_docs_scripts_SH_MD/edition_tracee_hermes/edition_tracee_hermes.md) | edition_tracee_hermes |
 | [hermes_audit_md5_trigul_unitaire.py](04_docs_scripts_SH/Hermes_audit_md5_trigul_3md/hermes_audit_md5_trigul_unitaire.py) | python | absent de H:\.scripts | - | - | ha-trigul | [Hermes_audit_md5_trigul_unitaire.md](04_docs_scripts_SH_MD/Hermes_audit_md5_trigul_unitaire/Hermes_audit_md5_trigul_unitaire.md) | Hermes_audit_md5_trigul_3md |

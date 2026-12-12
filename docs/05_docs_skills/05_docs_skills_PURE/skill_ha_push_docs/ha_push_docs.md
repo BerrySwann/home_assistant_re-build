@@ -107,7 +107,7 @@ For each dashboard `*.yaml` present in `$toPush` (tile, page, card): update its 
 
 1. Find the sheet in `docs\02_docs_dashboard\GLOBAL_INDEX_VIGNETTES_PAGES.md` (columns Fiche vignette, Fiche page, Autres fichiers) from the code (L1C1...) or the yaml name. Sheet not found: report it, do not invent one.
 2. Local backup of the sheet (rule 7), then modify only the lines concerned (date, entities, behavior). Never a full rewrite.
-3. If the yaml changes the entities or dependencies of a tile: also update `DEPENDANCES_GLOBALES_CLAUDE_memoire.md` (rule 6).
+3. If the yaml changes the entities or dependencies of a tile: also update `DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire.md` (rule 6).
 4. File added, renamed or deleted: update `GLOBAL_INDEX_REPO.md` (rule 10).
 5. Re-run steps 1 to 3 for the `*.md` so that the updated sheets leave in the same push.
 6. Nothing to modify: say so in the report with the reason (never silent).
@@ -173,7 +173,7 @@ A single source file, TWO destinations in prod:
 3. **secrets.yaml -> strictly forbidden.**
 4. **Local = absolute truth**: in case of conflict, local wins.
 5. **Dry-run mandatory** before any deletion of Dashboard duplicates.
-6. **DEPENDANCES_GLOBALES_CLAUDE_memoire.md** (`docs\00_IA\00_IA_DEPENDANCES_GLOBALES_CLAUDE_memoire\`): since 2026-10-30 it goes to prod with the general push of /histo (step 5C, all of `docs` except `XX_` and `.bak`), which replaces the 2026-10-25 decision that kept it local only. It is not in the 5 sources of this skill: update its date and lines locally, /histo pushes it.
+6. **DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire.md** (`docs\00_IA\00_IA_DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire\`): since 2026-10-30 it goes to prod with the general push of /histo (step 5C, all of `docs` except `XX_` and `.bak`), which replaces the 2026-10-25 decision that kept it local only. It is not in the 5 sources of this skill: update its date and lines locally, /histo pushes it.
 7. **Never create a backup on H: nor on D:** (rule of 2026-10-08). Before modifying a documentation file, modify it LOCALLY after making a copy next to it, `fichier.ext.bak_AAAA_MM_JJ_HHhMMmSSs` (10 max on the same day, 3 `.bak_AAAA_MM_JJ` max for previous days, cleanup done by /histo, deletions to the Windows recycle bin). See IA_FICHIERS_SAUVEGARDES_ET_ROUTAGE (docs/00_IA/00_IA_SOUS_CONTEXT_IA), section REGLE DE SAUVEGARDE.
 8. **Local backups are never pushed**: the `*.bak_...` files are not picked by the `*.md` / `*.yaml` filters. If a `.md` file with a dated name (`_AAAA-MM-JJ_HHhmm.md` or `_AAAA-MM-JJ.md`) or an `_ARCHIVE` folder shows up in the diff, it is a local backup or archive: do not push it and report it.
 9. **Dashboard_COMPLET: never touch it** (decided by Eric on 2026-10-11). This folder holds the running updates of the complete dashboard, it is never emptied. This skill excludes it from the MD5/push computation (step 1) and from the duplicate cleanup (step 5): no copy, no deletion, no rename, locally as in prod. Even if the request says "vire les vieux yaml" or "nettoie les anciens yaml Dashboard", this folder is ignored and reported. The only circuit that handles it is step 5B of /histo.

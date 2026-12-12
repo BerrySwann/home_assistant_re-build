@@ -13,14 +13,14 @@
 
 </div>
 
-> Fichier GENERE le 2026-12-12 10:43 par gen_global_index_ia.py - ne pas editer a la main (relancer le script ou /histo).
-> 18 fichiers de contenu, 50 sauvegardes (.bak), 0 sans description.
+> Fichier GENERE le 2026-12-12 13:10 par gen_global_index_ia.py - ne pas editer a la main (relancer le script ou /histo).
+> 18 fichiers de contenu, 66 sauvegardes (.bak), 0 sans description.
 
 > 🚨🚨🚨 **GYROPHARE ROUGE - DANS HOME ASSISTANT TOUT EST A PLAT** 🚨🚨🚨
 >
 > - Un script est en `/config/.scripts/<fichier>` (aucun sous-dossier) ; un YAML command_line est en `/config/command_line/<categorie>/<fichier>` (un seul niveau).
 > - Le rangement par dossier (`<nom>_<extension>`) existe UNIQUEMENT en local (ReBuild) et dans le miroir docs de la prod. NE JAMAIS pousser ces dossiers tels quels vers `/config` : les `shell_command` appellent des chemins absolus plats, et un YAML pousse en double serait charge deux fois.
-> - Avant tout push vers la prod racine : aplatir le chemin. Explication complete (arbre local trie, liste a plat, cascades bouton -> script -> fonction) : section SCRIPTS ET COMMAND_LINE de [DEPENDANCES_GLOBALES_CLAUDE_memoire.md](../00_IA_DEPENDANCES_GLOBALES_CLAUDE_memoire/DEPENDANCES_GLOBALES_CLAUDE_memoire.md).
+> - Avant tout push vers la prod racine : aplatir le chemin. Explication complete (arbre local trie, liste a plat, cascades bouton -> script -> fonction) : section SCRIPTS ET COMMAND_LINE de [DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire.md](../00_IA_DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire/DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire.md).
 
 ## A quoi sert ce fichier
 
@@ -55,11 +55,11 @@ Un dossier par fichier. Chargés a la demande : Claude ne les lit que si la tach
 | [IA_REGLES_YAML_ET_P3.md](../00_IA_SOUS_CONTEXT_IA/IA_REGLES_YAML_ET_P3/IA_REGLES_YAML_ET_P3.md) | Claude, pour tout YAML de config et pour le nommage des fichiers de docs | Regles YAML, nommage des fichiers et P3 eclairage (slugs, chaine tpl). Extrait de CLAUDE.md le 2026-11-28. | Creation ou modification d'un YAML de config, nommage d'un fichier ou dossier de docs, bordures ASCII, headers, slug, name, unique_id, Zero Helper UI, pas de valeur en dur, tout YAML P3. | oui | OK (MD5 identique) |
 | [IA_SKILLS_INVENTAIRE.md](../00_IA_SOUS_CONTEXT_IA/IA_SKILLS_INVENTAIRE/IA_SKILLS_INVENTAIRE.md) | Eric, et Claude ou Hermes pour aligner les skills | Inventaire des skills Hermes regroupees par sujet, avec les skills communes a Claude en face a face. | Savoir quelle skill existe, aligner les skills de Claude et d'Hermes. Pas dans la table de lecture de CLAUDE.md, pas pousse en prod. | oui | OK (MD5 identique) |
 
-## Memoires de Claude (00_IA_DEPENDANCES_GLOBALES_CLAUDE_memoire)
+## Memoires de Claude (00_IA_DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire)
 
 | Fichier | Qui s'en sert | Son but | Quand le lire | Cite dans CLAUDE.md | Prod |
 |---|---|---|---|---|---|
-| [DEPENDANCES_GLOBALES_CLAUDE_memoire.md](../00_IA_DEPENDANCES_GLOBALES_CLAUDE_memoire/DEPENDANCES_GLOBALES_CLAUDE_memoire.md) | Claude (il la tient a jour via /sync_index et /histo) ; Hermes a sa propre version dans docs/99_docs_MD_system/DEPENDANCES_GLOBALES_HERMES | Chaine de dependances du dashboard : matrice des 18 vignettes, entites, fichiers et automations par domaine, scripts, fichiers config racine. Citee par IA_CONTEXT_BASE, IA_ARBO_DETAIL, IA_INDEX_NAVIGATION et IA_NOM_DES_REPERTOIRES_ET_FICHIERS. | Apres validation d un YAML, d une automation ou d une vignette ; pour savoir quelles entites et quels fichiers dependent d une vignette. | oui | OK (MD5 identique) |
+| [DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire.md](../00_IA_DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire/DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire.md) | Claude (il la tient a jour via /sync_index et /histo) ; Hermes a sa propre version dans docs/99_docs_MD_system/DEPENDANCES_GLOBALES_HERMES | Chaine de dependances du dashboard : matrice des 18 vignettes, entites, fichiers et automations par domaine, scripts, fichiers config racine. Citee par IA_CONTEXT_BASE, IA_ARBO_DETAIL, IA_INDEX_NAVIGATION et IA_NOM_DES_REPERTOIRES_ET_FICHIERS. | Apres validation d un YAML, d une automation ou d une vignette ; pour savoir quelles entites et quels fichiers dependent d une vignette. | oui | OK (MD5 identique) |
 
 ## Sauvegardes (.bak)
 
@@ -67,24 +67,24 @@ Copies datees a cote de chaque fichier (regle de sauvegarde de CLAUDE.md : 10 ma
 
 | Dossier | Nombre de sauvegardes |
 |---|---|
-| [00_IA_CONTEXT_BASE](../00_IA_CONTEXT_BASE/) | 3 |
-| [00_IA_DEPENDANCES_GLOBALES_CLAUDE_memoire](../00_IA_DEPENDANCES_GLOBALES_CLAUDE_memoire/) | 3 |
-| [00_IA_GLOBAL_INDEX_memoire](./) | 3 |
-| [00_IA_SOUS_CONTEXT_IA/IA_ARBO_DETAIL](../00_IA_SOUS_CONTEXT_IA/IA_ARBO_DETAIL/) | 4 |
+| [00_IA_CONTEXT_BASE](../00_IA_CONTEXT_BASE/) | 5 |
+| [00_IA_DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire](../00_IA_DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire/) | 4 |
+| [00_IA_GLOBAL_INDEX_memoire](./) | 5 |
+| [00_IA_SOUS_CONTEXT_IA/IA_ARBO_DETAIL](../00_IA_SOUS_CONTEXT_IA/IA_ARBO_DETAIL/) | 8 |
 | [00_IA_SOUS_CONTEXT_IA/IA_AUDIT_ENERGETIQUE_ET_THERMIQUE](../00_IA_SOUS_CONTEXT_IA/IA_AUDIT_ENERGETIQUE_ET_THERMIQUE/) | 3 |
 | [00_IA_SOUS_CONTEXT_IA/IA_AUTOMATIONS_NOTIFS](../00_IA_SOUS_CONTEXT_IA/IA_AUTOMATIONS_NOTIFS/) | 3 |
 | [00_IA_SOUS_CONTEXT_IA/IA_BADGES_FICHES](../00_IA_SOUS_CONTEXT_IA/IA_BADGES_FICHES/) | 3 |
 | [00_IA_SOUS_CONTEXT_IA/IA_CARTE_EMPLACEMENTS](../00_IA_SOUS_CONTEXT_IA/IA_CARTE_EMPLACEMENTS/) | 3 |
 | [00_IA_SOUS_CONTEXT_IA/IA_CMD_TERMINAL_HA](../00_IA_SOUS_CONTEXT_IA/IA_CMD_TERMINAL_HA/) | 3 |
 | [00_IA_SOUS_CONTEXT_IA/IA_EQUIPEMENTS_REFERENTIELS](../00_IA_SOUS_CONTEXT_IA/IA_EQUIPEMENTS_REFERENTIELS/) | 1 |
-| [00_IA_SOUS_CONTEXT_IA/IA_FICHIERS_SAUVEGARDES_ET_ROUTAGE](../00_IA_SOUS_CONTEXT_IA/IA_FICHIERS_SAUVEGARDES_ET_ROUTAGE/) | 1 |
+| [00_IA_SOUS_CONTEXT_IA/IA_FICHIERS_SAUVEGARDES_ET_ROUTAGE](../00_IA_SOUS_CONTEXT_IA/IA_FICHIERS_SAUVEGARDES_ET_ROUTAGE/) | 2 |
 | [00_IA_SOUS_CONTEXT_IA/IA_INDEX_AUTOMATIONS](../00_IA_SOUS_CONTEXT_IA/IA_INDEX_AUTOMATIONS/) | 3 |
-| [00_IA_SOUS_CONTEXT_IA/IA_INDEX_NAVIGATION](../00_IA_SOUS_CONTEXT_IA/IA_INDEX_NAVIGATION/) | 3 |
+| [00_IA_SOUS_CONTEXT_IA/IA_INDEX_NAVIGATION](../00_IA_SOUS_CONTEXT_IA/IA_INDEX_NAVIGATION/) | 4 |
 | [00_IA_SOUS_CONTEXT_IA/IA_INTEGRATIONS_CARTES](../00_IA_SOUS_CONTEXT_IA/IA_INTEGRATIONS_CARTES/) | 3 |
-| [00_IA_SOUS_CONTEXT_IA/IA_NOM_DES_REPERTOIRES_ET_FICHIERS](../00_IA_SOUS_CONTEXT_IA/IA_NOM_DES_REPERTOIRES_ET_FICHIERS/) | 3 |
+| [00_IA_SOUS_CONTEXT_IA/IA_NOM_DES_REPERTOIRES_ET_FICHIERS](../00_IA_SOUS_CONTEXT_IA/IA_NOM_DES_REPERTOIRES_ET_FICHIERS/) | 5 |
 | [00_IA_SOUS_CONTEXT_IA/IA_P4_PRESENCE](../00_IA_SOUS_CONTEXT_IA/IA_P4_PRESENCE/) | 3 |
-| [00_IA_SOUS_CONTEXT_IA/IA_PROTOCOLES_ET_ECHANGES](../00_IA_SOUS_CONTEXT_IA/IA_PROTOCOLES_ET_ECHANGES/) | 1 |
-| [00_IA_SOUS_CONTEXT_IA/IA_REGLES_YAML_ET_P3](../00_IA_SOUS_CONTEXT_IA/IA_REGLES_YAML_ET_P3/) | 1 |
+| [00_IA_SOUS_CONTEXT_IA/IA_PROTOCOLES_ET_ECHANGES](../00_IA_SOUS_CONTEXT_IA/IA_PROTOCOLES_ET_ECHANGES/) | 2 |
+| [00_IA_SOUS_CONTEXT_IA/IA_REGLES_YAML_ET_P3](../00_IA_SOUS_CONTEXT_IA/IA_REGLES_YAML_ET_P3/) | 3 |
 | [00_IA_SOUS_CONTEXT_IA/IA_SKILLS_INVENTAIRE](../00_IA_SOUS_CONTEXT_IA/IA_SKILLS_INVENTAIRE/) | 3 |
 
 ## Les autres index globaux du projet

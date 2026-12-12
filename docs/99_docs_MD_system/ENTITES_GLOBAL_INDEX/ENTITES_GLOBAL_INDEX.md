@@ -13,7 +13,7 @@
 
 </div>
 
-*Généré depuis docs/00_IA/00_IA_DEPENDANCES_GLOBALES_CLAUDE_memoire/DEPENDANCES_GLOBALES_CLAUDE_memoire.md (2026-07-14)*
+*Généré depuis docs/00_IA/00_IA_DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire/DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire.md (2026-07-14)*
 
 *Mise à jour 2026-10-18 : resync des chemins (531 chemins remis aux noms réels après les renommages du 17/10 : 02_dashboard_docs_MD, 02_dashboard_docs_YAML, L0C0_PAGE_Home, pages 02_Page) ; entités inchangées.*
 

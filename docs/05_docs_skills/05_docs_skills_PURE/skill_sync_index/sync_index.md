@@ -1,6 +1,6 @@
 ---
 name: "sync-index"
-description: "HA ReBuild skill - updates DEPENDANCES_GLOBALES_CLAUDE_memoire.md and the project index after a YAML file is validated. MUST trigger when the user types /sync_index, says \"met a jour l'index\", \"synchronise les dependances\", \"update DEPENDANCES_GLOBALES\", after validating or fixing a config, automation or script YAML file, or when a modified entity impacts a dashboard tile."
+description: "HA ReBuild skill - updates DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire.md and the project index after a YAML file is validated. MUST trigger when the user types /sync_index, says \"met a jour l'index\", \"synchronise les dependances\", \"update DEPENDANCES_GLOBALES\", after validating or fixing a config, automation or script YAML file, or when a modified entity impacts a dashboard tile."
 ---
 
 # Skill: /sync_index - Update of the index and dependencies
@@ -24,13 +24,13 @@ documentation to keep the project consistent.
 
 | Validated type | Index file to update |
 |:---|:---|
-| Config YAML | `docs/00_IA/00_IA_DEPENDANCES_GLOBALES_CLAUDE_memoire/DEPENDANCES_GLOBALES_CLAUDE_memoire.md` |
+| Config YAML | `docs/00_IA/00_IA_DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire/DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire.md` |
 | Automation | `docs/03_docs_automations/03_docs_automations_MD/{nom_automation}.md` + automations index if it exists |
 | Script | `docs/04_docs_scripts/04_docs_scripts_YAML_MD/{nom_script}.md` |
-| Any type impacting a tile | `DEPENDANCES_GLOBALES_CLAUDE_memoire.md` |
+| Any type impacting a tile | `DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire.md` |
 
 **Windows paths:**
-- `C:\Users\Berry Swann\Documents\ReBuild\docs\00_IA\00_IA_DEPENDANCES_GLOBALES_CLAUDE_memoire\DEPENDANCES_GLOBALES_CLAUDE_memoire.md`
+- `C:\Users\Berry Swann\Documents\ReBuild\docs\00_IA\00_IA_DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire\DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire.md`
 - `C:\Users\Berry Swann\Documents\ReBuild\docs\03_docs_automations\03_docs_automations_MD\`
 - `C:\Users\Berry Swann\Documents\ReBuild\docs\04_docs_scripts\04_docs_scripts_YAML_MD\`
 
@@ -44,7 +44,7 @@ Determine:
 - **Source file** (path in the right folder)
 - **Tile(s) concerned** (L1C1 to L6C3) if applicable
 
-### 2. Update DEPENDANCES_GLOBALES_CLAUDE_memoire.md (if config or tile impacted)
+### 2. Update DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire.md (if config or tile impacted)
 
 Read the file, locate the lines concerned, change the non-valid statuses -> OK.
 Fill the "Fichier source" and "Entite" columns if empty.
@@ -73,7 +73,7 @@ Entite/alias: [unique_id or alias]
 Vignette    : [L*C* or N/A]
 
 Mises a jour :
-- DEPENDANCES_GLOBALES_CLAUDE_memoire.md : [line] -> OK  (if applicable)
+- DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire.md : [line] -> OK  (if applicable)
 - 03_docs_automations_MD/{nom}.md : [section updated]  (if automation)
 - 04_docs_scripts_YAML_MD/{nom}.md : [section updated]  (if script)
 ```
@@ -87,7 +87,7 @@ Propose to create/complete the missing section.
 
 - **Rewrite only the lines concerned** - not the whole file (saves tokens).
 - If no dependency is impacted: answer "Index deja a jour - aucune action" (1 line).
-- The file paths quoted in DEPENDANCES_GLOBALES_CLAUDE_memoire.md must have the exact case of the disk (GitHub is case-sensitive; resync of 2026-10-18).
+- The file paths quoted in DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire.md must have the exact case of the disk (GitHub is case-sensitive; resync of 2026-10-18).
 
 ## Maintenance note
 

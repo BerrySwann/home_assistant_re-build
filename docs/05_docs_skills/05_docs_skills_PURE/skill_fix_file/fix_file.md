@@ -55,7 +55,7 @@ If the file exists in `01_config_system_SH_PY_YAML/` (local), read it before fix
 
 ### 4. Dependencies check (quick)
 
-If the modified entity may impact a tile or `DEPENDANCES_GLOBALES_CLAUDE_memoire.md`, report:
+If the modified entity may impact a tile or `DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire.md`, report:
 `>> Impact potentiel : [tile L*C*] - /sync_index recommande`
 
 **DEPENDANCES_GLOBALES path:** `docs\00_IA\`

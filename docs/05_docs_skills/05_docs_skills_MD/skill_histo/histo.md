@@ -29,7 +29,7 @@ Ce skill fait le point sur une session de travail et remet tout en ordre : il ec
 ## Les etapes
 
 1. Journal de bord : un fichier `histo_AAAA-MM-JJ_sN.md` dans `historique/02_HISTO_ET_FUSIONNE/` (fichiers modifies, erreurs resolues, prochaine action).
-2. Mise a jour des index (sync_index) : `DEPENDANCES_GLOBALES_CLAUDE_memoire.md`, `GLOBAL_INDEX_REPO.md`, et regeneration des index d'automations, de vignettes, de scripts et de `IA_GLOBAL_INDEX_memoire.md` par leurs scripts. Les copies de skills sont recopiees vers `05_docs_skills`.
+2. Mise a jour des index (sync_index) : `DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire.md`, `GLOBAL_INDEX_REPO.md`, et regeneration des index d'automations, de vignettes, de scripts et de `IA_GLOBAL_INDEX_memoire.md` par leurs scripts. Les copies de skills sont recopiees vers `05_docs_skills`.
 3. Journal fusionne : ajoute la session au journal fusionne.
 4. Copie Obsidian : journal et fusionne copies dans le coffre Obsidian, MD5 compare.
 4B. Pages HTML sombres du jour et du fusionne ; les `.md` convertis partent a la corbeille Windows.
