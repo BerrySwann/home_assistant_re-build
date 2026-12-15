@@ -1,8 +1,8 @@
 <div align="center">
 
 [![Statut](https://img.shields.io/badge/Statut-Actif-0f9d58?style=flat-square)](.)&nbsp;
-[![Modifié](https://img.shields.io/badge/MàJ-2026--05--09-44739e?style=flat-square)](.)&nbsp;
-[![HA](https://img.shields.io/badge/HA-2025.2-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
+[![Modifié](https://img.shields.io/badge/MàJ-2026--12--15-44739e?style=flat-square)](.)&nbsp;
+[![HA](https://img.shields.io/badge/HA-2026.12.2-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
 [![IA Partner](https://img.shields.io/badge/IA_Partner-Claude_Sonnet_5.5-blueviolet?style=flat-square)](.)&nbsp;
 [![Source](https://img.shields.io/badge/Source-Interne-2196f3?style=flat-square)](.)&nbsp;
 [![Modifs](https://img.shields.io/badge/Modifs-Autorisees-0f9d58?style=flat-square)](.)&nbsp;
@@ -776,7 +776,7 @@ fichier relu redonne exactement la configuration servie par la production.
 ```yaml
 - type: custom:meteoalarm-card
   entities:
-    - entity: sensor.06_weather_alert
+    - entity: sensor.alerte_meteo
   integration: meteofrance
   hide_when_no_warning: true
 ```
@@ -1243,3 +1243,4 @@ duree = 2 × acos(cos_h) × (180/π) / 15   [en heures]
 <!-- obsidian-wikilinks -->
 ---
 *Liens : [[DEPENDANCES_GLOBALES]]  [[L1C1_Vignette_METEO]]  [[TUTO_IMAGES_ALERTES_METEO_FRANCE]]*
+<!-- annotations_log: [2026-12-15] L1C1 : meteoalarm-card repointee vers sensor.alerte_meteo (contourne etat green de HA 2026.12) -->

@@ -1296,7 +1296,7 @@ sections:
           style: "ha-card {\n  border: none !important;\n  box-shadow: none !important;\n  background: none !important;\n}"
     - type: custom:meteoalarm-card
       entities:
-      - entity: sensor.06_weather_alert
+      - entity: sensor.alerte_meteo
       integration: meteofrance
       hide_when_no_warning: true
   - type: custom:bubble-card
@@ -1583,3 +1583,5 @@ sections:
       card_mod:
         style: "ha-card {\n  border: none !important;\n  box-shadow: none !important;\n  background: none !important;\n}\n"
 cards: []
+# annotations_log:
+# [2026-12-15] L1C1 : meteoalarm-card repointee de sensor.06_weather_alert vers sensor.alerte_meteo (HA 2026.12 renvoie green au lieu de Vert)

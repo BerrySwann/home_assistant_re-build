@@ -172,12 +172,13 @@
         {% set map = {'Vert': 'Vert', 'Jaune': 'Jaune', 'Orange': 'Orange', 'Rouge': 'Rouge', 'green': 'Vert', 'yellow': 'Jaune', 'orange': 'Orange', 'red': 'Rouge'} %}
         {{ map.get(wa, 'unknown') }}
       attributes:
-        Vent Violent: "{{ states('sensor.alerte_vent_violent') }}"
+        attribution: "Data provided by Météo-France"
+        Vent violent: "{{ states('sensor.alerte_vent_violent') }}"
         Inondation: "{{ states('sensor.alerte_inondation') }}"
         Orages: "{{ states('sensor.alerte_orages') }}"
-        Pluie Inondation: "{{ states('sensor.alerte_pluie_inondation') }}"
-        Neige Verglas: "{{ states('sensor.alerte_neige_verglas') }}"
-        Grand Froid: "{{ states('sensor.alerte_grand_froid') }}"
+        Pluie-inondation: "{{ states('sensor.alerte_pluie_inondation') }}"
+        Neige-verglas: "{{ states('sensor.alerte_neige_verglas') }}"
+        Grand-froid: "{{ states('sensor.alerte_grand_froid') }}"
         Canicule: "{{ states('sensor.alerte_canicule') }}"
         Avalanches: "{{ states('sensor.alerte_avalanches') }}"
         Vagues-submersion: "{{ states('sensor.alerte_vagues_submersion') }}"
@@ -191,3 +192,4 @@
 # - 2026-11-28 : capteur alerte_avalanches inhibe (bloc commente) puis REACTIVE le meme jour a la demande d Eric (la tuile Avalanches du pop-up Meteo disparaissait) ; bloc de nouveau actif, templates recharges (capteur a Jaune a 13h34)
 # [2026-11-28] M_01_meteo_alertes_card : local recale sur la prod (Eric a reactive le bloc alerte_avalanches a 13:34 en prod, prod avant=cf86ec4e) + commentaire annotations_log mis a jour (inhibe puis reactive) ; bak _2026_11_28_13h42m23s ; pousse H:\templates (commentaire seul, rien a recharger) et H:\docs
 # [2026-12-06] L1C1 Meteo : support des etats Meteo-France 2026.12.0 (green/yellow/orange/red -> Vert/Jaune/Orange/Rouge) sur les 9 capteurs et alerte_meteo
+# [2026-12-15] L1C1 Meteo : ajout attribution Meteo-France et alignement cles attributs (Vent violent, Pluie-inondation, Neige-verglas, Grand-froid) sur alerte_meteo pour meteoalarm-card
