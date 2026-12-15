@@ -9793,3 +9793,7 @@ CAD = Consigne Anti Dérive
 | 2026_12_15 05:30:00 | T° Salon   Réel =  20.7° | Groupe_4 | CNC_Salon   =  19.0° - CT_Salon    1.0° - CAD  0.0° = CRE_Salon   =  18.0° |
 | 2026_12_15 05:30:00 | T° Bureau  Réel =  21.0° | Groupe_4 | CNC_Bureau  =  19.0° - CT_Bureau   1.0° - CAD  0.0° = CRE_Bureau  =  18.0° |
 | 2026_12_15 05:30:00 | T° Chambre Réel =  19.4° | Groupe_4 | CNC_Chambre =  19.0° - CT_Chambre  1.0° - CAD  0.0° = CRE_Chambre =  18.0° |
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+| 2026_12_15 06:00:00 | T° Salon   Réel =  20.7° | Groupe_4 | CNC_Salon   =  22.0° - CT_Salon    1.0° - CAD  0.0° = CRE_Salon   =  18.0° |
+| 2026_12_15 06:00:00 | T° Bureau  Réel =  21.0° | Groupe_4 | CNC_Bureau  =  20.0° - CT_Bureau   1.0° - CAD  0.0° = CRE_Bureau  =  18.0° |
+| 2026_12_15 06:00:00 | T° Chambre Réel =  19.4° | Groupe_4 | CNC_Chambre =  20.0° - CT_Chambre  1.0° - CAD  0.0° = CRE_Chambre =  18.0° |
