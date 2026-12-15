@@ -477,7 +477,7 @@ cards:
       swipeable: true
     tabs:
       - attributes:
-          label: JOURNALIER
+          label: JOUR.
           icon: mdi:calendar-today
         card:
           type: vertical-stack
@@ -1004,7 +1004,7 @@ cards:
                 reverse: true
                 numeric: true
       - attributes:
-          label: HEBDOMADAIRE
+          label: HEBDO.
           icon: mdi:calendar-week
         card:
           type: vertical-stack
@@ -1696,7 +1696,7 @@ cards:
                 reverse: true
                 numeric: true
       - attributes:
-          label: MENSUEL
+          label: MOIS
           icon: mdi:calendar-month
         card:
           type: vertical-stack
@@ -2251,6 +2251,634 @@ cards:
                 method: state
                 reverse: true
                 numeric: true
+      - attributes:
+          label: AN
+          icon: mdi:calendar-blank
+        card:
+          type: vertical-stack
+          cards:
+            - card_mod:
+                style: |
+                  ha-card {
+                    background: none !important;
+                    box-shadow: none !important;
+                    border: none !important;
+                  }
+              type: custom:stack-in-card
+              mode: vertical
+              keep:
+                box_shadow: false
+                margin: false
+                border_radius: false
+                background: false
+                outer_padding: false
+              cards:
+                - type: horizontal-stack
+                  cards:
+                    - type: custom:mod-card
+                      card_mod:
+                        style:
+                          .: |
+                            :host {
+                              --text-divider-color: white;
+                              --text-divider-line-size: 1px;
+                            }
+                      card:
+                        type: custom:text-divider-row
+                        text: Coût Annuel
+            - type: vertical-stack
+              cards:
+                - type: horizontal-stack
+                  cards:
+                    - type: custom:button-card
+                      entity: sensor.genelec_appart_annuel_um
+                      name: Total kWh
+                      icon: mdi:lightning-bolt-outline
+                      show_state: true
+                      show_name: true
+                      show_icon: true
+                      tap_action:
+                        action: more-info
+                      state_display: "[[[\n  const v = parseFloat(entity.state);\n  if (isNaN(v)) return '-';\n  if (v >= 1000) {\n    return (v / 1000).toFixed(2).replace('.', ',') + '<span style=\"font-size:16px;opacity:0.7;margin-left:4px;\">MWh</span>';\n  }\n  return v.toFixed(2).replace('.', ',') + '<span style=\"font-size:16px;opacity:0.7;margin-left:4px;\">kWh</span>';\n]]]"
+                      styles:
+                        grid:
+                        - grid-template-areas: '"n i" "s s"'
+                        - grid-template-columns: 1fr auto
+                        - grid-template-rows: auto auto
+                        card:
+                        - background: none
+                        - box-shadow: none
+                        - border: none
+                        - padding: 16px
+                        - text-align: left
+                        name:
+                        - justify-self: start
+                        - align-self: center
+                        - font-size: 14px
+                        - opacity: '0.7'
+                        - font-weight: '500'
+                        icon:
+                        - justify-self: end
+                        - align-self: center
+                        - width: 24px
+                        - color: white
+                        state:
+                        - justify-self: start
+                        - align-self: end
+                        - font-size: var(--ha-font-size-3xl, 28px)
+                        - font-weight: '400'
+                        - margin-top: 6px
+                    - type: custom:button-card
+                      entity: sensor.genelec_appart_hphc_annuel_um_hp
+                      name: H.P. kWh
+                      icon: mdi:lightning-bolt
+                      show_state: true
+                      show_name: true
+                      show_icon: true
+                      tap_action:
+                        action: more-info
+                      state_display: "[[[\n  const v = parseFloat(entity.state);\n  if (isNaN(v)) return '-';\n  if (v >= 1000) {\n    return (v / 1000).toFixed(2).replace('.', ',') + '<span style=\"font-size:16px;opacity:0.7;margin-left:4px;\">MWh</span>';\n  }\n  return v.toFixed(2).replace('.', ',') + '<span style=\"font-size:16px;opacity:0.7;margin-left:4px;\">kWh</span>';\n]]]"
+                      styles:
+                        grid:
+                        - grid-template-areas: '"n i" "s s"'
+                        - grid-template-columns: 1fr auto
+                        - grid-template-rows: auto auto
+                        card:
+                        - background: none
+                        - box-shadow: none
+                        - border: none
+                        - padding: 16px
+                        - text-align: left
+                        name:
+                        - justify-self: start
+                        - align-self: center
+                        - font-size: 14px
+                        - opacity: '0.7'
+                        - font-weight: '500'
+                        icon:
+                        - justify-self: end
+                        - align-self: center
+                        - width: 24px
+                        - color: white
+                        state:
+                        - justify-self: start
+                        - align-self: end
+                        - font-size: var(--ha-font-size-3xl, 28px)
+                        - font-weight: '400'
+                        - margin-top: 6px
+                    - type: custom:button-card
+                      entity: sensor.genelec_appart_hphc_annuel_um_hc
+                      name: H.C. kWh
+                      icon: mdi:lightning-bolt-outline
+                      show_state: true
+                      show_name: true
+                      show_icon: true
+                      tap_action:
+                        action: more-info
+                      state_display: "[[[\n  const v = parseFloat(entity.state);\n  if (isNaN(v)) return '-';\n  if (v >= 1000) {\n    return (v / 1000).toFixed(2).replace('.', ',') + '<span style=\"font-size:16px;opacity:0.7;margin-left:4px;\">MWh</span>';\n  }\n  return v.toFixed(2).replace('.', ',') + '<span style=\"font-size:16px;opacity:0.7;margin-left:4px;\">kWh</span>';\n]]]"
+                      styles:
+                        grid:
+                        - grid-template-areas: '"n i" "s s"'
+                        - grid-template-columns: 1fr auto
+                        - grid-template-rows: auto auto
+                        card:
+                        - background: none
+                        - box-shadow: none
+                        - border: none
+                        - padding: 16px
+                        - text-align: left
+                        name:
+                        - justify-self: start
+                        - align-self: center
+                        - font-size: 14px
+                        - opacity: '0.7'
+                        - font-weight: '500'
+                        icon:
+                        - justify-self: end
+                        - align-self: center
+                        - width: 24px
+                        - color: white
+                        state:
+                        - justify-self: start
+                        - align-self: end
+                        - font-size: var(--ha-font-size-3xl, 28px)
+                        - font-weight: '400'
+                        - margin-top: 6px
+                - type: horizontal-stack
+                  cards:
+                    - type: entity
+                      entity: sensor.genelec_appart_cout_total_annuel
+                      name: Total €
+                      icon: mdi:currency-eur
+                      card_mod:
+                        style: |
+                          ha-card {
+                            background: none !important;
+                            box-shadow: none !important;
+                            border: none !important;
+                          }
+                          .icon {
+                            color: white !important;
+                          }
+                    - type: entity
+                      entity: sensor.genelec_appart_cout_hp_annuel
+                      name: H.P. €
+                      icon: mdi:currency-eur
+                      card_mod:
+                        style: |
+                          ha-card {
+                            background: none !important;
+                            box-shadow: none !important;
+                            border: none !important;
+                          }
+                          .icon {
+                            color: white !important;
+                          }
+                    - type: entity
+                      entity: sensor.genelec_appart_cout_hc_annuel
+                      name: H.C. €
+                      icon: mdi:currency-eur
+                      card_mod:
+                        style: |
+                          ha-card {
+                            background: none !important;
+                            box-shadow: none !important;
+                            border: none !important;
+                          }
+                          .icon {
+                            color: white !important;
+                          }
+              grid_options:
+                columns: 36
+                rows: auto
+            - card_mod:
+                style: |
+                  ha-card {
+                    background: none !important;
+                    box-shadow: none !important;
+                    border: none !important;
+                  }
+              type: custom:stack-in-card
+              mode: vertical
+              keep:
+                box_shadow: false
+                margin: false
+                border_radius: false
+                background: false
+                outer_padding: false
+              cards:
+                - type: horizontal-stack
+                  cards:
+                    - type: custom:mod-card
+                      card_mod:
+                        style:
+                          .: |
+                            :host {
+                              --text-divider-color: white;
+                              --text-divider-line-size: 1px;
+                            }
+                      card:
+                        type: custom:text-divider-row
+                        text: Conso. réelle annuelle
+            - type: custom:apexcharts-card
+              chart_type: pie
+              graph_span: 1year
+              cache: true
+              span:
+                start: year
+              apex_config:
+                chart:
+                  height: 200px
+                legend:
+                  show: false
+                dataLabels:
+                  enabled: true
+                  formatter: |
+                    EVAL:function(val) {
+                      return val.toFixed(0) + "%";
+                    }
+              header:
+                show: true
+                title: Conso. annuelle H.P./H.C.
+                show_states: true
+                colorize_states: true
+              all_series_config:
+                group_by:
+                  func: last
+                  duration: 1year
+                show:
+                  legend_value: false
+                  extremas: false
+              show:
+                loading: true
+                last_updated: false
+              series:
+                - entity: sensor.genelec_appart_hphc_annuel_um_hp
+                  name: Heure pleine
+                  color: rgb(211, 58, 79)
+                - entity: sensor.genelec_appart_hphc_annuel_um_hc
+                  name: Heure creuse
+                  color: rgb(72, 132, 213)
+              card_mod:
+                style: |
+                  ha-card {
+                    background: none !important;
+                    box-shadow: none !important;
+                    border: none !important;
+                  }
+            - type: custom:button-card
+              entity: sensor.genelec_appart_ratio_hc_annuel
+              name: Rentabilité
+              show_state: true
+              show_icon: false
+              show_label: true
+              label: Heures Creuses
+              decimal: 1
+              styles:
+                grid:
+                  - grid-template-areas: '"n s" "l s" "bar bar"'
+                  - grid-template-columns: 1fr auto
+                  - grid-template-rows: auto auto 28px
+                card:
+                  - padding: 12px
+                  - background: transparent
+                  - border: none
+                  - box-shadow: none
+                name:
+                  - justify-self: start
+                  - font-weight: bold
+                  - font-size: 16px
+                label:
+                  - justify-self: start
+                  - font-size: 11px
+                  - opacity: 0.6
+                  - margin-top: -2px
+                state:
+                  - justify-self: end
+                  - align-self: center
+                  - font-weight: bold
+                  - font-size: 19px
+                  - opacity: 0.9
+                custom_fields:
+                  bar:
+                    - position: relative
+                    - width: 100%
+                    - height: 25px
+                    - align-self: center
+                    - border-radius: 10px
+                    - background: >-
+                        linear-gradient(90deg, #f44336 0%, #f44336 25%, #ff9800
+                        25%, #ff9800 33%, #4caf50 33%, #4caf50 100%)
+                    - border: 2px solid rgba(255,255,255,1)
+              custom_fields:
+                bar: |
+                  [[[
+                    let val = parseFloat(states['sensor.genelec_appart_ratio_hc_annuel'].state);
+                    if (isNaN(val)) return "";
+                    let pos = val;
+                    if (pos > 100) pos = 100;
+                    if (pos < 0) pos = 0;
+                    return `
+                      <div style="
+                        position: absolute;
+                        left: ${pos}%;
+                        top: 50%;
+                        width: 18px;
+                        height: 18px;
+                        background: gainsboro;
+                        border-radius: 10px;
+                        border: 1.5px solid black;
+                        transform: translate(-50%, -50%);
+                        transition: left 0.6s ease-in-out;
+                        z-index: 5;
+                      "></div>
+                    `;
+                  ]]]
+              card_mod:
+                style: |
+                  ha-card {
+                    border: none !important;
+                    box-shadow: none !important;
+                    background: transparent;
+                  }
+            - card_mod:
+                style: |
+                  ha-card {
+                    background: none !important;
+                    box-shadow: none !important;
+                    border: none !important;
+                  }
+              type: custom:stack-in-card
+              mode: vertical
+              keep:
+                box_shadow: false
+                margin: false
+                border_radius: false
+                background: false
+                outer_padding: false
+              cards:
+                - type: horizontal-stack
+                  cards:
+                    - type: custom:mod-card
+                      card_mod:
+                        style:
+                          .: |
+                            :host {
+                              --text-divider-color: white;
+                              --text-divider-line-size: 1px;
+                            }
+                      card:
+                        type: custom:text-divider-row
+                        text: Conso. Annuel par mois
+            - type: custom:apexcharts-card
+              graph_span: 1year
+              cache: true
+              span:
+                start: year
+              apex_config:
+                chart:
+                  height: 400px
+                legend:
+                  show: true
+              header:
+                show: true
+                title: ' '
+                show_states: true
+                colorize_states: true
+              yaxis:
+                - id: daily
+                  min: ~0
+                  max: auto
+                  apex_config:
+                    tickAmount: 20
+                - id: moisglisse
+                  min: ~0
+                  max: auto
+                  show: false
+                  apex_config:
+                    tickAmount: 20
+                - id: minuit
+                  min: ~0
+                  max: auto
+                  decimals: 0
+                  opposite: true
+              all_series_config:
+                group_by:
+                  func: last
+                  duration: 1month
+                show:
+                  legend_value: false
+                  extremas: true
+              series:
+                - entity: sensor.genelec_appart_mensuel_um
+                  yaxis_id: daily
+                  name: Conso. ce mois
+                  color: rgb(68,115,158)
+                  type: column
+                  unit: kWh
+                  group_by:
+                    func: max
+                    duration: 1month
+                - entity: sensor.general_electric_appart_energy
+                  yaxis_id: minuit
+                  type: line
+                  color: red
+                  stroke_width: 3
+                  name: Moy. glissante (An)
+                  extend_to: now
+                  fill_raw: last
+                  group_by:
+                    func: avg
+                    duration: 8760h
+                - entity: sensor.genelec_appart_avg_watts_mensuel
+                  yaxis_id: minuit
+                  type: line
+                  color: '#FF5252'
+                  stroke_width: 1.5
+                  name: Moy. du mois
+                  extend_to: now
+                  fill_raw: last
+                  unit: Wh
+                - entity: sensor.genelec_appart_avg_watts_annuel
+                  name: Moy. 1er Janvier
+                  unit: Wh
+                  show:
+                    in_chart: false
+                    in_header: true
+                  opacity: 0
+                  yaxis_id: daily
+              card_mod:
+                style: |
+                  ha-card {
+                    background: none !important;
+                    box-shadow: none !important;
+                    border: none !important;
+                  }
+            - type: custom:auto-entities
+              card:
+                type: custom:bar-card
+                title: SYNTHÈSE USAGES ( Année en cours )
+                height: 35px
+                decimal: 2
+                unit_of_measurement: kWh
+                min: 0
+                max: sensor.diag_max_poste_annuel_dynamique
+                positions:
+                  icon: inside
+                  indicator: inside
+                  name: inside
+                  value: inside
+                card_mod:
+                  style: |
+                    bar-card-value {
+                      font-size: 15px;
+                      font-weight: bold;
+                      margin-right: 10px;
+                      padding-bottom: 10px;
+                    }
+                    bar-card-title {
+                      font-size: 15px;
+                      font-weight: bold;
+                      padding-bottom: 10px;
+                      text-align: left;
+                      padding-left: 10px;
+                    }
+                    bar-card-currentbar, bar-card-backgroundbar {
+                        height: 4px !important;
+                        border-radius: 4px;
+                        margin-top: 24px;
+                    }
+                    ha-card {
+                        background: none !important;
+                        box-shadow: none !important;
+                        border: none !important;
+                        border-radius: 10px !important;
+                        padding: 10px !important;
+                    }
+                    ha-icon {
+                      color: white !important;
+                      padding-bottom: 15px;
+                    }
+                    bar-card-name {
+                      padding-bottom: 15px;
+                      font-weight: bold;
+                    }
+              filter:
+                include:
+                  - entity_id: sensor.diag_poste_hygiene_annuel
+                    options:
+                      name: Hygiène
+                      icon: mdi:water
+                      color: '#00BFFF'
+                  - entity_id: sensor.diag_poste_cuisine_annuel
+                    options:
+                      name: Cuisson
+                      icon: mdi:stove
+                      color: '#FF4500'
+                  - entity_id: sensor.diag_poste_froid_annuel
+                    options:
+                      name: Froid
+                      icon: mdi:snowflake
+                      color: '#87CEEB'
+                  - entity_id: sensor.diag_poste_chauffage_annuel
+                    options:
+                      name: Chauffage
+                      icon: mdi:fire
+                      color: '#FFA500'
+                  - entity_id: sensor.diag_poste_multimedia_annuel
+                    options:
+                      name: Multimedia
+                      icon: mdi:desktop-tower-monitor
+                      color: '#9370DB'
+                  - entity_id: sensor.diag_poste_eclairage_annuel
+                    options:
+                      name: Lumière
+                      icon: mdi:lightbulb
+                      color: '#ADFF2F'
+                  - entity_id: sensor.diag_poste_autre_annuel
+                    options:
+                      name: Autres
+                      icon: mdi:account
+                      color: lightgrey
+              sort:
+                method: state
+                numeric: true
+                reverse: true
+            - type: custom:auto-entities
+              card:
+                type: custom:apexcharts-card
+                chart_type: donut
+                graph_span: 24h
+                header:
+                  show: true
+                  title: Répartition Consommation année en cours
+                  show_states: true
+                  colorize_states: true
+                apex_config:
+                  chart:
+                    height: 400px
+                  legend:
+                    show: false
+                  dataLabels:
+                    enabled: true
+                    formatter: |
+                      EVAL:function(val) {
+                        return val.toFixed(1) + "%";
+                      }
+                  tooltip:
+                    'y':
+                      formatter: |
+                        EVAL:function(val) {
+                          return val.toFixed(2) + " kWh";
+                        }
+                card_mod:
+                  style: |
+                    div#state__value {
+                    font-size: 10px;
+                    }
+                    ha-card {
+                      background: none !important;
+                      box-shadow: none !important;
+                      border: none !important;
+                    }
+              filter:
+                include:
+                  - entity_id: sensor.diag_poste_hygiene_annuel
+                    options:
+                      name: Hygiène
+                      color: '#00BFFF'
+                  - entity_id: sensor.diag_poste_cuisine_annuel
+                    options:
+                      name: Cuisson
+                      color: '#FF4500'
+                  - entity_id: sensor.diag_poste_froid_annuel
+                    options:
+                      name: Froid
+                      color: '#87CEEB'
+                  - entity_id: sensor.diag_poste_chauffage_annuel
+                    options:
+                      name: Chauffage
+                      color: '#FFA500'
+                  - entity_id: sensor.diag_poste_multimedia_annuel
+                    options:
+                      name: Multimedia
+                      color: '#9370DB'
+                  - entity_id: sensor.diag_poste_eclairage_annuel
+                    options:
+                      name: Lumière
+                      color: '#ADFF2F'
+                  - entity_id: sensor.diag_poste_autre_annuel
+                    options:
+                      name: Autres
+                      color: lightgrey
+                options:
+                  group_by:
+                    func: last
+                    duration: 1month
+              sort:
+                method: state
+                reverse: true
+                numeric: true
     card_mod:
       style: |
         ha-card {
@@ -2259,3 +2887,12 @@ cards:
           background: transparent;
         }
 column_span: 1
+# annotations_log:
+# [2026-12-15] L2C1 : ajout onglet ANNUEL (Cout Annuel, Conso. reelle annuelle, Conso. Annuel par mois, SYNTHESE USAGES Annee en cours + donut)
+# [2026-12-15] L2C1 : onglets renommes en JOUR. / HEBDO. / MOIS / AN
+# [2026-12-15] L2C1 AN : ajout width 100% sur grid et card de Rentabilite
+# [2026-12-15] L2C1 AN : forcage #container grid + :host width 100% dans card_mod Rentabilite
+# [2026-12-15] L2C1 AN : encapsulation Rentabilite dans horizontal-stack pour pleine largeur
+# [2026-12-15] L2C1 AN : remise a l identique de Rentabilite comme J/H/M (retrait horizontal-stack et card_mod custom)
+# [2026-12-15] L2C1 AN : remplacement des 3 cartes kWh (Total, H.P., H.C.) par custom:button-card avec bascule auto kWh/MWh (>= 1000 kWh)
+# [2026-12-15] L2C1 AN : taille police/unite/icone des 3 custom:button-card kWh alignee sur type:entity (var(--ha-font-size-3xl, 28px), 16px, 24px)

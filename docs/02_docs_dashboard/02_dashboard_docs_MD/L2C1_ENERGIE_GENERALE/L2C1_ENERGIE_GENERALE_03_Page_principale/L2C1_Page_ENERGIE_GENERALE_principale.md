@@ -1,8 +1,8 @@
 <div align="center">
 
 [![Statut](https://img.shields.io/badge/Statut-Actif-0f9d58?style=flat-square)](.)&nbsp;
-[![Modifié](https://img.shields.io/badge/MàJ-2026--11--28-44739e?style=flat-square)](.)&nbsp;
-[![HA](https://img.shields.io/badge/HA-2026.11.3-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
+[![Modifié](https://img.shields.io/badge/MàJ-2026--12--15-44739e?style=flat-square)](.)&nbsp;
+[![HA](https://img.shields.io/badge/HA-2026.12.2-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
 [![IA Partner](https://img.shields.io/badge/IA_Partner-Claude_Sonnet_5.5-blueviolet?style=flat-square)](.)&nbsp;
 [![Source](https://img.shields.io/badge/Source-Interne-2196f3?style=flat-square)](.)&nbsp;
 [![Modifs](https://img.shields.io/badge/Modifs-Autorisees-0f9d58?style=flat-square)](.)&nbsp;
@@ -25,6 +25,8 @@
 ---
 
 # ⚡ PAGE ÉNERGIE HOME - DOCUMENTATION COMPLÈTE
+
+> **[2026-12-15] Onglet ANNUEL ajoute** : 4e onglet `AN` (onglets `JOUR.`, `HEBDO.`, `MOIS`, `AN`) (`Cout Annuel`, `Conso. reelle annuelle`, `Conso. Annuel par mois`, `SYNTHESE USAGES ( Annee en cours )` + donut), alimente par `P0_diag_conso_annee_en_cours.yaml`.
 
 > ⚠️ **[2026-04-23] Refonte structure onglets** : L'overlay 7 jours et le tableau Linky sont déplacés dans l'onglet HEBDOMADAIRE. L'onglet JOURNALIER ne contient plus que la conso 24h + pie + slider + synthèse.
 
@@ -807,3 +809,5 @@ Normal si aucune consommation HC aujourd'hui (hors plage horaire HC). Vérifier 
 *Liens : [[DEPENDANCES_GLOBALES]]  [[L2C1_Vignette_ENERGIE_GENERALE]]  [[PAGE_ENERGIE_MENSUEL]]  [[PAGE_ENERGIE_TEMPS_REEL]]*
 <!-- annotations_log: [2026-11-28] L2C1 : lot 1 verif fiches: entites genelec_* absentes: source UM = general_electric_appart_energy, conso_moyenne_1h -->
 <!-- annotations_log: [2026-11-28] L2C1 : lot 2 verif fiches: chemin YAML cite mis au reel (L2C1_Page_ENERGIE_GENERALE_principale.yaml) -->
+<!-- annotations_log: [2026-12-15] L2C1 : ajout onglet ANNUEL et documentation P0_diag_conso_annee_en_cours.yaml -->
+<!-- annotations_log: [2026-12-15] L2C1 : onglets renommes en JOUR. / HEBDO. / MOIS / AN -->
