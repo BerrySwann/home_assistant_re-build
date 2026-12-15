@@ -26123,3 +26123,7 @@ Home Assistant notifications (Log started: 2025-12-20T19:43:03.751958+00:00)
 [2] en [CELL] | 15/12 09:30 | Hyg:0.0 | Cuis:0.14 | Froid:0.32 | Chauff:1.43 | Avg 4:150.7 | Multi:0.93 | Lum:0.09 | Autres:0.08 | Ti:20.2°C | Ext:9.5°C | DUT S/R/B/C:0.1/0.0/4.5/2.0
 [2] en [CELL] | 15/12 09:45 | Hyg:0.0 | Cuis:0.14 | Froid:0.34 | Chauff:1.48 | Avg 4:152.0 | Multi:0.93 | Lum:0.09 | Autres:0.08 | Ti:20.2°C | Ext:9.9°C | DUT S/R/B/C:0.1/0.0/4.5/2.1
 [2] en [CELL] | 15/12 10:00 | Hyg:0.0 | Cuis:0.14 | Froid:0.35 | Chauff:1.53 | Avg 4:153.3 | Multi:0.93 | Lum:0.09 | Autres:0.08 | Ti:20.1°C | Ext:10.3°C | DUT S/R/B/C:0.1/0.0/4.6/2.3
+[2] en [CELL] | 15/12 10:15 | Hyg:0.0 | Cuis:0.14 | Froid:0.36 | Chauff:1.58 | Avg 4:154.4 | Multi:0.93 | Lum:0.09 | Autres:0.08 | Ti:20.1°C | Ext:10.7°C | DUT S/R/B/C:0.1/0.0/4.6/2.4
+[2] en [CELL] | 15/12 10:30 | Hyg:0.0 | Cuis:0.14 | Froid:0.36 | Chauff:1.63 | Avg 4:155.5 | Multi:0.93 | Lum:0.09 | Autres:0.09 | Ti:20.1°C | Ext:10.9°C | DUT S/R/B/C:0.1/0.0/4.7/2.5
+[2] en [CELL] | 15/12 10:45 | Hyg:0.0 | Cuis:0.14 | Froid:0.37 | Chauff:1.68 | Avg 4:156.5 | Multi:0.93 | Lum:0.09 | Autres:0.1 | Ti:20.1°C | Ext:11.1°C | DUT S/R/B/C:0.1/0.0/4.8/2.7
+[2] en [CELL] | 15/12 11:00 | Hyg:0.0 | Cuis:0.14 | Froid:0.37 | Chauff:1.72 | Avg 4:156.6 | Multi:0.93 | Lum:0.09 | Autres:0.1 | Ti:20.1°C | Ext:11.3°C | DUT S/R/B/C:0.1/0.0/4.9/2.8
