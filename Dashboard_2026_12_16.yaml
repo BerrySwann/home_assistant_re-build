@@ -5174,15 +5174,15 @@ views:
                               - opacity: 1;
                       horseshoe_scale:
                         min: 0
-                        max: 4000
+                        max: 8000
                         width: 3
                       color_stops:
                         '0': green
-                        '1800': gold
-                        '2500': rgb(231,180,57)
-                        '3000': rgb(225,156,24)
-                        '3500': darkorange
-                        '4000': red
+                        '4500': gold
+                        '5500': rgb(231,180,57)
+                        '6500': rgb(225,156,24)
+                        '7000': darkorange
+                        '8000': red
                       card_mod:
                         style: |
                           ha-card {
@@ -6275,35 +6275,17 @@ views:
                   rows: 2
               - type: heading
                 badges: []
-              - card_mod:
-                  style: |
-                    ha-card {
-                      background: none !important;
-                      box-shadow: none !important;
-                      border: none !important;
-                    }
-                type: custom:stack-in-card
-                mode: vertical
-                keep:
-                  box_shadow: false
-                  margin: false
-                  border_radius: false
-                  background: false
-                  outer_padding: false
-                cards:
-                  - type: horizontal-stack
-                    cards:
-                      - type: custom:mod-card
-                        card_mod:
-                          style:
-                            .: |
-                              :host {
-                                --text-divider-color: white;
-                                --text-divider-line-size: 1px;
-                              }
-                        card:
-                          type: custom:text-divider-row
-                          text: Compteur des points d'impacts
+              - card_layout: normal
+                card_type: separator
+                icon: mdi:flash-alert-outline
+                name: Compteur des points d'impacts
+                rows: 2
+                styles: |-
+                  .bubble-line {
+                    background: var(--primary-text-color);
+                    opacity: 1;
+                  }
+                type: custom:bubble-card
               - card_mod:
                   style: |
                     ha-card {
@@ -6612,35 +6594,17 @@ views:
                               justify-content: center;
                               align-items: center;
                             }
-              - card_mod:
-                  style: |
-                    ha-card {
-                      background: none !important;
-                      box-shadow: none !important;
-                      border: none !important;
-                    }
-                type: custom:stack-in-card
-                mode: vertical
-                keep:
-                  box_shadow: false
-                  margin: false
-                  border_radius: false
-                  background: false
-                  outer_padding: false
-                cards:
-                  - type: horizontal-stack
-                    cards:
-                      - type: custom:mod-card
-                        card_mod:
-                          style:
-                            .: |
-                              :host {
-                                --text-divider-color: white;
-                                --text-divider-line-size: 1px;
-                              }
-                        card:
-                          type: custom:text-divider-row
-                          text: Direction et distance du dernier point d'impact
+              - card_layout: normal
+                card_type: separator
+                icon: mdi:compass-outline
+                name: Direction et distance du dernier point d'impact
+                rows: 2
+                styles: |-
+                  .bubble-line {
+                    background: var(--primary-text-color);
+                    opacity: 1;
+                  }
+                type: custom:bubble-card
               - type: custom:windrose-card
                 windspeed_bar_location: bottom
                 refresh_interval: 60
@@ -6802,35 +6766,17 @@ views:
                         font-size: 26px !important;
                       {% endif %}
                     }
-              - card_mod:
-                  style: |
-                    ha-card {
-                      background: none !important;
-                      box-shadow: none !important;
-                      border: none !important;
-                    }
-                type: custom:stack-in-card
-                mode: vertical
-                keep:
-                  box_shadow: false
-                  margin: false
-                  border_radius: false
-                  background: false
-                  outer_padding: false
-                cards:
-                  - type: horizontal-stack
-                    cards:
-                      - type: custom:mod-card
-                        card_mod:
-                          style:
-                            .: |
-                              :host {
-                                --text-divider-color: white;
-                                --text-divider-line-size: 1px;
-                              }
-                        card:
-                          type: custom:text-divider-row
-                          text: Graphiques des points d'impact par période
+              - card_layout: normal
+                card_type: separator
+                icon: mdi:chart-bar
+                name: Graphiques des points d'impact par période
+                rows: 2
+                styles: |-
+                  .bubble-line {
+                    background: var(--primary-text-color);
+                    opacity: 1;
+                  }
+                type: custom:bubble-card
               - type: custom:apexcharts-card
                 experimental:
                   color_threshold: true
@@ -6949,35 +6895,17 @@ views:
                       box-shadow: none !important;
                       border: none !important;
                     }
-              - card_mod:
-                  style: |
-                    ha-card {
-                      background: none !important;
-                      box-shadow: none !important;
-                      border: none !important;
-                    }
-                type: custom:stack-in-card
-                mode: vertical
-                keep:
-                  box_shadow: false
-                  margin: false
-                  border_radius: false
-                  background: false
-                  outer_padding: false
-                cards:
-                  - type: horizontal-stack
-                    cards:
-                      - type: custom:mod-card
-                        card_mod:
-                          style:
-                            .: |
-                              :host {
-                                --text-divider-color: white;
-                                --text-divider-line-size: 1px;
-                              }
-                        card:
-                          type: custom:text-divider-row
-                          text: Cartes des orages et des impacts de foudre
+              - card_layout: normal
+                card_type: separator
+                icon: mdi:map-marker-radius-outline
+                name: Cartes des orages et des impacts de foudre
+                rows: 2
+                styles: |-
+                  .bubble-line {
+                    background: var(--primary-text-color);
+                    opacity: 1;
+                  }
+                type: custom:bubble-card
               - type: custom:stack-in-card
                 mode: horizontal
                 keep:
@@ -7067,22 +6995,17 @@ views:
                       background: false
                       outer_padding: false
                     cards:
-                      - type: custom:mod-card
-                        card_mod:
-                          style: |
-                            :host {
-                              --text-divider-color: white;
-                              --text-divider-line-size: 1px;
-                            }
-                              ha-card {
-                                top: 10px;
-                                border: none !important;
-                                box-shadow: none !important;
-                                background: none !important;
-                              }
-                        card:
-                          type: custom:text-divider-row
-                          text: CARTES
+                      - card_layout: normal
+                        card_type: separator
+                        icon: mdi:map-outline
+                        name: CARTES
+                        rows: 2
+                        styles: |-
+                          .bubble-line {
+                            background: var(--primary-text-color);
+                            opacity: 1;
+                          }
+                        type: custom:bubble-card
                       - type: custom:mod-card
                         card_mod:
                           style: |
@@ -7470,16 +7393,17 @@ views:
                   - type: custom:stack-in-card
                     mode: vertical
                     cards:
-                      - type: custom:mod-card
-                        card_mod:
-                          style: |
-                            :host {
-                              --text-divider-color: white;
-                              --text-divider-line-size: 1px;
-                            }
-                        card:
-                          type: custom:text-divider-row
-                          text: Suivi du soleil
+                      - card_layout: normal
+                        card_type: separator
+                        icon: mdi:weather-sunny
+                        name: Suivi du soleil
+                        rows: 2
+                        styles: |-
+                          .bubble-line {
+                            background: var(--primary-text-color);
+                            opacity: 1;
+                          }
+                        type: custom:bubble-card
                       - type: custom:horizon-card
                         title: " "
                         moon: true
@@ -7619,19 +7543,17 @@ views:
                               border: none !important;
                               margin-top: -30px;
                             }
-                      - type: custom:mod-card
-                        card_mod:
-                          style: |
-                            :host {
-                              --text-divider-color: white;
-                              --text-divider-line-size: 1px;
-                            }
-                            ha-card {
-                              margin-top: -10px;
-                            }
-                        card:
-                          type: custom:text-divider-row
-                          text: Cycles
+                      - card_layout: normal
+                        card_type: separator
+                        icon: mdi:sun-clock-outline
+                        name: Cycles
+                        rows: 2
+                        styles: |-
+                          .bubble-line {
+                            background: var(--primary-text-color);
+                            opacity: 1;
+                          }
+                        type: custom:bubble-card
                       - type: glance
                         entities:
                           - entity: sun.sun
@@ -13107,29 +13029,17 @@ views:
                     entity: sensor.chambre_power_status_affichage
                     state_not: 'off'
             card:
-              type: custom:stack-in-card
-              mode: vertical
-              cards:
-                - type: horizontal-stack
-                  cards:
-                    - type: custom:mod-card
-                      card_mod:
-                        style:
-                          .: |
-                            :host {
-                              --text-divider-color: white;
-                              --text-divider-line-size: 5px;
-                            }
-                      card:
-                        type: custom:text-divider-row
-                        text: Consommation TOTAL Climatisations & Radiateurs
-              card_mod:
-                style: |
-                  ha-card {
-                    border: none !important;
-                    box-shadow: none !important;
-                    background: none !important;
-                  }
+              card_layout: normal
+              card_type: separator
+              icon: mdi:lightning-bolt
+              name: Consommation TOTAL Climatisations & Radiateurs
+              rows: 2
+              styles: |-
+                .bubble-line {
+                  background: var(--primary-text-color);
+                  opacity: 1;
+                }
+              type: custom:bubble-card
           - type: custom:mushroom-chips-card
             chips:
               - type: conditional
@@ -13313,35 +13223,17 @@ views:
               - condition: numeric_state
                 entity: sensor.conso_clim_rad_total
                 above: 0.1
-          - card_mod:
-              style: |
-                ha-card {
-                  border: none !important;
-                  box-shadow: none !important;
-                  background: none !important;
-                }
-            type: custom:stack-in-card
-            mode: vertical
-            keep:
-              box_shadow: false
-              margin: false
-              border_radius: false
-              background: false
-              outer_padding: false
-            cards:
-              - type: horizontal-stack
-                cards:
-                  - type: custom:mod-card
-                    card_mod:
-                      style:
-                        .: |
-                          :host {
-                            --text-divider-color: white;
-                            --text-divider-line-size: 5px;
-                          }
-                    card:
-                      type: custom:text-divider-row
-                      text: Climatiseur du SALON
+          - card_layout: normal
+            card_type: separator
+            icon: mdi:air-conditioner
+            name: Climatiseur du SALON
+            rows: 2
+            styles: |-
+              .bubble-line {
+                background: var(--primary-text-color);
+                opacity: 1;
+              }
+            type: custom:bubble-card
           - type: custom:stack-in-card
             mode: vertical
             card_mod:
@@ -13535,35 +13427,17 @@ views:
               - condition: numeric_state
                 entity: sensor.clim_salon_nous_power
                 above: 0.1
-          - card_mod:
-              style: |
-                ha-card {
-                  border: none !important;
-                  box-shadow: none !important;
-                  background: none !important;
-                }
-            type: custom:stack-in-card
-            mode: vertical
-            keep:
-              box_shadow: false
-              margin: false
-              border_radius: false
-              background: false
-              outer_padding: false
-            cards:
-              - type: horizontal-stack
-                cards:
-                  - type: custom:mod-card
-                    card_mod:
-                      style:
-                        .: |
-                          :host {
-                            --text-divider-color: white;
-                            --text-divider-line-size: 5px;
-                          }
-                    card:
-                      type: custom:text-divider-row
-                      text: Radiateur électrique de la CUISINE
+          - card_layout: normal
+            card_type: separator
+            icon: mdi:radiator
+            name: Radiateur électrique de la CUISINE
+            rows: 2
+            styles: |-
+              .bubble-line {
+                background: var(--primary-text-color);
+                opacity: 1;
+              }
+            type: custom:bubble-card
           - type: heading
             icon: mdi:fridge
             heading: Rad. Cuisine
@@ -13693,35 +13567,17 @@ views:
               - condition: numeric_state
                 entity: sensor.radiateur_elec_cuisine_power
                 above: 0.1
-          - card_mod:
-              style: |
-                ha-card {
-                  border: none !important;
-                  box-shadow: none !important;
-                  background: none !important;
-                }
-            type: custom:stack-in-card
-            mode: vertical
-            keep:
-              box_shadow: false
-              margin: false
-              border_radius: false
-              background: false
-              outer_padding: false
-            cards:
-              - type: horizontal-stack
-                cards:
-                  - type: custom:mod-card
-                    card_mod:
-                      style:
-                        .: |
-                          :host {
-                            --text-divider-color: white;
-                            --text-divider-line-size: 5px;
-                          }
-                    card:
-                      type: custom:text-divider-row
-                      text: Climatiseur du BUREAU
+          - card_layout: normal
+            card_type: separator
+            icon: mdi:air-conditioner
+            name: Climatiseur du BUREAU
+            rows: 2
+            styles: |-
+              .bubble-line {
+                background: var(--primary-text-color);
+                opacity: 1;
+              }
+            type: custom:bubble-card
           - type: custom:stack-in-card
             mode: vertical
             card_mod:
@@ -13919,35 +13775,17 @@ views:
               - condition: numeric_state
                 entity: sensor.clim_bureau_nous_power
                 above: 0.1
-          - card_mod:
-              style: |
-                ha-card {
-                  border: none !important;
-                  box-shadow: none !important;
-                  background: none !important;
-                }
-            type: custom:stack-in-card
-            mode: vertical
-            keep:
-              box_shadow: false
-              margin: false
-              border_radius: false
-              background: false
-              outer_padding: false
-            cards:
-              - type: horizontal-stack
-                cards:
-                  - type: custom:mod-card
-                    card_mod:
-                      style:
-                        .: |
-                          :host {
-                            --text-divider-color: white;
-                            --text-divider-line-size: 5px;
-                          }
-                    card:
-                      type: custom:text-divider-row
-                      text: Chauffage Salle de Bain
+          - card_layout: normal
+            card_type: separator
+            icon: mdi:radiator
+            name: Chauffage Salle de Bain
+            rows: 2
+            styles: |-
+              .bubble-line {
+                background: var(--primary-text-color);
+                opacity: 1;
+              }
+            type: custom:bubble-card
           - type: heading
             icon: mdi:bathtub
             heading: Soufflant SdB
@@ -14169,36 +14007,17 @@ views:
               - condition: numeric_state
                 entity: sensor.prise_soufflant_salle_de_bain_nous_power
                 above: 1
-          - card_mod:
-              style: |
-                ha-card {
-                  margin-top: 25px;
-                  border: none !important;
-                  box-shadow: none !important;
-                  background: none !important;
-                }
-            type: custom:stack-in-card
-            mode: vertical
-            keep:
-              box_shadow: false
-              margin: false
-              border_radius: false
-              background: false
-              outer_padding: false
-            cards:
-              - type: horizontal-stack
-                cards:
-                  - type: custom:mod-card
-                    card_mod:
-                      style:
-                        .: |
-                          :host {
-                            --text-divider-color: white;
-                            --text-divider-line-size: 5px;
-                          }
-                    card:
-                      type: custom:text-divider-row
-                      text: Climatiseur de la CHAMBRE
+          - card_layout: normal
+            card_type: separator
+            icon: mdi:air-conditioner
+            name: Climatiseur de la CHAMBRE
+            rows: 2
+            styles: |-
+              .bubble-line {
+                background: var(--primary-text-color);
+                opacity: 1;
+              }
+            type: custom:bubble-card
           - type: custom:stack-in-card
             mode: vertical
             card_mod:
@@ -18897,16 +18716,17 @@ views:
               background: false
               outer_padding: false
             cards:
-              - type: custom:mod-card
-                card_mod:
-                  style: |
-                    :host {
-                      --text-divider-color: white;
-                      --text-divider-line-size: 1px;
-                    }
-                card:
-                  type: custom:text-divider-row
-                  text: CONDITIONS
+              - card_layout: normal
+                card_type: separator
+                icon: mdi:weather-partly-cloudy
+                name: CONDITIONS
+                rows: 2
+                styles: |-
+                  .bubble-line {
+                    background: var(--primary-text-color);
+                    opacity: 1;
+                  }
+                type: custom:bubble-card
               - type: custom:mod-card
                 card_mod:
                   style: |
@@ -18954,16 +18774,17 @@ views:
               background: false
               outer_padding: false
             cards:
-              - type: custom:mod-card
-                card_mod:
-                  style: |
-                    :host {
-                      --text-divider-color: white;
-                      --text-divider-line-size: 1px;
-                    }
-                card:
-                  type: custom:text-divider-row
-                  text: STORE SALON
+              - card_layout: normal
+                card_type: separator
+                icon: mdi:window-shutter
+                name: STORE SALON
+                rows: 2
+                styles: |-
+                  .bubble-line {
+                    background: var(--primary-text-color);
+                    opacity: 1;
+                  }
+                type: custom:bubble-card
               - type: custom:mod-card
                 card_mod:
                   style: |
@@ -19277,16 +19098,17 @@ views:
               background: false
               outer_padding: false
             cards:
-              - type: custom:mod-card
-                card_mod:
-                  style: |
-                    :host {
-                      --text-divider-color: white;
-                      --text-divider-line-size: 1px;
-                    }
-                card:
-                  type: custom:text-divider-row
-                  text: CONDITIONS
+              - card_layout: normal
+                card_type: separator
+                icon: mdi:weather-partly-cloudy
+                name: CONDITIONS
+                rows: 2
+                styles: |-
+                  .bubble-line {
+                    background: var(--primary-text-color);
+                    opacity: 1;
+                  }
+                type: custom:bubble-card
               - type: custom:mod-card
                 card_mod:
                   style: |
@@ -19334,16 +19156,17 @@ views:
               background: false
               outer_padding: false
             cards:
-              - type: custom:mod-card
-                card_mod:
-                  style: |
-                    :host {
-                      --text-divider-color: white;
-                      --text-divider-line-size: 1px;
-                    }
-                card:
-                  type: custom:text-divider-row
-                  text: STORE BUREAU
+              - card_layout: normal
+                card_type: separator
+                icon: mdi:window-shutter
+                name: STORE BUREAU
+                rows: 2
+                styles: |-
+                  .bubble-line {
+                    background: var(--primary-text-color);
+                    opacity: 1;
+                  }
+                type: custom:bubble-card
               - type: custom:mod-card
                 card_mod:
                   style: |
@@ -23882,29 +23705,17 @@ views:
                     entity: sensor.chambre_power_status_affichage
                     state_not: 'off'
             card:
-              type: custom:stack-in-card
-              mode: vertical
-              cards:
-                - type: horizontal-stack
-                  cards:
-                    - type: custom:mod-card
-                      card_mod:
-                        style:
-                          .: |
-                            :host {
-                              --text-divider-color: white;
-                              --text-divider-line-size: 5px;
-                            }
-                      card:
-                        type: custom:text-divider-row
-                        text: Consommation TOTAL Climatisations & Radiateurs
-              card_mod:
-                style: |
-                  ha-card {
-                    border: none !important;
-                    box-shadow: none !important;
-                    background: none !important;
-                  }
+              card_layout: normal
+              card_type: separator
+              icon: mdi:lightning-bolt
+              name: Consommation TOTAL Climatisations & Radiateurs
+              rows: 2
+              styles: |-
+                .bubble-line {
+                  background: var(--primary-text-color);
+                  opacity: 1;
+                }
+              type: custom:bubble-card
           - type: horizontal-stack
             cards:
               - type: custom:mushroom-chips-card
@@ -24177,29 +23988,17 @@ views:
           - type: conditional
             conditions: []
             card:
-              type: custom:stack-in-card
-              mode: vertical
-              cards:
-                - type: horizontal-stack
-                  cards:
-                    - type: custom:mod-card
-                      card_mod:
-                        style:
-                          .: |
-                            :host {
-                              --text-divider-color: white;
-                              --text-divider-line-size: 5px;
-                            }
-                      card:
-                        type: custom:text-divider-row
-                        text: Consommation Total Journalière
-              card_mod:
-                style: |
-                  ha-card {
-                    border: none !important;
-                    box-shadow: none !important;
-                    background: none !important;
-                  }
+              card_layout: normal
+              card_type: separator
+              icon: mdi:calendar-today
+              name: Consommation Total Journalière
+              rows: 2
+              styles: |-
+                .bubble-line {
+                  background: var(--primary-text-color);
+                  opacity: 1;
+                }
+              type: custom:bubble-card
           - type: custom:apexcharts-card
             chart_type: donut
             cache: true
@@ -24256,29 +24055,17 @@ views:
           - type: conditional
             conditions: []
             card:
-              type: custom:stack-in-card
-              mode: vertical
-              cards:
-                - type: horizontal-stack
-                  cards:
-                    - type: custom:mod-card
-                      card_mod:
-                        style:
-                          .: |
-                            :host {
-                              --text-divider-color: white;
-                              --text-divider-line-size: 5px;
-                            }
-                      card:
-                        type: custom:text-divider-row
-                        text: Consommation Total Mensuel
-              card_mod:
-                style: |
-                  ha-card {
-                    border: none !important;
-                    box-shadow: none !important;
-                    background: none !important;
-                  }
+              card_layout: normal
+              card_type: separator
+              icon: mdi:calendar-month
+              name: Consommation Total Mensuel
+              rows: 2
+              styles: |-
+                .bubble-line {
+                  background: var(--primary-text-color);
+                  opacity: 1;
+                }
+              type: custom:bubble-card
           - type: custom:apexcharts-card
             chart_type: donut
             cache: true
@@ -24335,29 +24122,17 @@ views:
           - type: conditional
             conditions: []
             card:
-              type: custom:stack-in-card
-              mode: vertical
-              cards:
-                - type: horizontal-stack
-                  cards:
-                    - type: custom:mod-card
-                      card_mod:
-                        style:
-                          .: |
-                            :host {
-                              --text-divider-color: white;
-                              --text-divider-line-size: 5px;
-                            }
-                      card:
-                        type: custom:text-divider-row
-                        text: Tendance
-              card_mod:
-                style: |
-                  ha-card {
-                    border: none !important;
-                    box-shadow: none !important;
-                    background: none !important;
-                  }
+              card_layout: normal
+              card_type: separator
+              icon: mdi:trending-up
+              name: Tendance
+              rows: 2
+              styles: |-
+                .bubble-line {
+                  background: var(--primary-text-color);
+                  opacity: 1;
+                }
+              type: custom:bubble-card
           - type: heading
             icon: mdi:thermometer-lines
             heading_style: title
@@ -24671,29 +24446,17 @@ views:
           - type: conditional
             conditions: []
             card:
-              type: custom:stack-in-card
-              mode: vertical
-              cards:
-                - type: horizontal-stack
-                  cards:
-                    - type: custom:mod-card
-                      card_mod:
-                        style:
-                          .: |
-                            :host {
-                              --text-divider-color: white;
-                              --text-divider-line-size: 5px;
-                            }
-                      card:
-                        type: custom:text-divider-row
-                        text: SALON
-              card_mod:
-                style: |
-                  ha-card {
-                    border: none !important;
-                    box-shadow: none !important;
-                    background: none !important;
-                  }
+              card_layout: normal
+              card_type: separator
+              icon: mdi:sofa-outline
+              name: SALON
+              rows: 2
+              styles: |-
+                .bubble-line {
+                  background: var(--primary-text-color);
+                  opacity: 1;
+                }
+              type: custom:bubble-card
           - type: heading
             icon: mdi:sofa
             heading_style: title
@@ -25499,29 +25262,17 @@ views:
           - type: conditional
             conditions: []
             card:
-              type: custom:stack-in-card
-              mode: vertical
-              cards:
-                - type: horizontal-stack
-                  cards:
-                    - type: custom:mod-card
-                      card_mod:
-                        style:
-                          .: |
-                            :host {
-                              --text-divider-color: white;
-                              --text-divider-line-size: 5px;
-                            }
-                      card:
-                        type: custom:text-divider-row
-                        text: CUISINE
-              card_mod:
-                style: |
-                  ha-card {
-                    border: none !important;
-                    box-shadow: none !important;
-                    background: none !important;
-                  }
+              card_layout: normal
+              card_type: separator
+              icon: mdi:silverware-fork-knife
+              name: CUISINE
+              rows: 2
+              styles: |-
+                .bubble-line {
+                  background: var(--primary-text-color);
+                  opacity: 1;
+                }
+              type: custom:bubble-card
           - type: heading
             icon: mdi:fridge
             heading_style: title
@@ -26329,29 +26080,17 @@ views:
           - type: conditional
             conditions: []
             card:
-              type: custom:stack-in-card
-              mode: vertical
-              cards:
-                - type: horizontal-stack
-                  cards:
-                    - type: custom:mod-card
-                      card_mod:
-                        style:
-                          .: |
-                            :host {
-                              --text-divider-color: white;
-                              --text-divider-line-size: 5px;
-                            }
-                      card:
-                        type: custom:text-divider-row
-                        text: BUREAU
-              card_mod:
-                style: |
-                  ha-card {
-                    border: none !important;
-                    box-shadow: none !important;
-                    background: none !important;
-                  }
+              card_layout: normal
+              card_type: separator
+              icon: mdi:desk
+              name: BUREAU
+              rows: 2
+              styles: |-
+                .bubble-line {
+                  background: var(--primary-text-color);
+                  opacity: 1;
+                }
+              type: custom:bubble-card
           - type: heading
             icon: mdi:desktop-tower-monitor
             heading_style: title
@@ -27159,29 +26898,17 @@ views:
           - type: conditional
             conditions: []
             card:
-              type: custom:stack-in-card
-              mode: vertical
-              cards:
-                - type: horizontal-stack
-                  cards:
-                    - type: custom:mod-card
-                      card_mod:
-                        style:
-                          .: |
-                            :host {
-                              --text-divider-color: white;
-                              --text-divider-line-size: 5px;
-                            }
-                      card:
-                        type: custom:text-divider-row
-                        text: SALLE DE BAIN
-              card_mod:
-                style: |
-                  ha-card {
-                    border: none !important;
-                    box-shadow: none !important;
-                    background: none !important;
-                  }
+              card_layout: normal
+              card_type: separator
+              icon: mdi:shower
+              name: SALLE DE BAIN
+              rows: 2
+              styles: |-
+                .bubble-line {
+                  background: var(--primary-text-color);
+                  opacity: 1;
+                }
+              type: custom:bubble-card
           - type: heading
             icon: hue:room-bathroom
             heading: SALLE DE BAIN
@@ -27215,37 +26942,18 @@ views:
                   border: none !important;
                   box-shadow: none !important;
                   background: none !important;
-                  margin: -20px 0px 0px 0px;
                 }
-          - card_mod:
-              style: |
-                ha-card {
-                  border: none !important;
-                  box-shadow: none !important;
-                  background: none !important;
-                }
-            type: custom:stack-in-card
-            mode: vertical
-            keep:
-              box_shadow: false
-              margin: false
-              border_radius: false
-              background: false
-              outer_padding: false
-            cards:
-              - type: horizontal-stack
-                cards:
-                  - type: custom:mod-card
-                    card_mod:
-                      style:
-                        .: |
-                          :host {
-                            --text-divider-color: white;
-                            --text-divider-line-size: 5px;
-                          }
-                    card:
-                      type: custom:text-divider-row
-                      text: Soufflant de la Salle de Bain
+          - card_layout: normal
+            card_type: separator
+            icon: mdi:fan
+            name: Soufflant de la Salle de Bain
+            rows: 2
+            styles: |-
+              .bubble-line {
+                background: var(--primary-text-color);
+                opacity: 1;
+              }
+            type: custom:bubble-card
           - type: custom:button-card
             entity: climate.soufflant_salle_de_bain
             name: Soufflant Salle de Bain
@@ -28012,35 +27720,17 @@ views:
                   background: none !important;
                   margin: -22px 0px 0px 0px;
                 }
-          - card_mod:
-              style: |
-                ha-card {
-                  border: none !important;
-                  box-shadow: none !important;
-                  background: none !important;
-                }
-            type: custom:stack-in-card
-            mode: vertical
-            keep:
-              box_shadow: false
-              margin: false
-              border_radius: false
-              background: false
-              outer_padding: false
-            cards:
-              - type: horizontal-stack
-                cards:
-                  - type: custom:mod-card
-                    card_mod:
-                      style:
-                        .: |
-                          :host {
-                            --text-divider-color: white;
-                            --text-divider-line-size: 5px;
-                          }
-                    card:
-                      type: custom:text-divider-row
-                      text: Sèche-Serviettes Salle de Bain
+          - card_layout: normal
+            card_type: separator
+            icon: mdi:radiator
+            name: Sèche-Serviettes Salle de Bain
+            rows: 2
+            styles: |-
+              .bubble-line {
+                background: var(--primary-text-color);
+                opacity: 1;
+              }
+            type: custom:bubble-card
           - type: custom:streamline-card
             template: clim_voltage_ring-tile
             variables:
@@ -28169,29 +27859,17 @@ views:
           - type: conditional
             conditions: []
             card:
-              type: custom:stack-in-card
-              mode: vertical
-              cards:
-                - type: horizontal-stack
-                  cards:
-                    - type: custom:mod-card
-                      card_mod:
-                        style:
-                          .: |
-                            :host {
-                              --text-divider-color: white;
-                              --text-divider-line-size: 5px;
-                            }
-                      card:
-                        type: custom:text-divider-row
-                        text: CHAMBRE
-              card_mod:
-                style: |
-                  ha-card {
-                    border: none !important;
-                    box-shadow: none !important;
-                    background: none !important;
-                  }
+              card_layout: normal
+              card_type: separator
+              icon: mdi:bed-outline
+              name: CHAMBRE
+              rows: 2
+              styles: |-
+                .bubble-line {
+                  background: var(--primary-text-color);
+                  opacity: 1;
+                }
+              type: custom:bubble-card
           - type: heading
             icon: mdi:bed
             heading_style: title
@@ -32802,19 +32480,17 @@ views:
                   border: none !important;
                 }
             cards:
-              - type: horizontal-stack
-                cards:
-                  - type: custom:mod-card
-                    card_mod:
-                      style:
-                        .: |
-                          :host {
-                            --text-divider-color: white;
-                            --text-divider-line-size: 5px;
-                          }
-                    card:
-                      type: custom:text-divider-row
-                      text: Proxmox VE
+              - card_layout: normal
+                card_type: separator
+                icon: mdi:server
+                name: Proxmox VE
+                rows: 2
+                styles: |-
+                  .bubble-line {
+                    background: var(--primary-text-color);
+                    opacity: 1;
+                  }
+                type: custom:bubble-card
               - type: custom:button-card
                 entity: sensor.pve_statut
                 name: PROXMOX VE
@@ -33098,19 +32774,17 @@ views:
                   style: >
                     ha-card { background: none !important; box-shadow: none
                     !important; border: none !important; margin: 0 !important; }
-              - type: horizontal-stack
-                cards:
-                  - type: custom:mod-card
-                    card_mod:
-                      style:
-                        .: |
-                          :host {
-                            --text-divider-color: white;
-                            --text-divider-line-size: 5px;
-                          }
-                    card:
-                      type: custom:text-divider-row
-                      text: Home Assistant
+              - card_layout: normal
+                card_type: separator
+                icon: mdi:home-assistant
+                name: Home Assistant
+                rows: 2
+                styles: |-
+                  .bubble-line {
+                    background: var(--primary-text-color);
+                    opacity: 1;
+                  }
+                type: custom:bubble-card
               - type: custom:button-card
                 entity: sensor.homeassistant_statut
                 name: HOME ASSISTANT
@@ -33357,19 +33031,17 @@ views:
                   style: >
                     ha-card { background: none !important; box-shadow: none
                     !important; border: none !important; margin: 0 !important; }
-              - type: horizontal-stack
-                cards:
-                  - type: custom:mod-card
-                    card_mod:
-                      style:
-                        .: |
-                          :host {
-                            --text-divider-color: white;
-                            --text-divider-line-size: 5px;
-                          }
-                    card:
-                      type: custom:text-divider-row
-                      text: ZigBee2MQTT
+              - card_layout: normal
+                card_type: separator
+                icon: mdi:zigbee
+                name: ZigBee2MQTT
+                rows: 2
+                styles: |-
+                  .bubble-line {
+                    background: var(--primary-text-color);
+                    opacity: 1;
+                  }
+                type: custom:bubble-card
               - type: custom:button-card
                 entity: sensor.z2m_statut
                 name: ZIGBEE2MQTT
@@ -33615,19 +33287,17 @@ views:
                   style: >
                     ha-card { background: none !important; box-shadow: none
                     !important; border: none !important; margin: 0 !important; }
-              - type: horizontal-stack
-                cards:
-                  - type: custom:mod-card
-                    card_mod:
-                      style:
-                        .: |
-                          :host {
-                            --text-divider-color: white;
-                            --text-divider-line-size: 5px;
-                          }
-                    card:
-                      type: custom:text-divider-row
-                      text: MariaDB
+              - card_layout: normal
+                card_type: separator
+                icon: mdi:database
+                name: MariaDB
+                rows: 2
+                styles: |-
+                  .bubble-line {
+                    background: var(--primary-text-color);
+                    opacity: 1;
+                  }
+                type: custom:bubble-card
               - type: custom:button-card
                 entity: sensor.mariadb_statut
                 name: MARIADB
@@ -33873,19 +33543,17 @@ views:
                   style: >
                     ha-card { background: none !important; box-shadow: none
                     !important; border: none !important; margin: 0 !important; }
-              - type: horizontal-stack
-                cards:
-                  - type: custom:mod-card
-                    card_mod:
-                      style:
-                        .: |
-                          :host {
-                            --text-divider-color: white;
-                            --text-divider-line-size: 5px;
-                          }
-                    card:
-                      type: custom:text-divider-row
-                      text: MyElectricalData
+              - card_layout: normal
+                card_type: separator
+                icon: mdi:flash
+                name: MyElectricalData
+                rows: 2
+                styles: |-
+                  .bubble-line {
+                    background: var(--primary-text-color);
+                    opacity: 1;
+                  }
+                type: custom:bubble-card
               - type: custom:button-card
                 entity: sensor.myelectricaldata_statut
                 name: MYELECTRICALDATA
@@ -34131,19 +33799,17 @@ views:
                   style: >
                     ha-card { background: none !important; box-shadow: none
                     !important; border: none !important; margin: 0 !important; }
-              - type: horizontal-stack
-                cards:
-                  - type: custom:mod-card
-                    card_mod:
-                      style:
-                        .: |
-                          :host {
-                            --text-divider-color: white;
-                            --text-divider-line-size: 5px;
-                          }
-                    card:
-                      type: custom:text-divider-row
-                      text: SearXNG
+              - card_layout: normal
+                card_type: separator
+                icon: mdi:magnify
+                name: SearXNG
+                rows: 2
+                styles: |-
+                  .bubble-line {
+                    background: var(--primary-text-color);
+                    opacity: 1;
+                  }
+                type: custom:bubble-card
               - type: custom:button-card
                 entity: sensor.searxng_statut
                 name: SEARXNG
@@ -37917,8 +37583,8 @@ views:
               - type: custom:mushroom-entity-card
                 entity: sensor.qualite_air_salon_ikea_pm25
                 tap_action:
-                  action: more-info
-                icon: mdi:air-filter
+                  action: navigate
+                  navigation_path: '#spm25'
                 name: Air quality Salon
                 primary_info: state
                 secondary_info: name
@@ -38301,6 +37967,7 @@ views:
                     .: |
                       mushroom-shape-icon {
                         --icon-size: 64px;
+                        --icon-symbol-size: 32px;
                         --icon-color: rgba(var(--hum-rgb),1) !important;
                         display: flex;
                         margin: -18px 0 10px -20px !important;
@@ -38316,6 +37983,8 @@ views:
                         /* Increases vertical space between primary and secondary */
                         --card-primary-line-height: 1.3 !important;
                       }
+                hold_action:
+                  action: more-info
               - type: custom:vertical-stack-in-card
                 cards:
                   - type: custom:mini-graph-card
@@ -38373,8 +38042,8 @@ views:
               - type: custom:mushroom-entity-card
                 entity: sensor.tcov_salon_ppb
                 tap_action:
-                  action: more-info
-                icon: mdi:air-filter
+                  action: navigate
+                  navigation_path: '#scov'
                 name: Salon VOC
                 primary_info: state
                 secondary_info: name
@@ -38643,6 +38312,7 @@ views:
                     .: |
                       mushroom-shape-icon {
                         --icon-size: 64px;
+                        --icon-symbol-size: 32px;
                         --icon-color: rgba(var(--voc-rgb),1) !important;
                         display: flex;
                         margin: -18px 0 10px -20px !important;
@@ -38655,6 +38325,8 @@ views:
                         --card-primary-font-size: 1.5rem !important;
                         --card-primary-line-height: 1.3 !important;
                       }
+                hold_action:
+                  action: more-info
               - type: custom:vertical-stack-in-card
                 cards:
                   - type: custom:mini-graph-card
@@ -38705,83 +38377,6 @@ views:
                           bottom: -10px;
                           right: -10px;
                           }ha-card::before, ha-card::after { display: none !important; }
-          - type: custom:streamline-card
-            template: pm25_ring-tile
-            variables:
-              card_name: PM2.5 du Salon
-              entity: sensor.qualite_air_salon_ikea_pm25
-              marker2: sensor.pm2_5_salon_moy_24h
-            grid_options:
-              columns: 6
-              rows: auto
-          - type: custom:streamline-card
-            template: cov_ring-tile
-            variables:
-              card_name: tCOV du Salon
-              entity: sensor.tcov_salon_ppb
-              marker2: sensor.tcov_salon_moy_24h
-            grid_options:
-              columns: 6
-              rows: auto
-          - type: custom:bubble-card
-            card_type: button
-            button_type: state
-            entity: sensor.qualite_air_salon_ikea_pm25
-            name: Graph. PM2.5 Salon
-            icon: mdi:open-in-new
-            show_state: true
-            tap_action:
-              action: navigate
-              navigation_path: '#spm25'
-            styles: |
-              .bubble-card, .bubble-button-background {
-                background: transparent !important;
-                border: none !important; box-shadow: none !important;
-              }
-            grid_options:
-              columns: 6
-              rows: auto
-            show_attribute: false
-            show_icon: true
-            button_action:
-              tap_action:
-                action: navigate
-                navigation_path: '#spm25'
-            card_mod:
-              style: |
-                ha-card {
-                  margin-top:-30px;
-                }
-          - type: custom:bubble-card
-            card_type: button
-            button_type: state
-            entity: sensor.tcov_salon_ppb
-            name: Graph. tCOV Salon
-            icon: mdi:open-in-new
-            unit: ppb
-            show_state: true
-            tap_action:
-              action: navigate
-              navigation_path: '#scov'
-            styles: |
-              .bubble-card, .bubble-button-background {
-                background: transparent !important;
-                border: none !important; box-shadow: none !important;
-              }
-            grid_options:
-              columns: 6
-              rows: auto
-            show_attribute: false
-            show_icon: true
-            button_action:
-              tap_action:
-                action: navigate
-                navigation_path: '#scov'
-            card_mod:
-              style: |
-                ha-card {
-                  margin-top:-30px;
-                }
           - type: custom:bubble-card
             card_type: pop-up
             hash: '#spm25'
@@ -38844,8 +38439,8 @@ views:
               - type: custom:mushroom-entity-card
                 entity: sensor.qualite_air_bureau_ikea_pm25
                 tap_action:
-                  action: more-info
-                icon: mdi:air-filter
+                  action: navigate
+                  navigation_path: '#bpm25'
                 name: Air quality Bureau
                 primary_info: state
                 secondary_info: name
@@ -39228,6 +38823,7 @@ views:
                     .: |
                       mushroom-shape-icon {
                         --icon-size: 64px;
+                        --icon-symbol-size: 32px;
                         --icon-color: rgba(var(--hum-rgb),1) !important;
                         display: flex;
                         margin: -18px 0 10px -20px !important;
@@ -39243,6 +38839,8 @@ views:
                         /* Increases vertical space between primary and secondary */
                         --card-primary-line-height: 1.3 !important;
                       }
+                hold_action:
+                  action: more-info
               - type: custom:vertical-stack-in-card
                 cards:
                   - type: custom:mini-graph-card
@@ -39300,8 +38898,8 @@ views:
               - type: custom:mushroom-entity-card
                 entity: sensor.tcov_bureau_ppb
                 tap_action:
-                  action: more-info
-                icon: mdi:air-filter
+                  action: navigate
+                  navigation_path: '#bcov'
                 name: Bureau VOC
                 primary_info: state
                 secondary_info: name
@@ -39570,6 +39168,7 @@ views:
                     .: |
                       mushroom-shape-icon {
                         --icon-size: 64px;
+                        --icon-symbol-size: 32px;
                         --icon-color: rgba(var(--voc-rgb),1) !important;
                         display: flex;
                         margin: -18px 0 10px -20px !important;
@@ -39582,6 +39181,8 @@ views:
                         --card-primary-font-size: 1.5rem !important;
                         --card-primary-line-height: 1.3 !important;
                       }
+                hold_action:
+                  action: more-info
               - type: custom:vertical-stack-in-card
                 cards:
                   - type: custom:mini-graph-card
@@ -39632,82 +39233,6 @@ views:
                           bottom: -10px;
                           right: -10px;
                           }ha-card::before, ha-card::after { display: none !important; }
-          - type: custom:streamline-card
-            template: pm25_ring-tile
-            variables:
-              card_name: PM2.5 du Bureau
-              entity: sensor.qualite_air_bureau_ikea_pm25
-              marker2: sensor.pm2_5_bureau_moy_24h
-            grid_options:
-              columns: 6
-              rows: auto
-          - type: custom:streamline-card
-            template: cov_ring-tile
-            variables:
-              card_name: tCOV du Bureau
-              entity: sensor.tcov_bureau_ppb
-              marker2: sensor.tcov_bureau_moy_24h
-            grid_options:
-              columns: 6
-              rows: auto
-          - type: custom:bubble-card
-            card_type: button
-            button_type: state
-            entity: sensor.qualite_air_bureau_ikea_pm25
-            name: Graph. PM2.5 Bureau
-            icon: mdi:open-in-new
-            show_state: true
-            tap_action:
-              action: navigate
-              navigation_path: '#bpm25'
-            styles: |
-              .bubble-card, .bubble-button-background {
-                background: transparent !important;
-                border: none !important; box-shadow: none !important;
-              }
-            grid_options:
-              columns: 6
-              rows: auto
-            show_attribute: false
-            show_icon: true
-            button_action:
-              tap_action:
-                action: navigate
-                navigation_path: '#bpm25'
-            card_mod:
-              style: |
-                ha-card {
-                  margin-top:-30px;
-                }
-          - type: custom:bubble-card
-            card_type: button
-            button_type: state
-            entity: sensor.tcov_bureau_ppb
-            name: Graph. tCOV Bureau
-            icon: mdi:open-in-new
-            show_state: true
-            tap_action:
-              action: navigate
-              navigation_path: '#bcov'
-            styles: |
-              .bubble-card, .bubble-button-background {
-                background: transparent !important;
-                border: none !important; box-shadow: none !important;
-              }
-            grid_options:
-              columns: 6
-              rows: auto
-            show_attribute: false
-            show_icon: true
-            button_action:
-              tap_action:
-                action: navigate
-                navigation_path: '#bcov'
-            card_mod:
-              style: |
-                ha-card {
-                  margin-top:-30px;
-                }
           - type: custom:bubble-card
             card_type: pop-up
             hash: '#bpm25'
@@ -39770,8 +39295,8 @@ views:
               - type: custom:mushroom-entity-card
                 entity: sensor.qualite_air_chambre_ikea_pm25
                 tap_action:
-                  action: more-info
-                icon: mdi:air-filter
+                  action: navigate
+                  navigation_path: '#cpm25'
                 name: Air quality Chambre
                 primary_info: state
                 secondary_info: name
@@ -40154,6 +39679,7 @@ views:
                     .: |
                       mushroom-shape-icon {
                         --icon-size: 64px;
+                        --icon-symbol-size: 32px;
                         --icon-color: rgba(var(--hum-rgb),1) !important;
                         display: flex;
                         margin: -18px 0 10px -20px !important;
@@ -40169,6 +39695,8 @@ views:
                         /* Increases vertical space between primary and secondary */
                         --card-primary-line-height: 1.3 !important;
                       }
+                hold_action:
+                  action: more-info
               - type: custom:vertical-stack-in-card
                 cards:
                   - type: custom:mini-graph-card
@@ -40226,8 +39754,8 @@ views:
               - type: custom:mushroom-entity-card
                 entity: sensor.tcov_chambre_ppb
                 tap_action:
-                  action: more-info
-                icon: mdi:air-filter
+                  action: navigate
+                  navigation_path: '#ccov'
                 name: Chambre VOC
                 primary_info: state
                 secondary_info: name
@@ -40496,6 +40024,7 @@ views:
                     .: |
                       mushroom-shape-icon {
                         --icon-size: 64px;
+                        --icon-symbol-size: 32px;
                         --icon-color: rgba(var(--voc-rgb),1) !important;
                         display: flex;
                         margin: -18px 0 10px -20px !important;
@@ -40508,6 +40037,8 @@ views:
                         --card-primary-font-size: 1.5rem !important;
                         --card-primary-line-height: 1.3 !important;
                       }
+                hold_action:
+                  action: more-info
               - type: custom:vertical-stack-in-card
                 cards:
                   - type: custom:mini-graph-card
@@ -40558,82 +40089,6 @@ views:
                           bottom: -10px;
                           right: -10px;
                           }ha-card::before, ha-card::after { display: none !important; }
-          - type: custom:streamline-card
-            template: pm25_ring-tile
-            variables:
-              card_name: PM2.5 de la Chambre
-              entity: sensor.qualite_air_chambre_ikea_pm25
-              marker2: sensor.pm2_5_chambre_moy_24h
-            grid_options:
-              columns: 6
-              rows: auto
-          - type: custom:streamline-card
-            template: cov_ring-tile
-            variables:
-              card_name: tCOV du Chambre
-              entity: sensor.tcov_chambre_ppb
-              marker2: sensor.tcov_chambre_moy_24h
-            grid_options:
-              columns: 6
-              rows: 1
-          - type: custom:bubble-card
-            card_type: button
-            button_type: state
-            entity: sensor.qualite_air_chambre_ikea_pm25
-            name: Graph. PM2.5 Chambre
-            icon: mdi:open-in-new
-            show_state: true
-            tap_action:
-              action: navigate
-              navigation_path: '#cpm25'
-            styles: |
-              .bubble-card, .bubble-button-background {
-                background: transparent !important;
-                border: none !important; box-shadow: none !important;
-              }
-            grid_options:
-              columns: 6
-              rows: auto
-            show_attribute: false
-            show_icon: true
-            button_action:
-              tap_action:
-                action: navigate
-                navigation_path: '#cpm25'
-            card_mod:
-              style: |
-                ha-card {
-                  margin-top:-30px;
-                }
-          - type: custom:bubble-card
-            card_type: button
-            button_type: state
-            entity: sensor.tcov_chambre_ppb
-            name: Graph. tCOV Chambre
-            icon: mdi:open-in-new
-            show_state: true
-            tap_action:
-              action: navigate
-              navigation_path: '#ccov'
-            styles: |
-              .bubble-card, .bubble-button-background {
-                background: transparent !important;
-                border: none !important; box-shadow: none !important;
-              }
-            grid_options:
-              columns: 6
-              rows: auto
-            show_attribute: false
-            show_icon: true
-            button_action:
-              tap_action:
-                action: navigate
-                navigation_path: '#ccov'
-            card_mod:
-              style: |
-                ha-card {
-                  margin-top:-30px;
-                }
           - type: custom:bubble-card
             card_type: pop-up
             hash: '#cpm25'
@@ -40699,34 +40154,17 @@ views:
             layout_options:
               grid_columns: full
               grid_rows: 1
-          - card_mod:
-              style: |
-                ha-card {
-                  border: none !important;
-                  box-shadow: none !important;
-                  background: none !important;
-                  margin: 0;
-                  padding: 0;
-                }
-            type: custom:stack-in-card
-            mode: vertical
-            keep:
-              box_shadow: false
-              margin: false
-              border_radius: false
-              background: false
-              outer_padding: false
-            cards:
-              - type: custom:mod-card
-                card_mod:
-                  style: |
-                    :host {
-                      --text-divider-color: white;
-                      --text-divider-line-size: 1px;
-                    }
-                card:
-                  type: custom:text-divider-row
-                  text: POLLENS [ Atmo France - Vence ]
+          - card_layout: normal
+            card_type: separator
+            icon: mdi:flower-pollen
+            name: POLLENS [ Atmo France - Vence ]
+            rows: 2
+            styles: |-
+              .bubble-line {
+                background: var(--primary-text-color);
+                opacity: 1;
+              }
+            type: custom:bubble-card
           - type: custom:vertical-stack-in-card
             cards:
               - type: vertical-stack
@@ -40969,34 +40407,17 @@ views:
                 margin: 0;
                 padding: 0;
                  }
-          - card_mod:
-              style: |
-                ha-card {
-                  border: none !important;
-                  box-shadow: none !important;
-                  background: none !important;
-                  margin: 0;
-                  padding: 0;
-                }
-            type: custom:stack-in-card
-            mode: vertical
-            keep:
-              box_shadow: true
-              margin: false
-              border_radius: false
-              background: false
-              outer_padding: false
-            cards:
-              - type: custom:mod-card
-                card_mod:
-                  style: |
-                    :host {
-                      --text-divider-color: white;
-                      --text-divider-line-size: 1px;
-                    }
-                card:
-                  type: custom:text-divider-row
-                  text: QUALITE DE L'AIR [ Atmo France - Vence ]
+          - card_layout: normal
+            card_type: separator
+            icon: mdi:air-filter
+            name: QUALITE DE L'AIR [ Atmo France - Vence ]
+            rows: 2
+            styles: |-
+              .bubble-line {
+                background: var(--primary-text-color);
+                opacity: 1;
+              }
+            type: custom:bubble-card
           - type: custom:vertical-stack-in-card
             cards:
               - type: vertical-stack
@@ -41247,16 +40668,17 @@ views:
               background: false
               outer_padding: false
             cards:
-              - type: custom:mod-card
-                card_mod:
-                  style: |
-                    :host {
-                      --text-divider-color: white;
-                      --text-divider-line-size: 1px;
-                    }
-                card:
-                  type: custom:text-divider-row
-                  text: SÉCHERESSE
+              - card_layout: normal
+                card_type: separator
+                icon: mdi:water-alert-outline
+                name: SÉCHERESSE
+                rows: 2
+                styles: |-
+                  .bubble-line {
+                    background: var(--primary-text-color);
+                    opacity: 1;
+                  }
+                type: custom:bubble-card
               - type: custom:mod-card
                 card_mod:
                   style: |
