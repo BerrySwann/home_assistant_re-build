@@ -1,0 +1,21 @@
+23:00:41.102 | SEQ_DEBUT  | SEQUENCE           | histo-final
+23:00:41.159 | NOTE       | regles             | IA_CONTEXT_BASE.md lu (MD5 69e32f69), antigravity.md, skills et 3 refs lus
+23:00:41.215 | NOTE       | menage             | definitif : oui (histo-final)
+23:00:41.273 | NOTE       | tokens             | debut : inconnu (compteur non visible)
+23:00:41.329 | DEBUT      | automation_off     | 
+23:00:49.738 | FIN        | automation_off     | OK coupee a 23:00:44
+23:00:49.803 | DEBUT      | journal            | 
+23:01:06.367 | FIN        | journal            | OK histo_2026-12-16_s1.md cree
+23:01:06.422 | DEBUT      | sync_index         | 
+23:01:55.761 | FIN        | sync_index         | OK index regeneres, DEPENDANCES date 2026-12-16, GLOBAL_INDEX_REPO MD5=810305f0
+23:01:55.817 | DEBUT      | fusionne           | 
+23:02:14.160 | FIN        | fusionne           | OK JOURNAL_FUSIONNE_2026-07-15_2026-12-16.md cree
+23:02:14.216 | DEBUT      | obsidian           | 
+23:02:33.052 | FIN        | obsidian           | OK copie MD5=aa3bf228
+23:02:33.105 | DEBUT      | pages_html         | 
+23:02:52.034 | FIN        | pages_html         | OK histo_2026-12-16.html et JOURNAL_FUSIONNE_2026-07-15_2026-12-16.html crees, 1 .md corbeille
+23:02:52.090 | DEBUT      | menage             | 
+23:04:00.024 | FIN        | menage             | OK docs ren=87 trash=116, MD5 ren=7, JT ren=1, TODO ren=3 trash=61, corbeille >3m=0
+23:04:00.079 | DEBUT      | export_5B          | 
+23:04:06.963 | FIN        | export_5B          | OK Dashboard_2026_12_16.yaml MD5=d382099b
+23:04:07.019 | DEBUT      | push_docs          | 

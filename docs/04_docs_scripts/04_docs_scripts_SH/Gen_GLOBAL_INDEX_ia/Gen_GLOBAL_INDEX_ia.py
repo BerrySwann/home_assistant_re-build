@@ -107,6 +107,10 @@ DESC = {
   "Claude, pour tout travail sur l'infra, les equipements ou le logement",
   "Systeme, equipements par pole, dashboard, referentiels et logement. Extrait de CLAUDE.md le 2026-11-28.",
   "Infra (Proxmox, LXC, IP), equipements P0 a P2, matrice des 18 vignettes, valeurs de sensor.groupe, tendance T ext, logement et absence."),
+ "00_IA_SOUS_CONTEXT_IA/IA_PRISE_eCO/IA_PRISE_eCO.md": (
+  "Claude et Hermes, pour les controles d'entites indisponibles",
+  "Liste des prises eCO coupees volontairement (montage en cascade, groupes de presence, entites indisponibles normales).",
+  "Rapport d'entites indisponibles (unavailable), diagnostic d'une lumiere ou d'un appareil qui ne repond pas, ajout d'une prise a la liste."),
 }
 
 # autres index globaux du projet : (libelle, chemin relatif a docs/00_IA, qui le tient, controle)

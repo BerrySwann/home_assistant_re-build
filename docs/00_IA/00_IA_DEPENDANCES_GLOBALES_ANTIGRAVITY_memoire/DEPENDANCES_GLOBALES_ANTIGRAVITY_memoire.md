@@ -2,7 +2,7 @@
 <div align="center">
 
 [![Statut](https://img.shields.io/badge/Statut-Actif-0f9d58?style=flat-square)](.)&nbsp;
-[![Modifie](https://img.shields.io/badge/MàJ-2026--12--09-44739e?style=flat-square)](.)&nbsp;
+[![Modifie](https://img.shields.io/badge/MàJ-2026--12--16-44739e?style=flat-square)](.)&nbsp;
 [![HA](https://img.shields.io/badge/HA-2026.12.1-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
 [![IA Partner](https://img.shields.io/badge/IA_Partner-Claude_Sonnet_5.5-blueviolet?style=flat-square)](.)&nbsp;
 [![Source](https://img.shields.io/badge/Source-Interne-2196f3?style=flat-square)](.)&nbsp;
@@ -12,6 +12,7 @@
 
 </div>
 
+*Derniere mise a jour : 2026-12-16 23h02 (L2C1_Page_ENERGIE_GENERALE_principale.yaml/.md : carte Facture custom:linky-facture-card + 15 separateurs custom:bubble-card ; 7 vues/YAML : 37 separateurs text-divider-row -> custom:bubble-card ; L6C1_Page_AIR_QUALITE.yaml : tap_action navigate pop-ups, suppression ring-tiles et boutons Graph., --icon-symbol-size 32px ; Page_Home.yaml : jauge MARIADB max 4000 -> 6500/8000 MiB suite resize CT 201 +8G ; MAJ HA/HACS et Proxmox/CT).*
 *Derniere mise a jour : 2026-12-09 21h45 (Migration MyElectricalData V2 sur CT 202 : P0_MyElectricalData.yaml et 4 automations P0 adaptes au format V2 yesterday/daily/dailyweek sur L2C1 ; 6 anciennes entites V1 supprimees ; binary_sensor.linky_25481620821301_depassement_puissance_souscrite renomme ; L2C1 Temps Reel max par appareil + NodOn SEM-4-1-00 reporting 5s/60s/15W ; apexcharts-card v2.3.0).*
 *Derniere mise a jour : 2026-12-06 22h54 (R89.3: 33 YAML config nettoyes des commentaires en fin de bloc ; R108.7: --prod dans Verif_headers_yaml.py, garde-fous Samba dans ha-trigul).*
 *Derniere mise a jour : 2026-12-06 20h56 (MAJ HA Core 2026.11.3 -> 2026.12.0 + ha-mcp 9.4.0 + apps + HACS ; M_01_meteo_alertes_card.yaml adapte pour green/yellow/orange/red -> Vert/Jaune/Orange/Rouge).*

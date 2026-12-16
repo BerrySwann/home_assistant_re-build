@@ -1,0 +1,38 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="generator" content="histo_html.py"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Journal de bord 2026-12-16</title><style>body{font-family:system-ui,Arial,sans-serif;margin:0 auto;padding:20px 16px;max-width:1000px;background:#12181b;color:#e4eaed;font-size:15px;line-height:1.55}
+h1{margin:0 0 4px}h2{margin:34px 0 6px;border-bottom:1px solid #2c383d;padding-bottom:4px}h3{margin:18px 0 4px}h4{margin:16px 0 4px;color:#4fb8c9}
+p{margin:6px 0}.mut,.src{color:#93a3ab;font-size:.85rem}a{color:#4fb8c9}hr{border:0;border-top:1px solid #2c383d;margin:14px 0}
+pre{background:#1a2226;border:1px solid #2c383d;border-radius:4px;padding:10px 12px;white-space:pre-wrap;word-break:break-word;font:13px/1.5 ui-monospace,Consolas,monospace;margin:6px 0}
+code{background:#1a2226;border:1px solid #2c383d;border-radius:3px;padding:0 4px;font:13px ui-monospace,Consolas,monospace}
+ul{margin:4px 0 4px 20px;padding:0}li{margin:2px 0}nav{margin:10px 0}nav a{margin-right:12px}
+table{border-collapse:collapse;width:100%;background:#1a2226;border:1px solid #2c383d}th,td{padding:6px 8px;border-bottom:1px solid #2c383d;text-align:left}th{color:#93a3ab;font-weight:500;font-size:.8rem}</style></head><body>
+<h1>Journal de bord du 2026-12-16</h1><p class="mut">1 session(s)</p>
+<nav><a href="index.html">Liste des jours</a> <a href="#s1">Session S1</a></nav>
+<section id="s1"><h2>Session S1</h2><p class="src">Source : histo_2026-12-16_s1.md</p>
+<h3>SESSION 2026-12-16 (S1) - 20h43 -&gt; 23h00 - MAJ HA/Proxmox, Facture/Separateurs/AirQuality, MariaDB, Trigul</h3>
+<h4>[FICHIERS VALIDES]</h4>
+<ul>
+<li><code>L2C1_Page_ENERGIE_GENERALE_principale.yaml</code> et <code>.md</code> : ajout carte <code>Facture</code> (<code>custom:linky-facture-card</code>, <code>jour=genelec</code>, <code>mois/annee=myelectricaldata</code>, puis <code>annee</code> repasse sur <code>genelec_appart_hphc_annuel_um_*</code>, fond transparent via <code>custom:mod-card</code> et <code>card_mod</code> shadowRoot) ; remplacement des 15 separateurs <code>text-divider-row</code> (<code>Facture</code> + 14 autres) par <code>custom:bubble-card</code> (<code>card_type: separator</code>). Synchronise sur <code>H:\docs</code> et <code>dashboard-tablette</code> (Lovelace API).</li>
+<li>7 vues / fichiers YAML (<code>L1C1_Page_METEO.yaml</code>, <code>L1C3_Page_CLIM.yaml</code>, <code>L3C3_Page_STORES.yaml</code>, <code>L2C2_Page_ENERGIE_CLIM.yaml</code>, <code>L4C2_Page_PROXMOX.yaml</code>, <code>L6C2_Page_POLLUTION_POLLEN.yaml</code>, <code>L6C3_VIGIEAU.yaml</code>) : remplacement de 37 separateurs <code>text-divider-row</code> par <code>custom:bubble-card</code> (<code>card_type: separator</code>), synchronisation <code>H:\docs</code> et <code>dashboard-tablette</code>.</li>
+<li><code>L6C1_Page_AIR_QUALITE.yaml</code> : 6 <code>mushroom-entity-card</code> passes en <code>tap_action: navigate</code> (<code>#spm25</code>, <code>#scov</code>, <code>#bpm25</code>, <code>#bcov</code>, <code>#cpm25</code>, <code>#ccov</code>) + <code>hold_action: more-info</code>, suppression des 6 <code>ring-tile</code> et 6 boutons <code>Graph.</code>, retrait <code>icon: mdi:air-filter</code> (retour icones natives), <code>--icon-symbol-size: 32px</code> (apres tests 26px et 29px).</li>
+<li><code>Page_Home.yaml</code> : jauge <code>MARIADB</code> passee de <code>max: 4000</code> a <code>6500</code> MiB (puis <code>8000</code> MiB) suite au redimensionnement CT 201 (<code>rootfs</code> +8G -&gt; 16G).</li>
+<li><code>TODO.html</code> (local + <code>98_sauvegarde_hors_docs</code> + <code>H:\docs</code>, MD5 <code>d9bc2f3b</code>) : ajout <code>R145.1</code> (<code>TRIGUL-2026-12-16-RESTES</code>).</li>
+<li><code>docs\00_IA\00_IA_SOUS_CONTEXT_IA\IA_PRISE_eCO\IA_PRISE_eCO.md</code> : rapatrie en local depuis <code>H:\docs</code> (<code>MD5=2b8c133b</code>).</li>
+<li><code>docs\04_docs_scripts\04_docs_scripts_SH\Hermes_audit_md5_trigul_3md\Hermes_audit_md5_trigul_unitaire.py</code> : casse renommee (<code>h</code> -&gt; <code>H</code>) alignee sur prod et GitHub.</li>
+</ul>
+<h4>[OPERATIONS SYSTEME ET PROXMOX]</h4>
+<ul>
+<li>Home Assistant : sauvegarde <code>686e9895</code> (<code>258,8 Mo</code>, <code>database_included=True</code>) ; MAJ <code>cartes_linky_energie_update</code> (<code>v0.5.4 -&gt; v0.5.8</code>), <code>custom_brand_icons_update</code> (<code>2026.12.0 -&gt; 2026.12.1</code>), <code>washdata_update</code> (<code>v0.6.2 -&gt; v0.6.3</code>), <code>tailscale_mise_a_jour</code> (<code>0.32.0 -&gt; 0.32.1</code>) ; <code>ha_restart</code>, <code>check_config</code> OK, <code>healthy=True</code>.</li>
+<li>Proxmox <code>pve</code> (<code>10.32.154.240</code>) : MAJ 11 paquets (<code>proxmox-kernel-7.0.14-34</code>, <code>cloudflared 2026.12.1</code>, <code>libpve-*</code>), <code>apt autoremove</code> (6 anciens noyaux supprimes, 79 Go libres), MAJ CT <code>200</code> (Z2M, 3 paquets), <code>201</code> (mariadb, 2 paquets), <code>202</code> (myelectricaldata, 2 paquets), <code>501</code> (searxng, 3 paquets), reboot sur <code>7.0.14-34-pve</code>. Verification <code>myelectricaldata-v2</code> saine sur CT 202.</li>
+<li>Proxmox CT 201 (<code>mariadb</code>) : <code>rootfs</code> agrandi +8G (<code>8G -&gt; 16G</code> sur <code>local-lvm</code>).</li>
+<li><code>/ha-trigul</code> et menage prod : purge de 4 <code>.bak</code> sur <code>H:\</code> (<code>H:\docs</code> et <code>H:\.scripts</code>) et de <code>COPIE_avant_presence_2026_11_05_archive</code> sur <code>H:\docs</code> via <code>TEMPO</code> + MD5 + corbeille Windows ; alignement <code>H:\templates\P1_clim_chauffage\P1_01_MASTER</code> sur les 3 sous-dossiers locaux (MD5 verifies : <code>c8b4afe2</code>, <code>4d7d7aac</code>, <code>1e8e27c7</code>) + suppression doublon <code>H:\docs</code>.</li>
+</ul>
+<h4>[EN COURS]</h4>
+<ul>
+<li>Cloture <code>/histo-final</code> en cours (sync_index, fusionne, obsidian, pages_html, menage definitif, export 5B, push 5C, controles 6..6I, notification, extinction Hue Play et arret PC).</li>
+</ul>
+<h4>[PROCHAINE ACTION]</h4>
+<ul>
+<li>Traiter l'item <code>R145.1</code> (<code>TRIGUL-2026-12-16-RESTES</code>) dans <code>TODO.html</code>.</li>
+</ul>
+</section>
+</body></html>

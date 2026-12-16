@@ -19,3 +19,32 @@
 21:48:03.410 | DEBUT      | export_5B          | 
 21:48:12.542 | FIN        | export_5B          | OK Dashboard_2026_11_22.yaml deja present
 21:48:12.607 | DEBUT      | push_docs          | 
+21:49:11.557 | FIN        | push_docs          | OK 28 pousses, MD5 ok
+21:49:11.614 | DEBUT      | tree               | 
+21:50:01.421 | FIN        | tree               | OK local=2515, prod=1312, gh=f3c2e658 (2564/1665)
+21:50:07.956 | DEBUT      | controles_6B       | 
+21:50:08.753 | FIN        | controles_6B       | OK rc=0
+21:50:08.808 | DEBUT      | controles_6C       | 
+21:50:09.235 | DEBUT      | controles_6D       | 
+21:50:12.097 | FIN        | controles_6D       | OK rc=0/0
+21:50:12.151 | DEBUT      | controles_6E       | 
+21:50:12.501 | FIN        | controles_6E       | OK rc=0/0
+21:50:19.655 | DEBUT      | controles_6F       | 
+21:50:20.070 | FIN        | controles_6F       | OK rc=0
+21:50:20.126 | DEBUT      | controles_6G       | 
+21:50:20.368 | DEBUT      | controles_6H       | 
+21:50:32.452 | DEBUT      | verif_headers      | 
+21:50:32.615 | FIN        | verif_headers      | OK rc=0
+21:50:42.857 | FIN        | controles_6C       | ATTENTION rc=1 (1 entite absente: update.hacs_update)
+21:50:42.918 | FIN        | controles_6G       | ATTENTION rc=1 (IA_ARBO_DETAIL.md plus recent que IA_GLOBAL_INDEX)
+21:50:42.975 | FIN        | controles_6H       | ATTENTION rc=1 (palier1=ECART: ha_git_backup.sh, P1_01_clim_logique_system_autom.yaml, qualite prod octets=3)
+21:50:43.032 | NOTE       | tokens             | fin : inconnu (compteur non visible)
+21:50:43.086 | DEBUT      | notification       | 
+21:50:51.540 | FIN        | notification       | OK mobile_app_eric envoyee
+21:50:51.596 | DEBUT      | lumieres           | 
+21:51:07.606 | FIN        | lumieres           | OK Hue Sync stoppe + 3 Play bureau off
+21:51:07.663 | DEBUT      | automation_on      | 
+21:51:12.529 | FIN        | automation_on      | OK nouvelle_automatisation on
+21:51:12.586 | DEBUT      | arret_pc           | 
+21:51:12.867 | FIN        | arret_pc           | OK arret programme
+21:51:12.922 | SEQ_FIN    | SEQUENCE           | fin de sequence

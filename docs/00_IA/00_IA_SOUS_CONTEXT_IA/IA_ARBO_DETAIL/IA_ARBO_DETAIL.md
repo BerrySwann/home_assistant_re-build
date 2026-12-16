@@ -1,5 +1,5 @@
 # 🌳 ARBORESCENCES COMPLÈTES & INDEX GITHUB
-*Derniere mise a jour : 2026-12-12 (/update-arbo R125.7 : docs 2531 dont 1150 .bak ; prod H:/docs 1313 fichiers ; historique 782 ; 00_IA 72, 01_docs_config_system 285, 02_docs_dashboard 507, 03_docs_automations 501, 04_docs_scripts 333, 05_docs_skills 111, 06_docs_technique 3, 98_sauvegarde_hors_docs 709, 99_docs_MD_system 10 ; GitHub commit ba1f103e : 2614 objets dont 1673 dans docs/).*
+*Derniere mise a jour : 2026-12-16 (/histo-final : docs 2614 dont 1159 .bak ; prod H:/docs 1387 fichiers ; historique 806 ; 00_IA 72, 01_docs_config_system 282, 02_docs_dashboard 511, 03_docs_automations 499, 04_docs_scripts 344, 05_docs_skills 118, 06_docs_technique 3, 98_sauvegarde_hors_docs 773, 99_docs_MD_system 12 ; GitHub API inaccessible (HTTP Error 404: Not Found)).*
 <div align="center">
 
 [![Statut](https://img.shields.io/badge/Statut-Actif-0f9d58?style=flat-square)](.)&nbsp;
