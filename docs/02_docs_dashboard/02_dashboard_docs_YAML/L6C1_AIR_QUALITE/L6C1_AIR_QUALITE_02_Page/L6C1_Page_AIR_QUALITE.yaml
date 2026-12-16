@@ -28,11 +28,10 @@ cards:
       entity: sensor.qualite_air_salon_ikea_pm25
       tap_action:
         action: navigate
-        navigation_path: #spm25
+        navigation_path: '#spm25'
       hold_action:
         action: more-info
-      icon: mdi:air-filter
-      name: Air quality Salon
+        name: Air quality Salon
       primary_info: state
       secondary_info: name
       card_mod:
@@ -414,6 +413,7 @@ cards:
           .: |
             mushroom-shape-icon {
               --icon-size: 64px;
+              --icon-symbol-size: 32px;
               --icon-color: rgba(var(--hum-rgb),1) !important;
               display: flex;
               margin: -18px 0 10px -20px !important;
@@ -487,11 +487,10 @@ cards:
       entity: sensor.tcov_salon_ppb
       tap_action:
         action: navigate
-        navigation_path: #scov
+        navigation_path: '#scov'
       hold_action:
         action: more-info
-      icon: mdi:air-filter
-      name: Salon VOC
+        name: Salon VOC
       primary_info: state
       secondary_info: name
       card_mod:
@@ -759,6 +758,7 @@ cards:
           .: |
             mushroom-shape-icon {
               --icon-size: 64px;
+              --icon-symbol-size: 32px;
               --icon-color: rgba(var(--voc-rgb),1) !important;
               display: flex;
               margin: -18px 0 10px -20px !important;
@@ -821,83 +821,6 @@ cards:
                 bottom: -10px;
                 right: -10px;
                 }ha-card::before, ha-card::after { display: none !important; }
-- type: custom:streamline-card
-  template: pm25_ring-tile
-  variables:
-    card_name: PM2.5 du Salon
-    entity: sensor.qualite_air_salon_ikea_pm25
-    marker2: sensor.pm2_5_salon_moy_24h
-  grid_options:
-    columns: 6
-    rows: auto
-- type: custom:streamline-card
-  template: cov_ring-tile
-  variables:
-    card_name: tCOV du Salon
-    entity: sensor.tcov_salon_ppb
-    marker2: sensor.tcov_salon_moy_24h
-  grid_options:
-    columns: 6
-    rows: auto
-- type: custom:bubble-card
-  card_type: button
-  button_type: state
-  entity: sensor.qualite_air_salon_ikea_pm25
-  name: Graph. PM2.5 Salon
-  icon: mdi:open-in-new
-  show_state: true
-  tap_action:
-    action: navigate
-    navigation_path: "#spm25"
-  styles: |
-    .bubble-card, .bubble-button-background {
-      background: transparent !important;
-      border: none !important; box-shadow: none !important;
-    }
-  grid_options:
-    columns: 6
-    rows: auto
-  show_attribute: false
-  show_icon: true
-  button_action:
-    tap_action:
-      action: navigate
-      navigation_path: "#spm25"
-  card_mod:
-    style: |
-      ha-card {
-        margin-top:-30px;
-      }
-- type: custom:bubble-card
-  card_type: button
-  button_type: state
-  entity: sensor.tcov_salon_ppb
-  name: Graph. tCOV Salon
-  icon: mdi:open-in-new
-  unit: ppb
-  show_state: true
-  tap_action:
-    action: navigate
-    navigation_path: "#scov"
-  styles: |
-    .bubble-card, .bubble-button-background {
-      background: transparent !important;
-      border: none !important; box-shadow: none !important;
-    }
-  grid_options:
-    columns: 6
-    rows: auto
-  show_attribute: false
-  show_icon: true
-  button_action:
-    tap_action:
-      action: navigate
-      navigation_path: "#scov"
-  card_mod:
-    style: |
-      ha-card {
-        margin-top:-30px;
-      }
 - type: custom:bubble-card
   card_type: pop-up
   hash: "#spm25"
@@ -961,11 +884,10 @@ cards:
       entity: sensor.qualite_air_bureau_ikea_pm25
       tap_action:
         action: navigate
-        navigation_path: #bpm25
+        navigation_path: '#bpm25'
       hold_action:
         action: more-info
-      icon: mdi:air-filter
-      name: Air quality Bureau
+        name: Air quality Bureau
       primary_info: state
       secondary_info: name
       card_mod:
@@ -1347,6 +1269,7 @@ cards:
           .: |
             mushroom-shape-icon {
               --icon-size: 64px;
+              --icon-symbol-size: 32px;
               --icon-color: rgba(var(--hum-rgb),1) !important;
               display: flex;
               margin: -18px 0 10px -20px !important;
@@ -1420,11 +1343,10 @@ cards:
       entity: sensor.tcov_bureau_ppb
       tap_action:
         action: navigate
-        navigation_path: #bcov
+        navigation_path: '#bcov'
       hold_action:
         action: more-info
-      icon: mdi:air-filter
-      name: Bureau VOC
+        name: Bureau VOC
       primary_info: state
       secondary_info: name
       card_mod:
@@ -1692,6 +1614,7 @@ cards:
           .: |
             mushroom-shape-icon {
               --icon-size: 64px;
+              --icon-symbol-size: 32px;
               --icon-color: rgba(var(--voc-rgb),1) !important;
               display: flex;
               margin: -18px 0 10px -20px !important;
@@ -1754,82 +1677,6 @@ cards:
                 bottom: -10px;
                 right: -10px;
                 }ha-card::before, ha-card::after { display: none !important; }
-- type: custom:streamline-card
-  template: pm25_ring-tile
-  variables:
-    card_name: PM2.5 du Bureau
-    entity: sensor.qualite_air_bureau_ikea_pm25
-    marker2: sensor.pm2_5_bureau_moy_24h
-  grid_options:
-    columns: 6
-    rows: auto
-- type: custom:streamline-card
-  template: cov_ring-tile
-  variables:
-    card_name: tCOV du Bureau
-    entity: sensor.tcov_bureau_ppb
-    marker2: sensor.tcov_bureau_moy_24h
-  grid_options:
-    columns: 6
-    rows: auto
-- type: custom:bubble-card
-  card_type: button
-  button_type: state
-  entity: sensor.qualite_air_bureau_ikea_pm25
-  name: Graph. PM2.5 Bureau
-  icon: mdi:open-in-new
-  show_state: true
-  tap_action:
-    action: navigate
-    navigation_path: "#bpm25"
-  styles: |
-    .bubble-card, .bubble-button-background {
-      background: transparent !important;
-      border: none !important; box-shadow: none !important;
-    }
-  grid_options:
-    columns: 6
-    rows: auto
-  show_attribute: false
-  show_icon: true
-  button_action:
-    tap_action:
-      action: navigate
-      navigation_path: "#bpm25"
-  card_mod:
-    style: |
-      ha-card {
-        margin-top:-30px;
-      }
-- type: custom:bubble-card
-  card_type: button
-  button_type: state
-  entity: sensor.tcov_bureau_ppb
-  name: Graph. tCOV Bureau
-  icon: mdi:open-in-new
-  show_state: true
-  tap_action:
-    action: navigate
-    navigation_path: "#bcov"
-  styles: |
-    .bubble-card, .bubble-button-background {
-      background: transparent !important;
-      border: none !important; box-shadow: none !important;
-    }
-  grid_options:
-    columns: 6
-    rows: auto
-  show_attribute: false
-  show_icon: true
-  button_action:
-    tap_action:
-      action: navigate
-      navigation_path: "#bcov"
-  card_mod:
-    style: |
-      ha-card {
-        margin-top:-30px;
-      }
 - type: custom:bubble-card
   card_type: pop-up
   hash: "#bpm25"
@@ -1893,11 +1740,10 @@ cards:
       entity: sensor.qualite_air_chambre_ikea_pm25
       tap_action:
         action: navigate
-        navigation_path: #cpm25
+        navigation_path: '#cpm25'
       hold_action:
         action: more-info
-      icon: mdi:air-filter
-      name: Air quality Chambre
+        name: Air quality Chambre
       primary_info: state
       secondary_info: name
       card_mod:
@@ -2279,6 +2125,7 @@ cards:
           .: |
             mushroom-shape-icon {
               --icon-size: 64px;
+              --icon-symbol-size: 32px;
               --icon-color: rgba(var(--hum-rgb),1) !important;
               display: flex;
               margin: -18px 0 10px -20px !important;
@@ -2352,11 +2199,10 @@ cards:
       entity: sensor.tcov_chambre_ppb
       tap_action:
         action: navigate
-        navigation_path: #ccov
+        navigation_path: '#ccov'
       hold_action:
         action: more-info
-      icon: mdi:air-filter
-      name: Chambre VOC
+        name: Chambre VOC
       primary_info: state
       secondary_info: name
       card_mod:
@@ -2624,6 +2470,7 @@ cards:
           .: |
             mushroom-shape-icon {
               --icon-size: 64px;
+              --icon-symbol-size: 32px;
               --icon-color: rgba(var(--voc-rgb),1) !important;
               display: flex;
               margin: -18px 0 10px -20px !important;
@@ -2686,82 +2533,6 @@ cards:
                 bottom: -10px;
                 right: -10px;
                 }ha-card::before, ha-card::after { display: none !important; }
-- type: custom:streamline-card
-  template: pm25_ring-tile
-  variables:
-    card_name: PM2.5 de la Chambre
-    entity: sensor.qualite_air_chambre_ikea_pm25
-    marker2: sensor.pm2_5_chambre_moy_24h
-  grid_options:
-    columns: 6
-    rows: auto
-- type: custom:streamline-card
-  template: cov_ring-tile
-  variables:
-    card_name: tCOV du Chambre
-    entity: sensor.tcov_chambre_ppb
-    marker2: sensor.tcov_chambre_moy_24h
-  grid_options:
-    columns: 6
-    rows: 1
-- type: custom:bubble-card
-  card_type: button
-  button_type: state
-  entity: sensor.qualite_air_chambre_ikea_pm25
-  name: Graph. PM2.5 Chambre
-  icon: mdi:open-in-new
-  show_state: true
-  tap_action:
-    action: navigate
-    navigation_path: "#cpm25"
-  styles: |
-    .bubble-card, .bubble-button-background {
-      background: transparent !important;
-      border: none !important; box-shadow: none !important;
-    }
-  grid_options:
-    columns: 6
-    rows: auto
-  show_attribute: false
-  show_icon: true
-  button_action:
-    tap_action:
-      action: navigate
-      navigation_path: "#cpm25"
-  card_mod:
-    style: |
-      ha-card {
-        margin-top:-30px;
-      }
-- type: custom:bubble-card
-  card_type: button
-  button_type: state
-  entity: sensor.tcov_chambre_ppb
-  name: Graph. tCOV Chambre
-  icon: mdi:open-in-new
-  show_state: true
-  tap_action:
-    action: navigate
-    navigation_path: "#ccov"
-  styles: |
-    .bubble-card, .bubble-button-background {
-      background: transparent !important;
-      border: none !important; box-shadow: none !important;
-    }
-  grid_options:
-    columns: 6
-    rows: auto
-  show_attribute: false
-  show_icon: true
-  button_action:
-    tap_action:
-      action: navigate
-      navigation_path: "#ccov"
-  card_mod:
-    style: |
-      ha-card {
-        margin-top:-30px;
-      }
 - type: custom:bubble-card
   card_type: pop-up
   hash: "#cpm25"
@@ -2810,3 +2581,8 @@ cards:
       mean_24h_entity: sensor.tcov_chambre_moy_24h
 # annotations_log:
 # [2026-12-16] L6C1 Air Quality : tap_action des 6 mushroom-entity-card passe sur navigate (#spm25/#scov/#bpm25/#bcov/#cpm25/#ccov) + hold_action more-info
+# [2026-12-16] L6C1 Air Quality : suppression des 6 compteurs ronds (pm25_ring-tile / cov_ring-tile) et des 6 boutons Graph.
+# [2026-12-16] L6C1 Air Quality : retrait icon: mdi:air-filter sur les 6 mushroom-entity-card (icones natives par type de capteur)
+# [2026-12-16] L6C1 Air Quality : ajout --icon-symbol-size: 26px sur les 6 mushroom-entity-card + quotes sur navigation_path
+# [2026-12-16] L6C1 Air Quality : --icon-symbol-size passe a 29px sur les 6 mushroom-entity-card
+# [2026-12-16] L6C1 Air Quality : --icon-symbol-size passe a 32px sur les 6 mushroom-entity-card
