@@ -154,35 +154,69 @@ cards:
     layout_options:
       grid_columns: full
       grid_rows: 1
-  - card_mod:
-      style: |
-        ha-card {
-          background: none !important;
-          box-shadow: none !important;
-          border: none !important;
-        }
-    type: custom:stack-in-card
-    mode: vertical
-    keep:
-      box_shadow: false
-      margin: false
-      border_radius: false
-      background: false
-      outer_padding: false
-    cards:
-      - type: horizontal-stack
-        cards:
-          - type: custom:mod-card
-            card_mod:
-              style:
-                .: |
-                  :host {
-                    --text-divider-color: white;
-                    --text-divider-line-size: 1px;
-                  }
-            card:
-              type: custom:text-divider-row
-              text: Appartement
+  - type: custom:bubble-card
+    card_type: separator
+    name: Facture
+    icon: mdi:receipt-text-outline
+    rows: 2
+    styles: |-
+      .bubble-line {
+        background: var(--primary-text-color);
+        opacity: 1;
+      }
+    card_layout: normal
+  - type: custom:mod-card
+    card_mod:
+      style:
+        linky-facture-card$: |
+          ha-card, ha-card.th-ha {
+            --med-bg: transparent !important;
+            --med-surface: transparent !important;
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+          }
+          .hero, .tile {
+            background: transparent !important;
+          }
+        .: |
+          :host {
+            --ha-card-background: transparent;
+            --card-background-color: transparent;
+            --ha-card-border-width: 0px;
+            --ha-card-box-shadow: none;
+          }
+          ha-card {
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+          }
+    card:
+      type: custom:linky-facture-card
+      title: Facture
+      contract: hchp
+      cycle_start: '10-01'
+      energy_hc_jour: sensor.genelec_appart_hphc_quotidien_um_hc
+      energy_hp_jour: sensor.genelec_appart_hphc_quotidien_um_hp
+      energy_hc_mois: sensor.myelectricaldata_linky_25481620821301_consumption_this_month_hc
+      energy_hp_mois: sensor.myelectricaldata_linky_25481620821301_consumption_this_month_hp
+      energy_hc_annee: sensor.genelec_appart_hphc_annuel_um_hc
+      energy_hp_annee: sensor.genelec_appart_hphc_annuel_um_hp
+      price_hc: sensor.tarifelecinfo_tarif_heures_creuses
+      price_hp: sensor.tarifelecinfo_tarif_heures_pleines
+      subscription_month: sensor.tarifelecinfo_abonnement_mensuel
+      theme: ha
+  - type: custom:bubble-card
+    card_type: separator
+    name: Appartement
+    icon: mdi:home-lightning-bolt-outline
+    rows: 2
+    styles: |-
+      .bubble-line {
+        background: var(--primary-text-color);
+        opacity: 1;
+      }
+    card_layout: normal
   - square: false
     type: grid
     columns: 3
@@ -318,35 +352,17 @@ cards:
     grid_options:
       columns: 24
       rows: auto
-  - card_mod:
-      style: |
-        ha-card {
-          background: none !important;
-          box-shadow: none !important;
-          border: none !important;
-        }
-    type: custom:stack-in-card
-    mode: vertical
-    keep:
-      box_shadow: false
-      margin: false
-      border_radius: false
-      background: false
-      outer_padding: false
-    cards:
-      - type: horizontal-stack
-        cards:
-          - type: custom:mod-card
-            card_mod:
-              style:
-                .: |
-                  :host {
-                    --text-divider-color: white;
-                    --text-divider-line-size: 1px;
-                  }
-            card:
-              type: custom:text-divider-row
-              text: Ratio Mois A-1 / Semaine dernière / A-1
+  - type: custom:bubble-card
+    card_type: separator
+    name: Ratio Mois A-1 / Semaine dernière / A-1
+    icon: mdi:chart-line
+    rows: 2
+    styles: |-
+      .bubble-line {
+        background: var(--primary-text-color);
+        opacity: 1;
+      }
+    card_layout: normal
   - type: custom:content-card-linky
     entity: sensor.linky_25481620821301_consumption
     ewEntity: sensor.linky_25481620821301_consumption
@@ -482,35 +498,17 @@ cards:
         card:
           type: vertical-stack
           cards:
-            - card_mod:
-                style: |
-                  ha-card {
-                    background: none !important;
-                    box-shadow: none !important;
-                    border: none !important;
-                  }
-              type: custom:stack-in-card
-              mode: vertical
-              keep:
-                box_shadow: false
-                margin: false
-                border_radius: false
-                background: false
-                outer_padding: false
-              cards:
-                - type: horizontal-stack
-                  cards:
-                    - type: custom:mod-card
-                      card_mod:
-                        style:
-                          .: |
-                            :host {
-                              --text-divider-color: white;
-                              --text-divider-line-size: 1px;
-                            }
-                      card:
-                        type: custom:text-divider-row
-                        text: Coût Quotidien
+            - type: custom:bubble-card
+              card_type: separator
+              name: Coût Quotidien
+              icon: mdi:currency-eur
+              rows: 2
+              styles: |-
+                .bubble-line {
+                  background: var(--primary-text-color);
+                  opacity: 1;
+                }
+              card_layout: normal
             - type: vertical-stack
               cards:
                 - type: horizontal-stack
@@ -604,35 +602,17 @@ cards:
               grid_options:
                 columns: 36
                 rows: auto
-            - card_mod:
-                style: |
-                  ha-card {
-                    background: none !important;
-                    box-shadow: none !important;
-                    border: none !important;
-                  }
-              type: custom:stack-in-card
-              mode: vertical
-              keep:
-                box_shadow: false
-                margin: false
-                border_radius: false
-                background: false
-                outer_padding: false
-              cards:
-                - type: horizontal-stack
-                  cards:
-                    - type: custom:mod-card
-                      card_mod:
-                        style:
-                          .: |
-                            :host {
-                              --text-divider-color: white;
-                              --text-divider-line-size: 1px;
-                            }
-                      card:
-                        type: custom:text-divider-row
-                        text: Conso. réelle sur 24 Heures
+            - type: custom:bubble-card
+              card_type: separator
+              name: Conso. réelle sur 24 Heures
+              icon: mdi:lightning-bolt
+              rows: 2
+              styles: |-
+                .bubble-line {
+                  background: var(--primary-text-color);
+                  opacity: 1;
+                }
+              card_layout: normal
             - type: custom:apexcharts-card
               chart_type: pie
               graph_span: 24h
@@ -1009,35 +989,17 @@ cards:
         card:
           type: vertical-stack
           cards:
-            - card_mod:
-                style: |
-                  ha-card {
-                    background: none !important;
-                    box-shadow: none !important;
-                    border: none !important;
-                  }
-              type: custom:stack-in-card
-              mode: vertical
-              keep:
-                box_shadow: false
-                margin: false
-                border_radius: false
-                background: false
-                outer_padding: false
-              cards:
-                - type: horizontal-stack
-                  cards:
-                    - type: custom:mod-card
-                      card_mod:
-                        style:
-                          .: |
-                            :host {
-                              --text-divider-color: white;
-                              --text-divider-line-size: 1px;
-                            }
-                      card:
-                        type: custom:text-divider-row
-                        text: Coût Hebdomadaire
+            - type: custom:bubble-card
+              card_type: separator
+              name: Coût Hebdomadaire
+              icon: mdi:currency-eur
+              rows: 2
+              styles: |-
+                .bubble-line {
+                  background: var(--primary-text-color);
+                  opacity: 1;
+                }
+              card_layout: normal
             - type: vertical-stack
               cards:
                 - type: horizontal-stack
@@ -1131,35 +1093,17 @@ cards:
               grid_options:
                 columns: 36
                 rows: auto
-            - card_mod:
-                style: |
-                  ha-card {
-                    background: none !important;
-                    box-shadow: none !important;
-                    border: none !important;
-                  }
-              type: custom:stack-in-card
-              mode: vertical
-              keep:
-                box_shadow: false
-                margin: false
-                border_radius: false
-                background: false
-                outer_padding: false
-              cards:
-                - type: horizontal-stack
-                  cards:
-                    - type: custom:mod-card
-                      card_mod:
-                        style:
-                          .: |
-                            :host {
-                              --text-divider-color: white;
-                              --text-divider-line-size: 1px;
-                            }
-                      card:
-                        type: custom:text-divider-row
-                        text: Conso. réelle sur 7 Jours
+            - type: custom:bubble-card
+              card_type: separator
+              name: Conso. réelle sur 7 Jours
+              icon: mdi:lightning-bolt
+              rows: 2
+              styles: |-
+                .bubble-line {
+                  background: var(--primary-text-color);
+                  opacity: 1;
+                }
+              card_layout: normal
             - type: custom:apexcharts-card
               chart_type: pie
               graph_span: 7d
@@ -1281,35 +1225,17 @@ cards:
                     box-shadow: none !important;
                     background: transparent;
                   }
-            - card_mod:
-                style: |
-                  ha-card {
-                    background: none !important;
-                    box-shadow: none !important;
-                    border: none !important;
-                  }
-              type: custom:stack-in-card
-              mode: vertical
-              keep:
-                box_shadow: false
-                margin: false
-                border_radius: false
-                background: false
-                outer_padding: false
-              cards:
-                - type: horizontal-stack
-                  cards:
-                    - type: custom:mod-card
-                      card_mod:
-                        style:
-                          .: |
-                            :host {
-                              --text-divider-color: white;
-                              --text-divider-line-size: 1px;
-                            }
-                      card:
-                        type: custom:text-divider-row
-                        text: Énergie totale consommée sur 7 Jours
+            - type: custom:bubble-card
+              card_type: separator
+              name: Énergie totale consommée sur 7 Jours
+              icon: mdi:chart-bar
+              rows: 2
+              styles: |-
+                .bubble-line {
+                  background: var(--primary-text-color);
+                  opacity: 1;
+                }
+              card_layout: normal
             - type: custom:apexcharts-card
               experimental:
                 color_threshold: true
@@ -1468,35 +1394,17 @@ cards:
                     box-shadow: none !important;
                     border: none !important;
                   }
-            - card_mod:
-                style: |
-                  ha-card {
-                    background: none !important;
-                    box-shadow: none !important;
-                    border: none !important;
-                  }
-              type: custom:stack-in-card
-              mode: vertical
-              keep:
-                box_shadow: false
-                margin: false
-                border_radius: false
-                background: false
-                outer_padding: false
-              cards:
-                - type: horizontal-stack
-                  cards:
-                    - type: custom:mod-card
-                      card_mod:
-                        style:
-                          .: |
-                            :host {
-                              --text-divider-color: white;
-                              --text-divider-line-size: 1px;
-                            }
-                      card:
-                        type: custom:text-divider-row
-                        text: Coût total par jour (hors Abo.)
+            - type: custom:bubble-card
+              card_type: separator
+              name: Coût total par jour (hors Abo.)
+              icon: mdi:table-large
+              rows: 2
+              styles: |-
+                .bubble-line {
+                  background: var(--primary-text-color);
+                  opacity: 1;
+                }
+              card_layout: normal
             - card_mod:
                 style: |
                   ha-card {
@@ -1701,35 +1609,17 @@ cards:
         card:
           type: vertical-stack
           cards:
-            - card_mod:
-                style: |
-                  ha-card {
-                    background: none !important;
-                    box-shadow: none !important;
-                    border: none !important;
-                  }
-              type: custom:stack-in-card
-              mode: vertical
-              keep:
-                box_shadow: false
-                margin: false
-                border_radius: false
-                background: false
-                outer_padding: false
-              cards:
-                - type: horizontal-stack
-                  cards:
-                    - type: custom:mod-card
-                      card_mod:
-                        style:
-                          .: |
-                            :host {
-                              --text-divider-color: white;
-                              --text-divider-line-size: 1px;
-                            }
-                      card:
-                        type: custom:text-divider-row
-                        text: Coût Mensuel
+            - type: custom:bubble-card
+              card_type: separator
+              name: Coût Mensuel
+              icon: mdi:currency-eur
+              rows: 2
+              styles: |-
+                .bubble-line {
+                  background: var(--primary-text-color);
+                  opacity: 1;
+                }
+              card_layout: normal
             - type: vertical-stack
               cards:
                 - type: horizontal-stack
@@ -1823,35 +1713,17 @@ cards:
               grid_options:
                 columns: 36
                 rows: auto
-            - card_mod:
-                style: |
-                  ha-card {
-                    background: none !important;
-                    box-shadow: none !important;
-                    border: none !important;
-                  }
-              type: custom:stack-in-card
-              mode: vertical
-              keep:
-                box_shadow: false
-                margin: false
-                border_radius: false
-                background: false
-                outer_padding: false
-              cards:
-                - type: horizontal-stack
-                  cards:
-                    - type: custom:mod-card
-                      card_mod:
-                        style:
-                          .: |
-                            :host {
-                              --text-divider-color: white;
-                              --text-divider-line-size: 1px;
-                            }
-                      card:
-                        type: custom:text-divider-row
-                        text: Conso. réelle mensuelle
+            - type: custom:bubble-card
+              card_type: separator
+              name: Conso. réelle mensuelle
+              icon: mdi:lightning-bolt
+              rows: 2
+              styles: |-
+                .bubble-line {
+                  background: var(--primary-text-color);
+                  opacity: 1;
+                }
+              card_layout: normal
             - type: custom:apexcharts-card
               chart_type: pie
               graph_span: 1month
@@ -1973,35 +1845,17 @@ cards:
                     box-shadow: none !important;
                     background: transparent;
                   }
-            - card_mod:
-                style: |
-                  ha-card {
-                    background: none !important;
-                    box-shadow: none !important;
-                    border: none !important;
-                  }
-              type: custom:stack-in-card
-              mode: vertical
-              keep:
-                box_shadow: false
-                margin: false
-                border_radius: false
-                background: false
-                outer_padding: false
-              cards:
-                - type: horizontal-stack
-                  cards:
-                    - type: custom:mod-card
-                      card_mod:
-                        style:
-                          .: |
-                            :host {
-                              --text-divider-color: white;
-                              --text-divider-line-size: 1px;
-                            }
-                      card:
-                        type: custom:text-divider-row
-                        text: Conso. mensuelle par jour
+            - type: custom:bubble-card
+              card_type: separator
+              name: Conso. mensuelle par jour
+              icon: mdi:chart-bar
+              rows: 2
+              styles: |-
+                .bubble-line {
+                  background: var(--primary-text-color);
+                  opacity: 1;
+                }
+              card_layout: normal
             - type: custom:apexcharts-card
               graph_span: 31d
               cache: true
@@ -2257,35 +2111,17 @@ cards:
         card:
           type: vertical-stack
           cards:
-            - card_mod:
-                style: |
-                  ha-card {
-                    background: none !important;
-                    box-shadow: none !important;
-                    border: none !important;
-                  }
-              type: custom:stack-in-card
-              mode: vertical
-              keep:
-                box_shadow: false
-                margin: false
-                border_radius: false
-                background: false
-                outer_padding: false
-              cards:
-                - type: horizontal-stack
-                  cards:
-                    - type: custom:mod-card
-                      card_mod:
-                        style:
-                          .: |
-                            :host {
-                              --text-divider-color: white;
-                              --text-divider-line-size: 1px;
-                            }
-                      card:
-                        type: custom:text-divider-row
-                        text: Coût Annuel
+            - type: custom:bubble-card
+              card_type: separator
+              name: Coût Annuel
+              icon: mdi:currency-eur
+              rows: 2
+              styles: |-
+                .bubble-line {
+                  background: var(--primary-text-color);
+                  opacity: 1;
+                }
+              card_layout: normal
             - type: vertical-stack
               cards:
                 - type: horizontal-stack
@@ -2451,35 +2287,17 @@ cards:
               grid_options:
                 columns: 36
                 rows: auto
-            - card_mod:
-                style: |
-                  ha-card {
-                    background: none !important;
-                    box-shadow: none !important;
-                    border: none !important;
-                  }
-              type: custom:stack-in-card
-              mode: vertical
-              keep:
-                box_shadow: false
-                margin: false
-                border_radius: false
-                background: false
-                outer_padding: false
-              cards:
-                - type: horizontal-stack
-                  cards:
-                    - type: custom:mod-card
-                      card_mod:
-                        style:
-                          .: |
-                            :host {
-                              --text-divider-color: white;
-                              --text-divider-line-size: 1px;
-                            }
-                      card:
-                        type: custom:text-divider-row
-                        text: Conso. réelle annuelle
+            - type: custom:bubble-card
+              card_type: separator
+              name: Conso. réelle annuelle
+              icon: mdi:lightning-bolt
+              rows: 2
+              styles: |-
+                .bubble-line {
+                  background: var(--primary-text-color);
+                  opacity: 1;
+                }
+              card_layout: normal
             - type: custom:apexcharts-card
               chart_type: pie
               graph_span: 1year
@@ -2601,35 +2419,17 @@ cards:
                     box-shadow: none !important;
                     background: transparent;
                   }
-            - card_mod:
-                style: |
-                  ha-card {
-                    background: none !important;
-                    box-shadow: none !important;
-                    border: none !important;
-                  }
-              type: custom:stack-in-card
-              mode: vertical
-              keep:
-                box_shadow: false
-                margin: false
-                border_radius: false
-                background: false
-                outer_padding: false
-              cards:
-                - type: horizontal-stack
-                  cards:
-                    - type: custom:mod-card
-                      card_mod:
-                        style:
-                          .: |
-                            :host {
-                              --text-divider-color: white;
-                              --text-divider-line-size: 1px;
-                            }
-                      card:
-                        type: custom:text-divider-row
-                        text: Conso. Annuel par mois
+            - type: custom:bubble-card
+              card_type: separator
+              name: Conso. Annuel par mois
+              icon: mdi:chart-bar
+              rows: 2
+              styles: |-
+                .bubble-line {
+                  background: var(--primary-text-color);
+                  opacity: 1;
+                }
+              card_layout: normal
             - type: custom:apexcharts-card
               graph_span: 1year
               cache: true
@@ -2896,3 +2696,11 @@ column_span: 1
 # [2026-12-15] L2C1 AN : remise a l identique de Rentabilite comme J/H/M (retrait horizontal-stack et card_mod custom)
 # [2026-12-15] L2C1 AN : remplacement des 3 cartes kWh (Total, H.P., H.C.) par custom:button-card avec bascule auto kWh/MWh (>= 1000 kWh)
 # [2026-12-15] L2C1 AN : taille police/unite/icone des 3 custom:button-card kWh alignee sur type:entity (var(--ha-font-size-3xl, 28px), 16px, 24px)
+# [2026-12-16] L2C1 : ajout carte Facture (custom:linky-facture-card, jour=genelec, mois/annee=myelectricaldata)
+# [2026-12-16] L2C1 : ajout card_mod fond transparent sur carte Facture (custom:linky-facture-card)
+# [2026-12-16] L2C1 : encapsulation carte Facture dans custom:mod-card pour fond/bordure transparents
+# [2026-12-16] L2C1 : carte Facture energy_hc_annee/hp_annee repasses sur genelec_appart_hphc_annuel_um_* (cycle 829 kWh)
+# [2026-12-16] L2C1 : ajout --med-bg et --med-surface transparents sur carte Facture
+# [2026-12-16] L2C1 : ciblage shadowRoot linky-facture-card$ (.hero, .tile, ha-card.th-ha) en transparent
+# [2026-12-16] L2C1 : ajout separateur Facture (custom:bubble-card) et deplacement carte Facture apres le heading
+# [2026-12-16] L2C1 : remplacement des 14 separateurs text-divider-row par custom:bubble-card separator

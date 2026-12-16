@@ -469,26 +469,17 @@ sections:
         rows: 2
     - type: heading
       badges: []
-    - card_mod:
-        style: "ha-card {\n  background: none !important;\n  box-shadow: none !important;\n  border: none !important;\n}\n"
-      type: custom:stack-in-card
-      mode: vertical
-      keep:
-        box_shadow: false
-        margin: false
-        border_radius: false
-        background: false
-        outer_padding: false
-      cards:
-      - type: horizontal-stack
-        cards:
-        - type: custom:mod-card
-          card_mod:
-            style:
-              .: ":host {\n  --text-divider-color: white;\n  --text-divider-line-size: 1px;\n}\n"
-          card:
-            type: custom:text-divider-row
-            text: Compteur des points d'impacts
+    - type: custom:bubble-card
+      card_type: separator
+      name: "Compteur des points d'impacts"
+      icon: mdi:flash-alert-outline
+      rows: 2
+      styles: |-
+        .bubble-line {
+          background: var(--primary-text-color);
+          opacity: 1;
+        }
+      card_layout: normal
     - card_mod:
         style: "ha-card {\n  background: none !important;\n  box-shadow: none !important;\n  border: none !important;\n}\n"
       type: custom:stack-in-card
@@ -707,26 +698,17 @@ sections:
             style: "bar-card-currentbar, bar-card-backgroundbar {\n  border-radius: 10px;\n} states > bar-card-row > bar-card-card > bar-card-background > bar-card-contentbar > bar-card-name {\n  font-weight:\
               \ bold;\n  font-size: 11px;\n} bar-card-name {\n  margin-top: 10px;\n  margin-left: 5px;\n} ha-card {\n  background: none !important;\n  box-shadow: none !important;\n  border: none !important;\n\
               \  margin: 0px 0px 0px 0px;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n"
-    - card_mod:
-        style: "ha-card {\n  background: none !important;\n  box-shadow: none !important;\n  border: none !important;\n}\n"
-      type: custom:stack-in-card
-      mode: vertical
-      keep:
-        box_shadow: false
-        margin: false
-        border_radius: false
-        background: false
-        outer_padding: false
-      cards:
-      - type: horizontal-stack
-        cards:
-        - type: custom:mod-card
-          card_mod:
-            style:
-              .: ":host {\n  --text-divider-color: white;\n  --text-divider-line-size: 1px;\n}\n"
-          card:
-            type: custom:text-divider-row
-            text: Direction et distance du dernier point d'impact
+    - type: custom:bubble-card
+      card_type: separator
+      name: "Direction et distance du dernier point d'impact"
+      icon: mdi:compass-outline
+      rows: 2
+      styles: |-
+        .bubble-line {
+          background: var(--primary-text-color);
+          opacity: 1;
+        }
+      card_layout: normal
     - type: custom:windrose-card
       windspeed_bar_location: bottom
       refresh_interval: 60
@@ -870,26 +852,17 @@ sections:
         style: "ha-card {\n  border: none !important;\n  box-shadow: none !important;\n  background: none !important;\n}\n.sensor-1 {\n  line-height: 18px;\n}\n.sensor-1 .value {\n  font-weight: bold;\n\
           \  font-size: 18px !important;\n}\n.sensor-0 .value {\n  {% if is_state('sensor.distance_foudre_km', 'unknown') %}\n    font-size: 0px !important;\n  {% else %}\n    font-weight: bold;\n    font-size:\
           \ 26px !important;\n  {% endif %}\n}\n"
-    - card_mod:
-        style: "ha-card {\n  background: none !important;\n  box-shadow: none !important;\n  border: none !important;\n}\n"
-      type: custom:stack-in-card
-      mode: vertical
-      keep:
-        box_shadow: false
-        margin: false
-        border_radius: false
-        background: false
-        outer_padding: false
-      cards:
-      - type: horizontal-stack
-        cards:
-        - type: custom:mod-card
-          card_mod:
-            style:
-              .: ":host {\n  --text-divider-color: white;\n  --text-divider-line-size: 1px;\n}\n"
-          card:
-            type: custom:text-divider-row
-            text: Graphiques des points d'impact par période
+    - type: custom:bubble-card
+      card_type: separator
+      name: "Graphiques des points d'impact par période"
+      icon: mdi:chart-bar
+      rows: 2
+      styles: |-
+        .bubble-line {
+          background: var(--primary-text-color);
+          opacity: 1;
+        }
+      card_layout: normal
     - type: custom:apexcharts-card
       experimental:
         color_threshold: true
@@ -998,26 +971,17 @@ sections:
           color: purple
       card_mod:
         style: "ha-card {\n  background: none !important;\n  box-shadow: none !important;\n  border: none !important;\n}\n"
-    - card_mod:
-        style: "ha-card {\n  background: none !important;\n  box-shadow: none !important;\n  border: none !important;\n}\n"
-      type: custom:stack-in-card
-      mode: vertical
-      keep:
-        box_shadow: false
-        margin: false
-        border_radius: false
-        background: false
-        outer_padding: false
-      cards:
-      - type: horizontal-stack
-        cards:
-        - type: custom:mod-card
-          card_mod:
-            style:
-              .: ":host {\n  --text-divider-color: white;\n  --text-divider-line-size: 1px;\n}\n"
-          card:
-            type: custom:text-divider-row
-            text: Cartes des orages et des impacts de foudre
+    - type: custom:bubble-card
+      card_type: separator
+      name: Cartes des orages et des impacts de foudre
+      icon: mdi:map-marker-radius-outline
+      rows: 2
+      styles: |-
+        .bubble-line {
+          background: var(--primary-text-color);
+          opacity: 1;
+        }
+      card_layout: normal
     - type: custom:stack-in-card
       mode: horizontal
       keep:
@@ -1089,13 +1053,17 @@ sections:
           background: false
           outer_padding: false
         cards:
-        - type: custom:mod-card
-          card_mod:
-            style: ":host {\n  --text-divider-color: white;\n  --text-divider-line-size: 1px;\n}\n  ha-card {\n    top: 10px;\n    border: none !important;\n    box-shadow: none !important;\n    background:\
-              \ none !important;\n  }\n"
-          card:
-            type: custom:text-divider-row
-            text: CARTES
+        - type: custom:bubble-card
+          card_type: separator
+          name: CARTES
+          icon: mdi:map-outline
+          rows: 2
+          styles: |-
+            .bubble-line {
+              background: var(--primary-text-color);
+              opacity: 1;
+            }
+          card_layout: normal
         - type: custom:mod-card
           card_mod:
             style: "ha-card {\n  margin: -30px 5px -23px 5px;\n  border: none !important;\n  box-shadow: none !important;\n  background: none !important;\n}\n"
@@ -1328,12 +1296,17 @@ sections:
       - type: custom:stack-in-card
         mode: vertical
         cards:
-        - type: custom:mod-card
-          card_mod:
-            style: ":host {\n  --text-divider-color: white;\n  --text-divider-line-size: 1px;\n}\n"
-          card:
-            type: custom:text-divider-row
-            text: Suivi du soleil
+        - type: custom:bubble-card
+          card_type: separator
+          name: Suivi du soleil
+          icon: mdi:weather-sunny
+          rows: 2
+          styles: |-
+            .bubble-line {
+              background: var(--primary-text-color);
+              opacity: 1;
+            }
+          card_layout: normal
         - type: custom:horizon-card
           title: ' '
           moon: true
@@ -1396,12 +1369,17 @@ sections:
             action: more-info
           card_mod:
             style: "ha-card {\n  border: none !important;\n  margin-top: -30px;\n}\n"
-        - type: custom:mod-card
-          card_mod:
-            style: ":host {\n  --text-divider-color: white;\n  --text-divider-line-size: 1px;\n}\nha-card {\n  margin-top: -10px;\n}\n"
-          card:
-            type: custom:text-divider-row
-            text: Cycles
+        - type: custom:bubble-card
+          card_type: separator
+          name: Cycles
+          icon: mdi:sun-clock-outline
+          rows: 2
+          styles: |-
+            .bubble-line {
+              background: var(--primary-text-color);
+              opacity: 1;
+            }
+          card_layout: normal
         - type: glance
           entities:
           - entity: sun.sun
@@ -1585,3 +1563,4 @@ sections:
 cards: []
 # annotations_log:
 # [2026-12-15] L1C1 : meteoalarm-card repointee de sensor.06_weather_alert vers sensor.alerte_meteo (HA 2026.12 renvoie green au lieu de Vert)
+# [2026-12-16] Remplacement de 7 separateur(s) text-divider-row par custom:bubble-card separator

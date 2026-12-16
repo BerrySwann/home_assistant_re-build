@@ -45,29 +45,17 @@ cards:
       entity: sensor.chambre_power_status_affichage
       state_not: 'off'
   card:
-    type: custom:stack-in-card
-    mode: vertical
-    cards:
-    - type: horizontal-stack
-      cards:
-      - type: custom:mod-card
-        card_mod:
-          style:
-            .: |
-              :host {
-                --text-divider-color: white;
-                --text-divider-line-size: 5px;
-              }
-        card:
-          type: custom:text-divider-row
-          text: Consomation TOTAL Climatisations & Radiateurs
-    card_mod:
-      style: |
-        ha-card {
-          border: none !important;
-          box-shadow: none !important;
-          background: none !important;
-        }
+    type: custom:bubble-card
+    card_type: separator
+    name: Consomation TOTAL Climatisations & Radiateurs
+    icon: mdi:lightning-bolt
+    rows: 2
+    styles: |-
+      .bubble-line {
+        background: var(--primary-text-color);
+        opacity: 1;
+      }
+    card_layout: normal
 - type: horizontal-stack
   cards:
   - type: custom:mushroom-chips-card
@@ -311,29 +299,17 @@ cards:
 - type: conditional
   conditions: []
   card:
-    type: custom:stack-in-card
-    mode: vertical
-    cards:
-    - type: horizontal-stack
-      cards:
-      - type: custom:mod-card
-        card_mod:
-          style:
-            .: |
-              :host {
-                --text-divider-color: white;
-                --text-divider-line-size: 5px;
-              }
-        card:
-          type: custom:text-divider-row
-          text: Consomation Total Journalière
-    card_mod:
-      style: |
-        ha-card {
-          border: none !important;
-          box-shadow: none !important;
-          background: none !important;
-        }
+    type: custom:bubble-card
+    card_type: separator
+    name: Consomation Total Journalière
+    icon: mdi:calendar-today
+    rows: 2
+    styles: |-
+      .bubble-line {
+        background: var(--primary-text-color);
+        opacity: 1;
+      }
+    card_layout: normal
 - type: custom:apexcharts-card
   chart_type: donut
   cache: true
@@ -390,29 +366,17 @@ cards:
 - type: conditional
   conditions: []
   card:
-    type: custom:stack-in-card
-    mode: vertical
-    cards:
-    - type: horizontal-stack
-      cards:
-      - type: custom:mod-card
-        card_mod:
-          style:
-            .: |
-              :host {
-                --text-divider-color: white;
-                --text-divider-line-size: 5px;
-              }
-        card:
-          type: custom:text-divider-row
-          text: Consomation Total Mensuel
-    card_mod:
-      style: |
-        ha-card {
-          border: none !important;
-          box-shadow: none !important;
-          background: none !important;
-        }
+    type: custom:bubble-card
+    card_type: separator
+    name: Consomation Total Mensuel
+    icon: mdi:calendar-month
+    rows: 2
+    styles: |-
+      .bubble-line {
+        background: var(--primary-text-color);
+        opacity: 1;
+      }
+    card_layout: normal
 - type: custom:apexcharts-card
   chart_type: donut
   cache: true
@@ -469,29 +433,17 @@ cards:
 - type: conditional
   conditions: []
   card:
-    type: custom:stack-in-card
-    mode: vertical
-    cards:
-    - type: horizontal-stack
-      cards:
-      - type: custom:mod-card
-        card_mod:
-          style:
-            .: |
-              :host {
-                --text-divider-color: white;
-                --text-divider-line-size: 5px;
-              }
-        card:
-          type: custom:text-divider-row
-          text: Tendance
-    card_mod:
-      style: |
-        ha-card {
-          border: none !important;
-          box-shadow: none !important;
-          background: none !important;
-        }
+    type: custom:bubble-card
+    card_type: separator
+    name: Tendance
+    icon: mdi:trending-up
+    rows: 2
+    styles: |-
+      .bubble-line {
+        background: var(--primary-text-color);
+        opacity: 1;
+      }
+    card_layout: normal
 - type: heading
   icon: mdi:thermometer-lines
   heading_style: title
@@ -799,29 +751,17 @@ cards:
 - type: conditional
   conditions: []
   card:
-    type: custom:stack-in-card
-    mode: vertical
-    cards:
-    - type: horizontal-stack
-      cards:
-      - type: custom:mod-card
-        card_mod:
-          style:
-            .: |
-              :host {
-                --text-divider-color: white;
-                --text-divider-line-size: 5px;
-              }
-        card:
-          type: custom:text-divider-row
-          text: SALON
-    card_mod:
-      style: |
-        ha-card {
-          border: none !important;
-          box-shadow: none !important;
-          background: none !important;
-        }
+    type: custom:bubble-card
+    card_type: separator
+    name: SALON
+    icon: mdi:sofa-outline
+    rows: 2
+    styles: |-
+      .bubble-line {
+        background: var(--primary-text-color);
+        opacity: 1;
+      }
+    card_layout: normal
 - type: heading
   icon: mdi:sofa
   heading_style: title
@@ -1166,29 +1106,17 @@ cards:
 - type: conditional
   conditions: []
   card:
-    type: custom:stack-in-card
-    mode: vertical
-    cards:
-    - type: horizontal-stack
-      cards:
-      - type: custom:mod-card
-        card_mod:
-          style:
-            .: |
-              :host {
-                --text-divider-color: white;
-                --text-divider-line-size: 5px;
-              }
-        card:
-          type: custom:text-divider-row
-          text: CUISINE
-    card_mod:
-      style: |
-        ha-card {
-          border: none !important;
-          box-shadow: none !important;
-          background: none !important;
-        }
+    type: custom:bubble-card
+    card_type: separator
+    name: CUISINE
+    icon: mdi:silverware-fork-knife
+    rows: 2
+    styles: |-
+      .bubble-line {
+        background: var(--primary-text-color);
+        opacity: 1;
+      }
+    card_layout: normal
 - type: heading
   icon: mdi:fridge
   heading_style: title
@@ -1535,29 +1463,17 @@ cards:
 - type: conditional
   conditions: []
   card:
-    type: custom:stack-in-card
-    mode: vertical
-    cards:
-    - type: horizontal-stack
-      cards:
-      - type: custom:mod-card
-        card_mod:
-          style:
-            .: |
-              :host {
-                --text-divider-color: white;
-                --text-divider-line-size: 5px;
-              }
-        card:
-          type: custom:text-divider-row
-          text: BUREAU
-    card_mod:
-      style: |
-        ha-card {
-          border: none !important;
-          box-shadow: none !important;
-          background: none !important;
-        }
+    type: custom:bubble-card
+    card_type: separator
+    name: BUREAU
+    icon: mdi:desk
+    rows: 2
+    styles: |-
+      .bubble-line {
+        background: var(--primary-text-color);
+        opacity: 1;
+      }
+    card_layout: normal
 - type: heading
   icon: mdi:desktop-tower-monitor
   heading_style: title
@@ -1904,29 +1820,17 @@ cards:
 - type: conditional
   conditions: []
   card:
-    type: custom:stack-in-card
-    mode: vertical
-    cards:
-    - type: horizontal-stack
-      cards:
-      - type: custom:mod-card
-        card_mod:
-          style:
-            .: |
-              :host {
-                --text-divider-color: white;
-                --text-divider-line-size: 5px;
-              }
-        card:
-          type: custom:text-divider-row
-          text: SALLE DE BAIN
-    card_mod:
-      style: |
-        ha-card {
-          border: none !important;
-          box-shadow: none !important;
-          background: none !important;
-        }
+    type: custom:bubble-card
+    card_type: separator
+    name: SALLE DE BAIN
+    icon: mdi:shower
+    rows: 2
+    styles: |-
+      .bubble-line {
+        background: var(--primary-text-color);
+        opacity: 1;
+      }
+    card_layout: normal
 - type: heading
   icon: hue:room-bathroom
   heading: SALLE DE BAIN
@@ -1962,35 +1866,17 @@ cards:
         background: none !important;
         margin: -20px 0px 0px 0px;
       }
-- card_mod:
-    style: |
-      ha-card {
-        border: none !important;
-        box-shadow: none !important;
-        background: none !important;
-      }
-  type: custom:stack-in-card
-  mode: vertical
-  keep:
-    box_shadow: false
-    margin: false
-    border_radius: false
-    background: false
-    outer_padding: false
-  cards:
-  - type: horizontal-stack
-    cards:
-    - type: custom:mod-card
-      card_mod:
-        style:
-          .: |
-            :host {
-              --text-divider-color: white;
-              --text-divider-line-size: 5px;
-            }
-      card:
-        type: custom:text-divider-row
-        text: Soufflant de la Salle de Bain
+- type: custom:bubble-card
+  card_type: separator
+  name: Soufflant de la Salle de Bain
+  icon: mdi:fan
+  rows: 2
+  styles: |-
+    .bubble-line {
+      background: var(--primary-text-color);
+      opacity: 1;
+    }
+  card_layout: normal
 - type: custom:button-card
   entity: climate.soufflant_salle_de_bain
   name: Clim Salle de Bain
@@ -2296,35 +2182,17 @@ cards:
         background: none !important;
         margin: -22px 0px 0px 0px;
       }
-- card_mod:
-    style: |
-      ha-card {
-        border: none !important;
-        box-shadow: none !important;
-        background: none !important;
-      }
-  type: custom:stack-in-card
-  mode: vertical
-  keep:
-    box_shadow: false
-    margin: false
-    border_radius: false
-    background: false
-    outer_padding: false
-  cards:
-  - type: horizontal-stack
-    cards:
-    - type: custom:mod-card
-      card_mod:
-        style:
-          .: |
-            :host {
-              --text-divider-color: white;
-              --text-divider-line-size: 5px;
-            }
-      card:
-        type: custom:text-divider-row
-        text: Sèche-Serviettes Salle de Bain
+- type: custom:bubble-card
+  card_type: separator
+  name: Sèche-Serviettes Salle de Bain
+  icon: mdi:radiator
+  rows: 2
+  styles: |-
+    .bubble-line {
+      background: var(--primary-text-color);
+      opacity: 1;
+    }
+  card_layout: normal
 - type: custom:streamline-card
   template: clim_voltage_ring-tile
   variables:
@@ -2453,29 +2321,17 @@ cards:
 - type: conditional
   conditions: []
   card:
-    type: custom:stack-in-card
-    mode: vertical
-    cards:
-    - type: horizontal-stack
-      cards:
-      - type: custom:mod-card
-        card_mod:
-          style:
-            .: |
-              :host {
-                --text-divider-color: white;
-                --text-divider-line-size: 5px;
-              }
-        card:
-          type: custom:text-divider-row
-          text: CHAMBRE
-    card_mod:
-      style: |
-        ha-card {
-          border: none !important;
-          box-shadow: none !important;
-          background: none !important;
-        }
+    type: custom:bubble-card
+    card_type: separator
+    name: CHAMBRE
+    icon: mdi:bed-outline
+    rows: 2
+    styles: |-
+      .bubble-line {
+        background: var(--primary-text-color);
+        opacity: 1;
+      }
+    card_layout: normal
 - type: heading
   icon: mdi:bed
   heading_style: title
@@ -2824,3 +2680,4 @@ cards:
 
 # annotations_log:
 # - [2026-11-01] Onglet INSTANTANE de la carte Conso. Temps Reel Seche-Serv. Salle de Bain : power_entity repointee de sensor.prise_radiateur_salle_de_bain_inspelning_ikea_power (entite supprimee de HA avec la prise IKEA INSPELNING) vers sensor.prise_seche_serviette_salle_de_bain_nous_power, meme schema que la carte Soufflant SdB (energy_entity et power_entity sur la prise NOUS). Demande d'Eric du 2026-11-01 ; trace au journal MODIFS hermes.
+# [2026-12-16] Remplacement de 11 separateur(s) text-divider-row par custom:bubble-card separator

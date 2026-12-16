@@ -27,6 +27,9 @@ cards:
     - type: custom:mushroom-entity-card
       entity: sensor.qualite_air_salon_ikea_pm25
       tap_action:
+        action: navigate
+        navigation_path: #spm25
+      hold_action:
         action: more-info
       icon: mdi:air-filter
       name: Air quality Salon
@@ -483,6 +486,9 @@ cards:
     - type: custom:mushroom-entity-card
       entity: sensor.tcov_salon_ppb
       tap_action:
+        action: navigate
+        navigation_path: #scov
+      hold_action:
         action: more-info
       icon: mdi:air-filter
       name: Salon VOC
@@ -954,6 +960,9 @@ cards:
     - type: custom:mushroom-entity-card
       entity: sensor.qualite_air_bureau_ikea_pm25
       tap_action:
+        action: navigate
+        navigation_path: #bpm25
+      hold_action:
         action: more-info
       icon: mdi:air-filter
       name: Air quality Bureau
@@ -1410,6 +1419,9 @@ cards:
     - type: custom:mushroom-entity-card
       entity: sensor.tcov_bureau_ppb
       tap_action:
+        action: navigate
+        navigation_path: #bcov
+      hold_action:
         action: more-info
       icon: mdi:air-filter
       name: Bureau VOC
@@ -1880,6 +1892,9 @@ cards:
     - type: custom:mushroom-entity-card
       entity: sensor.qualite_air_chambre_ikea_pm25
       tap_action:
+        action: navigate
+        navigation_path: #cpm25
+      hold_action:
         action: more-info
       icon: mdi:air-filter
       name: Air quality Chambre
@@ -2336,6 +2351,9 @@ cards:
     - type: custom:mushroom-entity-card
       entity: sensor.tcov_chambre_ppb
       tap_action:
+        action: navigate
+        navigation_path: #ccov
+      hold_action:
         action: more-info
       icon: mdi:air-filter
       name: Chambre VOC
@@ -2790,3 +2808,5 @@ cards:
     variables:
       entity_sensor: sensor.qualite_air_chambre_ikea_voc_index
       mean_24h_entity: sensor.tcov_chambre_moy_24h
+# annotations_log:
+# [2026-12-16] L6C1 Air Quality : tap_action des 6 mushroom-entity-card passe sur navigate (#spm25/#scov/#bpm25/#bcov/#cpm25/#ccov) + hold_action more-info

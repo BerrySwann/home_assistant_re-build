@@ -29,16 +29,17 @@ cards:
       background: false
       outer_padding: false
     cards:
-      - type: custom:mod-card
-        card_mod:
-          style: |
-            :host {
-              --text-divider-color: white;
-              --text-divider-line-size: 1px;
-            }
-        card:
-          type: custom:text-divider-row
-          text: SÉCHERESSE
+      - type: custom:bubble-card
+        card_type: separator
+        name: SÉCHERESSE
+        icon: mdi:water-alert-outline
+        rows: 2
+        styles: |-
+          .bubble-line {
+            background: var(--primary-text-color);
+            opacity: 1;
+          }
+        card_layout: normal
       - type: custom:mod-card
         card_mod:
           style: |
@@ -310,3 +311,5 @@ cards:
                             ]]]
               exclude:
                 - state: Aucune restriction
+# annotations_log:
+# [2026-12-16] Remplacement de 1 separateur(s) text-divider-row par custom:bubble-card separator

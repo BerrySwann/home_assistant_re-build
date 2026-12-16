@@ -29,16 +29,17 @@ cards:
       background: false
       outer_padding: false
     cards:
-      - type: custom:mod-card
-        card_mod:
-          style: |
-            :host {
-              --text-divider-color: white;
-              --text-divider-line-size: 1px;
-            }
-        card:
-          type: custom:text-divider-row
-          text: CONDITIONS
+      - type: custom:bubble-card
+        card_type: separator
+        name: CONDITIONS
+        icon: mdi:weather-partly-cloudy
+        rows: 2
+        styles: |-
+          .bubble-line {
+            background: var(--primary-text-color);
+            opacity: 1;
+          }
+        card_layout: normal
       - type: custom:mod-card
         card_mod:
           style: |
@@ -85,16 +86,17 @@ cards:
       background: false
       outer_padding: false
     cards:
-      - type: custom:mod-card
-        card_mod:
-          style: |
-            :host {
-              --text-divider-color: white;
-              --text-divider-line-size: 1px;
-            }
-        card:
-          type: custom:text-divider-row
-          text: STORE SALON
+      - type: custom:bubble-card
+        card_type: separator
+        name: STORE SALON
+        icon: mdi:window-shutter
+        rows: 2
+        styles: |-
+          .bubble-line {
+            background: var(--primary-text-color);
+            opacity: 1;
+          }
+        card_layout: normal
       - type: custom:mod-card
         card_mod:
           style: |
@@ -384,16 +386,17 @@ cards:
       background: false
       outer_padding: false
     cards:
-      - type: custom:mod-card
-        card_mod:
-          style: |
-            :host {
-              --text-divider-color: white;
-              --text-divider-line-size: 1px;
-            }
-        card:
-          type: custom:text-divider-row
-          text: CONDITIONS
+      - type: custom:bubble-card
+        card_type: separator
+        name: CONDITIONS
+        icon: mdi:weather-partly-cloudy
+        rows: 2
+        styles: |-
+          .bubble-line {
+            background: var(--primary-text-color);
+            opacity: 1;
+          }
+        card_layout: normal
       - type: custom:mod-card
         card_mod:
           style: |
@@ -441,16 +444,17 @@ cards:
       background: false
       outer_padding: false
     cards:
-      - type: custom:mod-card
-        card_mod:
-          style: |
-            :host {
-              --text-divider-color: white;
-              --text-divider-line-size: 1px;
-            }
-        card:
-          type: custom:text-divider-row
-          text: STORE BUREAU
+      - type: custom:bubble-card
+        card_type: separator
+        name: STORE BUREAU
+        icon: mdi:window-shutter
+        rows: 2
+        styles: |-
+          .bubble-line {
+            background: var(--primary-text-color);
+            opacity: 1;
+          }
+        card_layout: normal
       - type: custom:mod-card
         card_mod:
           style: |
@@ -715,3 +719,5 @@ cards:
         }
   - type: custom:streamline-card
     template: nav_bar
+# annotations_log:
+# [2026-12-16] Remplacement de 4 separateur(s) text-divider-row par custom:bubble-card separator

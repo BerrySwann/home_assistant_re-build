@@ -1830,6 +1830,7 @@ views:
                     /* 1. ENTITIES */
                     {% set ent_progress  = 'sensor.lave_linge_etat' %}
                     {% set ent_timerem = 'sensor.lave_linge_temps_restant' %}
+                    {% set ent_elapsed = 'sensor.lave_linge_temps_ecoule' %}
                     {% set max_time = 120 %}
                     {% set ent_power   = 'sensor.prise_lave_linge_nous_power' %}
 
@@ -1849,9 +1850,15 @@ views:
 
                     /* --- DETECT TIME REMAINING FORAMT --- */
                     {% set raw_val = states(ent_timerem) | string %}
+                    {% set using_elapsed = false %}
+
+                    /* Fallback sur temps_ecoule (en secondes) si temps_restant indisponible */
+                    {% if raw_val | lower in ['unknown', 'unavailable', 'none', ''] %}
+                      {% set using_elapsed = true %}
+                      {% set time_rem = (states(ent_elapsed) | float(0) / 60) | int %}
 
                     /* Check if Timestamp */
-                    {% if '-' in raw_val and ':' in raw_val %}
+                    {% elif '-' in raw_val and ':' in raw_val %}
                       {% set end_ts = raw_val | as_datetime %}
                       {% if end_ts %}
                          {% set time_rem = ((end_ts - now()).total_seconds() / 60) | int %}
@@ -1897,7 +1904,7 @@ views:
                     /* Format Time (min -> Xh Ym) */
                     {% set hours = (time_rem / 60) | int %}
                     {% set mins = time_rem % 60 %}
-                    {% set time_formatted = '%dh %02dm' | format(hours, mins) %}
+                    {% set time_formatted = ('+' if using_elapsed else '') ~ ('%dh %02dm' | format(hours, mins)) %}
 
                     /* --- PROGRESS CALCULATION --- */
                     
@@ -1913,7 +1920,7 @@ views:
                        {% else %}
                           /* Fallback: Calculate based on max_time */
                           {% set max_cycle_time = max_time %}
-                          {% set calc_prog = ((max_cycle_time - time_rem) / max_cycle_time * 100) | int %}
+                          {% set calc_prog = (time_rem / max_cycle_time * 100) | int if using_elapsed else ((max_cycle_time - time_rem) / max_cycle_time * 100) | int %}
                           {% set progress = [5, [calc_prog, 100] | min] | max %}
                        {% endif %}
 
@@ -2126,6 +2133,7 @@ views:
                     /* 1. ENTITIES */
                     {% set ent_progress  = 'sensor.lave_vaisselle_etat' %}
                     {% set ent_timerem   = 'sensor.lave_vaisselle_temps_restant' %}
+                    {% set ent_elapsed = 'sensor.lave_vaisselle_temps_ecoule' %}
                     {% set max_time = 120 %}
                     {% set ent_power     = 'sensor.prise_lave_vaisselle_nous_power' %} 
                     
@@ -2145,9 +2153,15 @@ views:
 
                     /* --- DETECT TIME REMAINING FORAMT --- */
                     {% set raw_val = states(ent_timerem) | string %}
+                    {% set using_elapsed = false %}
+
+                    /* Fallback sur temps_ecoule (en secondes) si temps_restant indisponible */
+                    {% if raw_val | lower in ['unknown', 'unavailable', 'none', ''] %}
+                      {% set using_elapsed = true %}
+                      {% set time_rem = (states(ent_elapsed) | float(0) / 60) | int %}
 
                     /* Check if Timestamp */
-                    {% if '-' in raw_val and ':' in raw_val %}
+                    {% elif '-' in raw_val and ':' in raw_val %}
                       {% set end_ts = raw_val | as_datetime %}
                       {% if end_ts %}
                          {% set time_rem = ((end_ts - now()).total_seconds() / 60) | int %}
@@ -2193,7 +2207,7 @@ views:
                     /* Format Time (min -> Xh Ym) */
                     {% set hours = (time_rem / 60) | int %}
                     {% set mins = time_rem % 60 %}
-                    {% set time_formatted = '%dh %02dm' | format(hours, mins) %}
+                    {% set time_formatted = ('+' if using_elapsed else '') ~ ('%dh %02dm' | format(hours, mins)) %}
 
                     /* --- PROGRESS CALCULATION --- */
                     {% if status | lower in ['idle', 'off', 'standby', 'unknown', 'unavailable'] %}
@@ -2208,7 +2222,7 @@ views:
                        {% else %}
                           /* Fallback: Calculate based on max_time */
                           {% set max_cycle_time = max_time %}
-                          {% set calc_prog = ((max_cycle_time - time_rem) / max_cycle_time * 100) | int %}
+                          {% set calc_prog = (time_rem / max_cycle_time * 100) | int if using_elapsed else ((max_cycle_time - time_rem) / max_cycle_time * 100) | int %}
                           {% set progress = [5, [calc_prog, 100] | min] | max %}
                        {% endif %}
 
@@ -2864,6 +2878,12 @@ views:
               - entity: sensor.06_weather_alert
             integration: meteofrance
             hide_when_no_warning: true
+            visibility:
+              - condition: state
+                entity_id: sensor.alerte_avalanches
+                state_not:
+                  - Jaune
+            scaling_mode: disabled
           - type: vertical-stack
             cards:
               - type: custom:bubble-card
@@ -7265,6 +7285,10 @@ views:
                           box-shadow: none !important;
                           background: none !important;
                         }
+                    visibility:
+                      - condition: state
+                        entity: sensor.alerte_avalanches
+                        state_not: unavailable
               - type: horizontal-stack
                 cards:
                   - type: custom:mushroom-template-card
@@ -7414,7 +7438,7 @@ views:
                         }
               - type: custom:meteoalarm-card
                 entities:
-                  - entity: sensor.06_weather_alert
+                  - entity: sensor.alerte_meteo
                 integration: meteofrance
                 hide_when_no_warning: true
           - type: custom:bubble-card
@@ -19753,35 +19777,69 @@ views:
             layout_options:
               grid_columns: full
               grid_rows: 1
-          - card_mod:
-              style: |
-                ha-card {
-                  background: none !important;
-                  box-shadow: none !important;
-                  border: none !important;
-                }
-            type: custom:stack-in-card
-            mode: vertical
-            keep:
-              box_shadow: false
-              margin: false
-              border_radius: false
-              background: false
-              outer_padding: false
-            cards:
-              - type: horizontal-stack
-                cards:
-                  - type: custom:mod-card
-                    card_mod:
-                      style:
-                        .: |
-                          :host {
-                            --text-divider-color: white;
-                            --text-divider-line-size: 1px;
-                          }
-                    card:
-                      type: custom:text-divider-row
-                      text: Appartement
+          - card_layout: normal
+            card_type: separator
+            icon: mdi:receipt-text-outline
+            name: Facture
+            rows: 2
+            styles: |-
+              .bubble-line {
+                background: var(--primary-text-color);
+                opacity: 1;
+              }
+            type: custom:bubble-card
+          - card:
+              contract: hchp
+              cycle_start: 10-01
+              energy_hc_annee: sensor.genelec_appart_hphc_annuel_um_hc
+              energy_hc_jour: sensor.genelec_appart_hphc_quotidien_um_hc
+              energy_hc_mois: sensor.myelectricaldata_linky_25481620821301_consumption_this_month_hc
+              energy_hp_annee: sensor.genelec_appart_hphc_annuel_um_hp
+              energy_hp_jour: sensor.genelec_appart_hphc_quotidien_um_hp
+              energy_hp_mois: sensor.myelectricaldata_linky_25481620821301_consumption_this_month_hp
+              price_hc: sensor.tarifelecinfo_tarif_heures_creuses
+              price_hp: sensor.tarifelecinfo_tarif_heures_pleines
+              subscription_month: sensor.tarifelecinfo_abonnement_mensuel
+              theme: ha
+              title: Facture
+              type: custom:linky-facture-card
+            card_mod:
+              style:
+                .: |
+                  :host {
+                    --ha-card-background: transparent;
+                    --card-background-color: transparent;
+                    --ha-card-border-width: 0px;
+                    --ha-card-box-shadow: none;
+                  }
+                  ha-card {
+                    background: transparent !important;
+                    border: none !important;
+                    box-shadow: none !important;
+                  }
+                linky-facture-card$: |
+                  ha-card, ha-card.th-ha {
+                    --med-bg: transparent !important;
+                    --med-surface: transparent !important;
+                    background: transparent !important;
+                    border: none !important;
+                    box-shadow: none !important;
+                  }
+                  .hero, .tile {
+                    background: transparent !important;
+                  }
+            type: custom:mod-card
+          - card_layout: normal
+            card_type: separator
+            icon: mdi:home-lightning-bolt-outline
+            name: Appartement
+            rows: 2
+            styles: |-
+              .bubble-line {
+                background: var(--primary-text-color);
+                opacity: 1;
+              }
+            type: custom:bubble-card
           - square: false
             type: grid
             columns: 3
@@ -19917,35 +19975,17 @@ views:
             grid_options:
               columns: 24
               rows: auto
-          - card_mod:
-              style: |
-                ha-card {
-                  background: none !important;
-                  box-shadow: none !important;
-                  border: none !important;
-                }
-            type: custom:stack-in-card
-            mode: vertical
-            keep:
-              box_shadow: false
-              margin: false
-              border_radius: false
-              background: false
-              outer_padding: false
-            cards:
-              - type: horizontal-stack
-                cards:
-                  - type: custom:mod-card
-                    card_mod:
-                      style:
-                        .: |
-                          :host {
-                            --text-divider-color: white;
-                            --text-divider-line-size: 1px;
-                          }
-                    card:
-                      type: custom:text-divider-row
-                      text: Ratio Mois A-1 / Semaine dernière / A-1
+          - card_layout: normal
+            card_type: separator
+            icon: mdi:chart-line
+            name: Ratio Mois A-1 / Semaine dernière / A-1
+            rows: 2
+            styles: |-
+              .bubble-line {
+                background: var(--primary-text-color);
+                opacity: 1;
+              }
+            type: custom:bubble-card
           - type: custom:content-card-linky
             entity: sensor.linky_25481620821301_consumption
             ewEntity: sensor.linky_25481620821301_consumption
@@ -20076,40 +20116,22 @@ views:
               swipeable: true
             tabs:
               - attributes:
-                  label: JOURNALIER
+                  label: JOUR.
                   icon: mdi:calendar-today
                 card:
                   type: vertical-stack
                   cards:
-                    - card_mod:
-                        style: |
-                          ha-card {
-                            background: none !important;
-                            box-shadow: none !important;
-                            border: none !important;
-                          }
-                      type: custom:stack-in-card
-                      mode: vertical
-                      keep:
-                        box_shadow: false
-                        margin: false
-                        border_radius: false
-                        background: false
-                        outer_padding: false
-                      cards:
-                        - type: horizontal-stack
-                          cards:
-                            - type: custom:mod-card
-                              card_mod:
-                                style:
-                                  .: |
-                                    :host {
-                                      --text-divider-color: white;
-                                      --text-divider-line-size: 1px;
-                                    }
-                              card:
-                                type: custom:text-divider-row
-                                text: Coût Quotidien
+                    - card_layout: normal
+                      card_type: separator
+                      icon: mdi:currency-eur
+                      name: Coût Quotidien
+                      rows: 2
+                      styles: |-
+                        .bubble-line {
+                          background: var(--primary-text-color);
+                          opacity: 1;
+                        }
+                      type: custom:bubble-card
                     - type: vertical-stack
                       cards:
                         - type: horizontal-stack
@@ -20203,35 +20225,17 @@ views:
                       grid_options:
                         columns: 36
                         rows: auto
-                    - card_mod:
-                        style: |
-                          ha-card {
-                            background: none !important;
-                            box-shadow: none !important;
-                            border: none !important;
-                          }
-                      type: custom:stack-in-card
-                      mode: vertical
-                      keep:
-                        box_shadow: false
-                        margin: false
-                        border_radius: false
-                        background: false
-                        outer_padding: false
-                      cards:
-                        - type: horizontal-stack
-                          cards:
-                            - type: custom:mod-card
-                              card_mod:
-                                style:
-                                  .: |
-                                    :host {
-                                      --text-divider-color: white;
-                                      --text-divider-line-size: 1px;
-                                    }
-                              card:
-                                type: custom:text-divider-row
-                                text: Conso. réelle sur 24 Heures
+                    - card_layout: normal
+                      card_type: separator
+                      icon: mdi:lightning-bolt
+                      name: Conso. réelle sur 24 Heures
+                      rows: 2
+                      styles: |-
+                        .bubble-line {
+                          background: var(--primary-text-color);
+                          opacity: 1;
+                        }
+                      type: custom:bubble-card
                     - type: custom:apexcharts-card
                       chart_type: pie
                       graph_span: 24h
@@ -20604,40 +20608,22 @@ views:
                         reverse: true
                         numeric: true
               - attributes:
-                  label: HEBDOMADAIRE
+                  label: HEBDO.
                   icon: mdi:calendar-week
                 card:
                   type: vertical-stack
                   cards:
-                    - card_mod:
-                        style: |
-                          ha-card {
-                            background: none !important;
-                            box-shadow: none !important;
-                            border: none !important;
-                          }
-                      type: custom:stack-in-card
-                      mode: vertical
-                      keep:
-                        box_shadow: false
-                        margin: false
-                        border_radius: false
-                        background: false
-                        outer_padding: false
-                      cards:
-                        - type: horizontal-stack
-                          cards:
-                            - type: custom:mod-card
-                              card_mod:
-                                style:
-                                  .: |
-                                    :host {
-                                      --text-divider-color: white;
-                                      --text-divider-line-size: 1px;
-                                    }
-                              card:
-                                type: custom:text-divider-row
-                                text: Coût Hebdomadaire
+                    - card_layout: normal
+                      card_type: separator
+                      icon: mdi:currency-eur
+                      name: Coût Hebdomadaire
+                      rows: 2
+                      styles: |-
+                        .bubble-line {
+                          background: var(--primary-text-color);
+                          opacity: 1;
+                        }
+                      type: custom:bubble-card
                     - type: vertical-stack
                       cards:
                         - type: horizontal-stack
@@ -20731,35 +20717,17 @@ views:
                       grid_options:
                         columns: 36
                         rows: auto
-                    - card_mod:
-                        style: |
-                          ha-card {
-                            background: none !important;
-                            box-shadow: none !important;
-                            border: none !important;
-                          }
-                      type: custom:stack-in-card
-                      mode: vertical
-                      keep:
-                        box_shadow: false
-                        margin: false
-                        border_radius: false
-                        background: false
-                        outer_padding: false
-                      cards:
-                        - type: horizontal-stack
-                          cards:
-                            - type: custom:mod-card
-                              card_mod:
-                                style:
-                                  .: |
-                                    :host {
-                                      --text-divider-color: white;
-                                      --text-divider-line-size: 1px;
-                                    }
-                              card:
-                                type: custom:text-divider-row
-                                text: Conso. réelle sur 7 Jours
+                    - card_layout: normal
+                      card_type: separator
+                      icon: mdi:lightning-bolt
+                      name: Conso. réelle sur 7 Jours
+                      rows: 2
+                      styles: |-
+                        .bubble-line {
+                          background: var(--primary-text-color);
+                          opacity: 1;
+                        }
+                      type: custom:bubble-card
                     - type: custom:apexcharts-card
                       chart_type: pie
                       graph_span: 7d
@@ -20882,35 +20850,17 @@ views:
                             box-shadow: none !important;
                             background: transparent;
                           }
-                    - card_mod:
-                        style: |
-                          ha-card {
-                            background: none !important;
-                            box-shadow: none !important;
-                            border: none !important;
-                          }
-                      type: custom:stack-in-card
-                      mode: vertical
-                      keep:
-                        box_shadow: false
-                        margin: false
-                        border_radius: false
-                        background: false
-                        outer_padding: false
-                      cards:
-                        - type: horizontal-stack
-                          cards:
-                            - type: custom:mod-card
-                              card_mod:
-                                style:
-                                  .: |
-                                    :host {
-                                      --text-divider-color: white;
-                                      --text-divider-line-size: 1px;
-                                    }
-                              card:
-                                type: custom:text-divider-row
-                                text: Énergie totale consommée sur 7 Jours
+                    - card_layout: normal
+                      card_type: separator
+                      icon: mdi:chart-bar
+                      name: Énergie totale consommée sur 7 Jours
+                      rows: 2
+                      styles: |-
+                        .bubble-line {
+                          background: var(--primary-text-color);
+                          opacity: 1;
+                        }
+                      type: custom:bubble-card
                     - type: custom:apexcharts-card
                       experimental:
                         color_threshold: true
@@ -21069,35 +21019,17 @@ views:
                             box-shadow: none !important;
                             border: none !important;
                           }
-                    - card_mod:
-                        style: |
-                          ha-card {
-                            background: none !important;
-                            box-shadow: none !important;
-                            border: none !important;
-                          }
-                      type: custom:stack-in-card
-                      mode: vertical
-                      keep:
-                        box_shadow: false
-                        margin: false
-                        border_radius: false
-                        background: false
-                        outer_padding: false
-                      cards:
-                        - type: horizontal-stack
-                          cards:
-                            - type: custom:mod-card
-                              card_mod:
-                                style:
-                                  .: |
-                                    :host {
-                                      --text-divider-color: white;
-                                      --text-divider-line-size: 1px;
-                                    }
-                              card:
-                                type: custom:text-divider-row
-                                text: Coût total par jour (hors Abo.)
+                    - card_layout: normal
+                      card_type: separator
+                      icon: mdi:table-large
+                      name: Coût total par jour (hors Abo.)
+                      rows: 2
+                      styles: |-
+                        .bubble-line {
+                          background: var(--primary-text-color);
+                          opacity: 1;
+                        }
+                      type: custom:bubble-card
                     - card_mod:
                         style: |
                           ha-card {
@@ -21297,40 +21229,22 @@ views:
                         reverse: true
                         numeric: true
               - attributes:
-                  label: MENSUEL
+                  label: MOIS
                   icon: mdi:calendar-month
                 card:
                   type: vertical-stack
                   cards:
-                    - card_mod:
-                        style: |
-                          ha-card {
-                            background: none !important;
-                            box-shadow: none !important;
-                            border: none !important;
-                          }
-                      type: custom:stack-in-card
-                      mode: vertical
-                      keep:
-                        box_shadow: false
-                        margin: false
-                        border_radius: false
-                        background: false
-                        outer_padding: false
-                      cards:
-                        - type: horizontal-stack
-                          cards:
-                            - type: custom:mod-card
-                              card_mod:
-                                style:
-                                  .: |
-                                    :host {
-                                      --text-divider-color: white;
-                                      --text-divider-line-size: 1px;
-                                    }
-                              card:
-                                type: custom:text-divider-row
-                                text: Coût Mensuel
+                    - card_layout: normal
+                      card_type: separator
+                      icon: mdi:currency-eur
+                      name: Coût Mensuel
+                      rows: 2
+                      styles: |-
+                        .bubble-line {
+                          background: var(--primary-text-color);
+                          opacity: 1;
+                        }
+                      type: custom:bubble-card
                     - type: vertical-stack
                       cards:
                         - type: horizontal-stack
@@ -21424,35 +21338,17 @@ views:
                       grid_options:
                         columns: 36
                         rows: auto
-                    - card_mod:
-                        style: |
-                          ha-card {
-                            background: none !important;
-                            box-shadow: none !important;
-                            border: none !important;
-                          }
-                      type: custom:stack-in-card
-                      mode: vertical
-                      keep:
-                        box_shadow: false
-                        margin: false
-                        border_radius: false
-                        background: false
-                        outer_padding: false
-                      cards:
-                        - type: horizontal-stack
-                          cards:
-                            - type: custom:mod-card
-                              card_mod:
-                                style:
-                                  .: |
-                                    :host {
-                                      --text-divider-color: white;
-                                      --text-divider-line-size: 1px;
-                                    }
-                              card:
-                                type: custom:text-divider-row
-                                text: Conso. réelle mensuelle
+                    - card_layout: normal
+                      card_type: separator
+                      icon: mdi:lightning-bolt
+                      name: Conso. réelle mensuelle
+                      rows: 2
+                      styles: |-
+                        .bubble-line {
+                          background: var(--primary-text-color);
+                          opacity: 1;
+                        }
+                      type: custom:bubble-card
                     - type: custom:apexcharts-card
                       chart_type: pie
                       graph_span: 1month
@@ -21575,35 +21471,17 @@ views:
                             box-shadow: none !important;
                             background: transparent;
                           }
-                    - card_mod:
-                        style: |
-                          ha-card {
-                            background: none !important;
-                            box-shadow: none !important;
-                            border: none !important;
-                          }
-                      type: custom:stack-in-card
-                      mode: vertical
-                      keep:
-                        box_shadow: false
-                        margin: false
-                        border_radius: false
-                        background: false
-                        outer_padding: false
-                      cards:
-                        - type: horizontal-stack
-                          cards:
-                            - type: custom:mod-card
-                              card_mod:
-                                style:
-                                  .: |
-                                    :host {
-                                      --text-divider-color: white;
-                                      --text-divider-line-size: 1px;
-                                    }
-                              card:
-                                type: custom:text-divider-row
-                                text: Conso. mensuelle par jour
+                    - card_layout: normal
+                      card_type: separator
+                      icon: mdi:chart-bar
+                      name: Conso. mensuelle par jour
+                      rows: 2
+                      styles: |-
+                        .bubble-line {
+                          background: var(--primary-text-color);
+                          opacity: 1;
+                        }
+                      type: custom:bubble-card
                     - type: custom:apexcharts-card
                       graph_span: 31d
                       cache: true
@@ -21853,6 +21731,605 @@ views:
                         method: state
                         reverse: true
                         numeric: true
+              - attributes:
+                  icon: mdi:calendar-blank
+                  label: AN
+                card:
+                  cards:
+                    - card_layout: normal
+                      card_type: separator
+                      icon: mdi:currency-eur
+                      name: Coût Annuel
+                      rows: 2
+                      styles: |-
+                        .bubble-line {
+                          background: var(--primary-text-color);
+                          opacity: 1;
+                        }
+                      type: custom:bubble-card
+                    - cards:
+                        - cards:
+                            - entity: sensor.genelec_appart_annuel_um
+                              icon: mdi:lightning-bolt-outline
+                              name: Total kWh
+                              show_icon: true
+                              show_name: true
+                              show_state: true
+                              state_display: |-
+                                [[[
+                                  const v = parseFloat(entity.state);
+                                  if (isNaN(v)) return '-';
+                                  if (v >= 1000) {
+                                    return (v / 1000).toFixed(2).replace('.', ',') + '<span style="font-size:16px;opacity:0.7;margin-left:4px;">MWh</span>';
+                                  }
+                                  return v.toFixed(2).replace('.', ',') + '<span style="font-size:16px;opacity:0.7;margin-left:4px;">kWh</span>';
+                                ]]]
+                              styles:
+                                card:
+                                  - background: none
+                                  - box-shadow: none
+                                  - border: none
+                                  - padding: 16px
+                                  - text-align: left
+                                grid:
+                                  - grid-template-areas: '"n i" "s s"'
+                                  - grid-template-columns: 1fr auto
+                                  - grid-template-rows: auto auto
+                                icon:
+                                  - justify-self: end
+                                  - align-self: center
+                                  - width: 24px
+                                  - color: white
+                                name:
+                                  - justify-self: start
+                                  - align-self: center
+                                  - font-size: 14px
+                                  - opacity: '0.7'
+                                  - font-weight: '500'
+                                state:
+                                  - justify-self: start
+                                  - align-self: end
+                                  - font-size: var(--ha-font-size-3xl, 28px)
+                                  - font-weight: '400'
+                                  - margin-top: 6px
+                              tap_action:
+                                action: more-info
+                              type: custom:button-card
+                            - entity: sensor.genelec_appart_hphc_annuel_um_hp
+                              icon: mdi:lightning-bolt
+                              name: H.P. kWh
+                              show_icon: true
+                              show_name: true
+                              show_state: true
+                              state_display: |-
+                                [[[
+                                  const v = parseFloat(entity.state);
+                                  if (isNaN(v)) return '-';
+                                  if (v >= 1000) {
+                                    return (v / 1000).toFixed(2).replace('.', ',') + '<span style="font-size:16px;opacity:0.7;margin-left:4px;">MWh</span>';
+                                  }
+                                  return v.toFixed(2).replace('.', ',') + '<span style="font-size:16px;opacity:0.7;margin-left:4px;">kWh</span>';
+                                ]]]
+                              styles:
+                                card:
+                                  - background: none
+                                  - box-shadow: none
+                                  - border: none
+                                  - padding: 16px
+                                  - text-align: left
+                                grid:
+                                  - grid-template-areas: '"n i" "s s"'
+                                  - grid-template-columns: 1fr auto
+                                  - grid-template-rows: auto auto
+                                icon:
+                                  - justify-self: end
+                                  - align-self: center
+                                  - width: 24px
+                                  - color: white
+                                name:
+                                  - justify-self: start
+                                  - align-self: center
+                                  - font-size: 14px
+                                  - opacity: '0.7'
+                                  - font-weight: '500'
+                                state:
+                                  - justify-self: start
+                                  - align-self: end
+                                  - font-size: var(--ha-font-size-3xl, 28px)
+                                  - font-weight: '400'
+                                  - margin-top: 6px
+                              tap_action:
+                                action: more-info
+                              type: custom:button-card
+                            - entity: sensor.genelec_appart_hphc_annuel_um_hc
+                              icon: mdi:lightning-bolt-outline
+                              name: H.C. kWh
+                              show_icon: true
+                              show_name: true
+                              show_state: true
+                              state_display: |-
+                                [[[
+                                  const v = parseFloat(entity.state);
+                                  if (isNaN(v)) return '-';
+                                  if (v >= 1000) {
+                                    return (v / 1000).toFixed(2).replace('.', ',') + '<span style="font-size:16px;opacity:0.7;margin-left:4px;">MWh</span>';
+                                  }
+                                  return v.toFixed(2).replace('.', ',') + '<span style="font-size:16px;opacity:0.7;margin-left:4px;">kWh</span>';
+                                ]]]
+                              styles:
+                                card:
+                                  - background: none
+                                  - box-shadow: none
+                                  - border: none
+                                  - padding: 16px
+                                  - text-align: left
+                                grid:
+                                  - grid-template-areas: '"n i" "s s"'
+                                  - grid-template-columns: 1fr auto
+                                  - grid-template-rows: auto auto
+                                icon:
+                                  - justify-self: end
+                                  - align-self: center
+                                  - width: 24px
+                                  - color: white
+                                name:
+                                  - justify-self: start
+                                  - align-self: center
+                                  - font-size: 14px
+                                  - opacity: '0.7'
+                                  - font-weight: '500'
+                                state:
+                                  - justify-self: start
+                                  - align-self: end
+                                  - font-size: var(--ha-font-size-3xl, 28px)
+                                  - font-weight: '400'
+                                  - margin-top: 6px
+                              tap_action:
+                                action: more-info
+                              type: custom:button-card
+                          type: horizontal-stack
+                        - cards:
+                            - card_mod:
+                                style: |
+                                  ha-card {
+                                    background: none !important;
+                                    box-shadow: none !important;
+                                    border: none !important;
+                                  }
+                                  .icon {
+                                    color: white !important;
+                                  }
+                              entity: sensor.genelec_appart_cout_total_annuel
+                              icon: mdi:currency-eur
+                              name: Total €
+                              type: entity
+                            - card_mod:
+                                style: |
+                                  ha-card {
+                                    background: none !important;
+                                    box-shadow: none !important;
+                                    border: none !important;
+                                  }
+                                  .icon {
+                                    color: white !important;
+                                  }
+                              entity: sensor.genelec_appart_cout_hp_annuel
+                              icon: mdi:currency-eur
+                              name: H.P. €
+                              type: entity
+                            - card_mod:
+                                style: |
+                                  ha-card {
+                                    background: none !important;
+                                    box-shadow: none !important;
+                                    border: none !important;
+                                  }
+                                  .icon {
+                                    color: white !important;
+                                  }
+                              entity: sensor.genelec_appart_cout_hc_annuel
+                              icon: mdi:currency-eur
+                              name: H.C. €
+                              type: entity
+                          type: horizontal-stack
+                      grid_options:
+                        columns: 36
+                        rows: auto
+                      type: vertical-stack
+                    - card_layout: normal
+                      card_type: separator
+                      icon: mdi:lightning-bolt
+                      name: Conso. réelle annuelle
+                      rows: 2
+                      styles: |-
+                        .bubble-line {
+                          background: var(--primary-text-color);
+                          opacity: 1;
+                        }
+                      type: custom:bubble-card
+                    - all_series_config:
+                        group_by:
+                          duration: 1year
+                          func: last
+                        show:
+                          extremas: false
+                          legend_value: false
+                      apex_config:
+                        chart:
+                          height: 200px
+                        dataLabels:
+                          enabled: true
+                          formatter: |
+                            EVAL:function(val) {
+                              return val.toFixed(0) + "%";
+                            }
+                        legend:
+                          show: false
+                      cache: true
+                      card_mod:
+                        style: |
+                          ha-card {
+                            background: none !important;
+                            box-shadow: none !important;
+                            border: none !important;
+                          }
+                      chart_type: pie
+                      graph_span: 1year
+                      header:
+                        colorize_states: true
+                        show: true
+                        show_states: true
+                        title: Conso. annuelle H.P./H.C.
+                      series:
+                        - color: rgb(211, 58, 79)
+                          entity: sensor.genelec_appart_hphc_annuel_um_hp
+                          name: Heure pleine
+                        - color: rgb(72, 132, 213)
+                          entity: sensor.genelec_appart_hphc_annuel_um_hc
+                          name: Heure creuse
+                      show:
+                        last_updated: false
+                        loading: true
+                      span:
+                        start: year
+                      type: custom:apexcharts-card
+                    - type: custom:button-card
+                      entity: sensor.genelec_appart_ratio_hc_annuel
+                      name: Rentabilité
+                      show_state: true
+                      show_icon: false
+                      show_label: true
+                      label: Heures Creuses
+                      decimal: 1
+                      styles:
+                        grid:
+                          - grid-template-areas: '"n s" "l s" "bar bar"'
+                          - grid-template-columns: 1fr auto
+                          - grid-template-rows: auto auto 28px
+                        card:
+                          - padding: 12px
+                          - background: transparent
+                          - border: none
+                          - box-shadow: none
+                        name:
+                          - justify-self: start
+                          - font-weight: bold
+                          - font-size: 16px
+                        label:
+                          - justify-self: start
+                          - font-size: 11px
+                          - opacity: 0.6
+                          - margin-top: -2px
+                        state:
+                          - justify-self: end
+                          - align-self: center
+                          - font-weight: bold
+                          - font-size: 19px
+                          - opacity: 0.9
+                        custom_fields:
+                          bar:
+                            - position: relative
+                            - width: 100%
+                            - height: 25px
+                            - align-self: center
+                            - border-radius: 10px
+                            - background: >-
+                                linear-gradient(90deg, #f44336 0%, #f44336 25%,
+                                #ff9800 25%, #ff9800 33%, #4caf50 33%, #4caf50
+                                100%)
+                            - border: 2px solid rgba(255,255,255,1)
+                      custom_fields:
+                        bar: |
+                          [[[
+                            let val = parseFloat(states['sensor.genelec_appart_ratio_hc_annuel'].state);
+                            if (isNaN(val)) return "";
+                            let pos = val;
+                            if (pos > 100) pos = 100;
+                            if (pos < 0) pos = 0;
+                            return `
+                              <div style="
+                                position: absolute;
+                                left: ${pos}%;
+                                top: 50%;
+                                width: 18px;
+                                height: 18px;
+                                background: gainsboro;
+                                border-radius: 10px;
+                                border: 1.5px solid black;
+                                transform: translate(-50%, -50%);
+                                transition: left 0.6s ease-in-out;
+                                z-index: 5;
+                              "></div>
+                            `;
+                          ]]]
+                      card_mod:
+                        style: |
+                          ha-card {
+                            border: none !important;
+                            box-shadow: none !important;
+                            background: transparent;
+                          }
+                    - card_layout: normal
+                      card_type: separator
+                      icon: mdi:chart-bar
+                      name: Conso. Annuel par mois
+                      rows: 2
+                      styles: |-
+                        .bubble-line {
+                          background: var(--primary-text-color);
+                          opacity: 1;
+                        }
+                      type: custom:bubble-card
+                    - all_series_config:
+                        group_by:
+                          duration: 1month
+                          func: last
+                        show:
+                          extremas: true
+                          legend_value: false
+                      apex_config:
+                        chart:
+                          height: 400px
+                        legend:
+                          show: true
+                      cache: true
+                      card_mod:
+                        style: |
+                          ha-card {
+                            background: none !important;
+                            box-shadow: none !important;
+                            border: none !important;
+                          }
+                      graph_span: 1year
+                      header:
+                        colorize_states: true
+                        show: true
+                        show_states: true
+                        title: " "
+                      series:
+                        - color: rgb(68,115,158)
+                          entity: sensor.genelec_appart_mensuel_um
+                          group_by:
+                            duration: 1month
+                            func: max
+                          name: Conso. ce mois
+                          type: column
+                          unit: kWh
+                          yaxis_id: daily
+                        - color: red
+                          entity: sensor.general_electric_appart_energy
+                          extend_to: now
+                          fill_raw: last
+                          group_by:
+                            duration: 8760h
+                            func: avg
+                          name: Moy. glissante (An)
+                          stroke_width: 3
+                          type: line
+                          yaxis_id: minuit
+                        - color: '#FF5252'
+                          entity: sensor.genelec_appart_avg_watts_mensuel
+                          extend_to: now
+                          fill_raw: last
+                          name: Moy. du mois
+                          stroke_width: 1.5
+                          type: line
+                          unit: Wh
+                          yaxis_id: minuit
+                        - entity: sensor.genelec_appart_avg_watts_annuel
+                          name: Moy. 1er Janvier
+                          opacity: 0
+                          show:
+                            in_chart: false
+                            in_header: true
+                          unit: Wh
+                          yaxis_id: daily
+                      span:
+                        start: year
+                      type: custom:apexcharts-card
+                      yaxis:
+                        - apex_config:
+                            tickAmount: 20
+                          id: daily
+                          max: auto
+                          min: ~0
+                        - apex_config:
+                            tickAmount: 20
+                          id: moisglisse
+                          max: auto
+                          min: ~0
+                          show: false
+                        - decimals: 0
+                          id: minuit
+                          max: auto
+                          min: ~0
+                          opposite: true
+                    - card:
+                        card_mod:
+                          style: |
+                            bar-card-value {
+                              font-size: 15px;
+                              font-weight: bold;
+                              margin-right: 10px;
+                              padding-bottom: 10px;
+                            }
+                            bar-card-title {
+                              font-size: 15px;
+                              font-weight: bold;
+                              padding-bottom: 10px;
+                              text-align: left;
+                              padding-left: 10px;
+                            }
+                            bar-card-currentbar, bar-card-backgroundbar {
+                                height: 4px !important;
+                                border-radius: 4px;
+                                margin-top: 24px;
+                            }
+                            ha-card {
+                                background: none !important;
+                                box-shadow: none !important;
+                                border: none !important;
+                                border-radius: 10px !important;
+                                padding: 10px !important;
+                            }
+                            ha-icon {
+                              color: white !important;
+                              padding-bottom: 15px;
+                            }
+                            bar-card-name {
+                              padding-bottom: 15px;
+                              font-weight: bold;
+                            }
+                        decimal: 2
+                        height: 35px
+                        max: sensor.diag_max_poste_annuel_dynamique
+                        min: 0
+                        positions:
+                          icon: inside
+                          indicator: inside
+                          name: inside
+                          value: inside
+                        title: SYNTHÈSE USAGES ( Année en cours )
+                        type: custom:bar-card
+                        unit_of_measurement: kWh
+                      filter:
+                        include:
+                          - entity_id: sensor.diag_poste_hygiene_annuel
+                            options:
+                              color: '#00BFFF'
+                              icon: mdi:water
+                              name: Hygiène
+                          - entity_id: sensor.diag_poste_cuisine_annuel
+                            options:
+                              color: '#FF4500'
+                              icon: mdi:stove
+                              name: Cuisson
+                          - entity_id: sensor.diag_poste_froid_annuel
+                            options:
+                              color: '#87CEEB'
+                              icon: mdi:snowflake
+                              name: Froid
+                          - entity_id: sensor.diag_poste_chauffage_annuel
+                            options:
+                              color: '#FFA500'
+                              icon: mdi:fire
+                              name: Chauffage
+                          - entity_id: sensor.diag_poste_multimedia_annuel
+                            options:
+                              color: '#9370DB'
+                              icon: mdi:desktop-tower-monitor
+                              name: Multimedia
+                          - entity_id: sensor.diag_poste_eclairage_annuel
+                            options:
+                              color: '#ADFF2F'
+                              icon: mdi:lightbulb
+                              name: Lumière
+                          - entity_id: sensor.diag_poste_autre_annuel
+                            options:
+                              color: lightgrey
+                              icon: mdi:account
+                              name: Autres
+                      sort:
+                        method: state
+                        numeric: true
+                        reverse: true
+                      type: custom:auto-entities
+                    - card:
+                        apex_config:
+                          chart:
+                            height: 400px
+                          dataLabels:
+                            enabled: true
+                            formatter: |
+                              EVAL:function(val) {
+                                return val.toFixed(1) + "%";
+                              }
+                          legend:
+                            show: false
+                          tooltip:
+                            'y':
+                              formatter: |
+                                EVAL:function(val) {
+                                  return val.toFixed(2) + " kWh";
+                                }
+                        card_mod:
+                          style: |
+                            div#state__value {
+                            font-size: 10px;
+                            }
+                            ha-card {
+                              background: none !important;
+                              box-shadow: none !important;
+                              border: none !important;
+                            }
+                        chart_type: donut
+                        graph_span: 24h
+                        header:
+                          colorize_states: true
+                          show: true
+                          show_states: true
+                          title: Répartition Consommation année en cours
+                        type: custom:apexcharts-card
+                      filter:
+                        include:
+                          - entity_id: sensor.diag_poste_hygiene_annuel
+                            options:
+                              color: '#00BFFF'
+                              name: Hygiène
+                          - entity_id: sensor.diag_poste_cuisine_annuel
+                            options:
+                              color: '#FF4500'
+                              name: Cuisson
+                          - entity_id: sensor.diag_poste_froid_annuel
+                            options:
+                              color: '#87CEEB'
+                              name: Froid
+                          - entity_id: sensor.diag_poste_chauffage_annuel
+                            options:
+                              color: '#FFA500'
+                              name: Chauffage
+                          - entity_id: sensor.diag_poste_multimedia_annuel
+                            options:
+                              color: '#9370DB'
+                              name: Multimedia
+                          - entity_id: sensor.diag_poste_eclairage_annuel
+                            options:
+                              color: '#ADFF2F'
+                              name: Lumière
+                          - entity_id: sensor.diag_poste_autre_annuel
+                            options:
+                              color: lightgrey
+                              name: Autres
+                        options:
+                          group_by:
+                            duration: 1month
+                            func: last
+                      sort:
+                        method: state
+                        numeric: true
+                        reverse: true
+                      type: custom:auto-entities
+                  type: vertical-stack
             card_mod:
               style: |
                 ha-card {
@@ -21860,20 +22337,6 @@ views:
                   box-shadow: none !important;
                   background: transparent;
                 }
-          - title: Facture
-            contract: hchp
-            cycle_start: 10-01
-            energy_hc_jour: sensor.genelec_appart_hphc_quotidien_um_hc
-            energy_hp_jour: sensor.genelec_appart_hphc_quotidien_um_hp
-            energy_hc_mois: sensor.genelec_appart_hphc_mensuel_um_hc
-            energy_hp_mois: sensor.genelec_appart_hphc_mensuel_um_hp
-            energy_hc_annee: sensor.genelec_appart_hphc_annuel_um_hc
-            energy_hp_annee: sensor.genelec_appart_hphc_annuel_um_hp
-            price_hc: sensor.tarifelecinfo_tarif_heures_creuses
-            price_hp: sensor.tarifelecinfo_tarif_heures_pleines
-            subscription_month: sensor.tarifelecinfo_abonnement_mensuel
-            theme: ha
-            type: custom:linky-facture-card
         column_span: 1
     title: Energie HOME
     cards: []
@@ -21977,21 +22440,27 @@ views:
                           - entity_id: sensor.clim_salon_nous_power
                             options:
                               icon: mdi:air-conditioner
+                              max: 1174
                           - entity_id: sensor.radiateur_elec_cuisine_power
                             options:
                               icon: mdi:radiator
+                              max: 10882
                           - entity_id: sensor.clim_bureau_nous_power
                             options:
                               icon: mdi:air-conditioner
+                              max: 744
                           - entity_id: sensor.prise_soufflant_salle_de_bain_nous_power
                             options:
                               icon: mdi:fan
+                              max: 2375
                           - entity_id: sensor.prise_seche_serviette_salle_de_bain_nous_power
                             options:
                               icon: mdi:radiator-vertical
+                              max: 148
                           - entity_id: sensor.clim_chambre_nous_power
                             options:
                               icon: mdi:air-conditioner
+                              max: 537
                         exclude:
                           - options: {}
                             state: <= 1
@@ -22070,18 +22539,23 @@ views:
                           - entity_id: sensor.prise_box_internet_ikea_power
                             options:
                               icon: mdi:router-wireless
+                              max: 24.3
                           - entity_id: sensor.prise_pc_s_gege_ikea_power
                             options:
                               icon: mdi:desktop-tower-monitor
+                              max: 337.4
                           - entity_id: sensor.prise_tv_salon_ikea_power
                             options:
                               icon: mdi:television
+                              max: 38.9
                           - entity_id: sensor.prise_bureau_pc_ikea_power
                             options:
                               icon: mdi:monitor-dashboard
+                              max: 529.8
                           - entity_id: sensor.prise_tv_chambre_nous_power
                             options:
                               icon: mdi:television-classic
+                              max: 195
                         exclude:
                           - options: {}
                             state: <= 1
@@ -22160,15 +22634,19 @@ views:
                           - entity_id: sensor.prise_four_micro_ondes_nous_power
                             options:
                               icon: mdi:microwave
+                              max: 1674
                           - entity_id: sensor.prise_petit_dejeune_nous_power
                             options:
                               icon: mdi:coffee-maker
+                              max: 3115
                           - entity_id: sensor.prise_airfryer_ninja_nous_power
                             options:
                               icon: mdi:pot-steam
+                              max: 3223.4
                           - entity_id: sensor.four_et_plaque_de_cuisson_power
                             options:
                               icon: mdi:stove
+                              max: 2765
                         exclude:
                           - options: {}
                             state: <= 1
@@ -22247,9 +22725,11 @@ views:
                           - entity_id: sensor.prise_frigo_cuisine_nous_power
                             options:
                               icon: mdi:fridge
+                              max: 57
                           - entity_id: sensor.prise_congelateur_cuisine_nous_power
                             options:
                               icon: mdi:fridge-bottom
+                              max: 299
                         exclude:
                           - options: {}
                             state: <= 1
@@ -22328,12 +22808,15 @@ views:
                           - entity_id: sensor.prise_lave_linge_nous_power
                             options:
                               icon: mdi:washing-machine
+                              max: 2103
                           - entity_id: sensor.prise_lave_vaisselle_nous_power
                             options:
                               icon: mdi:dishwasher
+                              max: 1974
                           - entity_id: sensor.prise_bureau_fer_a_repasser_nous_power
                             options:
                               icon: mdi:iron
+                              max: 2020
                         exclude:
                           - state: <= 1
                       sort:
@@ -22418,51 +22901,67 @@ views:
                           - entity_id: sensor.hue_white_lamp_entree_power
                             options:
                               icon: mdi:ceiling-light
+                              max: 9.1
                           - entity_id: sensor.hue_ambiance_lamp_salon_*_power
                             options:
                               icon: mdi:sofa
+                              max: 7.15
                           - entity_id: sensor.hue_color_candle_salon_1_power
                             options:
                               icon: mdi:sofa
+                              max: 5.14
                           - entity_id: sensor.hue_white_lamp_table_power
                             options:
                               icon: mdi:table-chair
+                              max: 14.04
                           - entity_id: sensor.hue_white_lamp_cuisine_power
                             options:
                               icon: mdi:ceiling-light
+                              max: 14.04
                           - entity_id: sensor.hue_white_lamp_couloir_power
                             options:
                               icon: mdi:ceiling-light
+                              max: 9.1
                           - entity_id: sensor.hue_white_lamp_bureau_1_power
                             options:
                               icon: hue:flourish-alt
+                              max: 9.1
                           - entity_id: sensor.hue_white_lamp_bureau_2_power
                             options:
                               icon: hue:flourish-alt
+                              max: 9.1
                           - entity_id: sensor.hue_play_1_pc_bureau_power
                             options:
                               icon: mdi:monitor-dashboard
+                              max: 7.99
                           - entity_id: sensor.hue_play_2_pc_bureau_power
                             options:
                               icon: mdi:monitor-dashboard
+                              max: 7.99
                           - entity_id: sensor.hue_play_3_pc_bureau_power
                             options:
                               icon: mdi:monitor-dashboard
+                              max: 7.99
                           - entity_id: sensor.hue_white_lamp_salle_de_bain_power
                             options:
                               icon: mdi:ceiling-light
+                              max: 15.5
                           - entity_id: sensor.relais_lumiere_sdb_sonoff_power
                             options:
                               icon: mdi:light-switch
+                              max: 11.56
                           - entity_id: sensor.hue_white_lamp_chambre_*_power
                             options:
                               icon: hue:flourish-alt
+                              max: 9.1
                           - entity_id: sensor.hue_color_candle_chambre_gege_power
                             options:
                               icon: mdi:bed
+                              max: 4.22
                           - entity_id: sensor.hue_color_candle_chambre_eric_power
                             options:
                               icon: mdi:bed
+                              max: 4.86
                       sort:
                         method: state
                         reverse: true
@@ -22538,15 +23037,19 @@ views:
                           - entity_id: sensor.all_standby_power
                             options:
                               icon: mdi:sleep
+                              max: 15.98
                           - entity_id: sensor.prise_tete_de_lit_chambre_power
                             options:
                               icon: mdi:bed-empty
+                              max: 59.6
                           - entity_id: sensor.prise_salon_chargeur_nous_power
                             options:
                               icon: mdi:battery-charging
+                              max: 658
                           - entity_id: sensor.prise_horloge_ikea_power
                             options:
                               icon: mdi:clock-digital
+                              max: 15.2
                         exclude:
                           - state: <= 1
                       sort:
@@ -36375,6 +36878,14 @@ views:
             layout_options:
               grid_columns: full
               grid_rows: 1
+          - type: shortcut
+            label: Marketplace
+            icon: mdi:store
+            tap_action:
+              action: navigate
+              navigation_path: /marketplace
+            grid_options:
+              columns: full
           - type: vertical-stack
             cards:
               - type: custom:button-card
@@ -36390,12 +36901,13 @@ views:
                 styles:
                   grid:
                     - grid-template-areas: '"card1 card2 card3" '
-                    - grid-template-columns: 1fr 0.69fr 0.05fr
-                    - grid-template-rows: 0fr 0fr
+                    - grid-template-columns: 1fr auto 0.02fr
+                    - grid-template-rows: auto
                   card:
                     - margin-top: 1.5rem
                     - padding: 5px 0px 5px 10px
                     - background: rgba(0,0,0,0)
+                    - overflow: visible
                   custom_fields:
                     card1: null
                     card2:
@@ -36406,12 +36918,16 @@ views:
                     card:
                       type: custom:mushroom-title-card
                       title: Home Assistant Server
-                      subtitle: >
-                        Core v{{ state_attr('update.home_assistant_core_update',
-                        'installed_version') }} - OS v{{
-                          state_attr('update.home_assistant_operating_system_update',
-                        'installed_version') }} - Supervisor v{{
+                      subtitle: >-
+                        Supervisor v{{
                         state_attr('update.home_assistant_supervisor_update',
+                        'installed_version') }}
+
+                        Core v{{ state_attr('update.home_assistant_core_update',
+                        'installed_version') }}
+
+                        OS v{{
+                        state_attr('update.home_assistant_operating_system_update',
                         'installed_version') }}
                       alignment: start
                       card_mod:
@@ -36419,9 +36935,9 @@ views:
                           .header {
                             padding: 0px !important;
                           }
-                          ha-card {
-                              margin-right: -15rem;
-                           }
+                          .subtitle {
+                            white-space: pre-line !important;
+                          }
                   card2:
                     card:
                       type: markdown
@@ -36432,11 +36948,11 @@ views:
                         total=integration_entities('hassio')|select('search','update.home')|list|count|int(2)
                         %}  {% if maj == 0 %} <ha-alert alert-type="success"
                         title="{{maj}}  MàJ
-                         sur {{total}}" > {% elif maj == 1 %} <ha-alert
-                        alert-type="warning" title="{{maj}} MàJ sur {{total}}" >
-                        {% elif maj > 1 %} <ha-alert alert-type="warning"
-                        title="{{maj}} mises a jour sur {{total}}" ></ha-alert>
-                        {% else %} {% endif %}
+                         sur {{total}}"></ha-alert> {% elif maj == 1 %} <ha-alert
+                        alert-type="warning" title="{{maj}} MàJ sur
+                        {{total}}"></ha-alert> {% elif maj > 1 %} <ha-alert
+                        alert-type="warning" title="{{maj}} mises a jour sur
+                        {{total}}"></ha-alert></ha-alert> {% else %} {% endif %}
                       card_mod:
                         style: |
                           :host {
@@ -36448,12 +36964,64 @@ views:
                             margin: 0px !important;
                           }
                           ha-card {
-                            margin-top: -1rem;
-                            font-size: 1rem;
+                              font-size: 1rem;
                             --mdc-icon-size: 1.3rem;
+                            white-space: nowrap;
                            }
               - type: vertical-stack
                 cards:
+                  - type: horizontal-stack
+                    cards:
+                      - type: custom:mushroom-update-card
+                        entity: update.home_assistant_supervisor_update
+                        name: HA Supervisor
+                        show_buttons_control: true
+                        icon_type: entity-picture
+                      - type: custom:mushroom-template-card
+                        primary: Version Information
+                        secondary: >-
+                          Installed v{{
+                          state_attr('update.home_assistant_supervisor_update',
+                          'installed_version')}}
+
+                          Latest v{{
+                          state_attr('update.home_assistant_supervisor_update',
+                          'latest_version')}}
+                        icon: mdi:package-variant-closed
+                        multiline_secondary: true
+                        fill_container: true
+                        entity: update.home_assistant_core_update
+                        tap_action:
+                          action: more-info
+                        icon_color: >-
+                          {% if
+                          is_state('update.home_assistant_supervisor_update',
+                          'on') %}
+                            orange
+                          {% else %}
+                            green
+                          {% endif %}
+                        badge_color: >-
+                          {% if
+                          is_state('update.home_assistant_supervisor_update',
+                          'on') %}
+                            red
+                          {% else %}
+                            blue
+                          {% endif %}
+                        badge_icon: >-
+                          {% if
+                          is_state('update.home_assistant_supervisor_update',
+                          'on') %}
+                            mdi:help
+                          {% else %}
+                            mdi:check-bold
+                          {% endif %}
+                        card_mod:
+                          style: |
+                            ha-card {
+                              pointer-events: none;
+                            }
                   - type: horizontal-stack
                     cards:
                       - type: custom:mushroom-update-card
@@ -36556,58 +37124,6 @@ views:
                             ha-card {
                               pointer-events: none;
                             }
-                  - type: horizontal-stack
-                    cards:
-                      - type: custom:mushroom-update-card
-                        entity: update.home_assistant_supervisor_update
-                        name: HA Supervisor
-                        show_buttons_control: true
-                        icon_type: entity-picture
-                      - type: custom:mushroom-template-card
-                        primary: Version Information
-                        secondary: >-
-                          Installed v{{
-                          state_attr('update.home_assistant_supervisor_update',
-                          'installed_version')}}
-
-                          Latest v{{
-                          state_attr('update.home_assistant_supervisor_update',
-                          'latest_version')}}
-                        icon: mdi:package-variant-closed
-                        multiline_secondary: true
-                        fill_container: true
-                        entity: update.home_assistant_core_update
-                        tap_action:
-                          action: more-info
-                        icon_color: >-
-                          {% if
-                          is_state('update.home_assistant_supervisor_update',
-                          'on') %}
-                            orange
-                          {% else %}
-                            green
-                          {% endif %}
-                        badge_color: >-
-                          {% if
-                          is_state('update.home_assistant_supervisor_update',
-                          'on') %}
-                            red
-                          {% else %}
-                            blue
-                          {% endif %}
-                        badge_icon: >-
-                          {% if
-                          is_state('update.home_assistant_supervisor_update',
-                          'on') %}
-                            mdi:help
-                          {% else %}
-                            mdi:check-bold
-                          {% endif %}
-                        card_mod:
-                          style: |
-                            ha-card {
-                              pointer-events: none;
-                            }
               - type: vertical-stack
                 cards:
                   - type: custom:button-card
@@ -36622,11 +37138,12 @@ views:
                     styles:
                       grid:
                         - grid-template-areas: '"card1 card2 card3" '
-                        - grid-template-columns: 1fr 0.69fr 0.05fr
-                        - grid-template-rows: 0fr 0fr
+                        - grid-template-columns: 1fr auto 0.02fr
+                        - grid-template-rows: auto
                       card:
                         - padding: 5px 0px 5px 10px
                         - background: rgba(0,0,0,0)
+                        - overflow: visible
                       custom_fields:
                         card1: null
                         card2:
@@ -36636,12 +37153,11 @@ views:
                       card1:
                         card:
                           type: custom:mushroom-title-card
-                          title: HACS
+                          title: Marketplace
                           subtitle: >-
-                            Installed v{{ state_attr('update.hacs_update',
-                            'installed_version') }} - Latest v{{
-                            state_attr('update.hacs_update', 'latest_version')
-                            }}
+                            Intégré au core v{{
+                            state_attr('update.home_assistant_core_update',
+                            'installed_version') }}
                           alignment: start
                           card_mod:
                             style: |
@@ -36649,19 +37165,21 @@ views:
                                 padding: 0px !important;
                               }
                               ha-card {
-                                  margin-right: -15rem;
+                                  
                                }
                       card2:
                         card:
                           type: markdown
                           content: >-
                             {% set
-                            need_update=integration_entities('hacs')|select('search','update.hacs_update')|select('is_state','of')|list|count|int(2)
-                            %} {% if need_update == 0 %} <ha-alert
-                            alert-type="success" title="HACS est à jour" > {%
-                            else %} <ha-alert alert-type="error" title="1 mise a
-                            jour de HASC est disponible" ></ha-alert> {% endif
-                            %}
+                            maj=integration_entities('marketplace')|select('match','update.')|select('is_state','on')|list|count|int(0)
+                            %}  {% set
+                            total=integration_entities('marketplace')|select('match','update.')|list|count|int(0)
+                            %}  {% if maj == 0 %} <ha-alert alert-type="success"
+                            title="Marketplace : {{maj}} MàJ sur
+                            {{total}}"></ha-alert> {% else %} <ha-alert
+                            alert-type="warning" title="Marketplace : {{maj}}
+                            MàJ sur {{total}}"></ha-alert> {% endif %}
                           card_mod:
                             style: |
                               :host {
@@ -36673,11 +37191,9 @@ views:
                                 margin: 0px !important;
                               }
                               ha-card {
-                                margin-top: -1.3rem;
-                                margin-bottom: -1.3rem;
-                                margin-left: -1rem;
-                                font-size: 1rem;
+                                      font-size: 1rem;
                                 --mdc-icon-size: 1.3rem;
+                                white-space: nowrap;
                                }
                   - type: custom:mushroom-chips-card
                     chips:
@@ -36687,172 +37203,7 @@ views:
                         content: Release Changelog
                         tap_action:
                           action: url
-                          url_path: https://github.com/hacs/integration/releases
-                      - type: template
-                        entity: update.hacs_update
-                        content: >-
-                          Installed v{{ state_attr('update.hacs_update',
-                          'installed_version') }}
-                        icon_color: green
-                        icon: mdi:package-variant-closed
-                        tap_action:
-                          action: none
-                      - type: template
-                        entity: update.hacs_update
-                        content: >-
-                          Latest v{{ state_attr('update.hacs_update',
-                          'latest_version') }}
-                        icon_color: orange
-                        icon: mdi:package-variant-closed
-                        tap_action:
-                          action: none
-                    card_mod:
-                      style:
-                        mushroom-template-chip:nth-child(2):
-                          $: |
-                            mushroom-chip{
-                            pointer-events: none;
-                            }
-                        mushroom-template-chip:nth-child(3):
-                          $: |
-                            mushroom-chip{
-                            pointer-events: none;
-                            }
-                  - type: custom:auto-entities
-                    card:
-                      type: vertical-stack
-                    card_param: cards
-                    filter:
-                      include:
-                        - entity_id: update.hacs_update
-                          state: 'on'
-                          options:
-                            type: custom:button-card
-                            show_name: true
-                            show_icon: true
-                            show_state: true
-                            show_entity_picture: true
-                            variables:
-                              url: |
-                                [[[
-                                  return entity.attributes.release_url
-                                ]]]
-                              sensor: |
-                                [[[
-                                  let name = Object.values(entity)
-                                 return name[0]
-                                  ]]]
-                            name: |
-                              [[[
-                                return entity.attributes.friendly_name.replace('update','')
-                              ]]]
-                            state_display: >
-                              [[[ 
-
-                              if(entity.state== "on" &
-                              entity.attributes.in_progress == false)
-                                 return  entity.attributes.installed_version +' - ' + entity.attributes.latest_version
-                              else if(entity.state== "off")
-                               return helpers.localize(entity) +' - '+ entity.attributes.installed_version
-                              else
-                                return "instal - "+entity.attributes.in_progress+"%"
-                              ]]]
-                            styles:
-                              grid:
-                                - grid-template-areas: '"i n n cardupload" "i s cardurl cardupload"'
-                                - grid-template-columns: 1fr 1fr 1fr 1.5fr;
-                                - grid-template-rows: repeat(2, 50%);
-                                - gap: 0px 0px;
-                              card:
-                                - padding: 0px
-                                - height: 100%
-                                - width: 100%
-                              icon:
-                                - align-self: center
-                                - left: 25%
-                                - width: 55%
-                              name:
-                                - justify-self: start
-                                - font-size: 0.9em
-                                - font-weight: 450
-                                - padding-top: 8px
-                              state:
-                                - justify-self: start
-                                - font-size: 0.75em
-                                - padding-bottom: 0.7em
-                                - padding-right: 8rem
-                              custom_fields:
-                                cardurl:
-                                  - justify-self: center
-                                  - margin-bottom: 0.7em
-                                  - margin-left: 2rem
-                                  - margin-right: -2rem
-                            custom_fields:
-                              cardurl:
-                                card:
-                                  type: custom:button-card
-                                  show_icon: false
-                                  name: |
-                                    [[[
-                                     if (variables.url == null)return ""
-                                     else
-                                      {return '<a style="color:white" href="'+[variables.url]+'">'+[variables.url.substr(8,18).toLowerCase()]+'</a>'}
-                                     endif
-                                    ]]]
-                                  tap_action:
-                                    action: url
-                                    url_path: |
-                                      [[[
-                                       return variables.url
-                                      ]]]
-                                  styles:
-                                    card:
-                                      - background: rgba(100,150,255,0.5)
-                                      - width: 13rem
-                                      - box-sizing: border-box
-                                      - padding: 0px
-                                    name:
-                                      - font-size: 1.2rem
-                                      - font-weight: bold
-                                      - font-style: italic
-                              cardupload:
-                                card:
-                                  show_icon: true
-                                  type: custom:button-card
-                                  icon: |
-                                    [[[
-                                     if(entity.state == "off")
-                                     return ""
-                                     if(entity.attributes.in_progress == false)
-                                     return 'mdi:upload-circle'
-                                     else return 'mdi:rotate-right'
-                                    ]]]
-                                  styles:
-                                    card:
-                                      - background: none
-                                      - border: none
-                                    icon:
-                                      - animation: |
-                                          [[[
-                                           if(entity.attributes.in_progress == false)
-                                            return '' 
-                                           else return 'rotating 1s linear infinite'
-                                          ]]]
-                                      - color: |
-                                          [[[
-                                           if(entity.state == 'on' & entity.attributes.in_progress != false)
-                                           return 'green'
-                                           else return 'rgba(85,252,252, 1)'
-                                          ]]]
-                                      - left: 18%
-                                      - width: 40%
-                                  tap_action:
-                                    action: perform-action
-                                    perform_action: update.install
-                                    target:
-                                      entity_id: '[[[return variables.sensor]]]'
-                      exclude: []
-                      card_param: cards
+                          url_path: https://www.home-assistant.io/latest-release-notes/
       - type: grid
         cards:
           - type: heading
@@ -36917,11 +37268,11 @@ views:
                         %}  {% set
                         total=integration_entities('hassio')|select('search','update.')|reject('in',rejet)|list|count|int(2)
                         %}  {% if maj == 0 %} <ha-alert alert-type="success"
-                        title="{{maj}} MàJ sur {{total}}" > {% elif maj == 1 %}
-                        <ha-alert alert-type="warning" title="{{maj}} MàJ sur
-                        {{total}}" > {% elif maj > 1 %} <ha-alert
-                        alert-type="warning" title="{{maj}} Màj sur {{total}}"
-                        ></ha-alert> {% else %} {% endif %}
+                        title="{{maj}} MàJ sur {{total}}"></ha-alert> {% elif
+                        maj == 1 %} <ha-alert alert-type="warning"
+                        title="{{maj}} MàJ sur {{total}}"></ha-alert> {% elif
+                        maj > 1 %} <ha-alert alert-type="warning" title="{{maj}}
+                        Màj sur {{total}}" ></ha-alert> {% else %} {% endif %}
                       card_mod:
                         style: |
                           :host {
@@ -36932,9 +37283,7 @@ views:
                           ha-markdown.no-header {
                             padding: 0px !important;
                             margin: 0px !important;
-                            margin-right: 3em !important;
-                            margin-left: -3em !important;
-                          }
+                              }
                           ha-card {
                             font-size: 1rem;
                             --mdc-icon-size: 1.3rem;
@@ -36990,10 +37339,18 @@ views:
                             - font-size: 0.9em
                             - font-weight: 450
                             - padding-top: 8px
+                            - max-width: 100%
+                            - overflow: hidden
+                            - text-overflow: ellipsis
+                            - white-space: nowrap
                           state:
                             - justify-self: start
                             - font-size: 0.75em
                             - padding-bottom: 0.7em
+                            - max-width: 100%
+                            - overflow: hidden
+                            - text-overflow: ellipsis
+                            - white-space: nowrap
                         custom_fields:
                           cardupload:
                             card:
@@ -37032,7 +37389,7 @@ views:
                                   entity_id: '[[[return variables.sensor]]]'
                   exclude:
                     - name: Home*
-                    - integration: hacs
+                    - integration: marketplace
                     - integration: mqtt
                   card_param: cards
               - type: custom:button-card
@@ -37062,7 +37419,7 @@ views:
                   card1:
                     card:
                       type: custom:mushroom-title-card
-                      title: HACS updates
+                      title: Marketplace updates
                       alignment: start
                       card_mod:
                         style: |
@@ -37077,15 +37434,13 @@ views:
                       type: markdown
                       content: >-
                         {% set
-                        maj=integration_entities('hacs')|select('search','update.')|select('is_state','on')|reject('in','update.hacs_update')|list|count|int(2)
+                        maj=integration_entities('marketplace')|select('match','update.')|select('is_state','on')|list|count|int(0)
                         %}  {% set
-                        total=integration_entities('hacs')|select('search','update.')|reject('in','update.hacs_update')|list|count|int(2)
+                        total=integration_entities('marketplace')|select('match','update.')|list|count|int(0)
                         %}  {% if maj == 0 %} <ha-alert alert-type="success"
-                        title="{{maj}} MàJ sur {{total}}" > {% elif maj == 1 %}
+                        title="{{maj}} MàJ sur {{total}}"></ha-alert> {% else %}
                         <ha-alert alert-type="warning" title="{{maj}} MàJ sur
-                        {{total}}" > {% elif maj > 1 %} <ha-alert
-                        alert-type="warning" title="{{maj}}  màj sur {{total}}"
-                        ></ha-alert> {% else %} {% endif %}
+                        {{total}}"></ha-alert> {% endif %}
                       card_mod:
                         style: |
                           :host {
@@ -37096,9 +37451,7 @@ views:
                           ha-markdown.no-header {
                             padding: 0px !important;
                             margin: 0px !important;
-                            margin-right: 3em !important;
-                            margin-left: -3em !important;
-                          }
+                              }
                           ha-card {
                             font-size: 1rem;
                             --mdc-icon-size: 1.3rem;
@@ -37147,7 +37500,7 @@ views:
                   include:
                     - domain: update
                       state: 'on'
-                      integration: hacs
+                      integration: marketplace
                       options:
                         type: custom:button-card
                         show_name: true
@@ -37182,7 +37535,7 @@ views:
                         styles:
                           grid:
                             - grid-template-areas: '"i n n cardupload" "i s cardurl cardupload"'
-                            - grid-template-columns: 1fr 1fr 1fr 1.5fr;
+                            - grid-template-columns: 0.6fr 1.4fr 1.2fr 0.8fr;
                             - grid-template-rows: repeat(2, 50%);
                             - gap: 0px 0px;
                           card:
@@ -37198,17 +37551,24 @@ views:
                             - font-size: 0.9em
                             - font-weight: 450
                             - padding-top: 8px
+                            - max-width: 100%
+                            - overflow: hidden
+                            - text-overflow: ellipsis
+                            - white-space: nowrap
                           state:
                             - justify-self: start
                             - font-size: 0.75em
                             - padding-bottom: 0.7em
-                            - padding-right: 8rem
+                            - max-width: 100%
+                            - overflow: hidden
+                            - text-overflow: ellipsis
+                            - white-space: nowrap
                           custom_fields:
                             cardurl:
                               - justify-self: center
                               - margin-bottom: 0.7em
-                              - margin-left: 2rem
-                              - margin-right: -2rem
+                              - max-width: 100%
+                              - overflow: hidden
                         custom_fields:
                           cardurl:
                             card:
@@ -37216,10 +37576,8 @@ views:
                               show_icon: false
                               name: |
                                 [[[
-                                 if (variables.url == null)return ""
-                                 else
-                                  {return '<a style="color:white" href="'+[variables.url]+'">'+[variables.url.substr(8,18).toLowerCase()]+'</a>'}
-                                 endif
+                                 if (variables.url == null) return "";
+                                 return '<a style="color:white" href="' + variables.url + '">' + variables.url.substr(8, 18).toLowerCase() + '</a>';
                                 ]]]
                               tap_action:
                                 action: url
@@ -37230,13 +37588,18 @@ views:
                               styles:
                                 card:
                                   - background: rgba(100,150,255,0.5)
-                                  - width: 13rem
+                                  - width: 100%
+                                  - max-width: 100%
                                   - box-sizing: border-box
-                                  - padding: 0px
+                                  - padding: 0px 6px
+                                  - overflow: hidden
                                 name:
                                   - font-size: 1.2rem
                                   - font-weight: bold
                                   - font-style: italic
+                                  - overflow: hidden
+                                  - text-overflow: ellipsis
+                                  - white-space: nowrap
                           cardupload:
                             card:
                               show_icon: true
@@ -37273,8 +37636,7 @@ views:
                                 perform_action: update.install
                                 target:
                                   entity_id: '[[[return variables.sensor]]]'
-                  exclude:
-                    - entity_id: update.hacs_update
+                  exclude: []
                   card_param: cards
                 sort:
                   method: friendly_name
@@ -37324,11 +37686,11 @@ views:
                         %}  {% set
                         total=integration_entities('mqtt')|select('search','update.')|list|count|int(2)
                         %}  {% if maj == 0 %} <ha-alert alert-type="success"
-                        title="{{maj}} MàJ sur {{total}}" > {% elif maj == 1 %}
-                        <ha-alert alert-type="warning" title="{{maj}} Màj sur
-                        {{total}}" > {% elif maj > 1 %} <ha-alert
-                        alert-type="warning" title="{{maj}} mises a jour sur
-                        {{total}}" ></ha-alert> {% else %} {% endif %}
+                        title="{{maj}} MàJ sur {{total}}"></ha-alert> {% elif
+                        maj == 1 %} <ha-alert alert-type="warning"
+                        title="{{maj}} Màj sur {{total}}" > {% elif maj > 1 %}
+                        <ha-alert alert-type="warning" title="{{maj}} mises a
+                        jour sur {{total}}" ></ha-alert> {% else %} {% endif %}
                       card_mod:
                         style: |
                           :host {
@@ -37339,9 +37701,7 @@ views:
                           ha-markdown.no-header {
                             padding: 0px !important;
                             margin: 0px !important;
-                            margin-right: 3em !important;
-                            margin-left: -3em !important;
-                          }
+                              }
                           ha-card {
                             font-size: 1rem;
                             --mdc-icon-size: 1.3rem;
@@ -37399,10 +37759,18 @@ views:
                             - font-size: 0.9em
                             - font-weight: 450
                             - padding-top: 8px
+                            - max-width: 100%
+                            - overflow: hidden
+                            - text-overflow: ellipsis
+                            - white-space: nowrap
                           state:
                             - justify-self: start
                             - font-size: 0.75em
                             - padding-bottom: 0.7em
+                            - max-width: 100%
+                            - overflow: hidden
+                            - text-overflow: ellipsis
+                            - white-space: nowrap
                         custom_fields:
                           cardupload:
                             card:

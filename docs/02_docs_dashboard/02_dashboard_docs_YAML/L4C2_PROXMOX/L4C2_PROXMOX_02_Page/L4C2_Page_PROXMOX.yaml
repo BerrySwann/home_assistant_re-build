@@ -21,19 +21,17 @@ cards:
           border: none !important;
         }
     cards:
-      - type: horizontal-stack
-        cards:
-          - type: custom:mod-card
-            card_mod:
-              style:
-                .: |
-                  :host {
-                    --text-divider-color: white;
-                    --text-divider-line-size: 5px;
-                  }
-            card:
-              type: custom:text-divider-row
-              text: Proxmox VE
+      - type: custom:bubble-card
+        card_type: separator
+        name: Proxmox VE
+        icon: mdi:server
+        rows: 2
+        styles: |-
+          .bubble-line {
+            background: var(--primary-text-color);
+            opacity: 1;
+          }
+        card_layout: normal
       - type: custom:button-card
         entity: sensor.pve_statut
         name: PROXMOX VE
@@ -304,19 +302,17 @@ cards:
           style: >
             ha-card { background: none !important; box-shadow: none !important;
             border: none !important; margin: 0 !important; }
-      - type: horizontal-stack
-        cards:
-          - type: custom:mod-card
-            card_mod:
-              style:
-                .: |
-                  :host {
-                    --text-divider-color: white;
-                    --text-divider-line-size: 5px;
-                  }
-            card:
-              type: custom:text-divider-row
-              text: Home Assistant
+      - type: custom:bubble-card
+        card_type: separator
+        name: Home Assistant
+        icon: mdi:home-assistant
+        rows: 2
+        styles: |-
+          .bubble-line {
+            background: var(--primary-text-color);
+            opacity: 1;
+          }
+        card_layout: normal
       - type: custom:button-card
         entity: sensor.homeassistant_statut
         name: HOME ASSISTANT
@@ -562,19 +558,17 @@ cards:
           style: >
             ha-card { background: none !important; box-shadow: none !important;
             border: none !important; margin: 0 !important; }
-      - type: horizontal-stack
-        cards:
-          - type: custom:mod-card
-            card_mod:
-              style:
-                .: |
-                  :host {
-                    --text-divider-color: white;
-                    --text-divider-line-size: 5px;
-                  }
-            card:
-              type: custom:text-divider-row
-              text: ZigBee2MQTT
+      - type: custom:bubble-card
+        card_type: separator
+        name: ZigBee2MQTT
+        icon: mdi:zigbee
+        rows: 2
+        styles: |-
+          .bubble-line {
+            background: var(--primary-text-color);
+            opacity: 1;
+          }
+        card_layout: normal
       - type: custom:button-card
         entity: sensor.z2m_statut
         name: ZIGBEE2MQTT
@@ -819,19 +813,17 @@ cards:
           style: >
             ha-card { background: none !important; box-shadow: none !important;
             border: none !important; margin: 0 !important; }
-      - type: horizontal-stack
-        cards:
-          - type: custom:mod-card
-            card_mod:
-              style:
-                .: |
-                  :host {
-                    --text-divider-color: white;
-                    --text-divider-line-size: 5px;
-                  }
-            card:
-              type: custom:text-divider-row
-              text: MariaDB
+      - type: custom:bubble-card
+        card_type: separator
+        name: MariaDB
+        icon: mdi:database
+        rows: 2
+        styles: |-
+          .bubble-line {
+            background: var(--primary-text-color);
+            opacity: 1;
+          }
+        card_layout: normal
       - type: custom:button-card
         entity: sensor.mariadb_statut
         name: MARIADB
@@ -1076,19 +1068,17 @@ cards:
           style: >
             ha-card { background: none !important; box-shadow: none !important;
             border: none !important; margin: 0 !important; }
-      - type: horizontal-stack
-        cards:
-          - type: custom:mod-card
-            card_mod:
-              style:
-                .: |
-                  :host {
-                    --text-divider-color: white;
-                    --text-divider-line-size: 5px;
-                  }
-            card:
-              type: custom:text-divider-row
-              text: MyElectricalData
+      - type: custom:bubble-card
+        card_type: separator
+        name: MyElectricalData
+        icon: mdi:flash
+        rows: 2
+        styles: |-
+          .bubble-line {
+            background: var(--primary-text-color);
+            opacity: 1;
+          }
+        card_layout: normal
       - type: custom:button-card
         entity: sensor.myelectricaldata_statut
         name: MYELECTRICALDATA
@@ -1333,19 +1323,17 @@ cards:
           style: >
             ha-card { background: none !important; box-shadow: none !important;
             border: none !important; margin: 0 !important; }
-      - type: horizontal-stack
-        cards:
-          - type: custom:mod-card
-            card_mod:
-              style:
-                .: |
-                  :host {
-                    --text-divider-color: white;
-                    --text-divider-line-size: 5px;
-                  }
-            card:
-              type: custom:text-divider-row
-              text: SearXNG
+      - type: custom:bubble-card
+        card_type: separator
+        name: SearXNG
+        icon: mdi:magnify
+        rows: 2
+        styles: |-
+          .bubble-line {
+            background: var(--primary-text-color);
+            opacity: 1;
+          }
+        card_layout: normal
       - type: custom:button-card
         entity: sensor.searxng_statut
         name: SEARXNG
@@ -1553,3 +1541,5 @@ cards:
     grid_options:
       columns: 12
       rows: auto
+# annotations_log:
+# [2026-12-16] Remplacement de 6 separateur(s) text-divider-row par custom:bubble-card separator

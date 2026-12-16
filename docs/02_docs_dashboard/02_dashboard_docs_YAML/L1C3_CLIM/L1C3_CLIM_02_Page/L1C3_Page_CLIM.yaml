@@ -41,29 +41,17 @@ cards:
             entity: sensor.chambre_power_status_affichage
             state_not: "off"
     card:
-      type: custom:stack-in-card
-      mode: vertical
-      cards:
-        - type: horizontal-stack
-          cards:
-            - type: custom:mod-card
-              card_mod:
-                style:
-                  .: |
-                    :host {
-                      --text-divider-color: white;
-                      --text-divider-line-size: 5px;
-                    }
-              card:
-                type: custom:text-divider-row
-                text: Consomation TOTAL Climatisations & Radiateurs
-      card_mod:
-        style: |
-          ha-card {
-            border: none !important;
-            box-shadow: none !important;
-            background: none !important;
-          }
+      type: custom:bubble-card
+      card_type: separator
+      name: Consomation TOTAL Climatisations & Radiateurs
+      icon: mdi:lightning-bolt
+      rows: 2
+      styles: |-
+        .bubble-line {
+          background: var(--primary-text-color);
+          opacity: 1;
+        }
+      card_layout: normal
   - type: custom:mushroom-chips-card
     chips:
       - type: conditional
@@ -224,35 +212,17 @@ cards:
       - condition: numeric_state
         entity: sensor.conso_clim_rad_total
         above: 0.1
-  - card_mod:
-      style: |
-        ha-card {
-          border: none !important;
-          box-shadow: none !important;
-          background: none !important;
-        }
-    type: custom:stack-in-card
-    mode: vertical
-    keep:
-      box_shadow: false
-      margin: false
-      border_radius: false
-      background: false
-      outer_padding: false
-    cards:
-      - type: horizontal-stack
-        cards:
-          - type: custom:mod-card
-            card_mod:
-              style:
-                .: |
-                  :host {
-                    --text-divider-color: white;
-                    --text-divider-line-size: 5px;
-                  }
-            card:
-              type: custom:text-divider-row
-              text: Climatiseur du SALON
+  - type: custom:bubble-card
+    card_type: separator
+    name: Climatiseur du SALON
+    icon: mdi:air-conditioner
+    rows: 2
+    styles: |-
+      .bubble-line {
+        background: var(--primary-text-color);
+        opacity: 1;
+      }
+    card_layout: normal
   - type: custom:stack-in-card
     mode: vertical
     card_mod:
@@ -446,35 +416,17 @@ cards:
       - condition: numeric_state
         entity: sensor.clim_salon_nous_power
         above: 0.1
-  - card_mod:
-      style: |
-        ha-card {
-          border: none !important;
-          box-shadow: none !important;
-          background: none !important;
-        }
-    type: custom:stack-in-card
-    mode: vertical
-    keep:
-      box_shadow: false
-      margin: false
-      border_radius: false
-      background: false
-      outer_padding: false
-    cards:
-      - type: horizontal-stack
-        cards:
-          - type: custom:mod-card
-            card_mod:
-              style:
-                .: |
-                  :host {
-                    --text-divider-color: white;
-                    --text-divider-line-size: 5px;
-                  }
-            card:
-              type: custom:text-divider-row
-              text: Radiateur électrique de la CUISINE
+  - type: custom:bubble-card
+    card_type: separator
+    name: Radiateur électrique de la CUISINE
+    icon: mdi:radiator
+    rows: 2
+    styles: |-
+      .bubble-line {
+        background: var(--primary-text-color);
+        opacity: 1;
+      }
+    card_layout: normal
   - type: heading
     icon: mdi:fridge
     heading: Rad. Cuisine
@@ -604,35 +556,17 @@ cards:
       - condition: numeric_state
         entity: sensor.radiateur_elec_cuisine_power
         above: 0.1
-  - card_mod:
-      style: |
-        ha-card {
-          border: none !important;
-          box-shadow: none !important;
-          background: none !important;
-        }
-    type: custom:stack-in-card
-    mode: vertical
-    keep:
-      box_shadow: false
-      margin: false
-      border_radius: false
-      background: false
-      outer_padding: false
-    cards:
-      - type: horizontal-stack
-        cards:
-          - type: custom:mod-card
-            card_mod:
-              style:
-                .: |
-                  :host {
-                    --text-divider-color: white;
-                    --text-divider-line-size: 5px;
-                  }
-            card:
-              type: custom:text-divider-row
-              text: Climatiseur du BUREAU
+  - type: custom:bubble-card
+    card_type: separator
+    name: Climatiseur du BUREAU
+    icon: mdi:air-conditioner
+    rows: 2
+    styles: |-
+      .bubble-line {
+        background: var(--primary-text-color);
+        opacity: 1;
+      }
+    card_layout: normal
   - type: custom:stack-in-card
     mode: vertical
     card_mod:
@@ -830,35 +764,17 @@ cards:
       - condition: numeric_state
         entity: sensor.clim_bureau_nous_power
         above: 0.1
-  - card_mod:
-      style: |
-        ha-card {
-          border: none !important;
-          box-shadow: none !important;
-          background: none !important;
-        }
-    type: custom:stack-in-card
-    mode: vertical
-    keep:
-      box_shadow: false
-      margin: false
-      border_radius: false
-      background: false
-      outer_padding: false
-    cards:
-      - type: horizontal-stack
-        cards:
-          - type: custom:mod-card
-            card_mod:
-              style:
-                .: |
-                  :host {
-                    --text-divider-color: white;
-                    --text-divider-line-size: 5px;
-                  }
-            card:
-              type: custom:text-divider-row
-              text: Chauffage Salle de Bain
+  - type: custom:bubble-card
+    card_type: separator
+    name: Chauffage Salle de Bain
+    icon: mdi:radiator
+    rows: 2
+    styles: |-
+      .bubble-line {
+        background: var(--primary-text-color);
+        opacity: 1;
+      }
+    card_layout: normal
   - type: heading
     icon: mdi:bathtub
     heading: Soullant SdB
@@ -1080,36 +996,17 @@ cards:
       - condition: numeric_state
         entity: sensor.prise_soufflant_salle_de_bain_nous_power
         above: 1
-  - card_mod:
-      style: |
-        ha-card {
-          margin-top: 25px;
-          border: none !important;
-          box-shadow: none !important;
-          background: none !important;
-        }
-    type: custom:stack-in-card
-    mode: vertical
-    keep:
-      box_shadow: false
-      margin: false
-      border_radius: false
-      background: false
-      outer_padding: false
-    cards:
-      - type: horizontal-stack
-        cards:
-          - type: custom:mod-card
-            card_mod:
-              style:
-                .: |
-                  :host {
-                    --text-divider-color: white;
-                    --text-divider-line-size: 5px;
-                  }
-            card:
-              type: custom:text-divider-row
-              text: Climatiseur de la CHAMBRE
+  - type: custom:bubble-card
+    card_type: separator
+    name: Climatiseur de la CHAMBRE
+    icon: mdi:air-conditioner
+    rows: 2
+    styles: |-
+      .bubble-line {
+        background: var(--primary-text-color);
+        opacity: 1;
+      }
+    card_layout: normal
   - type: custom:stack-in-card
     mode: vertical
     card_mod:
@@ -1329,3 +1226,5 @@ cards:
         template: calcule_temp_cible
   - type: custom:streamline-card
     template: nav_bar
+# annotations_log:
+# [2026-12-16] Remplacement de 6 separateur(s) text-divider-row par custom:bubble-card separator

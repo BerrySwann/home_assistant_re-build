@@ -11,34 +11,17 @@ cards:
     layout_options:
       grid_columns: full
       grid_rows: 1
-  - card_mod:
-      style: |
-        ha-card {
-          border: none !important;
-          box-shadow: none !important;
-          background: none !important;
-          margin: 0;
-          padding: 0;
-        }
-    type: custom:stack-in-card
-    mode: vertical
-    keep:
-      box_shadow: false
-      margin: false
-      border_radius: false
-      background: false
-      outer_padding: false
-    cards:
-      - type: custom:mod-card
-        card_mod:
-          style: |
-            :host {
-              --text-divider-color: white;
-              --text-divider-line-size: 1px;
-            }
-        card:
-          type: custom:text-divider-row
-          text: POLLENS [ Atmo France - Vence ]
+  - type: custom:bubble-card
+    card_type: separator
+    name: POLLENS [ Atmo France - Vence ]
+    icon: mdi:flower-pollen
+    rows: 2
+    styles: |-
+      .bubble-line {
+        background: var(--primary-text-color);
+        opacity: 1;
+      }
+    card_layout: normal
   - type: custom:vertical-stack-in-card
     cards:
       - type: vertical-stack
@@ -281,34 +264,17 @@ cards:
         margin: 0;
         padding: 0;
          }
-  - card_mod:
-      style: |
-        ha-card {
-          border: none !important;
-          box-shadow: none !important;
-          background: none !important;
-          margin: 0;
-          padding: 0;
-        }
-    type: custom:stack-in-card
-    mode: vertical
-    keep:
-      box_shadow: true
-      margin: false
-      border_radius: false
-      background: false
-      outer_padding: false
-    cards:
-      - type: custom:mod-card
-        card_mod:
-          style: |
-            :host {
-              --text-divider-color: white;
-              --text-divider-line-size: 1px;
-            }
-        card:
-          type: custom:text-divider-row
-          text: QUALITE DE L'AIR [ Atmo France - Vence ]
+  - type: custom:bubble-card
+    card_type: separator
+    name: "QUALITE DE L'AIR [ Atmo France - Vence ]"
+    icon: mdi:air-filter
+    rows: 2
+    styles: |-
+      .bubble-line {
+        background: var(--primary-text-color);
+        opacity: 1;
+      }
+    card_layout: normal
   - type: custom:vertical-stack-in-card
     cards:
       - type: vertical-stack
@@ -518,3 +484,5 @@ cards:
         padding: 0;
          }
 column_span: 10
+# annotations_log:
+# [2026-12-16] Remplacement de 2 separateur(s) text-divider-row par custom:bubble-card separator
