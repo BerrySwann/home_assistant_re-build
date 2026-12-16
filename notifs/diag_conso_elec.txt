@@ -26231,3 +26231,7 @@ Home Assistant notifications (Log started: 2025-12-20T19:43:03.751958+00:00)
 [Mamour: WIFI/CELL] | 16/12 12:30 | Hyg:0.01 | Cuis:0.3 | Froid:0.43 | Chauff:3.32 | Avg 4:265.9 | Multi:1.77 | Lum:0.28 | Autres:0.22 | Ti:20.4°C | Ext:14.9°C | DUT S/R/B/C:2.2/0.4/3.8/3.5
 [Mamour: WIFI/CELL] | 16/12 12:45 | Hyg:0.01 | Cuis:0.3 | Froid:0.44 | Chauff:3.36 | Avg 4:263.9 | Multi:1.77 | Lum:0.28 | Autres:0.23 | Ti:20.5°C | Ext:14.7°C | DUT S/R/B/C:2.3/0.4/3.8/3.5
 [Mamour: WIFI/CELL] | 16/12 13:00 | Hyg:0.01 | Cuis:0.3 | Froid:0.45 | Chauff:3.39 | Avg 4:261.0 | Multi:1.87 | Lum:0.28 | Autres:0.23 | Ti:20.5°C | Ext:14.1°C | DUT S/R/B/C:2.3/0.4/3.8/3.6
+[Mamour: WIFI/CELL] | 16/12 13:15 | Hyg:0.01 | Cuis:0.31 | Froid:0.45 | Chauff:3.44 | Avg 4:259.9 | Multi:1.87 | Lum:0.28 | Autres:0.23 | Ti:20.4°C | Ext:13.9°C | DUT S/R/B/C:2.3/0.4/3.8/3.7
+[Mamour: WIFI/CELL] | 16/12 13:30 | Hyg:0.01 | Cuis:0.31 | Froid:0.46 | Chauff:3.5 | Avg 4:259.6 | Multi:1.97 | Lum:0.29 | Autres:0.23 | Ti:20.4°C | Ext:13.9°C | DUT S/R/B/C:2.4/0.4/3.9/3.8
+[2] en [CELL] | 16/12 13:45 | Hyg:0.01 | Cuis:0.31 | Froid:0.46 | Chauff:3.52 | Avg 4:256.3 | Multi:1.98 | Lum:0.29 | Autres:0.23 | Ti:20.4°C | Ext:13.7°C | DUT S/R/B/C:2.4/0.4/3.9/3.8
+[2] en [CELL] | 16/12 14:00 | Hyg:0.01 | Cuis:0.31 | Froid:0.47 | Chauff:3.52 | Avg 4:251.7 | Multi:1.98 | Lum:0.26 | Autres:0.23 | Ti:20.3°C | Ext:13.7°C | DUT S/R/B/C:2.4/0.4/3.9/3.8
