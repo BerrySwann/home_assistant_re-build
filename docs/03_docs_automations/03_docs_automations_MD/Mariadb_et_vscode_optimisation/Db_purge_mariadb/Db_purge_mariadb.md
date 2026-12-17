@@ -3,7 +3,7 @@
 <div align="center">
 
 [![Statut](https://img.shields.io/badge/Statut-Actif-0f9d58?style=flat-square)](.)&nbsp;
-[![MàJ](https://img.shields.io/badge/MàJ-2026--11--28-44739e?style=flat-square)](.)&nbsp;
+[![MàJ](https://img.shields.io/badge/MàJ-2026--12--17-44739e?style=flat-square)](.)&nbsp;
 [![HA](https://img.shields.io/badge/HA-2026.11.3-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
 [![IA Partner](https://img.shields.io/badge/IA_Partner-Claude_Sonnet_5.5-blueviolet?style=flat-square)](.)&nbsp;
 [![Source](https://img.shields.io/badge/Source-Interne-2196f3?style=flat-square)](.)&nbsp;
@@ -20,7 +20,7 @@
 
 ## 📝 Description
 
-Ménage nocturne automatique de MariaDB à 00:30. Conserve 14 jours d'historique
+Ménage nocturne automatique de MariaDB à 00:30. Conserve 20 jours d'historique
 et repack la base pour libérer l'espace disque.
 
 ---
@@ -35,7 +35,7 @@ et repack la base pour libérer l'espace disque.
 
 ## ⚙️ Actions
 
-- `recorder.purge` : `keep_days: 14`, `repack: true`
+- `recorder.purge` : `keep_days: 20`, `repack: true`
 
 ---
 
@@ -43,3 +43,4 @@ et repack la base pour libérer l'espace disque.
 
 Aucune entité externe. Utilise uniquement le service HA natif `recorder.purge`.
 <!-- annotations_log: [2026-11-28] Db_purge_mariadb : lot 3 verif fiches: chemin du YAML corrige en casse -->
+<!-- annotations_log: [2026-12-17] Db_purge_mariadb : alignement retention 14 -> 20 jours sur la prod H:\automations.yaml -->

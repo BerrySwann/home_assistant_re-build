@@ -96,7 +96,7 @@ Table des valeurs groupe_1 a groupe_4 (avec leurs conditions), sensor.presence e
 - **Logique "Cœur du Système" (T° Extérieure → Cible → Confort) :**
 
 ![Confort Cible Calcul Flow](https://github.com/user-attachments/assets/f18e24a2-1441-482b-af70-537a7b208e15)
-*(copie locale du fichier : `docs/00_IA/confort_cible_calcul_flow.png` ; asset GitHub d'origine : https://github.com/user-attachments/assets/f18e24a2-1441-482b-af70-537a7b208e15)*
+*(asset GitHub d'origine : https://github.com/user-attachments/assets/f18e24a2-1441-482b-af70-537a7b208e15)*
 
 > Caractéristiques détaillées du logement (dimensions, équipements par pièce, orientations) :
 > déplacées dans `docs/00_IA/00_IA_SOUS_CONTEXT_IA/IA_AUDIT_ENERGETIQUE_ET_THERMIQUE/IA_AUDIT_ENERGETIQUE_ET_THERMIQUE.md` (2026-07-19,

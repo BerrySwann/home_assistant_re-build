@@ -1,8 +1,8 @@
 <div align="center">
 
 [![Statut](https://img.shields.io/badge/Statut-Actif-0f9d58?style=flat-square)](.)&nbsp;
-[![Modifié](https://img.shields.io/badge/MàJ-2026--11--28-44739e?style=flat-square)](.)&nbsp;
-[![HA](https://img.shields.io/badge/HA-2026.11.3-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
+[![Modifié](https://img.shields.io/badge/MàJ-2026--12--17-44739e?style=flat-square)](.)&nbsp;
+[![HA](https://img.shields.io/badge/HA-2026.12.2-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
 [![IA Partner](https://img.shields.io/badge/IA_Partner-Claude_Sonnet_5.5-blueviolet?style=flat-square)](.)&nbsp;
 [![Source](https://img.shields.io/badge/Source-Interne-2196f3?style=flat-square)](.)&nbsp;
 [![Modifs](https://img.shields.io/badge/Modifs-Autorisees-0f9d58?style=flat-square)](.)&nbsp;
@@ -18,8 +18,8 @@
 | 🏗️ **Type carte** | `type: grid` (section unique) |
 | ✏️ **Prompt** | Eric · BerrySwann |
 | 🤖 **Créateur** | Claude · Anthropic |
-| 📅 **Modifié le** | 2026-03-21 |
-| 🏠 **Version HA** | 2026.3.x |
+| 📅 **Modifié le** | 2026-12-17 |
+| 🏠 **Version HA** | 2026.12.2 |
 
 ---
 
@@ -41,11 +41,11 @@
 
 ## 🎯 VUE D'ENSEMBLE
 
-Page détaillée de qualité de l'air pour 3 pièces : Salon, Bureau, Chambre. Chaque pièce dispose de deux `ring-tile` (PM2.5 et tCOV) avec marqueur de moyenne 24h, et d'accès à des **pop-ups graphiques** via `bubble-card`.
+Page détaillée de qualité de l'air pour 3 pièces : Salon, Bureau, Chambre. Chaque pièce dispose de deux `custom:vertical-stack-in-card` avec `custom:mushroom-entity-card` (PM2.5 et tCOV) + graphe `mini-graph-card`, ouvrant au clic les **pop-ups graphiques** via `bubble-card` (`tap_action: navigate`).
 
 **Principe :**
-- **ring-tile** : valeur instantanée + marqueur moy 24h → vue compacte
-- **bubble-card button** → ouvre un pop-up avec graphique historique (streamline template `pm25` / `cov`)
+- **mushroom-entity-card** : valeur instantanée, icone native du capteur (`--icon-symbol-size: 32px`), `tap_action: navigate` vers le pop-up graphique, `hold_action: more-info`
+- **pop-up bubble-card** → affiche le graphique historique détaillé (streamline template `pm25` / `cov`)
 - **3 sections identiques** : Salon → Bureau → Chambre
 
 ### Intégrations requises
@@ -58,8 +58,9 @@ Page détaillée de qualité de l'air pour 3 pièces : Salon, Bureau, Chambre. C
 
 | Carte | Usage |
 |-------|-------|
-| `custom:bubble-card` | Séparateurs sections + pop-ups graphiques + boutons lien pop-up |
-| `custom:streamline-card` | Ring-tiles (pm25_ring-tile, cov_ring-tile) + graphiques dans pop-ups (pm25, cov) |
+| `custom:bubble-card` | Séparateurs sections + pop-ups graphiques |
+| `custom:streamline-card` | Graphiques détaillés dans les pop-ups (`pm25`, `cov`) |
+| `custom:mushroom-entity-card` | Cartes principales PM2.5 et tCOV avec `tap_action: navigate` |
 
 ---
 
@@ -96,12 +97,12 @@ Page détaillée de qualité de l'air pour 3 pièces : Salon, Bureau, Chambre. C
 
 | Hash | Contenu | Déclencheur |
 |:-----|:--------|:------------|
-| `#spm25` | Graphique PM2.5 Salon | bouton "Graph. PM2.5 Salon" |
-| `#scov` | Graphique tCOV Salon | bouton "Graph. tCOV Salon" |
-| `#bpm25` | Graphique PM2.5 Bureau | bouton "Graph. PM2.5 Bureau" |
-| `#bcov` | Graphique tCOV Bureau | bouton "Graph. tCOV Bureau" |
-| `#cpm25` | Graphique PM2.5 Chambre | bouton "Graph. PM2.5 Chambre" |
-| `#ccov` | Graphique tCOV Chambre | bouton "Graph. tCOV Chambre" |
+| `#spm25` | Graphique PM2.5 Salon | carte mushroom PM2.5 Salon (`tap_action: navigate`) |
+| `#scov` | Graphique tCOV Salon | carte mushroom tCOV Salon (`tap_action: navigate`) |
+| `#bpm25` | Graphique PM2.5 Bureau | carte mushroom PM2.5 Bureau (`tap_action: navigate`) |
+| `#bcov` | Graphique tCOV Bureau | carte mushroom tCOV Bureau (`tap_action: navigate`) |
+| `#cpm25` | Graphique PM2.5 Chambre | carte mushroom PM2.5 Chambre (`tap_action: navigate`) |
+| `#ccov` | Graphique tCOV Chambre | carte mushroom tCOV Chambre (`tap_action: navigate`) |
 
 ---
 
@@ -124,68 +125,14 @@ styles: |-
   }
 ```
 
-### 2. Ring-tile PM2.5
+### 2. Cartes mushroom PM2.5 et tCOV (vertical-stack-in-card)
 
-```yaml
-type: custom:streamline-card
-template: pm25_ring-tile
-variables:
-  card_name: PM2.5 du Salon
-  entity: sensor.qualite_air_salon_ikea_pm25
-  marker2: sensor.pm2_5_salon_moy_24h
-grid_options:
-  columns: 6
-  rows: auto
-```
+Les 6 `ring-tile` et 6 boutons `Graph.` ont ete supprimes le 2026-12-16. Les 6 `custom:mushroom-entity-card` portent desormais :
+- icone native du capteur (retrait de `icon: mdi:air-filter`), taille `--icon-symbol-size: 32px` via `card_mod`
+- `tap_action: { action: navigate, navigation_path: "#spm25" }` (ou `#scov`, `#bpm25`, `#bcov`, `#cpm25`, `#ccov`)
+- `hold_action: { action: more-info }`
 
-- `entity` : valeur instantanée (µg/m³)
-- `marker2` : marqueur moy 24h - positionné sur le ring pour visualiser la tendance
-
-### 3. Ring-tile tCOV
-
-```yaml
-type: custom:streamline-card
-template: cov_ring-tile
-variables:
-  card_name: tCOV du Salon
-  entity: sensor.tcov_salon_ppb
-  marker2: sensor.tcov_salon_moy_24h
-grid_options:
-  columns: 6
-  rows: auto
-```
-
-- `entity` : `sensor.tcov_salon_ppb` - template ppb (device_class correct pour ring-tile)
-- `marker2` : moy 24h du tCOV brut
-
-### 4. Bouton lien pop-up PM2.5
-
-```yaml
-type: custom:bubble-card
-card_type: button
-button_type: state
-entity: sensor.qualite_air_salon_ikea_pm25
-name: Graph. PM2.5 Salon
-icon: mdi:open-in-new
-show_state: true
-tap_action:
-  action: navigate
-  navigation_path: "#spm25"
-grid_options:
-  columns: 6
-  rows: auto
-card_mod:
-  style: |
-    ha-card { margin-top:-30px; }
-```
-
-Affiche la valeur instantanée du PM2.5 + icône lien → ouvre le pop-up.
-
-### 5. Bouton lien pop-up tCOV
-
-Identique avec `entity: sensor.tcov_salon_ppb`, `unit: ppb`, `navigation_path: "#scov"`.
-
-### 6. Pop-up PM2.5 (vertical-stack)
+### 3. Pop-up PM2.5 (vertical-stack)
 
 ```yaml
 type: vertical-stack
@@ -204,7 +151,7 @@ cards:
       mean_24h_entity: sensor.pm2_5_salon_moy_24h
 ```
 
-### 7. Pop-up tCOV (vertical-stack)
+### 4. Pop-up tCOV (vertical-stack)
 
 ```yaml
 type: vertical-stack
@@ -349,3 +296,4 @@ Source : `TREE_CORRIGE/templates/Air_Quality/A_01_AIR_QUALITY.yaml` - `device_cl
 [2026-11-22] YAML local de la page : 6 cartes mushroom (vertical-stack-in-card) inserees juste sous les separateurs SALON, BUREAU, CHAMBRE (28 cartes). Salon = copie exacte de la prod du 07/11 ; Bureau et Chambre = cartes L6C1_AIR_QUALITE_03 a 06. Controle : page moins les 4 cartes nouvelles == prod du 07/11. Non deploye en prod (le dashboard live n a pas ete modifie).
 [2026-11-22] 4 cartes mushroom (PM2.5 et tCOV, Bureau et Chambre) ajoutees au dossier L6C1 : voir les lignes Carte du tableau des fichiers lies. -->
 <!-- annotations_log: [2026-11-28] L6C1 : lot 2 verif fiches: chemin YAML cite mis au reel (L6C1_Page_AIR_QUALITE.yaml) -->
+<!-- annotations_log: [2026-12-17] L6C1 : mise a jour doc suite au retrait des 6 ring-tile et 6 boutons Graph., tap_action navigate sur les 6 mushroom-entity-card, icones natives et --icon-symbol-size 32px -->

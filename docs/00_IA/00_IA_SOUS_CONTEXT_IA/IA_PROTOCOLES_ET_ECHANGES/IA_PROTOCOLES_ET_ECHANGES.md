@@ -42,7 +42,7 @@
 
 Le /trigul normal (docs .md, local / prod / GitHub) est complete par une etape profonde : comparaison des automations et des scripts UNITE PAR UNITE entre la prod (H:\automations.yaml et H:\scripts.yaml) et les YAML locaux de ReBuild.
 
-Decision : l'etape profonde est INTEGREE au /trigul, ce n'est pas une commande a part. Duree mesuree le 2026-10-11 : 0.5 s de traitement pour 71 unites (62 automations + 9 scripts), 0.7 s appel PowerShell compris, contre environ 1 min 30 pour la partie docs .md. Aucun gain a les separer.
+Decision : l'etape profonde est INTEGREE au /trigul, ce n'est pas une commande a part. Duree mesuree le 2026-10-11 : 0.5 s de traitement pour 78 unites (69 automations + 9 scripts), 0.7 s appel PowerShell compris, contre environ 1 min 30 pour la partie docs .md. Aucun gain a les separer.
 
 Script (ne pas le modifier sans demande) : `docs\04_docs_scripts\04_docs_scripts_SH\hermes_audit_md5_trigul_3md\hermes_audit_md5_trigul_unitaire.py`
 Lancement (PowerShell) : `$env:PYTHONIOENCODING='utf-8'; python -I "C:\Users\Berry Swann\Documents\ReBuild\docs\04_docs_scripts\04_docs_scripts_SH\hermes_audit_md5_trigul_3md\hermes_audit_md5_trigul_unitaire.py"`
@@ -69,7 +69,7 @@ Regles : lecture seule sur H: et sur les YAML locaux ; le script n'ecrit que les
 - Script : `docs/04_docs_scripts/04_docs_scripts_SH/Check_prod_fonctionnelle/Check_prod_fonctionnelle.py` (lecture seule, fiche dans 04_docs_scripts_SH_MD). Le manifeste est dans le script.
 - Palier 1 vital (98 fichiers) : YAML racine (configuration, automations, scripts, sql, input_button, input_datetime, input_select) et dossiers sensors, templates, utility_meter, command_line, shell_command, groups, input_booleans, input_number, timers, scripts, .scripts. Hors manifeste (decide par Eric) : scenes.yaml, blueprints, themes, custom_components et www/community (HACS), .storage, images non citees par le dashboard.
 - 4 colonnes : P prod racine (celle qui tourne) | R GitHub | L local | M prod miroir docs. Un fichier critique est bon seulement s'il est vert dans les 4. Un tree special prod (98 fichiers par dossier) est ecrit dans le rapport.
-- automations.yaml et scripts.yaml : copie dans leur dossier ORIGINAL respectif (fait par le trigul profond), extraction des 63 automations et 9 scripts, comparaison unite par unite avec le local, MD5 de la copie egal a H:. Le controle lit cette copie, jamais H: directement ; pas de copie du jour = ecart (lancer le profond d'abord).
+- automations.yaml et scripts.yaml : copie dans leur dossier ORIGINAL respectif (fait par le trigul profond), extraction des 69 automations et 9 scripts, comparaison unite par unite avec le local, MD5 de la copie egal a H:. Le controle lit cette copie, jamais H: directement ; pas de copie du jour = ecart (lancer le profond d'abord).
 - Donnees et images (notifs/*.txt, 18 images du dashboard : 15 meteocons svg, mini pc.png, RPi4B3.png, www/weather/meteo_france_alerte_nodata.png) : verifiees seulement entre la prod et GitHub, jamais copiees en local, en toute fin de controle. Exceptions ajoutees au .gitignore de H: le 2026-10-31 (ancien fichier dans TEMPO\Groupe_C\gitignore_avant_2026-10-31).
 - Lancement : etape D de `trigul_run.py`, apres B1 (profond). Rapport : `historique\03_RAPPORTS\06_MD5\06_PROD_FONCTIONNELLE\prod_fonctionnelle_AAAA-MM-JJ.txt`. Code de retour 1 si ecart au palier 1.
 - /histo : controle a lancer a l'etape 6 (point 14, trace controles_6H) ; un palier 1 en ecart bloque le push 5C et l'extinction de /histo-final, il est dit en tete du rapport.

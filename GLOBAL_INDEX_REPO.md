@@ -21,7 +21,7 @@
 *Dernière mise à jour : 2026-11-17 (07h25) - fiches realignees sur la prod : automatisations J a O (offset_* a la place de offset_nuit_*), eco_prises (filtre unavailable + garde du spy sensor.eco_prises_spy), spy PC/TV durci, master clim (correction 1/2/2). Aucune entree ajoutee ni retiree.*
 *Dernière mise à jour : 2026-11-23 (histo-final) - entrées ajoutées : input_number/P1_Consigne_groupe_3/ (decalage groupe 3) et CAHIER_DES_CHARGES_REBUILD_v1.html. Automation Track_Clim (id 1795272726443) : export local YAML et fiche crees le 2026-11-23, entree ajoutee apres (H).*
 *Dernière mise à jour : 2026-11-12 (21h, /histo-final) - entrées ajoutées : les 3 automatisations de jour (M, N, O) Consigne jour anti-derive Salon / Bureau / Chambre, les 3 input_number clim_consigne_jour_* et les 3 timers clim_consigne_jour_*_10mn ; budget MAJ : core 2026.11.1 et SmartIR ecartes, wind rose, custom brand et samba installes
-*Dernière mise à jour : 2026-11-11 (21h, /histo-final) - entrées ajoutées : les 3 timers de consigne de nuit (timers/P1_Consigne_nuit_21h_7h30/) et les 3 input_number de consigne de nuit (input_number/P1_Consigne_nuit_anti_derive/) ; dossier input_number/Meteo/ corrigé (previous.temperature_et_humidit -> previous.temperature_et_humidity) ; bloc timers SDB remis sur les dossiers réels P1_Soufflant_SDB et P1_timers_seche_serviette_SDB (l'ancien chemin P1_timers/ n'existe plus)
+*Dernière mise à jour : 2026-11-11 (21h, /histo-final) - entrées ajoutées : les 3 timers de consigne de nuit (timers/P1_Consigne_nuit_21h00_06h00/) et les 3 input_number de consigne de nuit (input_number/P1_Consigne_nuit_anti_derive/) ; dossier input_number/Meteo/ corrigé (previous.temperature_et_humidit -> previous.temperature_et_humidity) ; bloc timers SDB remis sur les dossiers réels P1_Soufflant_SDB et P1_timers_seche_serviette_SDB (l'ancien chemin P1_timers/ n'existe plus)
 *Dernière mise à jour : 2026-11-09 (20h45, /histo-final) - entrée ajoutée : IA_PRISE_eCO.md (fiche des prises eCO, docs/00_IA/00_IA_SOUS_CONTEXT_IA/IA_PRISE_eCO/)*
 *Dernière mise à jour : 2026-10-29 (22h) - lien de la fiche Audit_md5_yaml.md remis sur son dossier (01_scripts.sh_md/Audit_md5_yaml/) après le rangement des fiches de .scripts un dossier par fichier ; aucun fichier ajouté ni supprimé*
 *Dernière mise à jour : 2026-10-31 (18h44) - entrées ajoutées : Push_5C.py et Sync_98_sauvegarde.py (scripts python, recompté : 16)*
@@ -215,27 +215,27 @@
 </details>
 
 <details>
-<summary><b>timers/P1_Consigne_nuit_21h_7h30/</b> &nbsp;|&nbsp; Helpers timer de la consigne de nuit (10 mn par pièce, anti-dérive)</summary>
+<summary><b>timers/P1_Consigne_nuit_21h00_06h00/</b> &nbsp;|&nbsp; Helpers timer de la consigne de nuit (10 mn par pièce, anti-dérive)</summary>
 <blockquote>
-⚙️ <a href="docs/01_docs_config_system/01_config_system_SH_PY_YAML/timers/P1_Consigne_nuit_21h_7h30/P1_timer_10mn_consigne_nuit_salon.yaml">P1_timer_10mn_consigne_nuit_salon.yaml</a><br>
-⚙️ <a href="docs/01_docs_config_system/01_config_system_SH_PY_YAML/timers/P1_Consigne_nuit_21h_7h30/P1_timer_10mn_consigne_nuit_bureau.yaml">P1_timer_10mn_consigne_nuit_bureau.yaml</a><br>
-⚙️ <a href="docs/01_docs_config_system/01_config_system_SH_PY_YAML/timers/P1_Consigne_nuit_21h_7h30/P1_timer_10mn_consigne_nuit_chambre.yaml">P1_timer_10mn_consigne_nuit_chambre.yaml</a>
+⚙️ <a href="docs/01_docs_config_system/01_config_system_SH_PY_YAML/timers/P1_Consigne_nuit_21h00_06h00/P1_timer_10mn_consigne_nuit_salon.yaml">P1_timer_10mn_consigne_nuit_salon.yaml</a><br>
+⚙️ <a href="docs/01_docs_config_system/01_config_system_SH_PY_YAML/timers/P1_Consigne_nuit_21h00_06h00/P1_timer_10mn_consigne_nuit_bureau.yaml">P1_timer_10mn_consigne_nuit_bureau.yaml</a><br>
+⚙️ <a href="docs/01_docs_config_system/01_config_system_SH_PY_YAML/timers/P1_Consigne_nuit_21h00_06h00/P1_timer_10mn_consigne_nuit_chambre.yaml">P1_timer_10mn_consigne_nuit_chambre.yaml</a>
 </blockquote>
 </details>
 
 <details>
 <summary><b>timers/P1_Soufflant_SDB/</b> &nbsp;|&nbsp; Helpers timer du soufflant SDB (60 mn / 10 mn)</summary>
 <blockquote>
-⚙️ <a href="docs/01_docs_config_system/01_config_system_SH_PY_YAML/timers/P1_Soufflant_SDB/P1_timer_60mn_soufflant_SDB.yaml">P1_timer_60mn_soufflant_SDB.yaml</a><br>
-⚙️ <a href="docs/01_docs_config_system/01_config_system_SH_PY_YAML/timers/P1_Soufflant_SDB/P1_timer_10mn_soufflant_SDB.yaml">P1_timer_10mn_soufflant_SDB.yaml</a>
+⚙️ <a href="docs/01_docs_config_system/01_config_system_SH_PY_YAML/timers/P1_Soufflant_SDB/60mn/P1_timer_60mn_soufflant_SDB.yaml">P1_timer_60mn_soufflant_SDB.yaml</a><br>
+⚙️ <a href="docs/01_docs_config_system/01_config_system_SH_PY_YAML/timers/P1_Soufflant_SDB/10mn/P1_timer_10mn_soufflant_SDB.yaml">P1_timer_10mn_soufflant_SDB.yaml</a>
 </blockquote>
 </details>
 
 <details>
 <summary><b>timers/P1_timers_seche_serviette_SDB/</b> &nbsp;|&nbsp; Helpers timer du sèche-serviettes SDB (2 h / 10 mn)</summary>
 <blockquote>
-⚙️ <a href="docs/01_docs_config_system/01_config_system_SH_PY_YAML/timers/P1_timers_seche_serviette_SDB/P1_timer_2h_seche_serviettes_SDB.yaml">P1_timer_2h_seche_serviettes_SDB.yaml</a><br>
-⚙️ <a href="docs/01_docs_config_system/01_config_system_SH_PY_YAML/timers/P1_timers_seche_serviette_SDB/P1_timer_10mn_seche_serviettes_SDB.yaml">P1_timer_10mn_seche_serviettes_SDB.yaml</a><br>
+⚙️ <a href="docs/01_docs_config_system/01_config_system_SH_PY_YAML/timers/P1_timers_seche_serviette_SDB/2h/P1_timer_2h_seche_serviettes_SDB.yaml">P1_timer_2h_seche_serviettes_SDB.yaml</a><br>
+⚙️ <a href="docs/01_docs_config_system/01_config_system_SH_PY_YAML/timers/P1_timers_seche_serviette_SDB/10mn/P1_timer_10mn_seche_serviettes_SDB.yaml">P1_timer_10mn_seche_serviettes_SDB.yaml</a><br>
 📄 <a href="docs/03_docs_automations/03_docs_automations_MD/P1_03_Chauffage_salle_de_bain/P1_XX_Timers_SDB_soufflant_et_seche_serviettes/P1_XX_Timers_SDB_soufflant_et_seche_serviettes.md">Fiche commune timers SDB</a>
 </blockquote>
 </details>
@@ -701,7 +701,7 @@ DEPENDANCES_GLOBALES_HERMES_V1.md (carte vivante ; l'ancien DEPENDANCES_GLOBALES
 </details>
 
 <details>
-<summary><code>P1_01_clim_logique_system_autom.yaml</code> - 2 entité(s) - <a href="templates/P1_clim_chauffage/P1_01_MASTER/P1_01_clim_logique_system_autom.yaml">voir fichier</a></summary>
+<summary><code>P1_01_clim_logique_system_autom.yaml</code> - 2 entité(s) - <a href="templates/P1_clim_chauffage/P1_01_MASTER/P1_01_clim_logique_system_autom/P1_01_clim_logique_system_autom.yaml">voir fichier</a></summary>
 <blockquote><ul>
 <li><code>sensor.temperature_delta_affichage</code></li>
 <li><code>sensor.temperature_moyenne_interieure</code></li>
@@ -853,7 +853,7 @@ retiré entièrement - ce fichier utility_meter ne produit que des <code>sensor.
 </details>
 
 <details>
-<summary><code>P1_01_clim_logique_system_autom.yaml</code> - 2 entité(s) - <a href="templates/P1_clim_chauffage/P1_01_MASTER/P1_01_clim_logique_system_autom.yaml">voir fichier</a></summary>
+<summary><code>P1_01_clim_logique_system_autom.yaml</code> - 2 entité(s) - <a href="templates/P1_clim_chauffage/P1_01_MASTER/P1_01_clim_logique_system_autom/P1_01_clim_logique_system_autom.yaml">voir fichier</a></summary>
 <blockquote><ul>
 <li><code>sensor.delta_ademe_recommande</code></li>
 <li><code>sensor.temperature_moyenne_interieure</code></li>
@@ -928,7 +928,7 @@ retiré entièrement - ce fichier utility_meter ne produit que des <code>sensor.
 </details>
 
 <details>
-<summary><code>P1_01_clim_logique_system_autom.yaml</code> - 1 entité(s) - <a href="templates/P1_clim_chauffage/P1_01_MASTER/P1_01_clim_logique_system_autom.yaml">voir fichier</a></summary>
+<summary><code>P1_01_clim_logique_system_autom.yaml</code> - 1 entité(s) - <a href="templates/P1_clim_chauffage/P1_01_MASTER/P1_01_clim_logique_system_autom/P1_01_clim_logique_system_autom.yaml">voir fichier</a></summary>
 <blockquote><ul>
 <li><code>sensor.temperature_delta_affichage</code></li>
 </ul></blockquote>
@@ -1580,7 +1580,7 @@ déplacées vers natives.
 </details>
 
 <details>
-<summary><code>P1_01_clim_logique_system_autom.yaml</code> - 2 entité(s) - <a href="templates/P1_clim_chauffage/P1_01_MASTER/P1_01_clim_logique_system_autom.yaml">voir fichier</a></summary>
+<summary><code>P1_01_clim_logique_system_autom.yaml</code> - 2 entité(s) - <a href="templates/P1_clim_chauffage/P1_01_MASTER/P1_01_clim_logique_system_autom/P1_01_clim_logique_system_autom.yaml">voir fichier</a></summary>
 <blockquote><ul>
 <li><code>sensor.temperature_delta_affichage</code></li>
 <li><code>sensor.temperature_moyenne_interieure</code></li>
