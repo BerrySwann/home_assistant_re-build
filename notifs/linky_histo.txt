@@ -108,3 +108,4 @@ Home Assistant notifications (Log started: 2026-08-31T18:24:31.482888+00:00)
 13/12 | Linky : 18.03 kWh
 14/12 | Linky : 16.3 kWh
 15/12 | Linky : 11.79 kWh
+16/12 | Linky : 14.12 kWh
