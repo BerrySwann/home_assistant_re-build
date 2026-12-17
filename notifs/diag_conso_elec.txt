@@ -26350,3 +26350,4 @@ Home Assistant notifications (Log started: 2025-12-20T19:43:03.751958+00:00)
 [Mamour: WIFI/CELL] | 17/12 18:15 | Hyg:0.0 | Cuis:0.61 | Froid:0.62 | Chauff:5.37 | Avg 4:294.5 | Multi:1.27 | Lum:0.28 | Autres:0.24 | Ti:20.7°C | Ext:11.7°C | DUT S/R/B/C:4.3/0.0/5.9/5.8
 [Mamour: WIFI/CELL] | 17/12 18:30 | Hyg:0.0 | Cuis:0.61 | Froid:0.63 | Chauff:5.51 | Avg 4:298.0 | Multi:1.37 | Lum:0.3 | Autres:0.25 | Ti:20.7°C | Ext:11.7°C | DUT S/R/B/C:4.5/0.0/6.0/5.8
 [Mamour: WIFI/CELL] | 17/12 18:45 | Hyg:0.0 | Cuis:0.61 | Froid:0.63 | Chauff:5.62 | Avg 4:300.0 | Multi:1.57 | Lum:0.31 | Autres:0.33 | Ti:20.8°C | Ext:11.7°C | DUT S/R/B/C:4.6/0.0/6.0/5.9
+[Mamour: WIFI/CELL] | 17/12 19:00 | Hyg:0.0 | Cuis:0.61 | Froid:0.65 | Chauff:5.72 | Avg 4:301.2 | Multi:1.57 | Lum:0.33 | Autres:0.34 | Ti:20.8°C | Ext:11.9°C | DUT S/R/B/C:4.8/0.0/6.1/5.9
