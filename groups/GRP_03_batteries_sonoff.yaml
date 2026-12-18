@@ -27,7 +27,7 @@
 sonoff_devices:
   name: "SONOFF Devices"
   entities:
-    - sensor.th_balcon_nord_battery
+    - sensor.th_balcon_sud_battery
     - sensor.th_bureau_battery
     - sensor.th_chambre_battery
     - sensor.th_cuisine_battery
