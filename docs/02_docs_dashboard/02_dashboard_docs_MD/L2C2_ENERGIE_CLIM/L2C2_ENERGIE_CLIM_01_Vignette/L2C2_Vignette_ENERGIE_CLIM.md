@@ -2,7 +2,7 @@
 <div align="center">
 
 [![Statut](https://img.shields.io/badge/Statut-Actif-0f9d58?style=flat-square)](.)&nbsp;
-[![MàJ](https://img.shields.io/badge/MàJ-2026--10--30-44739e?style=flat-square)](.)&nbsp;
+[![MàJ](https://img.shields.io/badge/MàJ-2026--12--18-44739e?style=flat-square)](.)&nbsp;
 [![HA](https://img.shields.io/badge/HA-2026.10.4-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
 [![IA Partner](https://img.shields.io/badge/IA_Partner-Claude_Sonnet_5.5-blueviolet?style=flat-square)](.)&nbsp;
 [![Source](https://img.shields.io/badge/Source-Interne-2196f3?style=flat-square)](.)&nbsp;
@@ -128,7 +128,7 @@ tap_action:
   navigation_path: /dashboard-tablette/energie-clim
 styles:
   card:
-    - aspect-ratio: 1/1
+    - aspect-ratio: 1/1.1
     - border-radius: 10px
     - background: transparent
     - border-width: 3px
@@ -373,3 +373,7 @@ Vérifier `sensor.conso_clim_rad_total_quotidien` et `sensor.conso_clim_rad_tota
 <!-- obsidian-wikilinks -->
 ---
 *Liens : [[DEPENDANCES_GLOBALES]]  [[PAGE_ENERGIE_CLIM]]  [[L1C3_Vignette_CLIM]]  [[L2C1_Vignette_ENERGIE_GENERALE]]  [[L2C3_Vignette_ENERGIE_ECLAIRAGE]]*
+
+<!-- annotations_log:
+[2026-12-18] L2C2 : passage aspect-ratio 1/1 -> 1/1.1
+-->

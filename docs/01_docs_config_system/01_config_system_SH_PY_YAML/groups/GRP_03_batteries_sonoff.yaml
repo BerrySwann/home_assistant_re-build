@@ -27,7 +27,7 @@
 sonoff_devices:
   name: "SONOFF Devices"
   entities:
-    - sensor.th_balcon_nord_battery
+    - sensor.th_balcon_sud_battery
     - sensor.th_bureau_battery
     - sensor.th_chambre_battery
     - sensor.th_cuisine_battery
@@ -40,3 +40,5 @@ sonoff_devices:
     - sensor.contact_fenetre_chambre_sonoff_battery
     - sensor.tongel_battery
     - sensor.porte_congel_battery
+# annotations_log:
+# [2026-12-18] L5C1 : alignement sur prod H: (th_balcon_nord_battery -> th_balcon_sud_battery, balcon nord passe en GRP_04 NodOn)

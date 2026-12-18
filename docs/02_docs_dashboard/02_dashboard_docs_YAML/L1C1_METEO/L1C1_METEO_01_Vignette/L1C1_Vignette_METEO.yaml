@@ -10,7 +10,7 @@ custom_fields:
   info: "[[[ return states['sensor.vence_original_condition'].state + ' - ' + Math.round(parseFloat(states['sensor.th_balcon_nord_temperature'].state)) + '°' ]]]"
 styles:
   card:
-    - aspect-ratio: 1/1
+    - aspect-ratio: 1/1.1
     - border-radius: 10px
     - background: transparent
     - border-width: 3px
@@ -40,3 +40,5 @@ styles:
       - color: white
       - font-size: 80%
       - font-weight: bold
+# annotations_log:
+# [2026-12-18] L1C1 : passage aspect-ratio 1/1 -> 1/1.1

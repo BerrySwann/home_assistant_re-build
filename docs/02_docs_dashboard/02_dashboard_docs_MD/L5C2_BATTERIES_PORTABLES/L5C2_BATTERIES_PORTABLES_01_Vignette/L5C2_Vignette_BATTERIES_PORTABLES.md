@@ -1,7 +1,7 @@
 <div align="center">
 
 [![Statut](https://img.shields.io/badge/Statut-Actif-0f9d58?style=flat-square)](.)&nbsp;
-[![Modifié](https://img.shields.io/badge/MàJ-2026--10--11-44739e?style=flat-square)](.)&nbsp;
+[![Modifié](https://img.shields.io/badge/MàJ-2026--12--18-44739e?style=flat-square)](.)&nbsp;
 [![HA](https://img.shields.io/badge/HA-2026.3-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
 [![IA Partner](https://img.shields.io/badge/IA_Partner-Claude_Sonnet_5.5-blueviolet?style=flat-square)](.)&nbsp;
 [![Source](https://img.shields.io/badge/Source-Interne-2196f3?style=flat-square)](.)&nbsp;
@@ -87,7 +87,7 @@ tap_action:
   navigation_path: /dashboard-tablette/phone
 styles:
   card:
-    - aspect-ratio: 1/1
+    - aspect-ratio: 1/1.1
     - border-radius: 10px
     - background: transparent
     - border-width: 3px
@@ -259,3 +259,7 @@ custom_fields:
 <!-- obsidian-wikilinks -->
 ---
 *Liens : [[DEPENDANCES_GLOBALES]]  [[PAGE_BATTERIES_PORTABLES_GAUCHE]]  [[PAGE_BATTERIES_PORTABLES_DROITE]]  [[L5C1_Vignette_PILES_BATTERIES]]  [[L5C3_Vignette_MARIADB]]*
+
+<!-- annotations_log:
+[2026-12-18] L5C2 : passage aspect-ratio 1/1 -> 1/1.1
+-->

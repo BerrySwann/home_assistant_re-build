@@ -229,7 +229,7 @@ cards:
     icon: mdi:thermometer
     icon_color: first
     entities:
-    - sensor.th_balcon_nord_battery
+    - sensor.th_balcon_sud_battery
     - sensor.th_salon_battery
     - sensor.th_cellier_battery
     - sensor.th_cuisine_battery
@@ -262,6 +262,59 @@ cards:
         border: none !important;
       }
   style: '.groupItems { max-height: 2000px !important; }'
+- type: heading
+  icon: mdi:battery-high
+  heading_style: title
+  badges: []
+  layout_options:
+    grid_columns: full
+    grid_rows: 1
+  heading: Batteries — thermostats NodOn
+- type: custom:battery-state-card
+  secondary_info: '{last_changed}'
+  colors:
+    steps:
+    - '#ff0000'
+    - '#ffff00'
+    - '#00ff00'
+    gradient: true
+  filter:
+    exclude:
+    - name: entity_id
+      value: sensor.ne2213_*
+    - name: entity_id
+      value: sensor.gm1901_battery_level
+    - name: entity_id
+      value: sensor.sm_a530f_battery_level
+    - name: entity_id
+      value: sensor.tablette_battery_level
+  collapse:
+  - name: 'Thermostats NodOn (Total : {count} / Mini. : {min} %)'
+    secondary_info: 'Niveaux de batterie : {range} %'
+    icon: mdi:thermometer
+    icon_color: first
+    entities:
+    - sensor.th_balcon_nord_battery
+  sort:
+    by: state
+  bulk_rename:
+  - from: ' Batterie'
+  - from: ' Battery'
+  - from: ' level'
+  - from: ' (HUE)'
+  - from: Hue Smart
+  - from: button
+    to: Bouton
+  - from: Th
+    to: Thermostat
+  card_mod:
+    style: |
+      ha-card {
+        background: none !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+  style: '.groupItems { max-height: 2000px !important; }'
 
 # annotations_log:
 # [2026-10-24] R80 : ajout de style: ".groupItems { max-height: 2000px !important; }" sur les 4 cartes battery-state-card (HUE, IKEA, SONOFF fenetres, SONOFF thermostats) - corrige la troncature du groupe deplie
@@ -269,3 +322,4 @@ cards:
 # NOTE : etat replie intact (regle .toggler:not(.expanded) + div plus specifique). Etat prod : config_hash dashboard-tablette b7f83c05. Retour arriere : supprimer la cle style des 4 cartes (hash d'origine 52b872df)
 # [2026-10-24] Synchro prod -> local de la section BATTERY (BP) : ce fichier reprend l'etat reel de la prod (entites et titres de la prod, ex. IKEA : sensor.inter_soufflant_salle_de_bain_ikea_rodret_battery). Etat precedent : sauvegarde du 2026-09-24 (bak 2026_10_24_14h31m05s puis bak ci-dessous)
 # [2026-10-24] R83 / L5C1 : entity_id Hue d'entree renommes entee -> entree (Hue Smart button Entree 1 et 2), apres renommage dans HA, accord d'Eric 15:42 ; nouvel etat prod : config_hash dashboard-tablette 30c333f5 (ancien b7f83c05)
+# [2026-12-18] L5C1 : th_balcon_nord_battery deplace vers nouvelle carte Thermostats NodOn ; th_balcon_sud_battery ajoute a Thermostats SONOFF

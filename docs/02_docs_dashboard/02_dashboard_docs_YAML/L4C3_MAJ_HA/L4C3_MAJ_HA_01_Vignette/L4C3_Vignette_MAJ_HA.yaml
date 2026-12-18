@@ -1,13 +1,13 @@
 type: custom:button-card
 entity: sensor.available_updates
 icon: mdi:home-assistant
-aspect_ratio: 1/1
 name: Software | modules
 tap_action:
   action: navigate
   navigation_path: /dashboard-tablette/maj
 styles:
   card:
+    - aspect-ratio: 1/1.1
     - border-radius: 10px
     - background: transparent
     - border-width: 3px
@@ -58,3 +58,5 @@ custom_fields:
       else if (entity.state == '1') return '1 mise à jour';
       else return entity.state + ' mises à jour';
     ]]]
+# annotations_log:
+# [2026-12-18] L4C3 : passage styles.card aspect-ratio 1/1.1 (remplace aspect_ratio 1/1)

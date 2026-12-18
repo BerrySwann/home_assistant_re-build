@@ -1,7 +1,7 @@
 <div align="center">
 
 [![Statut](https://img.shields.io/badge/Statut-Actif-0f9d58?style=flat-square)](.)&nbsp;
-[![Modifié](https://img.shields.io/badge/MàJ-2026--11--28-44739e?style=flat-square)](.)&nbsp;
+[![Modifié](https://img.shields.io/badge/MàJ-2026--12--18-44739e?style=flat-square)](.)&nbsp;
 [![HA](https://img.shields.io/badge/HA-2025.2-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
 [![IA Partner](https://img.shields.io/badge/IA_Partner-Claude_Sonnet_5.5-blueviolet?style=flat-square)](.)&nbsp;
 [![Source](https://img.shields.io/badge/Source-Interne-2196f3?style=flat-square)](.)&nbsp;
@@ -690,4 +690,7 @@ Deux capteurs affiches par cette page ont ete renommes pour sortir les prenoms d
 Le renommage a ete fait cote Home Assistant, pas seulement dans les cartes : les deux entites ont ete supprimees
 puis recreees sous leur nouveau nom, donc l'historique de ces courbes repart de la date du changement. Les anciennes
 valeurs restent en base sous les anciens noms et ne s'affichent plus.
-<!-- annotations_log: [2026-11-28] L1C2 : lot 3 verif fiches: noms corriges apres renommage du 2026-11-03 (corrige_mamour/eric -> salon/bureau), temperature_cible retire de la liste du YAML maitre -->
+<!-- annotations_log:
+[2026-11-28] L1C2 : lot 3 verif fiches: noms corriges apres renommage du 2026-11-03 (corrige_mamour/eric -> salon/bureau), temperature_cible retire de la liste du YAML maitre
+[2026-12-18] L1C2 : ajout graphe Balcon Sud (sensor.th_balcon_sud_humidity / _temperature + vence_temperature) sous le graphe Exterieur (Balcon Nord)
+-->

@@ -18,7 +18,7 @@ triggers_update:
   - sensor.genelec_appart_cout_hc_quotidien
 styles:
   card:
-    - aspect-ratio: 1/1
+    - aspect-ratio: 1/1.1
     - border-radius: 10px
     - background: transparent
     - border-width: 3px
@@ -135,3 +135,5 @@ card_mod:
       box-shadow: none !important;
       background: transparent;
     }
+# annotations_log:
+# [2026-12-18] L2C1 : passage aspect-ratio 1/1 -> 1/1.1

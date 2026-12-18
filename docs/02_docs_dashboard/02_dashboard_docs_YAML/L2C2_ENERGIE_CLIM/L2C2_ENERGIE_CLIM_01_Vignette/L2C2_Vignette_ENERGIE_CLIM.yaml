@@ -56,7 +56,7 @@ tap_action:
   navigation_path: /dashboard-tablette/energie-clim
 styles:
   card:
-    - aspect-ratio: 1/1
+    - aspect-ratio: 1/1.1
     - border-radius: 10px
     - background: transparent
     - border-width: 3px
@@ -175,3 +175,5 @@ custom_fields:
         return `<span style="display: block; text-align: right; line-height: 1.2; ${style}">${displayVal} <span style="font-size: 5px;">${unit}</span></span>`;
       }).join('');
     ]]]
+# annotations_log:
+# [2026-12-18] L2C2 : passage aspect-ratio 1/1 -> 1/1.1

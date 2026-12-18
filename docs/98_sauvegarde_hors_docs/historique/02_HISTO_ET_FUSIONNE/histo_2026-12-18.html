@@ -1,0 +1,72 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="generator" content="histo_html.py"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Journal de bord 2026-12-18</title><style>body{font-family:system-ui,Arial,sans-serif;margin:0 auto;padding:20px 16px;max-width:1000px;background:#12181b;color:#e4eaed;font-size:15px;line-height:1.55}
+h1{margin:0 0 4px}h2{margin:34px 0 6px;border-bottom:1px solid #2c383d;padding-bottom:4px}h3{margin:18px 0 4px}h4{margin:16px 0 4px;color:#4fb8c9}
+p{margin:6px 0}.mut,.src{color:#93a3ab;font-size:.85rem}a{color:#4fb8c9}hr{border:0;border-top:1px solid #2c383d;margin:14px 0}
+pre{background:#1a2226;border:1px solid #2c383d;border-radius:4px;padding:10px 12px;white-space:pre-wrap;word-break:break-word;font:13px/1.5 ui-monospace,Consolas,monospace;margin:6px 0}
+code{background:#1a2226;border:1px solid #2c383d;border-radius:3px;padding:0 4px;font:13px ui-monospace,Consolas,monospace}
+ul{margin:4px 0 4px 20px;padding:0}li{margin:2px 0}nav{margin:10px 0}nav a{margin-right:12px}
+table{border-collapse:collapse;width:100%;background:#1a2226;border:1px solid #2c383d}th,td{padding:6px 8px;border-bottom:1px solid #2c383d;text-align:left}th{color:#93a3ab;font-weight:500;font-size:.8rem}</style></head><body>
+<h1>Journal de bord du 2026-12-18</h1><p class="mut">2 session(s)</p>
+<nav><a href="index.html">Liste des jours</a> <a href="#s1">Session S1</a><a href="#s2">Session S2</a></nav>
+<section id="s1"><h2>Session S1</h2><p class="src">Source : histo_2026-12-18_s1.md</p>
+<h3>Journal HA ReBuild - <strong>2026-12-18</strong> (Session <strong>S1</strong>)</h3>
+<ul>
+<li><strong>Session</strong> : ~30 min (21h00 - 21h30)</li>
+<li><strong>Branche active</strong> : <code>docs/</code></li>
+</ul>
+<h4>Fichiers valides</h4>
+<ul>
+<li><code>docs/02_docs_dashboard/02_dashboard_docs_YAML/L1C2_TEMPERATURES/L1C2_TEMPERATURES_01_Vignette/L1C2_Vignette_TEMPERATURES.yaml</code> et <code>.md</code> - ajout <code>Balcon S.</code> (<code>sensor.th_balcon_sud_temperature</code>, <code>sensor.th_balcon_sud_humidity</code>) sous <code>Balcon N.</code>, 16 -&gt; 18 entites, deploye sur <code>dashboard-tablette</code> <strong>[v]</strong></li>
+<li><code>docs/02_docs_dashboard/02_dashboard_docs_YAML/L1C1..L6C3/<em>_01_Vignette/</em>.yaml</code> et <code>.md</code> (18 vignettes + fiches) - passage <code>styles.card</code> <code>aspect-ratio: 1/1</code> -&gt; <code>1/1.1</code> (conversion <code>aspect_ratio</code> pour L4C1/L4C2/L4C3), deploye sur <code>dashboard-tablette</code> <strong>[v]</strong></li>
+<li><code>docs/01_docs_config_system/01_config_system_SH_PY_YAML/groups/GRP_04_batteries_nodon.yaml</code> - creation en local (<code>nodon_devices</code>, <code>sensor.th_balcon_nord_battery</code>), correction du brouillon <code>H:\groups\GRP_04_batteries_nodon.yaml</code>, pousse vers <code>H:\groups\</code> et <code>H:\docs\</code>, <code>group.reload</code> <strong>[v]</strong></li>
+<li><code>docs/01_docs_config_system/01_config_system_SH_PY_YAML/groups/GRP_03_batteries_sonoff.yaml</code> - alignement sur <code>H:\groups\</code> (<code>th_balcon_nord_battery</code> -&gt; <code>th_balcon_sud_battery</code>), pousse vers <code>H:\groups\</code> et <code>H:\docs\</code> <strong>[v]</strong></li>
+<li><code>docs/02_docs_dashboard/02_dashboard_docs_YAML/L5C1_PILES_BATTERIES/L5C1_PILES_BATTERIES_01_Vignette/L5C1_Vignette_PILES_BATTERIES.yaml</code> et <code>.md</code> - ajout ligne <code>NODON</code> (<code>group.nodon_devices</code>), deploye sur <code>dashboard-tablette</code> <strong>[v]</strong></li>
+<li><code>docs/02_docs_dashboard/02_dashboard_docs_YAML/L5C1_PILES_BATTERIES/L5C1_PILES_BATTERIES_02_Page/L5C1_Page_PILES_BATTERIES.yaml</code> et <code>.md</code> - ajout section <code>Thermostats NodOn</code> (<code>sensor.th_balcon_nord_battery</code>) et <code>th_balcon_sud_battery</code> dans <code>Thermostats SONOFF</code>, deploye sur <code>dashboard-tablette</code> (<code>battery-bp</code>) <strong>[v]</strong></li>
+<li><code>docs/03_docs_automations/03_docs_automations_YAML/Gestion_des_stores/Gestion_simple_du_store_salon_matin_soir/Gestion_simple_du_store_salon_matin_soir.yaml</code> et <code>Gestion_store_salon.md</code> - remplacement <code>sensor.th_balcon_nord_temperature</code> -&gt; <code>sensor.th_balcon_sud_temperature</code> (3 occurrences), backup <code>H:\automations.yaml</code> dans <code>Automations_yaml_original</code>, deploye via API HA (<code>config_hash</code> <code>d8ca0c71f5e2d765</code>) <strong>[v]</strong></li>
+</ul>
+<h4>En cours</h4>
+<ul>
+<li>(aucun)</li>
+</ul>
+<h4>Erreurs resolues</h4>
+<ul>
+<li><code>H:\groups\GRP_04_batteries_nodon.yaml</code> : copie de <code>GRP_03</code> gardant la cle <code>sonoff_devices:</code> et l'en-tete SONOFF -&gt; corrige en <code>nodon_devices:</code> et <code>GRP 04 - BATTERIES : NODON DEVICES</code> <strong>[resolu]</strong></li>
+</ul>
+<h4>Taches backlog (TODO.html)</h4>
+<ul>
+<li>(aucune modifiee)</li>
+</ul>
+<h4>Prochaine action</h4>
+<ul>
+<li>Verifier visuellement le rendu <code>aspect-ratio: 1/1.1</code> et les 9 lignes de L1C2 sur la tablette.</li>
+</ul>
+<p><em>Fin du journal</em></p>
+</section>
+<section id="s2"><h2>Session S2</h2><p class="src">Source : histo_2026-12-18_s2.md</p>
+<h3>Journal HA ReBuild - <strong>2026-12-18</strong> (Session <strong>S2</strong>)</h3>
+<ul>
+<li><strong>Session</strong> : ~5 min (21h37 - 21h40)</li>
+<li><strong>Branche active</strong> : <code>docs/</code></li>
+</ul>
+<h4>Fichiers valides</h4>
+<ul>
+<li><code>docs/02_docs_dashboard/02_dashboard_docs_YAML/L1C2_TEMPERATURES/L1C2_TEMPERATURES_02_Page/L1C2_Page_TEMPERATURES.yaml</code> et <code>.md</code> - ajout graphe <code>Balcon Sud</code> (<code>sensor.th_balcon_sud_humidity</code>, <code>sensor.vence_temperature</code>, <code>sensor.th_balcon_sud_temperature</code>) sous le graphe <code>Extèrieur</code> (Balcon Nord), deploye sur <code>dashboard-tablette</code> (<code>views[2]</code>, <code>config_hash</code> <code>52560944acbd5a19</code>) et pousse vers <code>H:\docs</code> <strong>[v]</strong></li>
+</ul>
+<h4>En cours</h4>
+<ul>
+<li>(aucun)</li>
+</ul>
+<h4>Erreurs resolues</h4>
+<ul>
+<li>(aucune)</li>
+</ul>
+<h4>Taches backlog (TODO.html)</h4>
+<ul>
+<li>(aucune modifiee)</li>
+</ul>
+<h4>Prochaine action</h4>
+<ul>
+<li>Verifier visuellement le rendu des deux graphes Exterieur (Nord et Sud) sur la page <code>temperatures</code> de la tablette.</li>
+</ul>
+<p><em>Fin du journal</em></p>
+</section>
+</body></html>

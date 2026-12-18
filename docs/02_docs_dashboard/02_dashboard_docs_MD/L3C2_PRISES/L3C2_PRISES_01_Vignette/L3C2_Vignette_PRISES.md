@@ -1,7 +1,7 @@
 <div align="center">
 
 [![Statut](https://img.shields.io/badge/Statut-Actif-0f9d58?style=flat-square)](.)&nbsp;
-[![Modifié](https://img.shields.io/badge/MàJ-2026--11--28-44739e?style=flat-square)](.)&nbsp;
+[![Modifié](https://img.shields.io/badge/MàJ-2026--12--18-44739e?style=flat-square)](.)&nbsp;
 [![HA](https://img.shields.io/badge/HA-2026.11.3-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
 [![IA Partner](https://img.shields.io/badge/IA_Partner-Claude_Sonnet_5.5-blueviolet?style=flat-square)](.)&nbsp;
 [![Source](https://img.shields.io/badge/Source-Interne-2196f3?style=flat-square)](.)&nbsp;
@@ -71,7 +71,7 @@ triggers_update:
   - light.hue_smart_eco_tv_chambre
 styles:
   card:
-    - aspect-ratio: 1/1
+    - aspect-ratio: 1/1.1
     - border-radius: 10px
     - background: transparent
     - border-width: 3px
@@ -221,4 +221,7 @@ Récupère l'état d'une entité avec protection contre `unavailable` / `unknown
 <!-- obsidian-wikilinks -->
 ---
 *Liens : [[DEPENDANCES_GLOBALES]]  [[PAGE_PRISES]]  [[COULEURS_PRISES_PAR_PIECE]]  [[L3C1_Vignette_ECLAIRAGE]]  [[L3C3_Vignette_STORES]]*
-<!-- annotations_log: [2026-11-28] L3C2 : lot 3 verif fiches: switch.hue_smart_eco_pc_bureau -> light.hue_smart_eco_pc_bureau (entite reelle, le YAML docs utilise light) -->
+<!-- annotations_log:
+[2026-11-28] L3C2 : lot 3 verif fiches: switch.hue_smart_eco_pc_bureau -> light.hue_smart_eco_pc_bureau (entite reelle, le YAML docs utilise light)
+[2026-12-18] L3C2 : passage aspect-ratio 1/1 -> 1/1.1
+-->

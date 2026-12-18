@@ -46,7 +46,7 @@ triggers_update:
   - sensor.eclairage_total_unit_mensuel_kwh_tpl
 styles:
   card:
-    - aspect-ratio: 1/1
+    - aspect-ratio: 1/1.1
     - border-radius: 10px
     - background: transparent
     - border-width: 3px
@@ -152,3 +152,5 @@ custom_fields:
         return `<span style="display: block; text-align: right; line-height: 1.2; ${isLast ? 'color: lightgreen; font-weight: bold;' : ''}">${safeState(s)}</span>`;
       }).join('');
     ]]]
+# annotations_log:
+# [2026-12-18] L2C3 : passage aspect-ratio 1/1 -> 1/1.1

@@ -2,7 +2,7 @@
 <div align="center">
 
 [![Statut](https://img.shields.io/badge/Statut-Actif-0f9d58?style=flat-square)](.)&nbsp;
-[![Modifie](https://img.shields.io/badge/MàJ-2026--12--17-44739e?style=flat-square)](.)&nbsp;
+[![Modifie](https://img.shields.io/badge/MàJ-2026--12--18-44739e?style=flat-square)](.)&nbsp;
 [![HA](https://img.shields.io/badge/HA-2026.12.1-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
 [![IA Partner](https://img.shields.io/badge/IA_Partner-Claude_Sonnet_5.5-blueviolet?style=flat-square)](.)&nbsp;
 [![Source](https://img.shields.io/badge/Source-Interne-2196f3?style=flat-square)](.)&nbsp;
@@ -12,6 +12,7 @@
 
 </div>
 
+*Derniere mise a jour : 2026-12-18 21h44 (L1C2 vignette : ajout Balcon S. th_balcon_sud_temperature/_humidity ; 18 vignettes L1C1-L6C3 : aspect-ratio 1/1 -> 1/1.1 ; groups/GRP_04_batteries_nodon.yaml cree et GRP_03 aligne sur H: ; L5C1 vignette + page : ajout NodOn group.nodon_devices ; Store Salon : th_balcon_nord_temperature -> th_balcon_sud_temperature ; L1C2 page : ajout graphe Balcon Sud).*
 *Derniere mise a jour : 2026-12-17 19h02 (Db_purge_mariadb_repack.yaml/.md alignes sur 20 jours ; P1_Master_gestion_clim_Lisible.yaml aligne sur H:\scripts.yaml ; L6C1_Page_AIR_QUALITE.md mis a jour ; timers/ reorg P1_Consigne_jour_06h00_21h00, P1_Consigne_nuit_21h00_06h00, sous-dossiers 10mn/60mn/2h SDB ; GLOBAL_INDEX_REPO.md et 00_IA corriges).*
 *Derniere mise a jour : 2026-12-16 23h02 (L2C1_Page_ENERGIE_GENERALE_principale.yaml/.md : carte Facture custom:linky-facture-card + 15 separateurs custom:bubble-card ; 7 vues/YAML : 37 separateurs text-divider-row -> custom:bubble-card ; L6C1_Page_AIR_QUALITE.yaml : tap_action navigate pop-ups, suppression ring-tiles et boutons Graph., --icon-symbol-size 32px ; Page_Home.yaml : jauge MARIADB max 4000 -> 6500/8000 MiB suite resize CT 201 +8G ; MAJ HA/HACS et Proxmox/CT).*
 *Derniere mise a jour : 2026-12-09 21h45 (Migration MyElectricalData V2 sur CT 202 : P0_MyElectricalData.yaml et 4 automations P0 adaptes au format V2 yesterday/daily/dailyweek sur L2C1 ; 6 anciennes entites V1 supprimees ; binary_sensor.linky_25481620821301_depassement_puissance_souscrite renomme ; L2C1 Temps Reel max par appareil + NodOn SEM-4-1-00 reporting 5s/60s/15W ; apexcharts-card v2.3.0).*
@@ -396,7 +397,9 @@ MATÉRIEL (SONOFF TH via Z2M)
 | Entité | Type | Fichier source |
 |:-------|:----:|:--------------|
 | `sensor.th_balcon_nord_temperature` | NAT | SONOFF via Z2M |
-| `sensor.th_balcon_nord_humidity` | NAT | SONOFF via Z2M |
+| `sensor.th_balcon_nord_humidity` | NAT | NodOn via Z2M |
+| `sensor.th_balcon_sud_temperature` | NAT | SONOFF via Z2M |
+| `sensor.th_balcon_sud_humidity` | NAT | SONOFF via Z2M |
 | `sensor.th_salon_temperature` | NAT | SONOFF via Z2M |
 | `sensor.th_salon_humidity` | NAT | SONOFF via Z2M |
 | `sensor.th_cellier_temperature` | NAT | SONOFF via Z2M |
@@ -421,7 +424,8 @@ MATÉRIEL (SONOFF TH via Z2M)
 | `sensor.delta_ademe_recommande` | TPL | `templates/P1_clim_chauffage/P1_01_MASTER/P1_01_clim_logique_system_autom.yaml` |
 | `sensor.th_balcon_nord_temperature_trend` | TPL | `templates/Meteo/M_04_meteo_tendances/M_04_tendances_th_ext_temperature_card.yaml` |
 | `sensor.th_balcon_nord_humidity_trend` | TPL | `templates/Meteo/M_04_meteo_tendances/M_04_tendances_th_est_humidity_card.yaml` |
-| `sensor.th_balcon_nord_temperature` / `_humidity` | NAT | SONOFF via Z2M |
+| `sensor.th_balcon_nord_temperature` / `_humidity` | NAT | NodOn via Z2M |
+| `sensor.th_balcon_sud_temperature` / `_humidity` (graphe Balcon Sud) | NAT | SONOFF via Z2M |
 | `sensor.conso_clim_rad_total` | TPL | `P1_TOTAL/P1_TOTAL_AMHQ.yaml` |
 | `sensor.conso_clim_rad_total_quotidien` | TPL | `P1_TOTAL/P1_TOTAL_AMHQ.yaml` |
 | `sensor.conso_clim_rad_total_mensuel` | TPL | `P1_TOTAL/P1_TOTAL_AMHQ.yaml` |
@@ -1512,6 +1516,7 @@ groups/ (GRP_01/02/03)
 | `group.hue_devices` | GRP | `groups/GRP_01_batteries_hue.yaml` |
 | `group.ikea_devices` | GRP | `groups/GRP_02_batteries_ikea.yaml` |
 | `group.sonoff_devices` | GRP | `groups/GRP_03_batteries_sonoff.yaml` |
+| `group.nodon_devices` | GRP | `groups/GRP_04_batteries_nodon.yaml` |
 
 ### Page - Chaîne de dépendances
 
@@ -1532,7 +1537,7 @@ Philips Hue Bridge / Z2M / SONOFF (ZHA/Z2M)
 | Fichier | Statut |
 |:--------|:------:|
 | `docs/02_docs_dashboard/02_dashboard_docs_YAML/L5C1_PILES_BATTERIES/L5C1_PILES_BATTERIES_01_Vignette/L5C1_Vignette_PILES_BATTERIES.yaml` | ✅ |
-| `docs/02_docs_dashboard/02_dashboard_docs_YAML/L5C1_PILES_BATTERIES/L5C1_PILES_BATTERIES_02_Page/L5C1_Page_PILES_BATTERIES.yaml` | ✅ aligné sur la prod le 2026-10-24 : 4 cartes batterie + entêtes ; clé style R80 (à retirer, R107) ; Hue entrée en entree (R83) |
+| `docs/02_docs_dashboard/02_dashboard_docs_YAML/L5C1_PILES_BATTERIES/L5C1_PILES_BATTERIES_02_Page/L5C1_Page_PILES_BATTERIES.yaml` | ✅ aligné sur la prod le 2026-10-24 : 5 cartes batterie (+ Thermostats NodOn) + entêtes ; clé style R80 (à retirer, R107) ; Hue entrée en entree (R83) |
 
 ---
 
@@ -3507,13 +3512,13 @@ Pilotage du store salon (alias HA "Gestion Optimisée du Store Salon", refonte d
 
 | | Détail |
 |:--|:--|
-| Triggers | 07:00 (id: reveil) / `sun` sunrise (id: lever) / `sun` sunset / `sensor.th_balcon_nord_temperature` change / `binary_sensor.contact_fenetre_salon_sonoff_contact` passe à off (id: fenetre) / `sensor.groupe` passe à groupe_1 pendant 5 min (id: groupe_1) / `sensor.groupe` passe à groupe_2 ou groupe_4 sans délai (id: groupe_2_4) |
+| Triggers | 07:00 (id: reveil) / `sun` sunrise (id: lever) / `sun` sunset / `sensor.th_balcon_sud_temperature` change / `binary_sensor.contact_fenetre_salon_sonoff_contact` passe à off (id: fenetre) / `sensor.groupe` passe à groupe_1 pendant 5 min (id: groupe_1) / `sensor.groupe` passe à groupe_2 ou groupe_4 sans délai (id: groupe_2_4) |
 | Condition globale | aucune ; la sécurité fenêtre fermée est portée par les scénarios A, B et C (le groupe 1 la contourne) |
 | Groupe 1 : Fermeture | `sensor.groupe` = groupe_1, aucune autre condition |
-| Scénario A : Ouverture | groupe_2 ou groupe_4, fenêtre fermée, après 07:00, soleil levé et avant sunset, température balcon nord entre 12 et 32, `cover.store_salon` attribut `current_position` < 1 |
+| Scénario A : Ouverture | groupe_2 ou groupe_4, fenêtre fermée, après 07:00, soleil levé et avant sunset, température balcon sud entre 12 et 32, `cover.store_salon` attribut `current_position` < 1 |
 | Scénario B : Fermeture chaleur | fenêtre fermée, température > 32, avant sunset |
 | Scénario C : Fermeture nuit | fenêtre fermée, après sunset |
-| Entités lues | `binary_sensor.contact_fenetre_salon_sonoff_contact`, `cover.store_salon` (current_position), `sensor.groupe`, `sensor.th_balcon_nord_temperature` ; `sun.sun` n'est pas lue (conditions `sun`) |
+| Entités lues | `binary_sensor.contact_fenetre_salon_sonoff_contact`, `cover.store_salon` (current_position), `sensor.groupe`, `sensor.th_balcon_sud_temperature` ; `sun.sun` n'est pas lue (conditions `sun`) |
 | Actions | `cover.open_cover` / `cover.close_cover` sur `cover.store_salon` |
 
 #### C - Chaîne de dépendances

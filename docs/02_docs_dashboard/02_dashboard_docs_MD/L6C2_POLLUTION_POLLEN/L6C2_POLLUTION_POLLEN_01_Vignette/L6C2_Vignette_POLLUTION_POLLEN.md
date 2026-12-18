@@ -1,7 +1,7 @@
 <div align="center">
 
 [![Statut](https://img.shields.io/badge/Statut-Actif-0f9d58?style=flat-square)](.)&nbsp;
-[![Modifié](https://img.shields.io/badge/MàJ-2026--11--28-44739e?style=flat-square)](.)&nbsp;
+[![Modifié](https://img.shields.io/badge/MàJ-2026--12--18-44739e?style=flat-square)](.)&nbsp;
 [![HA](https://img.shields.io/badge/HA-2026.11.3-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
 [![IA Partner](https://img.shields.io/badge/IA_Partner-Claude_Sonnet_5.5-blueviolet?style=flat-square)](.)&nbsp;
 [![Source](https://img.shields.io/badge/Source-Interne-2196f3?style=flat-square)](.)&nbsp;
@@ -116,7 +116,7 @@ custom_fields:
   emoji: 😷
 styles:
   card:
-    - aspect-ratio: 1/1
+    - aspect-ratio: 1/1.1
     - border-radius: 10px
     - background: transparent
     - border-width: 3px
@@ -199,4 +199,7 @@ Le bloc de code source est resynchronisé avec le YAML docs. Différences par ra
 - L'icône `mdi:face-mask-outline` est remplacée par un champ personnalisé `emoji` (un emoji masque), avec `show_icon: false`.
 - Le texte affiche `Air N / Pollen N` au lieu de `Niveau N / Niveau N`.
 - Le style de l'icône (rotation, position) est remplacé par celui du champ `emoji` (position absolue, taille 350 %, rotation 340 degrés).
-<!-- annotations_log: [2026-11-28] L6C2 : lot 3 verif fiches: code resynchronise avec le YAML docs (icone mdi remplacee par un champ emoji, libelles Air/Pollen) -->
+<!-- annotations_log:
+[2026-11-28] L6C2 : lot 3 verif fiches: code resynchronise avec le YAML docs (icone mdi remplacee par un champ emoji, libelles Air/Pollen)
+[2026-12-18] L6C2 : passage aspect-ratio 1/1 -> 1/1.1
+-->

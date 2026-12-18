@@ -1,7 +1,7 @@
 <div align="center">
 
 [![Statut](https://img.shields.io/badge/Statut-Actif-0f9d58?style=flat-square)](.)&nbsp;
-[![Modifié](https://img.shields.io/badge/MàJ-2026--11--28-44739e?style=flat-square)](.)&nbsp;
+[![Modifié](https://img.shields.io/badge/MàJ-2026--12--18-44739e?style=flat-square)](.)&nbsp;
 [![HA](https://img.shields.io/badge/HA-2025.2-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
 [![IA Partner](https://img.shields.io/badge/IA_Partner-Claude_Sonnet_5.5-blueviolet?style=flat-square)](.)&nbsp;
 [![Source](https://img.shields.io/badge/Source-Interne-2196f3?style=flat-square)](.)&nbsp;
@@ -97,4 +97,7 @@ Vignette de supervision compacte du nœud Proxmox VE. Affiche la T° CPU package
 ---
 
 ← Retour : `L1C3_CLIM` | → Suivant : `PAGE_PROXMOX`
-<!-- annotations_log: [2026-11-28] L4C2 : lot 2 verif fiches: chemin YAML cite mis au reel (L4C2_Vignette_PROXMOX.yaml) -->
+<!-- annotations_log:
+[2026-11-28] L4C2 : lot 2 verif fiches: chemin YAML cite mis au reel (L4C2_Vignette_PROXMOX.yaml)
+[2026-12-18] L4C2 : passage styles.card aspect-ratio 1/1.1 (remplace aspect_ratio 1/1)
+-->

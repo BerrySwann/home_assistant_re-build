@@ -1,7 +1,7 @@
 <div align="center">
 
 [![Statut](https://img.shields.io/badge/Statut-Actif-0f9d58?style=flat-square)](.)&nbsp;
-[![Modifié](https://img.shields.io/badge/MàJ-2026--10--24-44739e?style=flat-square)](.)&nbsp;
+[![Modifié](https://img.shields.io/badge/MàJ-2026--12--18-44739e?style=flat-square)](.)&nbsp;
 [![HA](https://img.shields.io/badge/HA-2025.2-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
 [![IA Partner](https://img.shields.io/badge/IA_Partner-Claude_Sonnet_5.5-blueviolet?style=flat-square)](.)&nbsp;
 [![Source](https://img.shields.io/badge/Source-Interne-2196f3?style=flat-square)](.)&nbsp;
@@ -16,10 +16,10 @@
 | 📁 **Path** | `docs/02_docs_dashboard/02_dashboard_docs_YAML/L5C1_PILES_BATTERIES/L5C1_PILES_BATTERIES_02_Page/L5C1_Page_PILES_BATTERIES.yaml` |
 | 🔗 **Accès depuis** | Tap vignette L5C1 → `/dashboard-tablette/battery-bp` |
 | 🔗 **Retour vers** | Tap header → `/dashboard-tablette/0` |
-| 🏗️ **Layout** | `type: grid` - 4 cartes `battery-state-card` (une par type, chacune precedee d'un en-tete) |
+| 🏗️ **Layout** | `type: grid` - 5 cartes `battery-state-card` (une par type, chacune precedee d'un en-tete) |
 | ✏️ **Prompt** | Eric · BerrySwann |
 | 🤖 **Créateur** | Claude · Anthropic |
-| 📅 **Modifié le** | 2026-10-24 |
+| 📅 **Modifié le** | 2026-12-18 |
 | 🏠 **Version HA** | 2025.2.x → v2.0 |
 
 ---
@@ -37,7 +37,8 @@
 5. [Section 2 - Boutons & détecteurs IKEA](#section-2--boutons--détecteurs-ikea)
 6. [Section 3 - Contacts fenêtres SONOFF](#section-3--contacts-fenêtres-sonoff)
 7. [Section 4 - Thermostats SONOFF](#section-4--thermostats-sonoff)
-8. [Dépannage](#dépannage)
+8. [Section 5 - Thermostats NodOn](#section-5--thermostats-nodon)
+9. [Dépannage](#dépannage)
 
 ---
 
@@ -195,7 +196,7 @@ style: '.groupItems { max-height: 2000px !important; }'
 
 | Entité | Pièce |
 |--------|-------|
-| `sensor.th_balcon_nord_battery` | Balcon Nord (T° ext) |
+| `sensor.th_balcon_sud_battery` | Balcon Sud (T ext) |
 | `sensor.th_salon_battery` | Salon |
 | `sensor.th_cellier_battery` | Cellier |
 | `sensor.th_cuisine_battery` | Cuisine |
@@ -206,6 +207,19 @@ style: '.groupItems { max-height: 2000px !important; }'
 | `sensor.porte_congel_battery` | Congélateur (contact porte) *(ajout 2026-09-24)* |
 
 > Renommages en place (2026-09-24) : `Tongel` → `Thermostat Congél.`, `Porte Congel` → `Porte Congél.`
+
+---
+
+## SECTION 5 - Thermostats NodOn
+
+### Collapse
+`"Thermostats NodOn (Total : {count} / Mini. : {min} %)"` - `mdi:thermometer`
+
+### Entites (1) - Zigbee2MQTT [Z2M]
+
+| Entite | Piece |
+|--------|-------|
+| `sensor.th_balcon_nord_battery` | Balcon Nord (T ext) |
 
 ---
 
@@ -248,4 +262,5 @@ Bug de battery-state-card 4.2.0 : la hauteur du groupe deplie est figee a (nombr
 <!-- annotations_log:
 [2026-10-24] Alignement sur le yaml prod synchronise (L5C1_Page_PILES_BATTERIES.yaml, md5 ac255846) : 5 sections -> 4 cartes ; section 3 Contacts fenetres IKEA retiree (absente du yaml prod) et sections suivantes renumerotees ; section 2 IKEA 8 -> 9 entites (ajout sensor.inter_reserve_ikea_rodret_battery) ; cle style R80 documentee (bloc commun + depannage, voir R107) ; dates mises a jour, demande d'Eric 15:19. Non corrige : ligne Path du tableau d'en-tete (ancien nom de fichier 2026-09-24).
 [2026-10-24] Chemins corriges (ligne Path du tableau d'en-tete + 3 lignes de FICHIERS LIES : anciens noms de fichiers remplaces par les chemins reels sous docs/02_docs_dashboard), accord d'Eric 15:24 
-[2026-10-24] R83 / L5C1 : entity_id Hue d'entree renommes entee -> entree (Hue Smart button Entree 1 et 2), apres renommage dans HA, accord d'Eric 15:42 -->
+[2026-10-24] R83 / L5C1 : entity_id Hue d'entree renommes entee -> entree (Hue Smart button Entree 1 et 2), apres renommage dans HA, accord d'Eric 15:42
+[2026-12-18] L5C1 : ajout section 5 Thermostats NodOn (sensor.th_balcon_nord_battery) et passage Balcon Sud dans Thermostats SONOFF (4 -> 5 cartes) -->

@@ -1,7 +1,7 @@
 <div align="center">
 
 [![Statut](https://img.shields.io/badge/Statut-Actif-0f9d58?style=flat-square)](.)&nbsp;
-[![Modifié](https://img.shields.io/badge/MàJ-2026--11--28-44739e?style=flat-square)](.)&nbsp;
+[![Modifié](https://img.shields.io/badge/MàJ-2026--12--18-44739e?style=flat-square)](.)&nbsp;
 [![HA](https://img.shields.io/badge/HA-2025.2-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
 [![IA Partner](https://img.shields.io/badge/IA_Partner-Claude_Sonnet_5.5-blueviolet?style=flat-square)](.)&nbsp;
 [![Source](https://img.shields.io/badge/Source-Interne-2196f3?style=flat-square)](.)&nbsp;
@@ -74,7 +74,7 @@ Les 3 premières lignes sont des informations globales : T° moyenne appartement
 │  SdB              Heat    22.0°C     │ ← orange (Heat)
 │  Chambre          Off     20.0°C     │ ← rouge (Off)
 └──────────────────────────────────────┘
-  Bordure: 3px double white | aspect-ratio: 1/1 | font-size: 11px
+  Bordure: 3px double white | aspect-ratio: 1/1.1 | font-size: 11px
 ```
 
 ### Structure CSS grid
@@ -138,7 +138,7 @@ tap_action:
   navigation_path: /dashboard-tablette/clim
 styles:
   card:
-    - aspect-ratio: 1/1
+    - aspect-ratio: 1/1.1
     - border-radius: 10px
     - background: transparent
     - border-width: 3px
@@ -472,4 +472,7 @@ Le bloc de code source est resynchronisé avec le YAML docs. Différences par ra
 - Deux capteurs ajoutés aux listes `entities:` et `triggers_update:` (18 devient 20) : `sensor.sdb_seche_serviette_etat` et `sensor.sdb_seche_serviette_power_status`, définis dans `P1_UI_DASHBOARD.yaml`. Le JS de la vignette ne les lit pas pour l'instant.
 - Chaque ligne du tableau reçoit un champ `label` (`.`, Salon, Cuisine, Bureau, SdB, Chambre).
 - Des commentaires ajoutés dans le JS et un formatage de la valeur ADEME sur plusieurs lignes, sans changement de logique.
-<!-- annotations_log: [2026-11-28] L1C3 : lot 3 verif fiches: code resynchronise avec le YAML docs, 2 capteurs sdb_seche_serviette ajoutes (18 -> 20 entites) -->
+<!-- annotations_log:
+[2026-11-28] L1C3 : lot 3 verif fiches: code resynchronise avec le YAML docs, 2 capteurs sdb_seche_serviette ajoutes (18 -> 20 entites)
+[2026-12-18] L1C3 : passage aspect-ratio 1/1 -> 1/1.1
+-->

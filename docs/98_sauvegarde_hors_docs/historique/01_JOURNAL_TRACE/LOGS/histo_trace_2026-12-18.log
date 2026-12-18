@@ -1,0 +1,73 @@
+21:30:41.026 | SEQ_DEBUT  | SEQUENCE           | histo
+21:30:41.125 | NOTE       | regles             | Claude md SAVE\CLAUDE.md introuvable ; skill et 3 refs lus
+21:30:41.214 | NOTE       | menage             | definitif : non (histo seul)
+21:30:41.301 | NOTE       | tokens             | inconnu (compteur non visible)
+21:31:07.925 | DEBUT      | journal            | histo_2026-12-18_s1.md
+21:31:08.106 | FIN        | journal            | OK taille 2639 o
+21:31:08.162 | DEBUT      | sync_index         | generateurs et recap
+21:31:10.656 | FIN        | sync_index         | OK generateurs + recap
+21:32:44.702 | DEBUT      | fusionne           | JOURNAL_FUSIONNE_2026-07-15_2026-12-18.md
+21:32:44.758 | FIN        | fusionne           | OK ecrit et verifie
+21:33:21.431 | DEBUT      | obsidian           | histo_2026-12-18_s1.md + JOURNAL_FUSIONNE_2026-07-15_2026-12-18.md
+21:33:22.389 | FIN        | obsidian           | OK MD5 identiques
+21:33:22.444 | DEBUT      | pages_html         | histo_html.py
+21:33:22.863 | FIN        | pages_html         | OK pages HTML OK, 2 sources a la corbeille
+21:33:56.494 | DEBUT      | menage             | histo non definitif (historique/TODO)
+21:33:56.819 | FIN        | menage             | OK non definitif, docs ignore, historique+TODO baks=174
+21:33:56.874 | DEBUT      | export_5B          | Dashboard racine H:
+21:33:57.090 | FIN        | export_5B          | OK verifie
+21:33:57.146 | DEBUT      | push_docs          | Check_qualite_docs + Copie_reference + Push_5C
+21:34:15.707 | FIN        | push_docs          | OK qualite + Copie_reference + Push_5C + Check_XX
+21:34:47.071 | DEBUT      | controles_6B       | check_sous_context_ia
+21:34:47.709 | FIN        | controles_6B       | OK execute
+21:34:47.765 | DEBUT      | controles_6C       | check_global_index
+21:34:48.145 | FIN        | controles_6C       | OK execute
+21:34:48.201 | DEBUT      | controles_6D       | Verif_emplacements
+21:34:50.822 | FIN        | controles_6D       | OK execute
+21:34:50.876 | DEBUT      | controles_6E       | Verif_integrations_file
+21:34:51.020 | FIN        | controles_6E       | OK execute
+21:34:51.077 | DEBUT      | controles_6F       | moc + badges
+21:34:55.599 | FIN        | controles_6F       | OK execute
+21:34:55.657 | DEBUT      | controles_6G       | Check_DEPENDANCES
+21:34:55.840 | FIN        | controles_6G       | OK execute
+21:34:55.896 | DEBUT      | controles_6H       | Check_prod_fonctionnelle
+21:35:08.270 | FIN        | controles_6H       | ATTENTION ecart palier 1
+21:35:08.326 | DEBUT      | verif_headers      | Verif_headers_yaml --erreurs
+21:35:08.492 | FIN        | verif_headers      | OK execute
+21:36:13.765 | DEBUT      | tree               | IA_ARBO_DETAIL.md
+21:36:13.919 | FIN        | tree               | OK IA_ARBO_DETAIL mis a jour et pousse
+21:36:27.654 | SEQ_FIN    | SEQUENCE           | fin de sequence
+21:40:57.459 | SEQ_DEBUT  | SEQUENCE           | histo-final
+21:40:57.517 | NOTE       | regles             | Claude md SAVE\CLAUDE.md introuvable ; histo-final, histo et 3 refs lus
+21:40:57.573 | NOTE       | menage             | definitif : oui (histo-final)
+21:40:57.631 | NOTE       | tokens             | inconnu (compteur non visible)
+21:40:57.688 | DEBUT      | automation_off     | automation.nouvelle_automatisation
+21:40:57.744 | DEBUT      | journal            | histo_2026-12-18_s2.md
+21:40:58.044 | FIN        | journal            | OK taille 822 o
+21:41:59.929 | FIN        | automation_off     | OK etat off verifie
+21:41:59.994 | DEBUT      | sync_index         | S2 + generateurs
+21:42:00.680 | FIN        | sync_index         | OK S2
+21:42:00.735 | DEBUT      | fusionne           | S2
+21:42:00.792 | FIN        | fusionne           | OK S2 integre
+21:42:00.846 | DEBUT      | obsidian           | S2 + fusionne
+21:42:01.022 | FIN        | obsidian           | OK MD5 copies
+21:42:01.079 | DEBUT      | pages_html         | S2
+21:42:01.446 | FIN        | pages_html         | OK S2 converti et envoye a la corbeille
+21:42:16.076 | DEBUT      | menage             | definitif docs + corbeille > 3 mois
+21:42:18.280 | FIN        | menage             | OK menage definitif execute
+21:42:18.336 | DEBUT      | push_docs          | Check_qualite_docs + Copie_reference + Push_5C
+21:42:36.838 | FIN        | push_docs          | OK qualite + Copie_reference + Push_5C + Check_XX
+21:42:50.443 | DEBUT      | tree               | IA_ARBO_DETAIL.md
+21:42:50.589 | FIN        | tree               | OK IA_ARBO_DETAIL mis a jour et pousse
+21:43:04.623 | DEBUT      | controles_6B       | check_sous_context_ia
+21:43:05.266 | FIN        | controles_6B       | OK execute
+21:43:05.322 | DEBUT      | controles_6C       | check_global_index
+21:43:05.644 | FIN        | controles_6C       | OK execute
+21:43:05.700 | DEBUT      | controles_6D       | Verif_emplacements
+21:43:08.321 | FIN        | controles_6D       | OK execute
+21:43:08.379 | DEBUT      | controles_6G       | Check_DEPENDANCES
+21:43:08.560 | FIN        | controles_6G       | OK execute
+21:43:08.618 | DEBUT      | controles_6H       | Check_prod_fonctionnelle
+21:43:20.239 | FIN        | controles_6H       | ATTENTION ecart palier 1
+21:43:20.294 | DEBUT      | verif_headers      | Verif_headers_yaml --erreurs
+21:43:20.462 | FIN        | verif_headers      | OK execute

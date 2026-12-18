@@ -1,7 +1,7 @@
 <div align="center">
 
 [![Statut](https://img.shields.io/badge/Statut-Actif-0f9d58?style=flat-square)](.)&nbsp;
-[![Modifié](https://img.shields.io/badge/MàJ-2026--11--28-44739e?style=flat-square)](.)&nbsp;
+[![Modifié](https://img.shields.io/badge/MàJ-2026--12--18-44739e?style=flat-square)](.)&nbsp;
 [![HA](https://img.shields.io/badge/HA-2026.11.3-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
 [![IA Partner](https://img.shields.io/badge/IA_Partner-Claude_Sonnet_5.5-blueviolet?style=flat-square)](.)&nbsp;
 [![Source](https://img.shields.io/badge/Source-Interne-2196f3?style=flat-square)](.)&nbsp;
@@ -106,7 +106,7 @@ tap_action:
   navigation_path: /dashboard-tablette/air-quality
 styles:
   card:
-    - aspect-ratio: 1/1
+    - aspect-ratio: 1/1.1
     - border-radius: 10px
     - background: transparent
     - border-width: 3px
@@ -275,4 +275,7 @@ Source : `templates/air_qualite/tcov_ppb.yaml`
 <!-- obsidian-wikilinks -->
 ---
 *Liens : [[DEPENDANCES_GLOBALES]]  [[PAGE_AIR_QUALITE]]  [[L6C2_Vignette_POLLUTION_POLLEN]]  [[L6C3_Vignette_VIGIEAU]]*
-<!-- annotations_log: [2026-11-28] L6C1 : lot 2 verif fiches: chemin YAML cite mis au reel (L6C1_Vignette_AIR_QUALITE.yaml) -->
+<!-- annotations_log:
+[2026-11-28] L6C1 : lot 2 verif fiches: chemin YAML cite mis au reel (L6C1_Vignette_AIR_QUALITE.yaml)
+[2026-12-18] L6C1 : passage aspect-ratio 1/1 -> 1/1.1
+-->

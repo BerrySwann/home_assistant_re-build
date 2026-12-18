@@ -1,7 +1,7 @@
 <div align="center">
 
 [![Statut](https://img.shields.io/badge/Statut-Actif-0f9d58?style=flat-square)](.)&nbsp;
-[![Modifié](https://img.shields.io/badge/MàJ-2026--11--28-44739e?style=flat-square)](.)&nbsp;
+[![Modifié](https://img.shields.io/badge/MàJ-2026--12--18-44739e?style=flat-square)](.)&nbsp;
 [![HA](https://img.shields.io/badge/HA-2026.11.3-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
 [![IA Partner](https://img.shields.io/badge/IA_Partner-Claude_Sonnet_5.5-blueviolet?style=flat-square)](.)&nbsp;
 [![Source](https://img.shields.io/badge/Source-Interne-2196f3?style=flat-square)](.)&nbsp;
@@ -109,7 +109,7 @@ triggers_update:
   - sensor.store_bureau_status
 styles:
   card:
-    - aspect-ratio: 1/1
+    - aspect-ratio: 1/1.1
     - border-radius: 10px
     - background: transparent
     - border-width: 3px
@@ -297,4 +297,7 @@ Lit l'état textuel du `sensor.store_*_status` (template) et l'affiche brut. Les
 <!-- obsidian-wikilinks -->
 ---
 *Liens : [[DEPENDANCES_GLOBALES]]  [[PAGE_STORES]]  [[L3C1_Vignette_ECLAIRAGE]]  [[L3C2_Vignette_PRISES]]*
-<!-- annotations_log: [2026-11-28] L3C3 : lot 2 verif fiches: chemin YAML cite mis au reel (L3C3_Vignette_STORES.yaml) -->
+<!-- annotations_log:
+[2026-11-28] L3C3 : lot 2 verif fiches: chemin YAML cite mis au reel (L3C3_Vignette_STORES.yaml)
+[2026-12-18] L3C3 : passage aspect-ratio 1/1 -> 1/1.1
+-->

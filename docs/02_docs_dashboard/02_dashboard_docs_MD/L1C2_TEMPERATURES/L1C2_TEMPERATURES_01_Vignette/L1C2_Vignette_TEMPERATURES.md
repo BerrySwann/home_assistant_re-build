@@ -1,7 +1,7 @@
 <div align="center">
 
 [![Statut](https://img.shields.io/badge/Statut-Actif-0f9d58?style=flat-square)](.)&nbsp;
-[![Modifié](https://img.shields.io/badge/MàJ-2026--11--28-44739e?style=flat-square)](.)&nbsp;
+[![Modifié](https://img.shields.io/badge/MàJ-2026--12--18-44739e?style=flat-square)](.)&nbsp;
 [![HA](https://img.shields.io/badge/HA-2025.2-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
 [![IA Partner](https://img.shields.io/badge/IA_Partner-Claude_Sonnet_5.5-blueviolet?style=flat-square)](.)&nbsp;
 [![Source](https://img.shields.io/badge/Source-Interne-2196f3?style=flat-square)](.)&nbsp;
@@ -16,10 +16,10 @@
 | 📍 **Position** | Dashboard HOME - Ligne 1, Colonne 2 |
 | 🔗 **Navigation** | `/dashboard-tablette/temperatures` |
 | 🃏 **Type de carte** | `custom:button-card` |
-| 🌡️ **Entités** | 14 sensors (7 pièces × temp + humidité) |
+| 🌡️ **Entités** | 18 sensors (9 lignes : 8 pièces + congélateur, temp + humidité) |
 | ✏️ **Prompt** | Eric · BerrySwann |
 | 🤖 **Créateur** | Claude · Anthropic |
-| 📅 **Modifié le** | 2026-03-11 |
+| 📅 **Modifié le** | 2026-12-18 |
 | 🏠 **Version HA** | 2025.2.x → 2.0 |
 
 ---
@@ -69,7 +69,7 @@ Vignette de données en temps réel affichant les températures et humidités de
 │  SdB         24.2°C   │    78.1%            │ ← rouge (>75%)
 │  Chambre     19.9°C   │    53.4%            │
 └─────────────────────────────────────────────┘
-  Bordure: 3px double white | Background: transparent | aspect-ratio: 1/1
+  Bordure: 3px double white | Background: transparent | aspect-ratio: 1/1.1
 ```
 
 ### Structure CSS grid
@@ -92,6 +92,8 @@ tap_action:
 entities:
   - sensor.th_balcon_nord_temperature
   - sensor.th_balcon_nord_humidity
+  - sensor.th_balcon_sud_temperature
+  - sensor.th_balcon_sud_humidity
   - sensor.th_salon_temperature
   - sensor.th_salon_humidity
   - sensor.th_cellier_temperature
@@ -109,6 +111,8 @@ entities:
 triggers_update:
   - sensor.th_balcon_nord_temperature
   - sensor.th_balcon_nord_humidity
+  - sensor.th_balcon_sud_temperature
+  - sensor.th_balcon_sud_humidity
   - sensor.th_salon_temperature
   - sensor.th_salon_humidity
   - sensor.th_cellier_temperature
@@ -125,7 +129,7 @@ triggers_update:
   - sensor.tongel_humidity
 styles:
   card:
-    - aspect-ratio: 1/1
+    - aspect-ratio: 1/1.1
     - border-radius: 10px
     - background: transparent
     - border-width: 3px
@@ -169,6 +173,7 @@ custom_fields:
   piece: |
     [[[
       return '<span style="display: block; text-align: left; line-height: 1.2;">Balcon N.</span>' +
+             '<span style="display: block; text-align: left; line-height: 1.2;">Balcon S.</span>' +
              '<span style="display: block; text-align: left; line-height: 1.2;">Salon</span>' +
              '<span style="display: block; text-align: left; line-height: 1.2;">Cellier</span>' +
              '<span style="display: block; text-align: left; line-height: 1.2;">Cuisine</span>' +
@@ -207,6 +212,7 @@ custom_fields:
         return `<span style="display: block; text-align: center; line-height: 1.2; color: ${color};">${text}</span>`;
       }
       return formatTemp('sensor.th_balcon_nord_temperature') +
+             formatTemp('sensor.th_balcon_sud_temperature') +
              formatTemp('sensor.th_salon_temperature') +
              formatTemp('sensor.th_cellier_temperature') +
              formatTemp('sensor.th_cuisine_temperature') +
@@ -217,7 +223,7 @@ custom_fields:
     ]]]
   espace: |
     [[[
-      return Array(8).fill('<span style="display: block; text-align: center; line-height: 1.2;">&nbsp;&nbsp;</span>').join('');
+      return Array(9).fill('<span style="display: block; text-align: center; line-height: 1.2;">&nbsp;&nbsp;</span>').join('');
     ]]]
   humidite: |
     [[[
@@ -237,6 +243,7 @@ custom_fields:
         return `<span style="display: block; text-align: right; line-height: 1.2; color: ${color};">${text}</span>`;
       }
       return formatHum('sensor.th_balcon_nord_humidity') +
+             formatHum('sensor.th_balcon_sud_humidity') +
              formatHum('sensor.th_salon_humidity') +
              formatHum('sensor.th_cellier_humidity') +
              formatHum('sensor.th_cuisine_humidity') +
@@ -255,6 +262,8 @@ custom_fields:
 |--------|--------|-------|
 | `sensor.th_balcon_nord_temperature` | Zigbee - UI (Sonoff SNZB-02) | Balcon Nord (ext.) |
 | `sensor.th_balcon_nord_humidity` | Zigbee - UI (Sonoff SNZB-02) | Balcon Nord (ext.) |
+| `sensor.th_balcon_sud_temperature` | Zigbee2MQTT (Sonoff) | Balcon Sud (ext.) |
+| `sensor.th_balcon_sud_humidity` | Zigbee2MQTT (Sonoff) | Balcon Sud (ext.) |
 | `sensor.th_salon_temperature` | Zigbee - UI (Sonoff SNZB-02) | Salon |
 | `sensor.th_salon_humidity` | Zigbee - UI (Sonoff SNZB-02) | Salon |
 | `sensor.th_cellier_temperature` | Zigbee - UI (Sonoff SNZB-02) | Cellier |
@@ -270,7 +279,7 @@ custom_fields:
 | `sensor.tongel_temperature` | Zigbee2MQTT (MQTT) | Congélateur (déduit du libellé `Congél.` et de `getFreezerTemperatureColor`) |
 | `sensor.tongel_humidity` | Zigbee2MQTT (MQTT) | Congélateur (idem) |
 
-> Les 16 entités sont identiques dans `entities:` et `triggers_update:` - la vignette se recalcule instantanément à chaque changement de valeur.
+> Les 18 entités sont identiques dans `entities:` et `triggers_update:` - la vignette se recalcule instantanément à chaque changement de valeur.
 
 ---
 
@@ -372,4 +381,8 @@ Le bloc de code source est resynchronisé avec le YAML docs. Différences par ra
 - Deux capteurs ajoutés aux listes `entities:` et `triggers_update:` (14 devient 16) : `sensor.tongel_temperature` et `sensor.tongel_humidity` (Zigbee2MQTT).
 - Une huitième ligne `Congél.` en bas de la colonne des pièces, et le gabarit de colonne vide passe de 7 à 8 lignes.
 - Nouvelle fonction `getFreezerTemperatureColor` : gris `#aaaaaa` si la valeur est `NaN`, rouge `#F44336` à partir de -15, bleu `#3674B5` en dessous. `formatTemp` reçoit une fonction de couleur optionnelle (par défaut `getTemperatureColor`).
-<!-- annotations_log: [2026-11-28] L1C2 : lot 3 verif fiches: code resynchronise avec le YAML docs, capteurs tongel ajoutes (14 -> 16 entites) -->
+<!-- annotations_log:
+[2026-11-28] L1C2 : lot 3 verif fiches: code resynchronise avec le YAML docs, capteurs tongel ajoutes (14 -> 16 entites)
+[2026-12-18] L1C2 : ajout Balcon S. (sensor.th_balcon_sud_temperature / _humidity) sous Balcon N. (16 -> 18 entites, 9 lignes)
+[2026-12-18] L1C2 : passage aspect-ratio 1/1 -> 1/1.1
+-->

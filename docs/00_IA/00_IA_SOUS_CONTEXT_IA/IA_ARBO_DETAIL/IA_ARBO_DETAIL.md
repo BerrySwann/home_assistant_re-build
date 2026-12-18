@@ -1,5 +1,5 @@
 # 🌳 ARBORESCENCES COMPLÈTES & INDEX GITHUB
-*Derniere mise a jour : 2026-12-17 (/update-arbo : docs 2632 dont 1177 .bak ; prod H:/docs 1387 fichiers ; historique 833 ; 00_IA 79, 01_docs_config_system 284, 02_docs_dashboard 512, 03_docs_automations 503, 04_docs_scripts 348, 05_docs_skills 118, 06_docs_technique 3, 98_sauvegarde_hors_docs 773, 99_docs_MD_system 12 ; GitHub commit 6b9e7702 : 1923 objets dont 1048 dans docs/).*
+*Derniere mise a jour : 2026-12-18 (/histo S1 : docs 2708 ; prod H:/docs 1397 fichiers ; historique 842 ; 01_docs_config_system 287 (yaml 225, md 62), 02_docs_dashboard 553, 03_docs_automations 508, 04_docs_scripts 351, 99_docs_MD_system 12 ; GitHub commit 8ae80975 : 2698 objets dont 1722 dans docs/).*
 <div align="center">
 
 [![Statut](https://img.shields.io/badge/Statut-Actif-0f9d58?style=flat-square)](.)&nbsp;
@@ -41,7 +41,7 @@
 
 ---
 
-## 🌳 ARBORESCENCE - LOCAL ReBuild/ (relevé 2026-12-09)
+## 🌳 ARBORESCENCE - LOCAL ReBuild/ (relevé 2026-12-18)
 
 ```text
 ┌───────────────────────────────────────────────┬──────────────────────────────────────────────────────────────────────────────────────┐
@@ -215,7 +215,7 @@ Les anciens dossiers `docs/02_docs_dashboard/02_dashboard_docs_MD/_ARCHIVE/`, `d
 
 ---
 
-## 🌳 ARBORESCENCE - PROD /homeassistant/ (= H:\ - relevé 2026-12-09)
+## 🌳 ARBORESCENCE - PROD /homeassistant/ (= H:\ - relevé 2026-12-18)
 
 ```text
 ┌─────────────────────────────────────────────────┬────────────────────────────────────────────────────────────────────────────────────┐

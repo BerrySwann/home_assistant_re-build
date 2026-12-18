@@ -112,3 +112,5 @@
 - 22:58 | ALIGNE | H:\templates\P1_clim_chauffage\P1_01_MASTER | prod alignee sur local (3 sous-dossiers, MD5 verifies: [('P1_01_clim_logique_system_autom.yaml', 'c8b4afe2'), ('P1_02_automation_message_clim_6h00_21h.yaml', '4d7d7aac'), ('P1_03_automation_message_clim_21h_6h00.yaml', '1e8e27c7')]) + doublon H:\docs supprime (TEMPO + corbeille)
 
 - 22:59 | MODIFIE | TODO.html (local + 98_sauvegarde_hors_docs + H:\docs) | ajout R145.1 TRIGUL-2026-12-16-RESTES | avant=aceb8fc5 apres=d9bc2f3b | bak=TODO.bak_2026_12_16_22h59m50s.html
+
+- 23:06 | ACTION | PC | arret programme (histo-final)

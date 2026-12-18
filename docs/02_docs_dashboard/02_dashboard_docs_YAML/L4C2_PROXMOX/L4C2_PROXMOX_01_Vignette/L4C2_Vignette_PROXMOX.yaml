@@ -1,7 +1,6 @@
 type: custom:button-card
 entity: sensor.proxmox_cpu_package
 icon: phu:proxmox
-aspect_ratio: 1/1
 name: _____ Proxmox _____
 entities:
   - sensor.proxmox_cpu_package
@@ -20,6 +19,7 @@ tap_action:
   navigation_path: /dashboard-tablette/systeme-proxmox
 styles:
   card:
+    - aspect-ratio: 1/1.1
     - border-radius: 10px
     - background: transparent
     - border-width: 3px
@@ -175,3 +175,5 @@ custom_fields:
       const val = (s && s.state !== "unavailable" && s.state !== "unknown") ? parseFloat(s.state).toFixed(1) + "%" : "N/A";
       return `<ha-icon icon="mdi:harddisk" style="width:15px;height:15px;color:var(--icon-color-sensor);"></ha-icon><span>PVE Storage: <span style="color:var(--text-color-sensor);">${val}</span></span>`;
     ]]]
+# annotations_log:
+# [2026-12-18] L4C2 : passage styles.card aspect-ratio 1/1.1 (remplace aspect_ratio 1/1)

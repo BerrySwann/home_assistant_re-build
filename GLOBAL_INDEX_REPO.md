@@ -3,7 +3,7 @@
 <div align="center">
 
 [![Statut](https://img.shields.io/badge/Statut-Actif-0f9d58?style=flat-square)](.)&nbsp;
-[![MàJ](https://img.shields.io/badge/MàJ-2026--11--28-44739e?style=flat-square)](.)&nbsp;
+[![MàJ](https://img.shields.io/badge/MàJ-2026--12--18-44739e?style=flat-square)](.)&nbsp;
 [![HA](https://img.shields.io/badge/HA-2026.10.4-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
 [![IA Partner](https://img.shields.io/badge/IA_Partner-Claude_Sonnet_5.5-blueviolet?style=flat-square)](.)&nbsp;
 [![Source](https://img.shields.io/badge/Source-Interne-2196f3?style=flat-square)](.)&nbsp;
@@ -14,6 +14,7 @@
 </div>
 
 *Index unique de navigation - YAML, docs, entités, scripts*
+*Dernière mise à jour : 2026-12-18 (21h30, /histo S1) - entrée ajoutée : `groups/GRP_04_batteries_nodon.yaml` (NodOn) ; L1C2 Balcon S., 18 vignettes aspect-ratio 1/1.1, L5C1 NodOn, Store Salon Balcon Sud*
 *Dernière mise à jour : 2026-11-28 (20h) - entrée controle_caracteres.py ajoutée (section 04 SCRIPTS) : script copié dans ReBuild, règle 11 de CLAUDE.md repointée dessus*
 *Dernière mise à jour : 2026-11-28 (19h) - entrée IA_PRISE_eCO.md retirée (fiche mise à la corbeille sur ordre d'Eric)*
 *Dernière mise à jour : 2026-11-28 (18h) - entrées ajoutées pour docs/00_IA après la refonte de CLAUDE.md en sous-contextes : DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire, IA_AUDIT_ENERGETIQUE_ET_THERMIQUE, IA_BADGES_FICHES, IA_EQUIPEMENTS_REFERENTIELS, IA_FICHIERS_SAUVEGARDES_ET_ROUTAGE, IA_NOM_DES_REPERTOIRES_ET_FICHIERS, IA_PROTOCOLES_ET_ECHANGES, IA_REGLES_YAML_ET_P3, IA_SKILLS_INVENTAIRE*

@@ -46,7 +46,7 @@ tap_action:
   navigation_path: /dashboard-tablette/clim
 styles:
   card:
-    - aspect-ratio: 1/1
+    - aspect-ratio: 1/1.1
     - border-radius: 10px
     - background: transparent
     - border-width: 3px
@@ -199,3 +199,5 @@ custom_fields:
         formatDisplay(consigneChambre)
       ].join('');
     ]]]
+# annotations_log:
+# [2026-12-18] L1C3 : passage aspect-ratio 1/1 -> 1/1.1

@@ -1,7 +1,7 @@
 <div align="center">
 
 [![Statut](https://img.shields.io/badge/Statut-Actif-0f9d58?style=flat-square)](.)&nbsp;
-[![Modifié](https://img.shields.io/badge/MàJ-2026--11--28-44739e?style=flat-square)](.)&nbsp;
+[![Modifié](https://img.shields.io/badge/MàJ-2026--12--18-44739e?style=flat-square)](.)&nbsp;
 [![HA](https://img.shields.io/badge/HA-2025.2-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
 [![IA Partner](https://img.shields.io/badge/IA_Partner-Claude_Sonnet_5.5-blueviolet?style=flat-square)](.)&nbsp;
 [![Source](https://img.shields.io/badge/Source-Interne-2196f3?style=flat-square)](.)&nbsp;
@@ -53,7 +53,7 @@ custom_fields:
   info: "[[[ return states['sensor.vence_original_condition'].state + ' - ' + Math.round(parseFloat(states['sensor.th_balcon_nord_temperature'].state)) + '°' ]]]"
 styles:
   card:
-    - aspect-ratio: 1/1
+    - aspect-ratio: 1/1.1
     - border-radius: 10px
     - background: transparent
     - border-width: 3px
@@ -271,4 +271,7 @@ Le bloc de code source est resynchronisé avec le YAML docs. Différences par ra
 - L'icône `mdi:weather-partly-cloudy` est remplacée par une image `entity_picture` (`/local/images/meteocons/<état de weather.vence>.svg`), avec `show_icon: false`.
 - Un champ `info` affiche la condition de `sensor.vence_original_condition` suivie de la température arrondie de `sensor.th_balcon_nord_temperature`.
 - La section ENTITÉS UTILISÉES est corrigée : la vignette lit bien trois entités, elle n'est plus purement navigationnelle.
-<!-- annotations_log: [2026-11-28] L1C1 : lot 3 verif fiches: code resynchronise avec le YAML docs, entites utilisees corrigees (weather.vence, vence_original_condition, th_balcon_nord_temperature) -->
+<!-- annotations_log:
+[2026-11-28] L1C1 : lot 3 verif fiches: code resynchronise avec le YAML docs, entites utilisees corrigees (weather.vence, vence_original_condition, th_balcon_nord_temperature)
+[2026-12-18] L1C1 : passage aspect-ratio 1/1 -> 1/1.1
+-->

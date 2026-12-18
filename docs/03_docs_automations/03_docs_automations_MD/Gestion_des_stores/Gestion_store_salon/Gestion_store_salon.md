@@ -3,7 +3,7 @@
 <div align="center">
 
 [![Statut](https://img.shields.io/badge/Statut-Actif-0f9d58?style=flat-square)](.)&nbsp;
-[![MàJ](https://img.shields.io/badge/MàJ-2026--11--05-44739e?style=flat-square)](.)&nbsp;
+[![MàJ](https://img.shields.io/badge/MàJ-2026--12--18-44739e?style=flat-square)](.)&nbsp;
 [![HA](https://img.shields.io/badge/HA-2026.10.4-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
 [![IA Partner](https://img.shields.io/badge/IA_Partner-Claude_Sonnet_5.5-blueviolet?style=flat-square)](.)&nbsp;
 [![Source](https://img.shields.io/badge/Source-Interne-2196f3?style=flat-square)](.)&nbsp;
@@ -23,7 +23,7 @@
 
 ## Description
 
-Gère le store du salon selon la présence (`sensor.groupe`), le lever et le coucher du soleil et la température extérieure (`sensor.th_balcon_nord_temperature`).
+Gère le store du salon selon la présence (`sensor.groupe`), le lever et le coucher du soleil et la température extérieure (`sensor.th_balcon_sud_temperature`).
 
 - **Groupe 1 (personne à la maison)** : le store se ferme, sans aucune autre condition (ni soleil, ni température, ni fenêtre). Branche prioritaire.
 - **Groupe 2 (Mamour) ou groupe 4 (Mamour et Eric)** : le store s'ouvre (scénario A) s'il est fermé, après 07:00, entre le lever et le coucher du soleil, avec une température extérieure comprise entre 12 et 32 °C, et fenêtre fermée.
@@ -40,7 +40,7 @@ Le store ne bouge jamais si la fenêtre du salon est ouverte, sauf en groupe 1 (
 |:---|:---|:---|
 | `reveil` | `time` | 07:00:00 (entre guillemets dans le YAML) |
 | `lever` | `sun` | `sunrise` (lever du soleil) |
-| (aucun) | `state` | `sensor.th_balcon_nord_temperature` (tout changement) |
+| (aucun) | `state` | `sensor.th_balcon_sud_temperature` (tout changement) |
 | (aucun) | `sun` | `sunset` (coucher du soleil) |
 | `fenetre` | `state` | `binary_sensor.contact_fenetre_salon_sonoff_contact` passe à `off` (fenêtre refermée) |
 | `groupe_1` | `state` | `sensor.groupe` passe à `groupe_1`, pendant 5 minutes |
@@ -75,7 +75,7 @@ Les conditions ne dépendent pas du déclencheur : un lancement manuel (Exécute
 |:---|:---|
 | `cover.store_salon` | Store motorisé du salon (attribut `current_position`) |
 | `sensor.groupe` | Groupe de présence : `groupe_1` personne, `groupe_2` Mamour, `groupe_3` Eric, `groupe_4` tous (template P4, `P4_groupe_presence.yaml`) |
-| `sensor.th_balcon_nord_temperature` | Température extérieure (même capteur que l'automation du bureau) |
+| `sensor.th_balcon_sud_temperature` | Température extérieure balcon sud (store salon) |
 | condition et déclencheurs `sun` | Lever et coucher du soleil |
 | `binary_sensor.contact_fenetre_salon_sonoff_contact` | Sécurité fenêtre et déclencheur de réouverture |
 
@@ -98,4 +98,5 @@ Les conditions ne dépendent pas du déclencheur : un lancement manuel (Exécute
 [2026-11-05] L3C3 - fiche refaite sur le YAML copie du bureau (seuils 12 et 32, groupes de presence, ordre d Eric 07:25) ; bak : Gestion_store_salon.bak_2026_11_05_07h26m47s.md
 [2026-11-05] L3C3 - ligne MaJ corrigee : l'etat HA etait annonce aligne par erreur (test trop large) ; verifie dans automations.yaml : HA garde l'ancienne version ; bak : Gestion_store_salon.bak_2026_11_05_07h27m04s.md
 [2026-11-05] L3C3 - ligne MaJ corrigee : automation appliquee dans HA a 07:32 (relue : identique au YAML local, entite on) ; bak : Gestion_store_salon.bak_2026_11_05_07h32m56s.md
-[2026-11-05] L3C3 - groupe_2/groupe_4 : declencheur immediat, delai de 5 min retire (ordre d Eric 07:35) ; groupe_1 garde 5 min ; bak : Gestion_store_salon.bak_2026_11_05_07h35m05s.md -->
+[2026-11-05] L3C3 - groupe_2/groupe_4 : declencheur immediat, delai de 5 min retire (ordre d Eric 07:35) ; groupe_1 garde 5 min ; bak : Gestion_store_salon.bak_2026_11_05_07h35m05s.md
+[2026-12-18] L3C3 : remplacement sensor.th_balcon_nord_temperature -> sensor.th_balcon_sud_temperature -->

@@ -1,30 +1,32 @@
 # ╭──────────────────────────────────────────────────────────────────────────────╮
-# │ GRP 03 — BATTERIES : SONOFF DEVICES                                          │
+# │ GRP 04 — BATTERIES : NODON DEVICES                                           │
 # ╰──────────────────────────────────────────────────────────────────────────────╯
 #
 # ## 📝 DESCRIPTION :
-# Groupe des capteurs de batteries des équipements SONOFF Zigbee.
-# Thermostats SNZB-02 (T°/Hum par pièce) + contacts fenêtres SNZB-04 (11 unités).
+# Groupe des capteurs de batteries des équipements NodOn Zigbee.
+# Sonde extérieure Balcon Nord (T°/Hum).
 # Utilisé par auto-entities (L5C1) pour la surveillance centralisée des piles.
 #
 # ## 🧮 CALCUL & SOURCES :
 # Source : Zigbee2MQTT (Z2M) → intégration MQTT HA
-# Entités : sensor.th_*_battery (SNZB-02) + sensor.contact_fenetre_*_sonoff_battery (SNZB-04)
+# Entités : sensor.th_balcon_nord_battery
 #
 # ## 🔗 CHAÎNE DE DÉPENDANCES :
-# | MATÉRIEL        | CAPTEUR BRUT (source)                        | CE FICHIER            | AVAL          |
-# |:----------------|:---------------------------------------------|:----------------------|:--------------|
-# | SONOFF (Z2M)    | sensor.th_*_battery / sensor.*_sonoff_battery | group.sonoff_devices  | auto-entities → L5C1 |
+# | MATÉRIEL        | CAPTEUR BRUT (source)         | CE FICHIER           | AVAL                 |
+# |:----------------|:------------------------------|:---------------------|:---------------------|
+# | NodOn (Z2M)     | sensor.th_balcon_nord_battery | group.nodon_devices  | auto-entities → L5C1 |
 #
 # ## ⚠️ IMPORTANT (PIÈGES) :
 # - Chaque entité doit exister dans HA avant d'être ajoutée ici.
-# - Après ajout d'un capteur SONOFF, recharger via Outils dev → YAML → Recharger groupes.
+# - Après ajout d'un capteur NodOn, recharger via Outils dev → YAML → Recharger groupes.
 #
 # ## 🖥️ TABLEAU DE BORD (VIGNETTES PRINCIPALES) :
 # L5C1 — Surveillance Batteries / Piles
 
-# --- sonoff_devices ---
-sonoff_devices:
-  name: "SONOFF Devices"
+# --- nodon_devices ---
+nodon_devices:
+  name: "NodOn Devices"
   entities:
     - sensor.th_balcon_nord_battery
+# annotations_log:
+# [2026-12-18] L5C1 : creation GRP_04_batteries_nodon.yaml en local (slug nodon_devices, sensor.th_balcon_nord_battery)

@@ -1,7 +1,7 @@
 <div align="center">
 
 [![Statut](https://img.shields.io/badge/Statut-Actif-0f9d58?style=flat-square)](.)&nbsp;
-[![Modifié](https://img.shields.io/badge/MàJ-2026--11--28-44739e?style=flat-square)](.)&nbsp;
+[![Modifié](https://img.shields.io/badge/MàJ-2026--12--18-44739e?style=flat-square)](.)&nbsp;
 [![HA](https://img.shields.io/badge/HA-2026.11.3-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
 [![IA Partner](https://img.shields.io/badge/IA_Partner-Claude_Sonnet_5.5-blueviolet?style=flat-square)](.)&nbsp;
 [![Source](https://img.shields.io/badge/Source-Interne-2196f3?style=flat-square)](.)&nbsp;
@@ -91,13 +91,13 @@ La vignette L4C3 affiche le **nombre total de mises à jour disponibles** dans H
 type: custom:button-card
 entity: sensor.available_updates
 icon: mdi:home-assistant
-aspect_ratio: 1/1
 name: Software | modules
 tap_action:
   action: navigate
   navigation_path: /dashboard-tablette/maj
 styles:
   card:
+    - aspect-ratio: 1/1.1
     - border-radius: 10px
     - background: transparent
     - border-width: 3px
@@ -253,5 +253,8 @@ Vérifier dans Outils développeur > États : filtrer `update.` et regarder si `
 <!-- obsidian-wikilinks -->
 ---
 *Liens : [[DEPENDANCES_GLOBALES]]  [[PAGE_MAJ_GAUCHE]]  [[PAGE_MAJ_DROITE]]  [[L4C1_VIGNETTE_empty]]  [[L4C2_VIGNETTE_MINI_PC]]*
-<!-- annotations_log: [2026-11-28] L4C3 : lot 1 verif fiches: suppression de 3 lignes d entites absentes (current_version, processor_use, memory_use_percent) -->
+<!-- annotations_log:
+[2026-11-28] L4C3 : lot 1 verif fiches: suppression de 3 lignes d entites absentes (current_version, processor_use, memory_use_percent)
+[2026-12-18] L4C3 : passage styles.card aspect-ratio 1/1.1 (remplace aspect_ratio 1/1)
+-->
 <!-- annotations_log: [2026-12-12] L4C3 (R112) : update.hacs_update et HACS remplaces par Marketplace (integre au Core) -->

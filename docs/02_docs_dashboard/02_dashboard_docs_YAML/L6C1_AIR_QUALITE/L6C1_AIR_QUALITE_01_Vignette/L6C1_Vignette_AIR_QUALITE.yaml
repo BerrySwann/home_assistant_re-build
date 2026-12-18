@@ -4,7 +4,7 @@ tap_action:
   navigation_path: /dashboard-tablette/air-quality
 styles:
   card:
-    - aspect-ratio: 1/1
+    - aspect-ratio: 1/1.1
     - border-radius: 10px
     - background: transparent
     - border-width: 3px
@@ -297,3 +297,5 @@ custom_fields:
     [[[
       return ' ';
     ]]]
+# annotations_log:
+# [2026-12-18] L6C1 : passage aspect-ratio 1/1 -> 1/1.1

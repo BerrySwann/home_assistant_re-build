@@ -5,6 +5,8 @@ tap_action:
 entities:
   - sensor.th_balcon_nord_temperature
   - sensor.th_balcon_nord_humidity
+  - sensor.th_balcon_sud_temperature
+  - sensor.th_balcon_sud_humidity
   - sensor.th_salon_temperature
   - sensor.th_salon_humidity
   - sensor.th_cellier_temperature
@@ -22,6 +24,8 @@ entities:
 triggers_update:
   - sensor.th_balcon_nord_temperature
   - sensor.th_balcon_nord_humidity
+  - sensor.th_balcon_sud_temperature
+  - sensor.th_balcon_sud_humidity
   - sensor.th_salon_temperature
   - sensor.th_salon_humidity
   - sensor.th_cellier_temperature
@@ -38,7 +42,7 @@ triggers_update:
   - sensor.tongel_humidity
 styles:
   card:
-    - aspect-ratio: 1/1
+    - aspect-ratio: 1/1.1
     - border-radius: 10px
     - background: transparent
     - border-width: 3px
@@ -82,6 +86,7 @@ custom_fields:
   piece: |
     [[[
       return '<span style="display: block; text-align: left; line-height: 1.2;">Balcon N.</span>' +
+             '<span style="display: block; text-align: left; line-height: 1.2;">Balcon S.</span>' +
              '<span style="display: block; text-align: left; line-height: 1.2;">Salon</span>' +
              '<span style="display: block; text-align: left; line-height: 1.2;">Cellier</span>' +
              '<span style="display: block; text-align: left; line-height: 1.2;">Cuisine</span>' +
@@ -120,6 +125,7 @@ custom_fields:
         return `<span style="display: block; text-align: center; line-height: 1.2; color: ${color};">${text}</span>`;
       }
       return formatTemp('sensor.th_balcon_nord_temperature') +
+             formatTemp('sensor.th_balcon_sud_temperature') +
              formatTemp('sensor.th_salon_temperature') +
              formatTemp('sensor.th_cellier_temperature') +
              formatTemp('sensor.th_cuisine_temperature') +
@@ -130,7 +136,7 @@ custom_fields:
     ]]]
   espace: |
     [[[
-      return Array(8).fill('<span style="display: block; text-align: center; line-height: 1.2;">&nbsp;&nbsp;</span>').join('');
+      return Array(9).fill('<span style="display: block; text-align: center; line-height: 1.2;">&nbsp;&nbsp;</span>').join('');
     ]]]
   humidite: |
     [[[
@@ -150,6 +156,7 @@ custom_fields:
         return `<span style="display: block; text-align: right; line-height: 1.2; color: ${color};">${text}</span>`;
       }
       return formatHum('sensor.th_balcon_nord_humidity') +
+             formatHum('sensor.th_balcon_sud_humidity') +
              formatHum('sensor.th_salon_humidity') +
              formatHum('sensor.th_cellier_humidity') +
              formatHum('sensor.th_cuisine_humidity') +
@@ -158,3 +165,6 @@ custom_fields:
              formatHum('sensor.th_chambre_humidity') +
              formatHum('sensor.tongel_humidity');
     ]]]
+# annotations_log:
+# [2026-12-18] L1C2 : ajout Balcon S. (sensor.th_balcon_sud_temperature / _humidity) sous Balcon N.
+# [2026-12-18] L1C2 : passage aspect-ratio 1/1 -> 1/1.1

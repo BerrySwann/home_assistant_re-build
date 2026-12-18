@@ -33,7 +33,7 @@ custom_fields:
   emoji: 😷
 styles:
   card:
-    - aspect-ratio: 1/1
+    - aspect-ratio: 1/1.1
     - border-radius: 10px
     - background: transparent
     - border-width: 3px
@@ -54,3 +54,5 @@ styles:
       - font-size: 350%
       - transform: rotate(340deg)
       - line-height: "1"
+# annotations_log:
+# [2026-12-18] L6C2 : passage aspect-ratio 1/1 -> 1/1.1

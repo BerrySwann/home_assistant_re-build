@@ -40,7 +40,7 @@ triggers_update:
   - switch.prise_tete_de_lit_chambre
 styles:
   card:
-    - aspect-ratio: 1/1
+    - aspect-ratio: 1/1.1
     - border-radius: 10px
     - background: transparent
     - border-width: 3px
@@ -176,3 +176,5 @@ custom_fields:
         <div style="color: ${chCol};">${chTxt}</div>
       </div>`;
     ]]]
+# annotations_log:
+# [2026-12-18] L3C1 : passage aspect-ratio 1/1 -> 1/1.1

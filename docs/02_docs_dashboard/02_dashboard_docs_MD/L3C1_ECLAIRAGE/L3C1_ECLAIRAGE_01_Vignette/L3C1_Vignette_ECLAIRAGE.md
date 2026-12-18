@@ -1,7 +1,7 @@
 <div align="center">
 
 [![Statut](https://img.shields.io/badge/Statut-Actif-0f9d58?style=flat-square)](.)&nbsp;
-[![Modifié](https://img.shields.io/badge/MàJ-2026--10--11-44739e?style=flat-square)](.)&nbsp;
+[![Modifié](https://img.shields.io/badge/MàJ-2026--12--18-44739e?style=flat-square)](.)&nbsp;
 [![HA](https://img.shields.io/badge/HA-2026.3-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
 [![IA Partner](https://img.shields.io/badge/IA_Partner-Claude_Sonnet_5.5-blueviolet?style=flat-square)](.)&nbsp;
 [![Source](https://img.shields.io/badge/Source-Interne-2196f3?style=flat-square)](.)&nbsp;
@@ -95,7 +95,7 @@ triggers_update:
   - switch.prise_tete_de_lit_chambre
 styles:
   card:
-    - aspect-ratio: 1/1
+    - aspect-ratio: 1/1.1
     - border-radius: 10px
     - background: transparent
     - border-width: 3px
@@ -521,3 +521,7 @@ Cela donne **3 sensors** distincts : `lumiere_bureau_etat` (boules lumineuses se
 <!-- obsidian-wikilinks -->
 ---
 *Liens : [[DEPENDANCES_GLOBALES]]  [[PAGE_ECLAIRAGE_GAUCHE]]  [[PAGE_ECLAIRAGE_DROITE]]  [[L2C3_Vignette_ENERGIE_ECLAIRAGE]]  [[L3C2_Vignette_PRISES]]  [[L3C3_Vignette_STORES]]*
+
+<!-- annotations_log:
+[2026-12-18] L3C1 : passage aspect-ratio 1/1 -> 1/1.1
+-->

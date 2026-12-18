@@ -1372,7 +1372,7 @@
   - event: sunrise
     id: lever
     trigger: sun
-  - entity_id: sensor.th_balcon_nord_temperature
+  - entity_id: sensor.th_balcon_sud_temperature
     trigger: state
   - event: sunset
     trigger: sun
@@ -1423,7 +1423,7 @@
       - above: 12
         below: 32
         condition: numeric_state
-        entity_id: sensor.th_balcon_nord_temperature
+        entity_id: sensor.th_balcon_sud_temperature
       - attribute: current_position
         below: 1
         condition: numeric_state
@@ -1440,7 +1440,7 @@
         state: 'off'
       - above: 32
         condition: numeric_state
-        entity_id: sensor.th_balcon_nord_temperature
+        entity_id: sensor.th_balcon_sud_temperature
       - before: sunset
         condition: sun
       sequence:

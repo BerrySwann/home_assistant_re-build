@@ -6,13 +6,15 @@ entities:
   - group.hue_devices
   - group.ikea_devices
   - group.sonoff_devices
+  - group.nodon_devices
 triggers_update:
   - group.hue_devices
   - group.ikea_devices
   - group.sonoff_devices
+  - group.nodon_devices
 styles:
   card:
-    - aspect-ratio: 1/1
+    - aspect-ratio: 1/1.1
     - border-radius: 10px
     - background: transparent
     - border-width: 3px
@@ -100,7 +102,8 @@ custom_fields:
       var hueCount = getStyledCount('group.hue_devices');
       var ikeaCount = getStyledCount('group.ikea_devices');
       var sonoffCount = getStyledCount('group.sonoff_devices');
-      return `<div><div>${hueCount}</div><div>${ikeaCount}</div><div>${sonoffCount}</div></div>`;
+      var nodonCount = getStyledCount('group.nodon_devices');
+      return `<div><div>${hueCount}</div><div>${ikeaCount}</div><div>${sonoffCount}</div><div>${nodonCount}</div></div>`;
     ]]]
   marque: |
     [[[
@@ -118,7 +121,7 @@ custom_fields:
         }
         return name;
       }
-      return `<div><div>${getStyledMarque('HUE', 'group.hue_devices')}</div><div>${getStyledMarque('IKEA', 'group.ikea_devices')}</div><div>${getStyledMarque('SONOFF', 'group.sonoff_devices')}</div></div>`;
+      return `<div><div>${getStyledMarque('HUE', 'group.hue_devices')}</div><div>${getStyledMarque('IKEA', 'group.ikea_devices')}</div><div>${getStyledMarque('SONOFF', 'group.sonoff_devices')}</div><div>${getStyledMarque('NODON', 'group.nodon_devices')}</div></div>`;
     ]]]
   100_75_battery: |
     [[[
@@ -139,11 +142,13 @@ custom_fields:
       var hue100_75   = getStyledCount(countBatteriesInRange('group.hue_devices',   74, 100)); // "[L101] modif: lo 76→74, up 99→100"
       var ikea100_75  = getStyledCount(countBatteriesInRange('group.ikea_devices',  74, 100)); // "[L102] modif: lo 76→74, up 99→100"
       var sonoff100_75 = getStyledCount(countBatteriesInRange('group.sonoff_devices',74, 100)); // "[L103] modif: lo 76→74, up 99→100"
+      var nodon100_75  = getStyledCount(countBatteriesInRange('group.nodon_devices', 74, 100));
       return `
       <div>
         <div>${hue100_75}</div>
         <div>${ikea100_75}</div>
         <div>${sonoff100_75}</div>
+        <div>${nodon100_75}</div>
       </div>
       `;
     ]]]
@@ -166,11 +171,13 @@ custom_fields:
       var hue75_50   = getStyledCount(countBatteriesInRange('group.hue_devices',   49, 74)); // "[L121] modif: lo 51→49, up 75→74"
       var ikea75_50  = getStyledCount(countBatteriesInRange('group.ikea_devices',  49, 74)); // "[L122] modif: lo 51→49, up 75→74"
       var sonoff75_50 = getStyledCount(countBatteriesInRange('group.sonoff_devices',49, 74)); // "[L123] modif: lo 51→49, up 75→74"
+      var nodon75_50  = getStyledCount(countBatteriesInRange('group.nodon_devices', 49, 74));
       return `
       <div>
         <div>${hue75_50}</div>
         <div>${ikea75_50}</div>
         <div>${sonoff75_50}</div>
+        <div>${nodon75_50}</div>
       </div>
       `;
     ]]]
@@ -193,11 +200,13 @@ custom_fields:
       var hue50_25   = getStyledCount(countBatteriesInRange('group.hue_devices',   24, 49)); // "[L141] modif: lo 26→24, up 50→49"
       var ikea50_25  = getStyledCount(countBatteriesInRange('group.ikea_devices',  24, 49)); // "[L142] modif: lo 26→24, up 50→49"
       var sonoff50_25 = getStyledCount(countBatteriesInRange('group.sonoff_devices',24, 49)); // "[L143] modif: lo 26→24, up 50→49"
+      var nodon50_25  = getStyledCount(countBatteriesInRange('group.nodon_devices', 24, 49));
       return `
       <div>
         <div>${hue50_25}</div>
         <div>${ikea50_25}</div>
         <div>${sonoff50_25}</div>
+        <div>${nodon50_25}</div>
       </div>
       `;
     ]]]
@@ -220,11 +229,13 @@ custom_fields:
       var hue25_0   = getStyledCount(countBatteriesInRange('group.hue_devices',   -1, 24)); // "[L161] modif: lo 0→-1, up 25→24"
       var ikea25_0  = getStyledCount(countBatteriesInRange('group.ikea_devices',  -1, 24)); // "[L162] modif: lo 0→-1, up 25→24"
       var sonoff25_0 = getStyledCount(countBatteriesInRange('group.sonoff_devices',-1, 24)); // "[L163] modif: lo 0→-1, up 25→24"
+      var nodon25_0  = getStyledCount(countBatteriesInRange('group.nodon_devices', -1, 24));
       return `
       <div>
         <div>${hue25_0}</div>
         <div>${ikea25_0}</div>
         <div>${sonoff25_0}</div>
+        <div>${nodon25_0}</div>
       </div>
       `;
     ]]]
@@ -232,3 +243,6 @@ custom_fields:
     [[[
       return '----------------------------------------';
     ]]]
+# annotations_log:
+# [2026-12-18] L5C1 : passage aspect-ratio 1/1 -> 1/1.1
+# [2026-12-18] L5C1 : ajout ligne NODON (group.nodon_devices)

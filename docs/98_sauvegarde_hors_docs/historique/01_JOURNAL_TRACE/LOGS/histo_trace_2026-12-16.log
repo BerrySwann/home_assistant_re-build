@@ -19,3 +19,34 @@
 23:04:00.079 | DEBUT      | export_5B          | 
 23:04:06.963 | FIN        | export_5B          | OK Dashboard_2026_12_16.yaml MD5=d382099b
 23:04:07.019 | DEBUT      | push_docs          | 
+23:05:05.526 | FIN        | push_docs          | OK pousses=76 MD5_diff=0, Check_XX=OK
+23:05:05.589 | DEBUT      | tree               | 
+23:05:23.849 | FIN        | tree               | OK IA_ARBO_DETAIL.md mis a jour et pousse
+23:05:23.909 | DEBUT      | controles_6B       | 
+23:05:24.506 | FIN        | controles_6B       | OK check_sous_context_ia execute
+23:05:24.558 | DEBUT      | controles_6C       | 
+23:05:24.929 | FIN        | controles_6C       | OK check_global_index execute
+23:05:24.984 | DEBUT      | controles_6D       | 
+23:05:27.470 | FIN        | controles_6D       | OK Verif_emplacements execute
+23:05:27.524 | DEBUT      | controles_6E       | 
+23:05:27.660 | FIN        | controles_6E       | OK Verif_integrations_file execute
+23:05:34.058 | DEBUT      | controles_6F       | 
+23:05:35.287 | FIN        | controles_6F       | OK controles_6F executes
+23:05:35.341 | DEBUT      | controles_6G       | 
+23:05:35.517 | FIN        | controles_6G       | OK Check_DEPENDANCES execute
+23:05:42.738 | DEBUT      | push_docs          | 
+23:05:43.047 | FIN        | push_docs          | OK rattrapage IA_GLOBAL_INDEX_memoire.md et IA_ARBO_DETAIL.md
+23:05:43.105 | DEBUT      | controles_6H       | 
+23:05:55.110 | FIN        | controles_6H       | OK Check_prod_fonctionnelle execute
+23:05:55.164 | DEBUT      | verif_headers      | 
+23:05:55.328 | FIN        | verif_headers      | OK Verif_headers_yaml execute
+23:06:04.305 | NOTE       | tokens             | fin : inconnu (compteur non visible)
+23:06:04.361 | DEBUT      | notif              | 
+23:06:13.242 | FIN        | notif              | OK envoyee a 23:06:04
+23:06:23.569 | DEBUT      | lumieres           | 
+23:06:50.262 | FIN        | lumieres           | OK Hue Sync coupe (API pont) + 3 Hue Play off confirme
+23:06:50.323 | DEBUT      | automation_on      | 
+23:06:50.381 | FIN        | automation_on      | OK remise on confirmee
+23:06:50.439 | DEBUT      | arret_pc           | 
+23:06:50.497 | FIN        | arret_pc           | OK arret programme (shutdown /t 300)
+23:06:50.555 | SEQ_FIN    | SEQUENCE           | fin de sequence

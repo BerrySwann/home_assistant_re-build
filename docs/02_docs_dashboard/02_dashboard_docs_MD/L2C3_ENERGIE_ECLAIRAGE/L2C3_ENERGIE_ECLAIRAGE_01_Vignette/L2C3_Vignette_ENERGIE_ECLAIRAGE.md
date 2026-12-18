@@ -144,7 +144,7 @@ triggers_update:
   - sensor.eclairage_total_unit_mensuel_kwh_tpl
 styles:
   card:
-    - aspect-ratio: 1/1
+    - aspect-ratio: 1/1.1
     - border-radius: 10px
     - background: transparent
     - border-width: 3px
@@ -371,4 +371,7 @@ Comportement voulu - `isEcoSensitive = true` maintient la couleur blanche en mod
 <!-- obsidian-wikilinks -->
 ---
 *Liens : [[DEPENDANCES_GLOBALES]]  [[PAGE_ENERGIE_ECLAIRAGE]]  [[COULEURS_ECLAIRAGE_PAR_PIECE]]  [[L2C1_Vignette_ENERGIE_GENERALE]]  [[L2C2_Vignette_ENERGIE_CLIM]]  [[L3C1_Vignette_ECLAIRAGE]]*
-<!-- annotations_log: [2026-11-28] L2C3 : lot 2 verif fiches: chemin YAML cite mis au reel (L2C3_Vignette_ENERGIE_ECLAIRAGE.yaml) -->
+<!-- annotations_log:
+[2026-11-28] L2C3 : lot 2 verif fiches: chemin YAML cite mis au reel (L2C3_Vignette_ENERGIE_ECLAIRAGE.yaml)
+[2026-12-18] L2C3 : passage aspect-ratio 1/1 -> 1/1.1
+-->
