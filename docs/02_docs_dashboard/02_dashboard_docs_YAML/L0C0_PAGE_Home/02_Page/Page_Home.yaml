@@ -1392,14 +1392,15 @@ cards:
         }
   - type: custom:meteoalarm-card
     entities:
-      - entity: sensor.06_weather_alert
+      - entity: sensor.alerte_meteo
     integration: meteofrance
     hide_when_no_warning: true
     visibility:
-      - condition: state
-        entity_id: sensor.alerte_avalanches
-        state_not:
-          - Jaune
+      - condition: not
+        conditions:
+          - condition: state
+            entity_id: sensor.alerte_avalanches
+            state: Jaune
     scaling_mode: disabled
   - type: vertical-stack
     cards:
@@ -4123,3 +4124,4 @@ cards:
 # [2026-11-28] Page_Home : carte meteoalarm : state_not Jaune (CRLF conservees) ; bak _2026_11_28_13h42m23s ; pousse H:\docs
 # [2026-12-16] Page_Home : jauge MARIADB recalibree a max=6500 MiB (retention 35j, CT 201 agrandi a 16G)
 # [2026-12-16] Page_Home : jauge MARIADB recalibree a max=8000 MiB (seuils 0/4500/5500/6500/7000/8000)
+# [2026-12-20] Page_Home : meteoalarm-card repointee sur sensor.alerte_meteo et visibility state_not -> condition: not (state: Jaune)
