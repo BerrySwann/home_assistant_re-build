@@ -1,7 +1,7 @@
 <div align="center">
 
 [![Statut](https://img.shields.io/badge/Statut-Actif-0f9d58?style=flat-square)](.)&nbsp;
-[![Modifié](https://img.shields.io/badge/MàJ-2026--12--15-44739e?style=flat-square)](.)&nbsp;
+[![Modifié](https://img.shields.io/badge/MàJ-2026--12--20-44739e?style=flat-square)](.)&nbsp;
 [![HA](https://img.shields.io/badge/HA-2026.12.2-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
 [![IA Partner](https://img.shields.io/badge/IA_Partner-Claude_Sonnet_5.5-blueviolet?style=flat-square)](.)&nbsp;
 [![Source](https://img.shields.io/badge/Source-Interne-2196f3?style=flat-square)](.)&nbsp;
@@ -1244,3 +1244,6 @@ duree = 2 × acos(cos_h) × (180/π) / 15   [en heures]
 ---
 *Liens : [[DEPENDANCES_GLOBALES]]  [[L1C1_Vignette_METEO]]  [[TUTO_IMAGES_ALERTES_METEO_FRANCE]]*
 <!-- annotations_log: [2026-12-15] L1C1 : meteoalarm-card repointee vers sensor.alerte_meteo (contourne etat green de HA 2026.12) -->
+<!-- annotations_log: [2026-12-20] L1C1 : ajout 6 encadres transparents (0.40, padding 6px) autour des blocs meteo -->
+<!-- annotations_log: [2026-12-20] L1C1 : regroupement Vent/Barometre/UV/Pluie en double encadre -->
+<!-- annotations_log: [2026-12-20] L1C1 : conversion Vent / Baro. / U.V. / Pluie en 4 onglets tabbed-card -->

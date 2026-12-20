@@ -1,5 +1,7 @@
 type: sections
 max_columns: 1
+title: Météo
+path: meteo
 sections:
 - type: grid
   cards:
@@ -19,381 +21,503 @@ sections:
     layout_options:
       grid_columns: full
       grid_rows: 1
-  - type: custom:bubble-card
-    card_type: separator
-    name: Appartement
-    icon: mdi:home-assistant
-    rows: 2
-    styles: ".bubble-line {\n  background: var(--primary-text-color);\n  opacity: 1;\n}"
-    card_layout: normal
-  - type: horizontal-stack
-    cards:
-    - type: markdown
-      content: '<center>Température: <ha-icon icon="mdi:home-thermometer"></ha-icon> {{ states("sensor.th_balcon_nord_temperature")}}°C</center>
-
-        '
-      text_only: true
-      card_mod:
-        style: "ha-card {\n  font-size: 17px;\n  background: none !important;\n  box-shadow: none !important;\n  border: none !important;\n}\n"
-    - type: markdown
-      content: '<center>Humidité: <ha-icon icon="mdi:water-percent"></ha-icon> {{ states("sensor.th_balcon_nord_humidity") | float(0) | round(0) }}%</center>
-
-        '
-      text_only: true
-      card_mod:
-        style: "ha-card {\n  font-size: 17px;\n  background: none !important;\n  box-shadow: none !important;\n  border: none !important;\n}\n"
-  - type: custom:bubble-card
-    card_type: separator
-    name: Prévision Météo France & Carte Windy
-    icon: mdi:sun-snowflake
-    rows: 2
-    styles: ".bubble-line {\n  background: var(--primary-text-color);\n  opacity: 1;\n}"
-    card_layout: normal
-  - type: vertical-stack
-    cards:
-    - type: custom:stack-in-card
-      mode: vertical
-      cards:
-      - type: weather-forecast
-        show_current: true
-        show_forecast: true
-        entity: weather.vence
-        forecast_type: hourly
-        card_mod:
-          style: ".temp-attribute {\n  color:green;\n}\nha-card {\n  background: none !important;\n  box-shadow: none !important;\n  border: none !important;\n}\n"
-      - type: custom:swipe-card
-        parameters:
-          allowTouchMove: false
-          effect: coverflow
-          centeredSlides: true
-          slidesPerView: auto
-          spaceBetween: 8
-          pagination:
-            type: progressbar
-          navigation: null
-          keyboard:
-            enabled: true
-            onlyInViewport: true
-        card_mod:
-          style: "ha-card {\n  background: none !important;\n  box-shadow: none !important;\n  border: none !important;\n}\n"
-        navigation: null
-        cards:
-        - type: iframe
-          url: https://embed.windy.com/embed.html?type=map&location=coordinates&metricRain=default&metricTemp=default&metricWind=default&zoom=5&overlay=radar&product=radar&level=surface&lat=43.612&lon=7.207
-          aspect_ratio: 99%
-          card_mod:
-            style: "ha-card {\n  filter: invert(0%);\n  background: none !important;\n  box-shadow: none !important;\n  border: none !important;\n  overflow: hidden;\n  pointer-events: none;\n}\n"
-        - type: iframe
-          url: https://embed.windy.com/embed2.html?lat=43&lon=7&detailLat=43&detailLon=7&zoom=5&level=surface&overlay=rain&product=ecmwf&menu=&message=&marker=&calendar=24&pressure=&type=map&location=coordinates&detail=&metricWind=km%2Fh&metricTemp=%C2%B0C&radarRange=-1
-          aspect_ratio: 99%
-          card_mod:
-            style: "ha-card {\n  filter: invert(0%);\n  background: none !important;\n  box-shadow: none !important;\n  border: none !important;\n  overflow: hidden;\n  pointer-events: none;\n}\n"
-        - type: iframe
-          url: https://embed.windy.com/embed2.html?lat=43&lon=7&detailLat=43&detailLon=7&zoom=5&level=surface&overlay=temp&product=ecmwf&menu=&message=&marker=&calendar=24&pressure=&type=map&location=coordinates&detail=&metricWind=km%2Fh&metricTemp=%C2%B0C&radarRange=-1
-          aspect_ratio: 99%
-          card_mod:
-            style: "ha-card {\n  filter: invert(0%);\n  background: none !important;\n  box-shadow: none !important;\n  border: none !important;\n  overflow: hidden;\n  pointer-events: none;\n}\n"
-        - type: iframe
-          url: https://embed.windy.com/embed2.html?lat=43&lon=7&detailLat=43&detailLon=7&zoom=5&level=surface&overlay=wind&product=ecmwf&menu=&message=&marker=&calendar=24&pressure=&type=map&location=coordinates&detail=&metricWind=km%2Fh&metricTemp=%C2%B0C&radarRange=-1
-          aspect_ratio: 99%
-          card_mod:
-            style: "ha-card {\n  filter: invert(0%);\n  background: none !important;\n  box-shadow: none !important;\n  border: none !important;\n  overflow: hidden;\n  pointer-events: none;\n}\n"
-      - type: weather-forecast
-        show_current: false
-        show_forecast: true
-        entity: weather.vence
-        forecast_type: daily
-        card_mod:
-          style: "ha-card {\n  background: none !important;\n  box-shadow: none !important;\n  border: none !important;\n}\n"
-      card_mod:
-        style: "ha-card {\n  background: none !important;\n  box-shadow: none !important;\n  border: none !important;\n}\n"
-  - type: heading
-    icon: mdi:compass-rose
-    heading: Vitesse du Vent - Baromètre - U.V. - Pluie
-    heading_style: title
-    badges: []
-    tap_action:
-      action: none
-    layout_options:
-      grid_columns: full
-      grid_rows: 1
-  - type: custom:bubble-card
-    card_type: separator
-    name: Vent
-    icon: mdi:compass-outline
-    rows: 2
-    styles: ".bubble-line {\n  background: var(--primary-text-color);\n  opacity: 1;\n}"
-    card_layout: normal
-  - type: custom:windrose-card
-    title: Direction et Vitesse du Vent avec Rafales
-    windspeed_bar_location: bottom
-    refresh_interval: 60
-    wind_direction_entity:
-      entity: sensor.direction_vent_vence_deg
-      use_statistics: false
-      direction_compensation: 0
-    windspeed_entities:
-    - entity: weather.vence
-      attribute: wind_speed
-      name: Moyenne
-      windspeed_bar_full: true
-      speed_unit: auto
-      output_speed_unit: kph
-      speed_range_beaufort: false
-      speed_range_step: 5
-      speed_range_max: 35
-      current_speed_arrow: true
-      current_speed_arrow_size: 60
-      current_speed_arrow_location: below
-    - entity: sensor.vence_wind_gust
-      name: Rafale
-      windspeed_bar_full: true
-      speed_unit: auto
-      output_speed_unit: kph
-      speed_range_beaufort: false
-      current_speed_arrow: true
-      current_speed_arrow_size: 60
-      current_speed_arrow_location: below
-      speed_ranges:
-      - from_value: 0
-        color: rgb(51, 51, 255)
-      - from_value: 40
-        color: rgb(51, 168, 255)
-      - from_value: 50
-        color: rgb(51, 255, 226)
-      - from_value: 60
-        color: rgb(51, 255, 109)
-      - from_value: 70
-        color: rgb(109, 255, 51)
-      - from_value: 80
-        color: rgb(226, 255, 51)
-      - from_value: 90
-        color: rgb(255, 105, 49)
-      - from_value: 100
-        color: rgb(216, 88, 41)
-      - from_value: 110
-        color: rgb(101, 19, 19)
-    rose_config:
-      windrose_draw_north_offset: 0
-      center_calm_percentage: true
-    direction_labels:
-      cardinal_direction_letters: NESO
-      show_cardinal_directions: true
-      show_intercardinal_directions: true
-      show_secondary_intercardinal_directions: true
-      cardinal_directions_text_size: 60
-      intercardinal_directions_text_size: 45
-      secondary_intercardinal_directions_text_size: 30
-      custom_labels:
-        n: Nord
-        e: Est
-        s: Sud
-        w: Ouest
-        ne: NE
-        se: SE
-        sw: SO
-        nw: 'NO'
-        nne: NNE
-        ene: ENE
-        ese: ESE
-        sse: SSE
-        ssw: SSO
-        wsw: OSO
-        wnw: ONO
-        nnw: NNO
-    matching_strategy:
-      name: full-time
-    colors:
-      rose_lines: rgb(0,255,0)
-      rose_cardinal_direction_labels: white
-      rose_intercardinal_direction_labels: white
-      rose_secondary_intercardinal_direction_labels: white
-      rose_center_percentage: white
-      rose_percentages: white
-      rose_current_direction_arrow: red
-      bar_border: hsl(200, 100%, 60%)
-      bar_unit_name: white
-      bar_name: white
-      bar_unit_values: white
-      bar_percentages: auto
-    buttons_config:
-      location: top
-      default_colors:
-        active_color: black
-        active_bg_color: white
-        color: white
-        bg_color: black
-      buttons:
-      - type: period_selector
-        button_text: 1 day
-        period_back: -24h
-        active: true
-      - type: period_selector
-        button_text: 7 days
-        period_back: -168h
-      - type: period_selector
-        button_text: 15 days
-        period_back: -360h
-      - type: period_selector
-        button_text: 30 days
-        period_back: -730h
-    current_direction:
-      entity: sensor.vence_wind_speed
-      show_arrow: true
-      arrow_size: 100
-      center_circle_size: 30
-      hide_direction_below_speed: 1
-    compass_direction:
-      entity: sensor.direction_vent_vence_deg
-      auto_rotate: false
-      as_heading: false
-    corner_info:
-      top_left:
-        label: Vitesse du Vent
-        unit: ' km/h'
-        entity: sensor.vitesse_vent_vence_kmh
-        label_text_size: 40
-      top_right:
-        label: Direction du Vent
-        color: white
-        entity: sensor.direction_vent_vence_label
-        label_text_size: 50
-        value_text_size: 60
-      bottom_left:
-        label: Boussole
-        unit: °
-        entity: sensor.direction_vent_vence_deg
-        label_text_size: 40
-      bottom_right:
-        label: Vitesse de la rafale actuelle
-        unit: ' km/h'
-        entity: sensor.vence_wind_gust
-        label_text_size: 50
-        value_text_size: 60
-        input_unit: kph
-        output_unit: kph
-        precision: '1'
-    actions:
-      top_left:
-        tap_action:
-          action: none
-      top_right:
-        double_tap_action:
-          action: none
-      windrose:
-        tap_action:
-          action: none
-      bottom_right:
-        tap_action:
-          action: none
-      bottom_left:
-        tap_action:
-          action: none
-      speed_bar_1:
-        tap_action:
-          action: none
-      speed_bar_2:
-        tap_action:
-          action: none
-    card_mod:
-      style: "ha-card {\n  border: none !important;\n  box-shadow: none !important;\n  background: none !important;\n}\n"
-  - type: custom:bubble-card
-    card_type: separator
-    name: Baromètre
-    icon: mdi:clouds
-    rows: 2
-    styles: ".bubble-line {\n  background: var(--primary-text-color);\n  opacity: 1;\n}"
-    card_layout: normal
-  - type: custom:ha-tbaro-card
-    entity: sensor.vence_pressure
-    show_weather_icon: true
-    show_weather_text: true
-    show_pressure: true
-    stroke_width: 10
-    show_icon: true
-    needle_color: gainsboro
-    tick_color: gainsboro
-    show_border: false
-    unit: hpa
-    angle: 270
-    size: 400
-    segments:
-    - from: 950
-      to: 980
-      color: '#FF4500'
-    - from: 980
-      to: 1000
-      color: '#FFD700'
-    - from: 1000
-      to: 1020
-      color: '#3399ff'
-    - from: 1020
-      to: 1050
-      color: '#4CAF50'
-    border: none
-    language: fr
-    icon_offset_y: 10
-    icon_offset_x: 7
-    icon_size: 30
+  - type: custom:stack-in-card
+    mode: vertical
+    keep:
+      background: false
+      border_radius: true
+      box_shadow: false
+      margin: false
     grid_options:
       columns: full
-      rows: auto
     card_mod:
-      style: "ha-card {\n  border: none !important;\n  box-shadow: none !important;\n  background: none !important;\n}\n"
-  - type: horizontal-stack
+      style: "ha-card {\n  background: transparent !important;\n  border: 1px solid rgba(255, 255, 255, 0.40) !important;\n  border-radius: 16px !important;\n  padding: 6px !important;\n  box-shadow: none !important;\n  --vertical-stack-card-margin: 0px;\n  --stack-card-margin: 0px;\n}\n"
     cards:
     - type: custom:bubble-card
       card_type: separator
-      name: UV
-      icon: mdi:sunglasses
-      rows: 1
-      styles: ".bubble-line {\n  background: var(--primary-text-color);\n  opacity: 1;\n}\n"
+      name: Appartement
+      icon: mdi:home-assistant
+      rows: 2
+      styles: ".bubble-line {\n  background: var(--primary-text-color);\n  opacity: 1;\n}"
+      card_layout: normal
+    - type: horizontal-stack
+      cards:
+      - type: markdown
+        content: '<center>Température: <ha-icon icon="mdi:home-thermometer"></ha-icon> {{ states("sensor.th_balcon_nord_temperature")}}°C</center>
+
+          '
+        text_only: true
+        card_mod:
+          style: "ha-card {\n  font-size: 17px;\n  background: none !important;\n  box-shadow: none !important;\n  border: none !important;\n}\n"
+      - type: markdown
+        content: '<center>Humidité: <ha-icon icon="mdi:water-percent"></ha-icon> {{ states("sensor.th_balcon_nord_humidity") | float(0) | round(0) }}%</center>
+
+          '
+        text_only: true
+        card_mod:
+          style: "ha-card {\n  font-size: 17px;\n  background: none !important;\n  box-shadow: none !important;\n  border: none !important;\n}\n"
+  - type: custom:stack-in-card
+    mode: vertical
+    keep:
+      background: false
+      border_radius: true
+      box_shadow: false
+      margin: false
+    grid_options:
+      columns: full
+    card_mod:
+      style: "ha-card {\n  background: transparent !important;\n  border: 1px solid rgba(255, 255, 255, 0.40) !important;\n  border-radius: 16px !important;\n  padding: 6px !important;\n  box-shadow: none !important;\n  --vertical-stack-card-margin: 0px;\n  --stack-card-margin: 0px;\n}\n"
+    cards:
     - type: custom:bubble-card
       card_type: separator
-      name: Pluie
-      icon: mdi:weather-pouring
-      rows: 1
-      styles: ".bubble-line {\n  background: var(--primary-text-color);\n  opacity: 1;\n}\n"
-  - type: horizontal-stack
-    cards:
-    - type: custom:uv-index-card
-      entity: sensor.vence_uv
-      name: ''
-      icon: mdi:weather-sunny
-      card_mod:
-        style: "ha-card {\n  font-size: 15px;\n  border: none !important;\n  text-align: center;\n  background: none !important;\n  border: none !important;\n}\nha-card > div > div:nth-child(1) > svg {\n\
-          \  width: 80%;\n  margin-top: 25px;\n  border: none !important;\n}\n"
-    - type: custom:rain-gauge-card
-      entity: sensor.vence_daily_precipitation
-      fill_drop_colour: '#44739E'
-      max_level: 60
-      border_colour: grey
-      name: ''
-      icon: mdi:weather-rainy
-      card_mod:
-        style: "ha-card {\n  margin-top: 20px;\n  font-size: 15px;\n  border: none !important;\n  text-align: center;\n  background: none !important;\n  border: none !important;\n}\n"
-  - type: custom:bubble-card
-    card_type: separator
-    name: Pluie ces dernières 24 heures (Météo France)
-    icon: mdi:weather-pouring
-    rows: 2
-    styles: ".bubble-line {\n  background: var(--primary-text-color);\n  opacity: 1;\n}\n"
-  - type: custom:apexcharts-card
-    graph_span: 24h
-    header:
-      show: false
-      title: ''
-    series:
-    - entity: sensor.vence_daily_precipitation
-      stroke_width: 2
-      type: area
-      color: '#44739E'
-      opacity: 0.5
-      group_by:
-        func: avg
-        duration: 1m
+      name: Prévision Météo France & Carte Windy
+      icon: mdi:sun-snowflake
+      rows: 2
+      styles: ".bubble-line {\n  background: var(--primary-text-color);\n  opacity: 1;\n}"
+      card_layout: normal
+    - type: vertical-stack
+      cards:
+      - type: custom:stack-in-card
+        mode: vertical
+        cards:
+        - type: weather-forecast
+          show_current: true
+          show_forecast: true
+          entity: weather.vence
+          forecast_type: hourly
+          card_mod:
+            style: ".temp-attribute {\n  color:green;\n}\nha-card {\n  background: none !important;\n  box-shadow: none !important;\n  border: none !important;\n}\n"
+        - type: custom:swipe-card
+          parameters:
+            allowTouchMove: false
+            effect: coverflow
+            centeredSlides: true
+            slidesPerView: auto
+            spaceBetween: 8
+            pagination:
+              type: progressbar
+            navigation: null
+            keyboard:
+              enabled: true
+              onlyInViewport: true
+          card_mod:
+            style: "ha-card {\n  background: none !important;\n  box-shadow: none !important;\n  border: none !important;\n}\n"
+          navigation: null
+          cards:
+          - type: iframe
+            url: https://embed.windy.com/embed.html?type=map&location=coordinates&metricRain=default&metricTemp=default&metricWind=default&zoom=5&overlay=radar&product=radar&level=surface&lat=43.612&lon=7.207
+            aspect_ratio: 99%
+            card_mod:
+              style: "ha-card {\n  filter: invert(0%);\n  background: none !important;\n  box-shadow: none !important;\n  border: none !important;\n  overflow: hidden;\n  pointer-events: none;\n}\n"
+          - type: iframe
+            url: https://embed.windy.com/embed2.html?lat=43&lon=7&detailLat=43&detailLon=7&zoom=5&level=surface&overlay=rain&product=ecmwf&menu=&message=&marker=&calendar=24&pressure=&type=map&location=coordinates&detail=&metricWind=km%2Fh&metricTemp=%C2%B0C&radarRange=-1
+            aspect_ratio: 99%
+            card_mod:
+              style: "ha-card {\n  filter: invert(0%);\n  background: none !important;\n  box-shadow: none !important;\n  border: none !important;\n  overflow: hidden;\n  pointer-events: none;\n}\n"
+          - type: iframe
+            url: https://embed.windy.com/embed2.html?lat=43&lon=7&detailLat=43&detailLon=7&zoom=5&level=surface&overlay=temp&product=ecmwf&menu=&message=&marker=&calendar=24&pressure=&type=map&location=coordinates&detail=&metricWind=km%2Fh&metricTemp=%C2%B0C&radarRange=-1
+            aspect_ratio: 99%
+            card_mod:
+              style: "ha-card {\n  filter: invert(0%);\n  background: none !important;\n  box-shadow: none !important;\n  border: none !important;\n  overflow: hidden;\n  pointer-events: none;\n}\n"
+          - type: iframe
+            url: https://embed.windy.com/embed2.html?lat=43&lon=7&detailLat=43&detailLon=7&zoom=5&level=surface&overlay=wind&product=ecmwf&menu=&message=&marker=&calendar=24&pressure=&type=map&location=coordinates&detail=&metricWind=km%2Fh&metricTemp=%C2%B0C&radarRange=-1
+            aspect_ratio: 99%
+            card_mod:
+              style: "ha-card {\n  filter: invert(0%);\n  background: none !important;\n  box-shadow: none !important;\n  border: none !important;\n  overflow: hidden;\n  pointer-events: none;\n}\n"
+        - type: weather-forecast
+          show_current: false
+          show_forecast: true
+          entity: weather.vence
+          forecast_type: daily
+          card_mod:
+            style: "ha-card {\n  background: none !important;\n  box-shadow: none !important;\n  border: none !important;\n}\n"
+        card_mod:
+          style: "ha-card {\n  background: none !important;\n  box-shadow: none !important;\n  border: none !important;\n}\n"
+  - type: custom:stack-in-card
+    mode: vertical
+    keep:
+      background: true
+      border_radius: true
+      box_shadow: true
+      margin: false
+    grid_options:
+      columns: full
     card_mod:
-      style: "ha-card {\n  background: none !important;\n  border: none !important;\n}\n"
+      style: "ha-card {\n  background: transparent !important;\n  border: 1px solid rgba(255, 255, 255, 0.40) !important;\n  border-radius: 16px !important;\n  padding: 6px !important;\n  box-shadow: none !important;\n  --vertical-stack-card-margin: 6px;\n  --stack-card-margin: 6px;\n}\n"
+    cards:
+    - type: heading
+      icon: mdi:compass-rose
+      heading: Vitesse du Vent - Baromètre - U.V. - Pluie
+      heading_style: title
+      badges: []
+      tap_action:
+        action: none
+      layout_options:
+        grid_columns: full
+        grid_rows: 1
+    - type: custom:tabbed-card
+      styles:
+        --mdc-theme-primary: '#FFB347'
+        --mdc-tab-text-label-color-default: rgba(255, 255, 255, 0.6)
+        max-width: 100%
+      attributes:
+        animated: true
+        swipeable: true
+      card_mod:
+        style: "ha-card {\n  border: none !important;\n  box-shadow: none !important;\n  background: transparent;\n  --vertical-stack-card-margin: 6px;\n}\n"
+      tabs:
+      - attributes:
+          label: Vent
+          icon: mdi:weather-windy
+        card:
+          type: vertical-stack
+          cards:
+          - type: custom:stack-in-card
+            mode: vertical
+            keep:
+              background: false
+              border_radius: true
+              box_shadow: false
+              margin: false
+            grid_options:
+              columns: full
+            card_mod:
+              style: "ha-card {\n  margin-top: 8px !important;\n  background: transparent !important;\n  border: 1px solid rgba(255, 255, 255, 0.40) !important;\n  border-radius: 16px !important;\n  padding: 6px !important;\n  box-shadow: none !important;\n  --vertical-stack-card-margin: 0px;\n  --stack-card-margin: 0px;\n}\n"
+            cards:
+            - type: custom:bubble-card
+              card_type: separator
+              name: Vent
+              icon: mdi:compass-outline
+              rows: 2
+              styles: ".bubble-line {\n  background: var(--primary-text-color);\n  opacity: 1;\n}"
+              card_layout: normal
+            - type: custom:windrose-card
+              title: Direction et Vitesse du Vent avec Rafales
+              windspeed_bar_location: bottom
+              refresh_interval: 60
+              wind_direction_entity:
+                entity: sensor.direction_vent_vence_deg
+                use_statistics: false
+                direction_compensation: 0
+              windspeed_entities:
+              - entity: weather.vence
+                attribute: wind_speed
+                name: Moyenne
+                windspeed_bar_full: true
+                speed_unit: auto
+                output_speed_unit: kph
+                speed_range_beaufort: false
+                speed_range_step: 5
+                speed_range_max: 35
+                current_speed_arrow: true
+                current_speed_arrow_size: 60
+                current_speed_arrow_location: below
+              - entity: sensor.vence_wind_gust
+                name: Rafale
+                windspeed_bar_full: true
+                speed_unit: auto
+                output_speed_unit: kph
+                speed_range_beaufort: false
+                current_speed_arrow: true
+                current_speed_arrow_size: 60
+                current_speed_arrow_location: below
+                speed_ranges:
+                - from_value: 0
+                  color: rgb(51, 51, 255)
+                - from_value: 40
+                  color: rgb(51, 168, 255)
+                - from_value: 50
+                  color: rgb(51, 255, 226)
+                - from_value: 60
+                  color: rgb(51, 255, 109)
+                - from_value: 70
+                  color: rgb(109, 255, 51)
+                - from_value: 80
+                  color: rgb(226, 255, 51)
+                - from_value: 90
+                  color: rgb(255, 105, 49)
+                - from_value: 100
+                  color: rgb(216, 88, 41)
+                - from_value: 110
+                  color: rgb(101, 19, 19)
+              rose_config:
+                windrose_draw_north_offset: 0
+                center_calm_percentage: true
+              direction_labels:
+                cardinal_direction_letters: NESO
+                show_cardinal_directions: true
+                show_intercardinal_directions: true
+                show_secondary_intercardinal_directions: true
+                cardinal_directions_text_size: 60
+                intercardinal_directions_text_size: 45
+                secondary_intercardinal_directions_text_size: 30
+                custom_labels:
+                  n: Nord
+                  e: Est
+                  s: Sud
+                  w: Ouest
+                  ne: NE
+                  se: SE
+                  sw: SO
+                  nw: 'NO'
+                  nne: NNE
+                  ene: ENE
+                  ese: ESE
+                  sse: SSE
+                  ssw: SSO
+                  wsw: OSO
+                  wnw: ONO
+                  nnw: NNO
+              matching_strategy:
+                name: full-time
+              colors:
+                rose_lines: rgb(0,255,0)
+                rose_cardinal_direction_labels: white
+                rose_intercardinal_direction_labels: white
+                rose_secondary_intercardinal_direction_labels: white
+                rose_center_percentage: white
+                rose_percentages: white
+                rose_current_direction_arrow: red
+                bar_border: hsl(200, 100%, 60%)
+                bar_unit_name: white
+                bar_name: white
+                bar_unit_values: white
+                bar_percentages: auto
+              buttons_config:
+                location: top
+                default_colors:
+                  active_color: black
+                  active_bg_color: white
+                  color: white
+                  bg_color: black
+                buttons:
+                - type: period_selector
+                  button_text: 1 day
+                  period_back: -24h
+                  active: true
+                - type: period_selector
+                  button_text: 7 days
+                  period_back: -168h
+                - type: period_selector
+                  button_text: 15 days
+                  period_back: -360h
+                - type: period_selector
+                  button_text: 30 days
+                  period_back: -730h
+              current_direction:
+                entity: sensor.vence_wind_speed
+                show_arrow: true
+                arrow_size: 100
+                center_circle_size: 30
+                hide_direction_below_speed: 1
+              compass_direction:
+                entity: sensor.direction_vent_vence_deg
+                auto_rotate: false
+                as_heading: false
+              corner_info:
+                top_left:
+                  label: Vitesse du Vent
+                  unit: ' km/h'
+                  entity: sensor.vitesse_vent_vence_kmh
+                  label_text_size: 40
+                top_right:
+                  label: Direction du Vent
+                  color: white
+                  entity: sensor.direction_vent_vence_label
+                  label_text_size: 50
+                  value_text_size: 60
+                bottom_left:
+                  label: Boussole
+                  unit: °
+                  entity: sensor.direction_vent_vence_deg
+                  label_text_size: 40
+                bottom_right:
+                  label: Vitesse de la rafale actuelle
+                  unit: ' km/h'
+                  entity: sensor.vence_wind_gust
+                  label_text_size: 50
+                  value_text_size: 60
+                  input_unit: kph
+                  output_unit: kph
+                  precision: '1'
+              actions:
+                top_left:
+                  tap_action:
+                    action: none
+                top_right:
+                  double_tap_action:
+                    action: none
+                windrose:
+                  tap_action:
+                    action: none
+                bottom_right:
+                  tap_action:
+                    action: none
+                bottom_left:
+                  tap_action:
+                    action: none
+                speed_bar_1:
+                  tap_action:
+                    action: none
+                speed_bar_2:
+                  tap_action:
+                    action: none
+              card_mod:
+                style: "ha-card {\n  border: none !important;\n  box-shadow: none !important;\n  background: none !important;\n}\n"
+      - attributes:
+          label: Baro.
+          icon: mdi:gauge
+        card:
+          type: vertical-stack
+          cards:
+          - type: custom:stack-in-card
+            mode: vertical
+            keep:
+              background: false
+              border_radius: true
+              box_shadow: false
+              margin: false
+            grid_options:
+              columns: full
+            card_mod:
+              style: "ha-card {\n  margin-top: 8px !important;\n  background: transparent !important;\n  border: 1px solid rgba(255, 255, 255, 0.40) !important;\n  border-radius: 16px !important;\n  padding: 6px !important;\n  box-shadow: none !important;\n  --vertical-stack-card-margin: 0px;\n  --stack-card-margin: 0px;\n}\n"
+            cards:
+            - type: custom:bubble-card
+              card_type: separator
+              name: Baromètre
+              icon: mdi:clouds
+              rows: 2
+              styles: ".bubble-line {\n  background: var(--primary-text-color);\n  opacity: 1;\n}"
+              card_layout: normal
+            - type: custom:ha-tbaro-card
+              entity: sensor.vence_pressure
+              show_weather_icon: true
+              show_weather_text: true
+              show_pressure: true
+              stroke_width: 10
+              show_icon: true
+              needle_color: gainsboro
+              tick_color: gainsboro
+              show_border: false
+              unit: hpa
+              angle: 270
+              size: 400
+              segments:
+              - from: 950
+                to: 980
+                color: '#FF4500'
+              - from: 980
+                to: 1000
+                color: '#FFD700'
+              - from: 1000
+                to: 1020
+                color: '#3399ff'
+              - from: 1020
+                to: 1050
+                color: '#4CAF50'
+              border: none
+              language: fr
+              icon_offset_y: 10
+              icon_offset_x: 7
+              icon_size: 30
+              grid_options:
+                columns: full
+                rows: auto
+              card_mod:
+                style: "ha-card {\n  border: none !important;\n  box-shadow: none !important;\n  background: none !important;\n}\n"
+      - attributes:
+          label: U.V.
+          icon: mdi:weather-sunny
+        card:
+          type: vertical-stack
+          cards:
+          - type: custom:stack-in-card
+            mode: vertical
+            keep:
+              background: false
+              border_radius: true
+              box_shadow: false
+              margin: false
+            card_mod:
+              style: "ha-card {\n  margin-top: 8px !important;\n  background: transparent !important;\n  border: 1px solid rgba(255, 255, 255, 0.40) !important;\n  border-radius: 16px !important;\n  padding: 6px !important;\n  box-shadow: none !important;\n  --vertical-stack-card-margin: 0px;\n  --stack-card-margin: 0px;\n}\n"
+            cards:
+            - type: custom:bubble-card
+              card_type: separator
+              name: UV
+              icon: mdi:sunglasses
+              rows: 1
+              styles: ".bubble-line {\n  background: var(--primary-text-color);\n  opacity: 1;\n}\n"
+            - type: custom:uv-index-card
+              entity: sensor.vence_uv
+              name: ''
+              icon: mdi:weather-sunny
+              card_mod:
+                style: "ha-card {\n  font-size: 15px;\n  border: none !important;\n  text-align: center;\n  background: none !important;\n  border: none !important;\n}\nha-card > div > div:nth-child(1) > svg {\n  width: 80%;\n  margin-top: 25px;\n  border: none !important;\n}\n"
+      - attributes:
+          label: Pluie
+          icon: mdi:weather-rainy
+        card:
+          type: vertical-stack
+          cards:
+          - type: custom:stack-in-card
+            mode: vertical
+            keep:
+              background: false
+              border_radius: true
+              box_shadow: false
+              margin: false
+            card_mod:
+              style: "ha-card {\n  margin-top: 8px !important;\n  background: transparent !important;\n  border: 1px solid rgba(255, 255, 255, 0.40) !important;\n  border-radius: 16px !important;\n  padding: 6px !important;\n  box-shadow: none !important;\n  --vertical-stack-card-margin: 0px;\n  --stack-card-margin: 0px;\n}\n"
+            cards:
+            - type: custom:bubble-card
+              card_type: separator
+              name: Pluie
+              icon: mdi:weather-pouring
+              rows: 1
+              styles: ".bubble-line {\n  background: var(--primary-text-color);\n  opacity: 1;\n}\n"
+            - type: custom:rain-gauge-card
+              entity: sensor.vence_daily_precipitation
+              fill_drop_colour: '#44739E'
+              max_level: 60
+              border_colour: grey
+              name: ''
+              icon: mdi:weather-rainy
+              card_mod:
+                style: "ha-card {\n  margin-top: 20px;\n  font-size: 15px;\n  border: none !important;\n  text-align: center;\n  background: none !important;\n  border: none !important;\n}\n"
+          - type: custom:stack-in-card
+            mode: vertical
+            keep:
+              background: false
+              border_radius: true
+              box_shadow: false
+              margin: false
+            grid_options:
+              columns: full
+            card_mod:
+              style: "ha-card {\n  background: transparent !important;\n  border: 1px solid rgba(255, 255, 255, 0.40) !important;\n  border-radius: 16px !important;\n  padding: 6px !important;\n  box-shadow: none !important;\n  --vertical-stack-card-margin: 0px;\n  --stack-card-margin: 0px;\n}\n"
+            cards:
+            - type: custom:bubble-card
+              card_type: separator
+              name: Pluie ces dernières 24 heures (Météo France)
+              icon: mdi:weather-pouring
+              rows: 2
+              styles: ".bubble-line {\n  background: var(--primary-text-color);\n  opacity: 1;\n}\n"
+            - type: custom:apexcharts-card
+              graph_span: 24h
+              header:
+                show: false
+                title: ''
+              series:
+              - entity: sensor.vence_daily_precipitation
+                stroke_width: 2
+                type: area
+                color: '#44739E'
+                opacity: 0.5
+                group_by:
+                  func: avg
+                  duration: 1m
+              card_mod:
+                style: "ha-card {\n  background: none !important;\n  border: none !important;\n}\n"
   - type: custom:bubble-card
     card_type: horizontal-buttons-stack
     1_link: '#alert'
@@ -432,17 +556,8 @@ sections:
       triggers_update:
       - sensor.timer_foudre
       - sensor.maison_lightning_distance
-      name: "[[[\n  const distRaw = states['sensor.maison_lightning_distance'] ? parseFloat(states['sensor.maison_lightning_distance'].state) : 0;\n  const localisation = states['sensor.blitzortung_lightning_localisation'];\n\
-        \  const azimuth = states['sensor.maison_lightning_azimuth'] ? parseFloat(states['sensor.maison_lightning_azimuth'].state) : null;\n  const impactCount = parseInt(entity.state) || 0;\n  const timePhrase\
-        \ = states['sensor.timer_foudre'] ? states['sensor.timer_foudre'].state : '';\n  let message = '';\n\n  if (distRaw > 0) {\n    const distance = distRaw.toFixed(1);\n    message = `Impact à <strong>${distance}\
-        \ Km</strong>`;\n\n    let city = null;\n    if (localisation && localisation.attributes && localisation.attributes.features) {\n      const features = localisation.attributes.features;\n      if\
-        \ (features[0]?.properties?.geocoding?.city) {\n        city = features[0].properties.geocoding.city;\n        message += ` à ${city}`;\n      }\n    }\n    if (!city && azimuth !== null) {\n  \
-        \    const directions = [\n        \"au nord\", \"au nord-nord-est\", \"au nord-est\", \"à l'est-nord-est\",\n        \"à l'est\", \"à l'est-sud-est\", \"au sud-est\", \"au sud-sud-est\",\n    \
-        \    \"au sud\", \"au sud-sud-ouest\", \"au sud-ouest\", \"à l'ouest-sud-ouest\",\n        \"à l'ouest\", \"à l'ouest-nord-ouest\", \"au nord-ouest\", \"au nord-nord-ouest\"\n      ];\n      const\
-        \ index = Math.round(azimuth / 22.5) % 16;\n      message += ` ${directions[index]}`;\n    }\n  } else {\n    message = \"Aucun impact récent détecté\";\n  }\n  const impactLine = impactCount >\
-        \ 0\n    ? `<br><span style=\"color: #ffeb3b; font-weight: bold; font-size: 17px;\">⚡ ${impactCount} impact(s) détecté(s)</span>`\n    : '';\n  return `\n    <div style=\"line-height: 1.6;\">\n\
-        \      <span style=\"font-size: 14px;\">${message}</span><br>\n      <span style=\"font-size: 13px; opacity: 0.9; font-weight: 500;\">${timePhrase}</span>\n      ${impactLine}\n    </div>\n  `;\n\
-        ]]]\n"
+      name: "[[[\n  const distRaw = states['sensor.maison_lightning_distance'] ? parseFloat(states['sensor.maison_lightning_distance'].state) : 0;\n  const localisation = states['sensor.blitzortung_lightning_localisation'];\n  const azimuth = states['sensor.maison_lightning_azimuth'] ? parseFloat(states['sensor.maison_lightning_azimuth'].state) : null;\n  const impactCount = parseInt(entity.state) || 0;\n  const timePhrase = states['sensor.timer_foudre'] ? states['sensor.timer_foudre'].state : '';\n  let message = '';\n\n  if (distRaw > 0) {\n    const distance = distRaw.toFixed(1);\n    message = `Impact à <strong>${distance} Km</strong>`;\n\n    let city = null;\n    if (localisation && localisation.attributes && localisation.attributes.features) {\n      const features = localisation.attributes.features;\n      if (features[0]?.properties?.geocoding?.city) {\n        city = features[0].properties.geocoding.city;\n        message += ` à ${city}`;\n      }\n    }\n    if (!city && azimuth\
+        \ !== null) {\n      const directions = [\n        \"au nord\", \"au nord-nord-est\", \"au nord-est\", \"à l'est-nord-est\",\n        \"à l'est\", \"à l'est-sud-est\", \"au sud-est\", \"au sud-sud-est\",\n        \"au sud\", \"au sud-sud-ouest\", \"au sud-ouest\", \"à l'ouest-sud-ouest\",\n        \"à l'ouest\", \"à l'ouest-nord-ouest\", \"au nord-ouest\", \"au nord-nord-ouest\"\n      ];\n      const index = Math.round(azimuth / 22.5) % 16;\n      message += ` ${directions[index]}`;\n    }\n  } else {\n    message = \"Aucun impact récent détecté\";\n  }\n  const impactLine = impactCount > 0\n    ? `<br><span style=\"color: #ffeb3b; font-weight: bold; font-size: 17px;\">⚡ ${impactCount} impact(s) détecté(s)</span>`\n    : '';\n  return `\n    <div style=\"line-height: 1.6;\">\n      <span style=\"font-size: 14px;\">${message}</span><br>\n      <span style=\"font-size: 13px; opacity: 0.9; font-weight: 500;\">${timePhrase}</span>\n      ${impactLine}\n    </div>\n  `;\n]]]\n"
       show_state: false
       styles:
         card:
@@ -450,10 +565,8 @@ sections:
         - padding: 15px
         - border-style: solid
         - border-width: 2px
-        - background: "[[[\n  const d = parseFloat(states['sensor.maison_lightning_distance']?.state);\n  if (d > 0 && d <= 5) return 'rgba(255, 0, 0, 0.2)';\n  if (d > 5) return 'rgba(255, 123, 0, 0.1)';\n\
-            \  return 'rgba(0, 255, 0, 0.05)';\n]]]\n"
-        - border-color: "[[[\n  const d = parseFloat(states['sensor.maison_lightning_distance']?.state);\n  if (d > 0 && d <= 5) return 'red';\n  if (d > 5) return 'rgba(255, 123, 0, 0.5)';\n  return 'rgba(0,\
-            \ 255, 0, 0.4)';\n]]]\n"
+        - background: "[[[\n  const d = parseFloat(states['sensor.maison_lightning_distance']?.state);\n  if (d > 0 && d <= 5) return 'rgba(255, 0, 0, 0.2)';\n  if (d > 5) return 'rgba(255, 123, 0, 0.1)';\n  return 'rgba(0, 255, 0, 0.05)';\n]]]\n"
+        - border-color: "[[[\n  const d = parseFloat(states['sensor.maison_lightning_distance']?.state);\n  if (d > 0 && d <= 5) return 'red';\n  if (d > 5) return 'rgba(255, 123, 0, 0.5)';\n  return 'rgba(0, 255, 0, 0.4)';\n]]]\n"
         - animation: "[[[\n  const d = parseFloat(states['sensor.maison_lightning_distance']?.state);\n  return (d > 0 && d <= 5) ? 'blink-danger 1s ease infinite' : 'none';\n]]]\n"
         name:
         - justify-self: center
@@ -461,25 +574,20 @@ sections:
         - color: white
         icon:
         - width: 45px
-        - color: "[[[\n  const d = parseFloat(states['sensor.maison_lightning_distance']?.state);\n  if (d > 0 && d <= 5) return 'red';\n  if (d > 5) return 'rgb(255, 123, 0)';\n  return 'rgb(0, 255, 0)';\n\
-            ]]]\n"
+        - color: "[[[\n  const d = parseFloat(states['sensor.maison_lightning_distance']?.state);\n  if (d > 0 && d <= 5) return 'red';\n  if (d > 5) return 'rgb(255, 123, 0)';\n  return 'rgb(0, 255, 0)';\n]]]\n"
       extra_styles: "@keyframes blink-danger {\n  50% { background: rgba(255, 0, 0, 0.6); border-color: white; }\n}\n"
       grid_options:
         columns: 12
         rows: 2
     - type: heading
       badges: []
-    - type: custom:bubble-card
+    - card_layout: normal
       card_type: separator
-      name: "Compteur des points d'impacts"
       icon: mdi:flash-alert-outline
+      name: Compteur des points d'impacts
       rows: 2
-      styles: |-
-        .bubble-line {
-          background: var(--primary-text-color);
-          opacity: 1;
-        }
-      card_layout: normal
+      styles: ".bubble-line {\n  background: var(--primary-text-color);\n  opacity: 1;\n}"
+      type: custom:bubble-card
     - card_mod:
         style: "ha-card {\n  background: none !important;\n  box-shadow: none !important;\n  border: none !important;\n}\n"
       type: custom:stack-in-card
@@ -531,9 +639,7 @@ sections:
             from: 2572
             to: 3000
           card_mod:
-            style: "bar-card-currentbar, bar-card-backgroundbar {\n  border-radius: 10px;\n} states > bar-card-row > bar-card-card > bar-card-background > bar-card-contentbar > bar-card-name {\n  font-weight:\
-              \ bold;\n  font-size: 11px;\n} bar-card-name {\n  margin-top: 10px;\n  margin-left: 5px;\n} ha-card {\n  background: none !important;\n  box-shadow: none !important;\n  border: none !important;\n\
-              \  margin: 0px 0px 0px 0px;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n"
+            style: "bar-card-currentbar, bar-card-backgroundbar {\n  border-radius: 10px;\n} states > bar-card-row > bar-card-card > bar-card-background > bar-card-contentbar > bar-card-name {\n  font-weight: bold;\n  font-size: 11px;\n} bar-card-name {\n  margin-top: 10px;\n  margin-left: 5px;\n} ha-card {\n  background: none !important;\n  box-shadow: none !important;\n  border: none !important;\n  margin: 0px 0px 0px 0px;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n"
         - type: custom:bar-card
           entities:
           - entity: sensor.eclair_quotidien
@@ -572,9 +678,7 @@ sections:
             from: 25715
             to: 30000
           card_mod:
-            style: "bar-card-currentbar, bar-card-backgroundbar {\n  border-radius: 10px;\n} states > bar-card-row > bar-card-card > bar-card-background > bar-card-contentbar > bar-card-name {\n  font-weight:\
-              \ bold;\n  font-size: 11px;\n} bar-card-name {\n  margin-top: 10px;\n  margin-left: 5px;\n} ha-card {\n  background: none !important;\n  box-shadow: none !important;\n  border: none !important;\n\
-              \  margin: 0px 0px 0px 0px;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n"
+            style: "bar-card-currentbar, bar-card-backgroundbar {\n  border-radius: 10px;\n} states > bar-card-row > bar-card-card > bar-card-background > bar-card-contentbar > bar-card-name {\n  font-weight: bold;\n  font-size: 11px;\n} bar-card-name {\n  margin-top: 10px;\n  margin-left: 5px;\n} ha-card {\n  background: none !important;\n  box-shadow: none !important;\n  border: none !important;\n  margin: 0px 0px 0px 0px;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n"
         - type: custom:bar-card
           entities:
           - entity: sensor.eclair_hebdomadaire
@@ -613,9 +717,7 @@ sections:
             from: 42858
             to: 50000
           card_mod:
-            style: "bar-card-currentbar, bar-card-backgroundbar {\n  border-radius: 10px;\n} states > bar-card-row > bar-card-card > bar-card-background > bar-card-contentbar > bar-card-name {\n  font-weight:\
-              \ bold;\n  font-size: 11px;\n} bar-card-name {\n  margin-top: 10px;\n  margin-left: 5px;\n} ha-card {\n  background: none !important;\n  box-shadow: none !important;\n  border: none !important;\n\
-              \  margin: 0px 0px 0px 0px;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n"
+            style: "bar-card-currentbar, bar-card-backgroundbar {\n  border-radius: 10px;\n} states > bar-card-row > bar-card-card > bar-card-background > bar-card-contentbar > bar-card-name {\n  font-weight: bold;\n  font-size: 11px;\n} bar-card-name {\n  margin-top: 10px;\n  margin-left: 5px;\n} ha-card {\n  background: none !important;\n  box-shadow: none !important;\n  border: none !important;\n  margin: 0px 0px 0px 0px;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n"
         - type: custom:bar-card
           entities:
           - entity: sensor.eclair_mensuel
@@ -654,9 +756,7 @@ sections:
             from: 60001
             to: 70000
           card_mod:
-            style: "bar-card-currentbar, bar-card-backgroundbar {\n  border-radius: 10px;\n} states > bar-card-row > bar-card-card > bar-card-background > bar-card-contentbar > bar-card-name {\n  font-weight:\
-              \ bold;\n  font-size: 11px;\n} bar-card-name {\n  margin-top: 10px;\n  margin-left: 5px;\n} ha-card {\n  background: none !important;\n  box-shadow: none !important;\n  border: none !important;\n\
-              \  margin: 0px 0px 0px 0px;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n"
+            style: "bar-card-currentbar, bar-card-backgroundbar {\n  border-radius: 10px;\n} states > bar-card-row > bar-card-card > bar-card-background > bar-card-contentbar > bar-card-name {\n  font-weight: bold;\n  font-size: 11px;\n} bar-card-name {\n  margin-top: 10px;\n  margin-left: 5px;\n} ha-card {\n  background: none !important;\n  box-shadow: none !important;\n  border: none !important;\n  margin: 0px 0px 0px 0px;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n"
         - type: custom:bar-card
           entities:
           - entity: sensor.eclair_annuel
@@ -695,20 +795,14 @@ sections:
             from: 132001
             to: 154000
           card_mod:
-            style: "bar-card-currentbar, bar-card-backgroundbar {\n  border-radius: 10px;\n} states > bar-card-row > bar-card-card > bar-card-background > bar-card-contentbar > bar-card-name {\n  font-weight:\
-              \ bold;\n  font-size: 11px;\n} bar-card-name {\n  margin-top: 10px;\n  margin-left: 5px;\n} ha-card {\n  background: none !important;\n  box-shadow: none !important;\n  border: none !important;\n\
-              \  margin: 0px 0px 0px 0px;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n"
-    - type: custom:bubble-card
+            style: "bar-card-currentbar, bar-card-backgroundbar {\n  border-radius: 10px;\n} states > bar-card-row > bar-card-card > bar-card-background > bar-card-contentbar > bar-card-name {\n  font-weight: bold;\n  font-size: 11px;\n} bar-card-name {\n  margin-top: 10px;\n  margin-left: 5px;\n} ha-card {\n  background: none !important;\n  box-shadow: none !important;\n  border: none !important;\n  margin: 0px 0px 0px 0px;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n"
+    - card_layout: normal
       card_type: separator
-      name: "Direction et distance du dernier point d'impact"
       icon: mdi:compass-outline
+      name: Direction et distance du dernier point d'impact
       rows: 2
-      styles: |-
-        .bubble-line {
-          background: var(--primary-text-color);
-          opacity: 1;
-        }
-      card_layout: normal
+      styles: ".bubble-line {\n  background: var(--primary-text-color);\n  opacity: 1;\n}"
+      type: custom:bubble-card
     - type: custom:windrose-card
       windspeed_bar_location: bottom
       refresh_interval: 60
@@ -849,20 +943,14 @@ sections:
           tap_action:
             action: none
       card_mod:
-        style: "ha-card {\n  border: none !important;\n  box-shadow: none !important;\n  background: none !important;\n}\n.sensor-1 {\n  line-height: 18px;\n}\n.sensor-1 .value {\n  font-weight: bold;\n\
-          \  font-size: 18px !important;\n}\n.sensor-0 .value {\n  {% if is_state('sensor.distance_foudre_km', 'unknown') %}\n    font-size: 0px !important;\n  {% else %}\n    font-weight: bold;\n    font-size:\
-          \ 26px !important;\n  {% endif %}\n}\n"
-    - type: custom:bubble-card
+        style: "ha-card {\n  border: none !important;\n  box-shadow: none !important;\n  background: none !important;\n}\n.sensor-1 {\n  line-height: 18px;\n}\n.sensor-1 .value {\n  font-weight: bold;\n  font-size: 18px !important;\n}\n.sensor-0 .value {\n  {% if is_state('sensor.distance_foudre_km', 'unknown') %}\n    font-size: 0px !important;\n  {% else %}\n    font-weight: bold;\n    font-size: 26px !important;\n  {% endif %}\n}\n"
+    - card_layout: normal
       card_type: separator
-      name: "Graphiques des points d'impact par période"
       icon: mdi:chart-bar
+      name: Graphiques des points d'impact par période
       rows: 2
-      styles: |-
-        .bubble-line {
-          background: var(--primary-text-color);
-          opacity: 1;
-        }
-      card_layout: normal
+      styles: ".bubble-line {\n  background: var(--primary-text-color);\n  opacity: 1;\n}"
+      type: custom:bubble-card
     - type: custom:apexcharts-card
       experimental:
         color_threshold: true
@@ -971,17 +1059,13 @@ sections:
           color: purple
       card_mod:
         style: "ha-card {\n  background: none !important;\n  box-shadow: none !important;\n  border: none !important;\n}\n"
-    - type: custom:bubble-card
+    - card_layout: normal
       card_type: separator
-      name: Cartes des orages et des impacts de foudre
       icon: mdi:map-marker-radius-outline
+      name: Cartes des orages et des impacts de foudre
       rows: 2
-      styles: |-
-        .bubble-line {
-          background: var(--primary-text-color);
-          opacity: 1;
-        }
-      card_layout: normal
+      styles: ".bubble-line {\n  background: var(--primary-text-color);\n  opacity: 1;\n}"
+      type: custom:bubble-card
     - type: custom:stack-in-card
       mode: horizontal
       keep:
@@ -1053,17 +1137,13 @@ sections:
           background: false
           outer_padding: false
         cards:
-        - type: custom:bubble-card
+        - card_layout: normal
           card_type: separator
-          name: CARTES
           icon: mdi:map-outline
+          name: CARTES
           rows: 2
-          styles: |-
-            .bubble-line {
-              background: var(--primary-text-color);
-              opacity: 1;
-            }
-          card_layout: normal
+          styles: ".bubble-line {\n  background: var(--primary-text-color);\n  opacity: 1;\n}"
+          type: custom:bubble-card
         - type: custom:mod-card
           card_mod:
             style: "ha-card {\n  margin: -30px 5px -23px 5px;\n  border: none !important;\n  box-shadow: none !important;\n  background: none !important;\n}\n"
@@ -1103,8 +1183,7 @@ sections:
       - type: custom:mushroom-template-card
         primary: '{{ states(entity) }}'
         icon: '{{ state_attr(entity, ''icon'') }}'
-        icon_color: "{% if states(entity) in ['Vert', 'H. saison'] %}\n green\n{% elif states(entity) == 'Jaune' %}\n yellow\n{% elif states(entity) == 'Orange' %}\n orange\n{% elif states(entity) == 'Rouge'\
-          \ %}\n red\n{% endif %}"
+        icon_color: "{% if states(entity) in ['Vert', 'H. saison'] %}\n green\n{% elif states(entity) == 'Jaune' %}\n yellow\n{% elif states(entity) == 'Orange' %}\n orange\n{% elif states(entity) == 'Rouge' %}\n red\n{% endif %}"
         entity: sensor.alerte_meteo
         secondary: Météo
         layout: vertical
@@ -1119,8 +1198,7 @@ sections:
       - type: custom:mushroom-template-card
         primary: '{{ states(entity) }}'
         icon: '{{ state_attr(entity, ''icon'') }}'
-        icon_color: "{% if states(entity) in ['Vert', 'H. saison'] %}\n green\n{% elif states(entity) == 'Jaune' %}\n yellow\n{% elif states(entity) == 'Orange' %}\n orange\n{% elif states(entity) == 'Rouge'\
-          \ %}\n red\n{% endif %}"
+        icon_color: "{% if states(entity) in ['Vert', 'H. saison'] %}\n green\n{% elif states(entity) == 'Jaune' %}\n yellow\n{% elif states(entity) == 'Orange' %}\n orange\n{% elif states(entity) == 'Rouge' %}\n red\n{% endif %}"
         entity: sensor.alerte_orages
         secondary: Orages
         layout: vertical
@@ -1135,8 +1213,7 @@ sections:
       - type: custom:mushroom-template-card
         primary: '{{ states(entity) }}'
         icon: '{{ state_attr(entity, ''icon'') }}'
-        icon_color: "{% if states(entity) in ['Vert', 'H. saison'] %}\n green\n{% elif states(entity) == 'Jaune' %}\n yellow\n{% elif states(entity) == 'Orange' %}\n orange\n{% elif states(entity) == 'Rouge'\
-          \ %}\n red\n{% endif %}"
+        icon_color: "{% if states(entity) in ['Vert', 'H. saison'] %}\n green\n{% elif states(entity) == 'Jaune' %}\n yellow\n{% elif states(entity) == 'Orange' %}\n orange\n{% elif states(entity) == 'Rouge' %}\n red\n{% endif %}"
         entity: sensor.alerte_pluie_inondation
         secondary: Pluie Inondation
         layout: vertical
@@ -1151,8 +1228,7 @@ sections:
       - type: custom:mushroom-template-card
         primary: '{{ states(entity) }}'
         icon: '{{ state_attr(entity, ''icon'') }}'
-        icon_color: "{% if states(entity) in ['Vert', 'H. saison'] %}\n green\n{% elif states(entity) == 'Jaune' %}\n yellow\n{% elif states(entity) == 'Orange' %}\n orange\n{% elif states(entity) == 'Rouge'\
-          \ %}\n red\n{% endif %}"
+        icon_color: "{% if states(entity) in ['Vert', 'H. saison'] %}\n green\n{% elif states(entity) == 'Jaune' %}\n yellow\n{% elif states(entity) == 'Orange' %}\n orange\n{% elif states(entity) == 'Rouge' %}\n red\n{% endif %}"
         entity: sensor.alerte_vent_violent
         secondary: Vent violent
         layout: vertical
@@ -1167,8 +1243,7 @@ sections:
       - type: custom:mushroom-template-card
         primary: '{{ states(entity) }}'
         icon: '{{ state_attr(entity, ''icon'') }}'
-        icon_color: "{% if states(entity) in ['Vert', 'H. saison'] %}\n green\n{% elif states(entity) == 'Jaune' %}\n yellow\n{% elif states(entity) == 'Orange' %}\n orange\n{% elif states(entity) == 'Rouge'\
-          \ %}\n red\n{% endif %}"
+        icon_color: "{% if states(entity) in ['Vert', 'H. saison'] %}\n green\n{% elif states(entity) == 'Jaune' %}\n yellow\n{% elif states(entity) == 'Orange' %}\n orange\n{% elif states(entity) == 'Rouge' %}\n red\n{% endif %}"
         entity: sensor.alerte_avalanches
         secondary: Avalanches
         layout: vertical
@@ -1180,13 +1255,16 @@ sections:
           action: more-info
         card_mod:
           style: "ha-card {\n  border: none !important;\n  box-shadow: none !important;\n  background: none !important;\n}"
+        visibility:
+        - condition: state
+          entity: sensor.alerte_avalanches
+          state_not: unavailable
     - type: horizontal-stack
       cards:
       - type: custom:mushroom-template-card
         primary: '{{ states(entity) }}'
         icon: '{{ state_attr(entity, ''icon'') }}'
-        icon_color: "{% if states(entity) in ['Vert', 'H. saison'] %}\n green\n{% elif states(entity) == 'Jaune' %}\n yellow\n{% elif states(entity) == 'Orange' %}\n orange\n{% elif states(entity) == 'Rouge'\
-          \ %}\n red\n{% endif %}"
+        icon_color: "{% if states(entity) in ['Vert', 'H. saison'] %}\n green\n{% elif states(entity) == 'Jaune' %}\n yellow\n{% elif states(entity) == 'Orange' %}\n orange\n{% elif states(entity) == 'Rouge' %}\n red\n{% endif %}"
         entity: sensor.alerte_canicule
         secondary: Canicule
         layout: vertical
@@ -1201,8 +1279,7 @@ sections:
       - type: custom:mushroom-template-card
         primary: '{{ states(entity) }}'
         icon: '{{ state_attr(entity, ''icon'') }}'
-        icon_color: "{% if states(entity) in ['Vert', 'H. saison'] %}\n green\n{% elif states(entity) == 'Jaune' %}\n yellow\n{% elif states(entity) == 'Orange' %}\n orange\n{% elif states(entity) == 'Rouge'\
-          \ %}\n red\n{% endif %}"
+        icon_color: "{% if states(entity) in ['Vert', 'H. saison'] %}\n green\n{% elif states(entity) == 'Jaune' %}\n yellow\n{% elif states(entity) == 'Orange' %}\n orange\n{% elif states(entity) == 'Rouge' %}\n red\n{% endif %}"
         entity: sensor.alerte_inondation
         secondary: Inondation
         layout: vertical
@@ -1217,8 +1294,7 @@ sections:
       - type: custom:mushroom-template-card
         primary: '{{ states(entity) }}'
         icon: '{{ state_attr(entity, ''icon'') }}'
-        icon_color: "{% if states(entity) in ['Vert', 'H. saison'] %}\n green\n{% elif states(entity) == 'Jaune' %}\n yellow\n{% elif states(entity) == 'Orange' %}\n orange\n{% elif states(entity) == 'Rouge'\
-          \ %}\n red\n{% endif %}"
+        icon_color: "{% if states(entity) in ['Vert', 'H. saison'] %}\n green\n{% elif states(entity) == 'Jaune' %}\n yellow\n{% elif states(entity) == 'Orange' %}\n orange\n{% elif states(entity) == 'Rouge' %}\n red\n{% endif %}"
         entity: sensor.alerte_neige_verglas
         secondary: Neige
         layout: vertical
@@ -1233,8 +1309,7 @@ sections:
       - type: custom:mushroom-template-card
         primary: '{{ states(entity) }}'
         icon: '{{ state_attr(entity, ''icon'') }}'
-        icon_color: "{% if states(entity) in ['Vert', 'H. saison'] %}\n green\n{% elif states(entity) == 'Jaune' %}\n yellow\n{% elif states(entity) == 'Orange' %}\n orange\n{% elif states(entity) == 'Rouge'\
-          \ %}\n red\n{% endif %}"
+        icon_color: "{% if states(entity) in ['Vert', 'H. saison'] %}\n green\n{% elif states(entity) == 'Jaune' %}\n yellow\n{% elif states(entity) == 'Orange' %}\n orange\n{% elif states(entity) == 'Rouge' %}\n red\n{% endif %}"
         entity: sensor.alerte_grand_froid
         secondary: Grand Froid
         layout: vertical
@@ -1249,8 +1324,7 @@ sections:
       - type: custom:mushroom-template-card
         primary: '{{ states(entity) }}'
         icon: '{{ state_attr(entity, ''icon'') }}'
-        icon_color: "{% if states(entity) in ['Vert', 'H. saison'] %}\n green\n{% elif states(entity) == 'Jaune' %}\n yellow\n{% elif states(entity) == 'Orange' %}\n orange\n{% elif states(entity) == 'Rouge'\
-          \ %}\n red\n{% endif %}"
+        icon_color: "{% if states(entity) in ['Vert', 'H. saison'] %}\n green\n{% elif states(entity) == 'Jaune' %}\n yellow\n{% elif states(entity) == 'Orange' %}\n orange\n{% elif states(entity) == 'Rouge' %}\n red\n{% endif %}"
         entity: sensor.alerte_vagues_submersion
         secondary: Vagues submersion
         layout: vertical
@@ -1296,17 +1370,13 @@ sections:
       - type: custom:stack-in-card
         mode: vertical
         cards:
-        - type: custom:bubble-card
+        - card_layout: normal
           card_type: separator
-          name: Suivi du soleil
           icon: mdi:weather-sunny
+          name: Suivi du soleil
           rows: 2
-          styles: |-
-            .bubble-line {
-              background: var(--primary-text-color);
-              opacity: 1;
-            }
-          card_layout: normal
+          styles: ".bubble-line {\n  background: var(--primary-text-color);\n  opacity: 1;\n}"
+          type: custom:bubble-card
         - type: custom:horizon-card
           title: ' '
           moon: true
@@ -1349,37 +1419,24 @@ sections:
           card_mod:
             style: "ha-card {\n  border: none !important;\n  margin-top: -40px;\n}\n"
         - type: custom:entity-progress-card-template
-          name: "{% set sunrise = as_datetime(states('sensor.sun_next_rising')) %} {% set sunset = as_datetime(states('sensor.sun_next_setting')) %} {% set now_time = now() %} {% if sunrise and sunset %}\n\
-            \  {% if sunrise < sunset %}\n    Levé du soleil à {{ sunrise.timestamp() | timestamp_custom('%H:%M', true) }}\n  {% else %}\n    Couché du soleil à {{ sunset.timestamp() | timestamp_custom('%H:%M',\
-            \ true) }}\n  {% endif %}\n{% else %}\n  Suninformation not available\n{% endif %}\n"
+          name: "{% set sunrise = as_datetime(states('sensor.sun_next_rising')) %} {% set sunset = as_datetime(states('sensor.sun_next_setting')) %} {% set now_time = now() %} {% if sunrise and sunset %}\n  {% if sunrise < sunset %}\n    Levé du soleil à {{ sunrise.timestamp() | timestamp_custom('%H:%M', true) }}\n  {% else %}\n    Couché du soleil à {{ sunset.timestamp() | timestamp_custom('%H:%M', true) }}\n  {% endif %}\n{% else %}\n  Suninformation not available\n{% endif %}\n"
           entity: sun.sun
           bar_color: "{% if states('sun.sun') == 'below_horizon' %}\n  lightgray\n{% else %}\n  orange\n{% endif %}\n"
           color: "{% if states('sun.sun') == 'below_horizon' %}\n  none\n{% else %}\n  orange\n{% endif %}\n"
-          secondary: "{% set sunrise = as_datetime(states('sensor.sun_next_rising')) %} {% set sunset = as_datetime(states('sensor.sun_next_setting')) %} {% set now_time = now() %} {% if sunrise and sunset\
-            \ %}\n  {% if sunrise < sunset %}\n    {% set next_event = sunrise %}\n    {% set last_event = sunrise - timedelta(days=1) %}\n  {% else %}\n    {% set next_event = sunset %}\n    {% set last_event\
-            \ = sunset - timedelta(days=1) %}\n  {% endif %}\n  {% set delta = next_event - now_time %}\n  {% set total_seconds = delta.total_seconds() %}\n  {% if total_seconds > 1 %}\n    {% set days\
-            \ = (total_seconds // 86400) | int %}\n    {% set hours = (total_seconds % 86400) // 3600 %}\n    {% set minutes = (total_seconds % 3600) // 60 %}\n    {% set seconds = (total_seconds % 60)\
-            \ %}\n    dans\n    {% if days > 0 %}\n      {{ days }}d\n    {% endif %}\n    {{ '%02d:%02d:%02d' | format(hours | int, minutes | int, seconds | int) }}\n  {% else %}\n    maintenant\n  {%\
-            \ endif %}\n{% else %}\n  --:--:--\n{% endif %}\n"
-          percent: "{% set sunrise = as_datetime(states('sensor.sun_next_rising')) %} {% set sunset = as_datetime(states('sensor.sun_next_setting')) %} {% set now_time = now() %} {% if sunrise and sunset\
-            \ %}\n  {% if sunrise < sunset %}\n    {% set next_event = sunrise %}\n    {% set last_event = sunrise - timedelta(days=1) %}\n  {% else %}\n    {% set next_event = sunset %}\n    {% set last_event\
-            \ = sunset - timedelta(days=1) %}\n  {% endif %}\n  {% set total = (next_event - last_event).total_seconds() %}\n  {% set elapsed = (now_time - last_event).total_seconds() %}\n  {% if total\
-            \ > 0 %}\n    {{ ((elapsed / total) * 100) | round(2) }}\n  {% else %}\n    0\n  {% endif %}\n{% else %}\n  0\n{% endif %}\n"
+          secondary: "{% set sunrise = as_datetime(states('sensor.sun_next_rising')) %} {% set sunset = as_datetime(states('sensor.sun_next_setting')) %} {% set now_time = now() %} {% if sunrise and sunset %}\n  {% if sunrise < sunset %}\n    {% set next_event = sunrise %}\n    {% set last_event = sunrise - timedelta(days=1) %}\n  {% else %}\n    {% set next_event = sunset %}\n    {% set last_event = sunset - timedelta(days=1) %}\n  {% endif %}\n  {% set delta = next_event - now_time %}\n  {% set total_seconds = delta.total_seconds() %}\n  {% if total_seconds > 1 %}\n    {% set days = (total_seconds // 86400) | int %}\n    {% set hours = (total_seconds % 86400) // 3600 %}\n    {% set minutes = (total_seconds % 3600) // 60 %}\n    {% set seconds = (total_seconds % 60) %}\n    dans\n    {% if days > 0 %}\n      {{ days }}d\n    {% endif %}\n    {{ '%02d:%02d:%02d' | format(hours | int, minutes | int, seconds | int) }}\n  {% else %}\n    maintenant\n  {% endif %}\n{% else %}\n  --:--:--\n{%\
+            \ endif %}\n"
+          percent: "{% set sunrise = as_datetime(states('sensor.sun_next_rising')) %} {% set sunset = as_datetime(states('sensor.sun_next_setting')) %} {% set now_time = now() %} {% if sunrise and sunset %}\n  {% if sunrise < sunset %}\n    {% set next_event = sunrise %}\n    {% set last_event = sunrise - timedelta(days=1) %}\n  {% else %}\n    {% set next_event = sunset %}\n    {% set last_event = sunset - timedelta(days=1) %}\n  {% endif %}\n  {% set total = (next_event - last_event).total_seconds() %}\n  {% set elapsed = (now_time - last_event).total_seconds() %}\n  {% if total > 0 %}\n    {{ ((elapsed / total) * 100) | round(2) }}\n  {% else %}\n    0\n  {% endif %}\n{% else %}\n  0\n{% endif %}\n"
           tap_action:
             action: more-info
           card_mod:
             style: "ha-card {\n  border: none !important;\n  margin-top: -30px;\n}\n"
-        - type: custom:bubble-card
+        - card_layout: normal
           card_type: separator
-          name: Cycles
           icon: mdi:sun-clock-outline
+          name: Cycles
           rows: 2
-          styles: |-
-            .bubble-line {
-              background: var(--primary-text-color);
-              opacity: 1;
-            }
-          card_layout: normal
+          styles: ".bubble-line {\n  background: var(--primary-text-color);\n  opacity: 1;\n}"
+          type: custom:bubble-card
         - type: glance
           entities:
           - entity: sun.sun
@@ -1551,7 +1608,8 @@ sections:
         color: '#8B5CF6'
         stroke_width: 1
         opacity: 0.1
-        data_generator: "const data = [];\nconst lat = hass.states['zone.home']?.attributes?.latitude ?? hass.config.latitude ?? 43.72;\nconst latRad = lat * Math.PI / 180;\nconst now = new Date();\nconst year = now.getFullYear();\nfunction dayLength(dayOfYear) {\n  const g = 2 * Math.PI * (dayOfYear - 1) / 365;\n  const declRad = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.001480 * Math.sin(3 * g);\n  const cosH = Math.cos(90.833 * Math.PI / 180) / (Math.cos(latRad) * Math.cos(declRad)) - Math.tan(latRad) * Math.tan(declRad);\n  const hourAngle = Math.acos(Math.max(-1, Math.min(1, cosH)));\n  return (2 * hourAngle * 180 / Math.PI / 15);\n}\nfor (let i = 1; i <= 365; i++) {\n  const date = new Date(year, 0, i);\n  // Le break est INDISPENSABLE : in_header affiche la derniere valeur de la serie.\n  // Sans lui, le header montrait +0,80 min (le 31/12) au lieu de la variation du jour.\n  if (date > now) break;\n  data.push([date.getTime(), (dayLength(i + 1) - dayLength(i)) * 60]);\n}\nreturn data;\n"
+        data_generator: "const data = [];\nconst lat = hass.states['zone.home']?.attributes?.latitude ?? hass.config.latitude ?? 43.72;\nconst latRad = lat * Math.PI / 180;\nconst now = new Date();\nconst year = now.getFullYear();\nfunction dayLength(dayOfYear) {\n  const g = 2 * Math.PI * (dayOfYear - 1) / 365;\n  const declRad = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.001480 * Math.sin(3 * g);\n  const cosH = Math.cos(90.833 * Math.PI / 180) / (Math.cos(latRad) * Math.cos(declRad)) - Math.tan(latRad) * Math.tan(declRad);\n  const hourAngle = Math.acos(Math.max(-1, Math.min(1, cosH)));\n  return (2 * hourAngle * 180 / Math.PI / 15);\n}\nfor (let i = 1; i <= 365; i++) {\n  const date = new Date(year, 0, i);\n  // Le break est INDISPENSABLE : in_header affiche la derniere valeur de la serie.\n  // Sans lui, le header montrait +0,80 min (le 31/12) au lieu de la variation du jour.\n\
+          \  if (date > now) break;\n  data.push([date.getTime(), (dayLength(i + 1) - dayLength(i)) * 60]);\n}\nreturn data;\n"
         show:
           in_header: true
           in_brush: false
@@ -1564,3 +1622,6 @@ cards: []
 # annotations_log:
 # [2026-12-15] L1C1 : meteoalarm-card repointee de sensor.06_weather_alert vers sensor.alerte_meteo (HA 2026.12 renvoie green au lieu de Vert)
 # [2026-12-16] Remplacement de 7 separateur(s) text-divider-row par custom:bubble-card separator
+# [2026-12-20] L1C1 : ajout 6 encadres transparents (0.40, padding 6px) autour des blocs meteo (Appartement, Prevision/Windy, Vent, Barometre, UV/Pluie, Pluie 24h)
+# [2026-12-20] L1C1 : regroupement Vitesse du Vent - Barometre - UV - Pluie dans un double encadre (cadre externe + 4 sous-cadres)
+# [2026-12-20] L1C1 : conversion Vent / Baro. / U.V. / Pluie en 4 onglets (custom:tabbed-card) dans le cadre externe

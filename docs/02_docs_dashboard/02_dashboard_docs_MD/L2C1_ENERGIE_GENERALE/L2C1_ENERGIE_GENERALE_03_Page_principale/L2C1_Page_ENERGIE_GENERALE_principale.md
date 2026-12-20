@@ -1,7 +1,7 @@
 <div align="center">
 
 [![Statut](https://img.shields.io/badge/Statut-Actif-0f9d58?style=flat-square)](.)&nbsp;
-[![Modifié](https://img.shields.io/badge/MàJ-2026--12--16-44739e?style=flat-square)](.)&nbsp;
+[![Modifié](https://img.shields.io/badge/MàJ-2026--12--20-44739e?style=flat-square)](.)&nbsp;
 [![HA](https://img.shields.io/badge/HA-2026.12.2-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
 [![IA Partner](https://img.shields.io/badge/IA_Partner-Claude_Sonnet_5.5-blueviolet?style=flat-square)](.)&nbsp;
 [![Source](https://img.shields.io/badge/Source-Interne-2196f3?style=flat-square)](.)&nbsp;
@@ -27,6 +27,8 @@
 # ⚡ PAGE ÉNERGIE HOME - DOCUMENTATION COMPLÈTE
 
 > **[2026-12-16] Carte Facture ajoutee** : `custom:linky-facture-card` en bas de page (`contract: hchp`, `cycle_start: '10-01'`, `jour` et `annee` sur `genelec`, `mois` sur `myelectricaldata`, prix sur `tarifelecinfo`).
+>
+> **[2026-12-20] Patch HACS `linky-energie-cards.js` (a reappliquer apres MAJ HACS)** : dans `www/community/linky-energie-cards/linky-energie-cards.js` (`.en-hero-n`), remplacer `` ` · abonnement <b> `` par `` `<br>Abonnement <b> `` et `` ` · <b>${fmt(avg, 4)} `` par `` `<br><b>${fmt(avg, 4)} `` pour passer `Abonnement` et `moyenne kWh` a la ligne sans point median, puis regenerer `linky-energie-cards.js.gz` (sinon HA sert l'ancien `.gz`).
 
 > **[2026-12-15] Onglet ANNUEL ajoute** : 4e onglet `AN` (onglets `JOUR.`, `HEBDO.`, `MOIS`, `AN`) (`Cout Annuel`, `Conso. reelle annuelle`, `Conso. Annuel par mois`, `SYNTHESE USAGES ( Annee en cours )` + donut), alimente par `P0_diag_conso_annee_en_cours.yaml`.
 
@@ -824,3 +826,5 @@ Normal si aucune consommation HC aujourd'hui (hors plage horaire HC). Vérifier 
 <!-- annotations_log: [2026-12-15] L2C1 : onglets renommes en JOUR. / HEBDO. / MOIS / AN -->
 <!-- annotations_log: [2026-12-16] L2C1 : ajout documentation carte Facture (custom:linky-facture-card) -->
 <!-- annotations_log: [2026-12-16] L2C1 : carte Facture annee repassee sur genelec_appart_hphc_annuel_um_* -->
+<!-- annotations_log: [2026-12-20] L2C1 : note patch HACS linky-energie-cards.js (.en-hero-n retours a la ligne <br>) a reappliquer apres MAJ -->
+<!-- annotations_log: [2026-12-20] L2C1 : encadres transparents (0.40), ratio horizontal, sous-cadres onglets J/H/M/A, police 22px, titres harmonises, legende en bas HEBDO -->

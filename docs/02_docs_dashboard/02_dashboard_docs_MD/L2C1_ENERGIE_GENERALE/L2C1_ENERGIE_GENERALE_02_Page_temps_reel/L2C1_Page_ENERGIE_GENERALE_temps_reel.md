@@ -1,7 +1,7 @@
 <div align="center">
 
 [![Statut](https://img.shields.io/badge/Statut-Actif-0f9d58?style=flat-square)](.)&nbsp;
-[![Modifié](https://img.shields.io/badge/MàJ-2026--11--28-44739e?style=flat-square)](.)&nbsp;
+[![Modifié](https://img.shields.io/badge/MàJ-2026--12--20-44739e?style=flat-square)](.)&nbsp;
 [![HA](https://img.shields.io/badge/HA-2026.11.3-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
 [![IA Partner](https://img.shields.io/badge/IA_Partner-Claude_Sonnet_5.5-blueviolet?style=flat-square)](.)&nbsp;
 [![Source](https://img.shields.io/badge/Source-Interne-2196f3?style=flat-square)](.)&nbsp;
@@ -525,3 +525,4 @@ Chaque appareil utilise ce template streamline avec 5 variables :
 *Liens : [[DEPENDANCES_GLOBALES]]  [[L2C1_Vignette_ENERGIE_GENERALE]]  [[PAGE_ENERGIE]]  [[PAGE_ENERGIE_MENSUEL]]*
 <!-- annotations_log: [2026-11-28] L2C1 : lot 1 verif fiches: entites inexistantes: four_plaque, tete_lit, total_poste_autres, ecojoko_consommation_temps_reel -->
 <!-- annotations_log: [2026-11-28] L2C1 : lot 2 verif fiches: chemin YAML cite mis au reel (L2C1_Page_ENERGIE_GENERALE_temps_reel.yaml) -->
+<!-- annotations_log: [2026-12-20] L2C1 temps reel : encadres transparents (0.40) et sous-cadres individuels par Apex dans les 6 onglets -->

@@ -1,0 +1,10 @@
+# ha_mcp_backup
+schema_version: 1
+domain: dashboard_resource
+entity_id: a9fc30e13fcb41fa9f5e62abcc7d8bab
+captured: '2026-12-20T19:57:04.053310+00:00'
+tool: ha_config_set_dashboard_resource
+config:
+  id: a9fc30e13fcb41fa9f5e62abcc7d8bab
+  url: /local/community/linky-energie-cards/linky-energie-cards.js?v=1428988095-v0.5.8
+  type: module
