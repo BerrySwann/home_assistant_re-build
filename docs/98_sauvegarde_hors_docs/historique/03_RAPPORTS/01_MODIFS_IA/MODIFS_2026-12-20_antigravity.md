@@ -1,0 +1,88 @@
+# Journal des modifications - 2026-12-20 (Antigravity)
+
+- 15:47 | SAUVEGARDE | Home Assistant | backup_id=c3976bd7 (267,9 Mo, database_included=True) avant MAJ
+- 15:48 | MAJ | update.tailscale_mise_a_jour | 0.32.1 -> 0.32.2 | verifie post-restart
+- 15:48 | MAJ | update.custom_brand_icons_update | 2026.12.1 -> 2026.12.2 | verifie post-restart
+- 15:48 | MAJ | update.spook_your_homie_update | v6.0.0 -> v6.1.0 | verifie post-restart (ghosts_found=0)
+- 15:48 | MAJ | update.apexcharts_card_update | v2.4.0-dev.4 -> v3.2.0-dev.3 | verifie post-restart (v3.3.0-dev.1 sortie pendant l'install)
+- 15:50 | RESTART | Home Assistant Core | ha_restart + system_health healthy=True
+- 15:54 | MODIFIE | M_01_meteo_alertes_card.yaml | conversion 'H. saison' -> 'Vert' dans attributs de sensor.alerte_meteo (evite Alert QA Error high_temperature sur meteoalarm-card) + pousse H:\templates et H:\docs + template.reload
+- 17:53 | MODIFIE | Page_Home.yaml + Card_meteoalarm_home.yaml + dashboard-tablette (Lovelace API) | meteoalarm-card repointee sur sensor.alerte_meteo + visibility state_not -> condition: not (state: Jaune) | pousse H:\docs
+- 18:06 | MODIFIE | TODO.html (local + 98_sauvegarde_hors_docs + H:\docs) | ajout R145.2 MIGRATION-SMARTIR-NATIF
+- 18:48 | MODIFIE | dashboard-tablette (Lovelace API, vue clim L1C3) | passage en 7 sections (1 entete span 3 + 5 cadres equipements avec background natif + 1 pop-up #calcul), max_columns=3, dense_section_placement=True | avant=ae1eb3fe23888076 apres=8edfd696dff3e47a
+- 18:48 | MODIFIE | dashboard-tablette (Lovelace API, vue clim L1C3) | passage en 1 colonne (max_columns=1, column_span=1) | avant=8edfd696dff3e47a apres=5ead5f0e3a1cdb3a
+- 18:50 | MODIFIE | dashboard-tablette (Lovelace API, vue clim L1C3) | fond transparent et contour discret (custom:mod-card + vertical-stack, border 1px solid rgba(255,255,255,0.14)) sur sections 1-5 | avant=5ead5f0e3a1cdb3a apres=e054e3ed150b1c2a
+- 18:54 | MODIFIE | dashboard-tablette (Lovelace API, vue clim L1C3) | remplacement custom:mod-card par custom:stack-in-card pour supprimer le double contour | avant=e054e3ed150b1c2a apres=1e131c8d5c7c7967
+- 18:55 | MODIFIE | dashboard-tablette (Lovelace API, vue clim L1C3) | ajout encadre transparent discret autour du heading de chaque equipement (sections 1-5) | avant=1e131c8d5c7c7967 apres=5ab87c6c81212ec8
+- 18:57 | MODIFIE | dashboard-tablette (Lovelace API, vue clim L1C3) | heading sans bordure haut/gauche/droite, uniquement barre horizontale en bas pleine largeur | avant=5ab87c6c81212ec8 apres=17f8d3c3e12d6912
+- 18:58 | MODIFIE | dashboard-tablette (Lovelace API, vue clim L1C3) | suppression margin negative sur heading pour ne plus rogner le bouton on/off a droite | avant=17f8d3c3e12d6912 apres=e1fd23d952d9ca3a
+- 19:00 | MODIFIE | dashboard-tablette (Lovelace API, vue clim L1C3) | suppression stack-in-card intermediaire du heading, card_mod direct sur heading (:host border-bottom) et padding cadre a 8px | avant=e1fd23d952d9ca3a apres=6d72497e897c3677
+- 19:01 | MODIFIE | dashboard-tablette (Lovelace API, vue clim L1C3) | opacite bordures passee de 0.14 a 0.5 (rgba(255,255,255,0.5)) sur sections 1-5 | avant=6d72497e897c3677 apres=0949342d68b7add7
+- 19:02 | MODIFIE | dashboard-tablette (Lovelace API, vue clim L1C3) | opacite bordures passee de 0.5 a 0.33 (rgba(255,255,255,0.33)) sur sections 1-5 | avant=0949342d68b7add7 apres=2ec4a4e50a0c4601
+- 19:03 | MODIFIE | dashboard-tablette (Lovelace API, vue clim L1C3) | ajout barre horizontale en bas au-dessus de la jauge puissance (sections 1-5, border-top 0.33) | avant=2ec4a4e50a0c4601 apres=7ba35fdd4e43a243
+- 19:05 | MODIFIE | dashboard-tablette (Lovelace API, vue clim L1C3) | ajout encadre transparent (border 0.33) autour du bloc Consommation TOTAL + chips + barre puissance en section 0 | avant=7ba35fdd4e43a243 apres=483cf562cb6b1897
+- 19:06 | MODIFIE | dashboard-tablette (Lovelace API, vue clim L1C3) | ajout trait horizontal au-dessus de Conso Clim Rad Total en section 0 (border-top 0.33) | avant=483cf562cb6b1897 apres=73f7b415fab65b69
+- 19:08 | MODIFIE | dashboard-tablette (Lovelace API, vue clim L1C3) | resserrement des marges/paddings internes dans tous les encadres (padding 4px 8px, margin False, stack-card-margin 2px) | avant=73f7b415fab65b69 apres=62d7d46cfd975b05
+- 19:10 | MODIFIE | dashboard-tablette (Lovelace API, vue clim L1C3) | suppression padding interne bar-card/bar-card-card, reduction padding thermostat (4px) et marges traits (2px/0px) | avant=62d7d46cfd975b05 apres=b61664cad48ac1a0
+- 19:27 | MODIFIE | dashboard-tablette (Lovelace API, vue clim L1C3) | fond transparent et suppression bordure interne sur les cartes thermostat (sections 1-5) | avant=b61664cad48ac1a0 apres=89462c5df009d8f2
+- 19:57 | MODIFIE | dashboard-tablette (Lovelace API, vue clim L1C3) | compactage maximal interne (padding 2px 6px, thermostat padding 0 / margin -4px, bar-card-row margin/padding 0) | avant=89462c5df009d8f2 apres=34a70791c1e1bf2e
+- 19:59 | MODIFIE | dashboard-tablette (Lovelace API, vue energie L2C1) | ajout 4 encadres transparents (Facture, Appartement, Ratio, Tabbed) meme style que L1C3 (border 0.33, padding 2px 6px) | avant=34a70791c1e1bf2e apres=13d69665f02f5ae5
+- 20:00 | MODIFIE | dashboard-tablette (Lovelace API, vue energie L2C1) | passage des 3 cartes ratio (content-card-linky) en horizontal-stack | avant=13d69665f02f5ae5 apres=2aae7c37948f56da
+- 20:03 | MODIFIE | dashboard-tablette (Lovelace API, vue energie L2C1) | encadres individuels dans les 4 onglets du tabbed-card (Cout, Conso HP/HC, Apex, Synthese, Repartition) | avant=2aae7c37948f56da apres=aae722b99d59c323
+- 20:07 | MODIFIE | dashboard-tablette (Lovelace API, vue energie L2C1) | uniformisation marges/paddings a 6px sur tous les cotes et entre blocs du tabbed-card (0px sur le dernier) | avant=aae722b99d59c323 apres=8934747df92040d8
+- 20:10 | MODIFIE | dashboard-tablette (Lovelace API, vue energie L2C1) | suppression double marge verticale entre sous-cadres des onglets (--vertical-stack-card-margin: 6px et margin-bottom: 0px) | avant=8934747df92040d8 apres=ef7750360e083024
+- 20:11 | MODIFIE | dashboard-tablette (Lovelace API, vue energie L2C1) | ajout padding-top 6px sous la barre d'onglets du tabbed-card pour decoller du trait orange | avant=ef7750360e083024 apres=0ed4c8d97aaf93b6
+- 20:12 | MODIFIE | dashboard-tablette (Lovelace API, vue energie L2C1) | ajout margin-top 8px sur le premier sous-cadre ha-card de chaque onglet (decolle du trait orange) | avant=0ed4c8d97aaf93b6 apres=ae3fb721de9ccbce
+- 20:13 | MODIFIE | dashboard-tablette (Lovelace API, vue energie L2C1) | alignement bordures internes .hero et .tile de linky-facture-card sur le contour externe (1px solid rgba(255,255,255,0.33), radius 16px) | avant=ae3fb721de9ccbce apres=dea8d9c55ca2d319
+- 20:14 | MODIFIE | dashboard-tablette (Lovelace API, vue energie L2C1) | alignement espacements internes linky-facture-card a 6px (padding ha-card 4px 0 0 0, margin-bottom .hero 6px, gap .tiles/.grid 6px) | avant=dea8d9c55ca2d319 apres=ee55e40e2e46707e
+- 20:16 | MODIFIE | dashboard-tablette (Lovelace API, vue energie L2C1) | suppression marges laterales 12px sur .hero et .tiles de linky-facture-card (margin: 6px 0 0 0) | avant=ee55e40e2e46707e apres=6c50f61bbbcd9f66
+- 20:18 | MODIFIE | dashboard-tablette (Lovelace API, vue energie L2C1) | ajout style .pill (Abonnement: fond transparent + bordure 0.33) et padding .hero (10px 12px) dans linky-facture-card | avant=6c50f61bbbcd9f66 apres=a137ab4692902618
+- 20:19 | MODIFIE | dashboard-tablette (Lovelace API, vue energie L2C1) | ciblage .en-hero (Cycle en cours) et .en-tiles dans linky-facture-card (bordure 0.33, radius 16px, margin 6px 0 0 0) | avant=a137ab4692902618 apres=bfab2a296747824c
+- 20:20 | MODIFIE | dashboard-tablette (Lovelace API, vues L1C3 et L2C1) | opacite de toutes les bordures et traits passee de 0.33 a 0.40 (rgba(255,255,255,0.40)) | avant=bfab2a296747824c apres=14a147d5d00c33ae
+- 20:24 | MODIFIE | dashboard-tablette (Lovelace API, vue energie L2C1) | reduction police .value (18px) et .measurement (12px) + padding reduit sur les 24 cartes entity kWh/EUR des 4 onglets | avant=14a147d5d00c33ae apres=74e3a5ba9f3d87ef
+- 20:25 | MODIFIE | dashboard-tablette (Lovelace API, vue energie L2C1) | ajustement police .value a 22px et .measurement a 13px sur les 24 cartes entity des 4 onglets | avant=74e3a5ba9f3d87ef apres=873c2231432a4f8b
+- 20:27 | MODIFIE | dashboard-tablette (Lovelace API, vue energie-temps-reel) | ajout 4 encadres transparents (conditionnels, 2x apexcharts-card, bubble+tabbed-card) meme style 0.40 / padding 6px | avant=873c2231432a4f8b apres=3fcd981b373bbe10
+- 20:29 | MODIFIE | dashboard-tablette (Lovelace API, vue energie-temps-reel) | encadre individuel transparent 0.40 pour chaque Apex (streamline-card) dans les 6 onglets avec espacement 6px et margin-top 8px sur le 1er | avant=3fcd981b373bbe10 apres=1c6117c49bb354fe
+- 20:31 | MODIFIE | dashboard-tablette (Lovelace API, vue energie-mensuel) | ajout encadres par piece (Entree, Salon, Cuisine, Bureau, Chambre, All Standby) + donut + sous-cadre individuel 0.40 pour chaque Apex (streamline-card) | avant=1c6117c49bb354fe apres=de13a704cab65a1d
+- 20:32 | MODIFIE | dashboard-tablette (Lovelace API, vue energie-mensuel) | remplacement des 6 heading de piece par custom:bubble-card (card_type: separator, style Appartement) | avant=de13a704cab65a1d apres=97279faeb51d836e
+- 20:35 | MODIFIE | dashboard-tablette (Lovelace API, vue energie L2C1) | remplacement titres Synthese usages et Repartition consommation par custom:bubble-card separator dans les 4 onglets | avant=97279faeb51d836e apres=32d072565162c231
+- 20:37 | MODIFIE | dashboard-tablette (Lovelace API, vue energie L2C1) | onglet JOUR : deplacement separateur Conso. reelle sur 24 Heures vers le bloc Apex du dessous et renommage du haut en Repartition H.P./H.C. sur 24 Heures | avant=32d072565162c231 apres=3a78cb1e6f012b5c
+- 20:39 | MODIFIE | dashboard-tablette (Lovelace API, vue energie L2C1) | suppression header.title (Conso. journaliere H.P./H.C.) sur le camembert onglet JOUR tout en gardant show_states | avant=3a78cb1e6f012b5c apres=a23d80f0311cf582
+- 20:40 | MODIFIE | dashboard-tablette (Lovelace API, vue energie L2C1) | suppression header.title (Conso. hebdomadaire/mensuelle/annuelle H.P./H.C.) sur les camemberts des onglets HEBDO, MOIS et AN | avant=a23d80f0311cf582 apres=83c4b156b384bb45
+- 20:41 | MODIFIE | dashboard-tablette (Lovelace API, vue energie L2C1) | harmonisation titres separateurs camembert H.P./H.C. sur HEBDO (sur 7 Jours), MOIS (Mensuelle) et AN (Annuelle) | avant=83c4b156b384bb45 apres=eb41a2d84d56ae4e
+- 20:43 | MODIFIE | dashboard-tablette (Lovelace API, vue energie L2C1) | harmonisation des titres de graphes Conso. reelle (...) et Repartition Consommation (... en cours) sur J, H, M, A | avant=eb41a2d84d56ae4e apres=f1de9f772e20f6cc
+- 20:44 | MODIFIE | dashboard-tablette (Lovelace API, vue energie L2C1) | remplacement Jour en cours par Today sur Synthese et Repartition de l'onglet JOUR pour eviter le retour a la ligne | avant=f1de9f772e20f6cc apres=8b5cc6e87dc12719
+- 20:46 | MODIFIE | dashboard-tablette (Lovelace API, vue energie L2C1) | remplacement (Aujourd'hui) par (Today) dans la serie Conso. reelle (7 Jours) onglet HEBDO | avant=8b5cc6e87dc12719 apres=19177a1000aa7fc3
+- 20:47 | MODIFIE | dashboard-tablette (Lovelace API, vue energie L2C1) | legende ApexCharts passee en bas (apex_config.legend.position = bottom) sur Conso. reelle (7 Jours) onglet HEBDO | avant=19177a1000aa7fc3 apres=a7f3d740624fc098
+- 20:51 | MODIFIE | dashboard-tablette (Lovelace API, vue clim L1C3) | fusion des 7 sections en une seule section (comme L2C1) pour reduire l'espace inter-cadres | avant=a7f3d740624fc098 apres=7f8c7940319dac5e
+- 20:53 | MODIFIE | dashboard-tablette (Lovelace API, vue energie L2C1) | retour a la ligne CSS avant 0,1993 EUR le kWh en moyenne (.en-hero-n b:nth-of-type(3)::before) dans linky-facture-card | avant=7f8c7940319dac5e apres=88d0b577f9c25535
+- 20:54 | MODIFIE | dashboard-tablette (Lovelace API, vue energie L2C1) | retour a la ligne CSS avant abonnement (.en-hero-n b:nth-of-type(1)::after) dans linky-facture-card | avant=88d0b577f9c25535 apres=4aa4b890c145d66f
+- 20:56 | MODIFIE | H:\www\community\linky-energie-cards\linky-energie-cards.js | patch .en-hero-n (<br> avant abonnement et avg kWh, .bak dans TEMPO) + nettoyage CSS card_mod (7f8c7940319dac5e) + note MAJ HACS dans L2C1_Page_ENERGIE_GENERALE_principale.md
+- 20:58 | MODIFIE | H:\www\community\linky-energie-cards\linky-energie-cards.js + ressource Lovelace a9fc30e13fcb41fa9f5e62abcc7d8bab | majuscule Abonnement et bump ?v=20261220-1 pour vider le cache navigateur
+- 20:59 | MODIFIE | H:\www\community\linky-energie-cards\linky-energie-cards.js.gz + ressource a9fc30e13fcb41fa9f5e62abcc7d8bab | regeneration du .js.gz (HA servait l'ancien .gz) et bump ?v=20261220-2
+- 21:02 | ALIGNEMENT + PUSH DOCS | L1C3 (Page_CLIM) + L2C1 (principale, temps_reel, mensuel) YAML & MD | .bak locaux crees, 8 fichiers mis a jour en local et pousses vers H:\docs (MD5 verifies OK, Check_XX_presents RESULTAT OK)
+- 21:06 | MODIFIE + PUSH | L1C1 (Page_METEO.yaml & .md + dashboard-tablette/meteo) | local d'abord (.bak), ajout 6 encadres transparents (0.40, padding 6px) sur Appartement, Prevision/Windy, Vent, Barometre, UV/Pluie, Pluie 24h, pousse en prod et vers H:\docs
+- 21:08 | MODIFIE + PUSH | L1C1 (Page_METEO.yaml & .md + dashboard-tablette/meteo) | double encadre sur Vitesse du Vent - Barometre - UV - Pluie (cadre externe + 4 sous-cadres, 6px)
+- 21:10 | MODIFIE + PUSH | L1C1 (Page_METEO.yaml & .md + dashboard-tablette/meteo) | conversion Vent / Baro. / U.V. / Pluie en 4 onglets custom:tabbed-card dans le cadre externe
+- 21:16 | MODIFIE + PUSH | L1C1 (Page_METEO.yaml & .md + dashboard-tablette/meteo) | resserrement separateurs bubble-card (rows 1, margin/padding-top 0), uv-index-card (6px), rain-gauge-card (4px) et apexcharts-card box-shadow none
+- 21:18 | MODIFIE + PUSH | L1C1 (Page_METEO.yaml & .md + dashboard-tablette/meteo) | titre cadre Vitesse du Vent - Barometre - UV - Pluie remplace par custom:bubble-card separator
+- 21:20 | MODIFIE + PUSH | L1C1 (Page_METEO.yaml & .md + dashboard-tablette/meteo #foudre) | ajout 5 encadres transparents (0.40, padding 6px) dans la pop-up #foudre
+- 21:26 | MODIFIE + PUSH | L1C1 (Page_METEO.yaml & .md + dashboard-tablette/meteo #sun) | ajout 2 encadres transparents (0.40, padding 6px) dans la pop-up #sun
+- 21:28 | MODIFIE + PUSH | L1C1 (Page_METEO.yaml & .md + dashboard-tablette/meteo #sun) | decoupage #sun en 3 cases (Suivi du soleil, Leve du soleil/Lune, Cycles) + case ApexCharts
+- 21:29 | MODIFIE + PUSH | L1C1 (Page_METEO.yaml & .md + dashboard-tablette/meteo #sun) | correction card_mod tsmoon-card, entity-progress et glance (fond transparent, margin-top 0px)
+- 21:30 | MODIFIE + PUSH | L1C1 (Page_METEO.yaml & .md + dashboard-tablette/meteo #sun) | separation Phase lunaire (tsmoon-card) dans son propre encadre
+- 21:31 | MODIFIE + PUSH | L1C1 (Page_METEO.yaml & .md + dashboard-tablette/meteo #sun) | ajout separateurs Phase lunaire (mdi:moon-waning-crescent) et Lever & coucher du soleil (mdi:sun-clock-outline)
+- 21:32 | MODIFIE + PUSH | L1C1 (Page_METEO.yaml & .md + dashboard-tablette/meteo #sun) | ajustement margin-top horizon-card de -50px a -22px sous Suivi du soleil
+- 21:33 | MODIFIE + PUSH | L1C1 (Page_METEO.yaml & .md + dashboard-tablette/meteo #sun) | ajustement margin-top tsmoon-card a -20px sous Phase lunaire
+- 21:35 | MODIFIE + PUSH | L1C1 (Page_METEO.yaml & .md + dashboard-tablette/meteo #sun) | equilibrage espacements #sun (tsmoon-card -28px/-10px, glance -14px/-6px)
+- 21:37 | MODIFIE + PUSH | L1C1 (Page_METEO.yaml & .md + dashboard-tablette/meteo #sun) | titre ApexCharts duree du jour passe en separateur bubble-card et supprime du header Apex
+- 21:38 | MODIFIE + PUSH | L1C1 (Page_METEO.yaml & .md + dashboard-tablette/meteo #foudre) | double cadre sur Graphiques des points d'impact par periode (2 sous-cadres ApexCharts, 6px)
+- 21:39 | MODIFIE + PUSH | L1C1 (Page_METEO.yaml & .md + dashboard-tablette/meteo #foudre) | correction ecartement 6px entre les 2 sous-cadres ApexCharts (--vertical-stack-card-margin: 0px + margin-top: 6px)
+- 21:41 | MODIFIE + PUSH | L1C1 (Page_METEO.yaml + dashboard-tablette/meteo #foudre) | passage margin-top a -2px sur le 2e sous-cadre ApexCharts (8px - 2px = 6px)
+- 21:43 | MODIFIE + PUSH | L1C1 (Page_METEO.yaml + dashboard-tablette/meteo #foudre) | affinage margin-top a -5px sur le 2e sous-cadre ApexCharts
+- 21:44 | MODIFIE + PUSH | L1C1 (Page_METEO.yaml & .md + dashboard-tablette/meteo #foudre) | 3 onglets JOUR/MOIS/AN dans Graphiques des points d'impact avec ajout graphe annuel sensor.eclair_annuel
+- 21:47 | MODIFIE + PUSH | L1C1 (Page_METEO.yaml & .md + dashboard-tablette/meteo #foudre) | Graphiques (#foudre) place juste sous Compteur + ajout onglet HEBDO (sensor.eclair_hebdomadaire)
+- 21:48 | MODIFIE + PUSH | L1C1 (Page_METEO.yaml & .md + dashboard-tablette/meteo #foudre) | Direction et distance du dernier point d'impact place en premier dans #foudre
+- 21:50 | MODIFIE + PUSH | L1C1 (Page_METEO.yaml & .md + dashboard-tablette/meteo #foudre) | suppression heading vide, deballage button-card (fin double bordure) et card_mod transparent sur Cartes des orages
+- 21:51 | MODIFIE + PUSH | L1C1 (Page_METEO.yaml + dashboard-tablette/meteo #foudre) | ajout margin-top 8px sur Direction et distance pour decoller du button-card vert
+- 21:52 | MODIFIE + PUSH | L1C1 (Page_METEO.yaml + dashboard-tablette/meteo #foudre) | passage margin-top a 14px sur Direction et distance

@@ -61,3 +61,4 @@
 2026-12-18 21:36:00 | claude | CREE | c:\Users\Berry Swann\Documents\ReBuild\docs\00_IA\00_IA_SOUS_CONTEXT_IA\IA_ARBO_DETAIL\IA_ARBO_DETAIL.bak_2026_12_18_21h36m00s.md | avant=- apres=cd621568 | sauvegarde avant update-arbo
 2026-12-18 21:36:00 | claude | MODIFIE | c:\Users\Berry Swann\Documents\ReBuild\docs\00_IA\00_IA_SOUS_CONTEXT_IA\IA_ARBO_DETAIL\IA_ARBO_DETAIL.md | avant=cd621568 apres=08838b10 | comptages 2026-12-18
 2026-12-18 21:36:00 | claude | POUSSE | H:\docs\00_IA\00_IA_SOUS_CONTEXT_IA\IA_ARBO_DETAIL\IA_ARBO_DETAIL.md | avant=- apres=08838b10 | push IA_ARBO_DETAIL
+2026-12-18 21:44:20 | claude | ACTION | PC | avant=- apres=- | arret programme (histo-final)

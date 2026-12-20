@@ -71,3 +71,12 @@
 21:43:20.239 | FIN        | controles_6H       | ATTENTION ecart palier 1
 21:43:20.294 | DEBUT      | verif_headers      | Verif_headers_yaml --erreurs
 21:43:20.462 | FIN        | verif_headers      | OK execute
+21:43:52.332 | DEBUT      | notification       | notify.mobile_app_eric
+21:43:52.390 | FIN        | notification       | OK envoyee
+21:43:52.446 | DEBUT      | lumieres           | Hue Sync + 3 Play
+21:44:17.809 | FIN        | lumieres           | OK 3 Hue Play off confirme
+21:44:17.874 | DEBUT      | automation_on      | automation.nouvelle_automatisation
+21:44:17.929 | FIN        | automation_on      | OK etat on verifie
+21:44:17.985 | DEBUT      | arret_pc           | shutdown 300s
+21:44:18.046 | FIN        | arret_pc           | OK arret programme
+21:44:18.102 | SEQ_FIN    | SEQUENCE           | fin de sequence

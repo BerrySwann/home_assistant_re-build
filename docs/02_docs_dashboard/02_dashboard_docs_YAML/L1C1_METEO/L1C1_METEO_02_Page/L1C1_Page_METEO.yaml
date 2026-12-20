@@ -145,16 +145,13 @@ sections:
     card_mod:
       style: "ha-card {\n  background: transparent !important;\n  border: 1px solid rgba(255, 255, 255, 0.40) !important;\n  border-radius: 16px !important;\n  padding: 6px !important;\n  box-shadow: none !important;\n  --vertical-stack-card-margin: 6px;\n  --stack-card-margin: 6px;\n}\n"
     cards:
-    - type: heading
+    - type: custom:bubble-card
+      card_type: separator
+      card_layout: normal
+      rows: 1
+      name: Vitesse du Vent - Baromètre - U.V. - Pluie
       icon: mdi:compass-rose
-      heading: Vitesse du Vent - Baromètre - U.V. - Pluie
-      heading_style: title
-      badges: []
-      tap_action:
-        action: none
-      layout_options:
-        grid_columns: full
-        grid_rows: 1
+      styles: ".bubble-separator {\n  margin-top: 0 !important;\n  padding-top: 0 !important;\n}\n.bubble-line {\n  background: var(--primary-text-color);\n  opacity: 1;\n}\n"
     - type: custom:tabbed-card
       styles:
         --mdc-theme-primary: '#FFB347'
@@ -188,8 +185,8 @@ sections:
               card_type: separator
               name: Vent
               icon: mdi:compass-outline
-              rows: 2
-              styles: ".bubble-line {\n  background: var(--primary-text-color);\n  opacity: 1;\n}"
+              rows: 1
+              styles: ".bubble-separator {\n  margin-top: 0 !important;\n  padding-top: 0 !important;\n}\n.bubble-line {\n  background: var(--primary-text-color);\n  opacity: 1;\n}\n"
               card_layout: normal
             - type: custom:windrose-card
               title: Direction et Vitesse du Vent avec Rafales
@@ -386,8 +383,8 @@ sections:
               card_type: separator
               name: Baromètre
               icon: mdi:clouds
-              rows: 2
-              styles: ".bubble-line {\n  background: var(--primary-text-color);\n  opacity: 1;\n}"
+              rows: 1
+              styles: ".bubble-separator {\n  margin-top: 0 !important;\n  padding-top: 0 !important;\n}\n.bubble-line {\n  background: var(--primary-text-color);\n  opacity: 1;\n}\n"
               card_layout: normal
             - type: custom:ha-tbaro-card
               entity: sensor.vence_pressure
@@ -446,13 +443,13 @@ sections:
               name: UV
               icon: mdi:sunglasses
               rows: 1
-              styles: ".bubble-line {\n  background: var(--primary-text-color);\n  opacity: 1;\n}\n"
+              styles: ".bubble-separator {\n  margin-top: 0 !important;\n  padding-top: 0 !important;\n}\n.bubble-line {\n  background: var(--primary-text-color);\n  opacity: 1;\n}\n"
             - type: custom:uv-index-card
               entity: sensor.vence_uv
               name: ''
               icon: mdi:weather-sunny
               card_mod:
-                style: "ha-card {\n  font-size: 15px;\n  border: none !important;\n  text-align: center;\n  background: none !important;\n  border: none !important;\n}\nha-card > div > div:nth-child(1) > svg {\n  width: 80%;\n  margin-top: 25px;\n  border: none !important;\n}\n"
+                style: "ha-card {\n  font-size: 15px;\n  border: none !important;\n  text-align: center;\n  background: none !important;\n  border: none !important;\n}\nha-card > div > div:nth-child(1) > svg {\n  width: 80%;\n  margin-top: 6px;\n  border: none !important;\n}\n"
       - attributes:
           label: Pluie
           icon: mdi:weather-rainy
@@ -474,7 +471,7 @@ sections:
               name: Pluie
               icon: mdi:weather-pouring
               rows: 1
-              styles: ".bubble-line {\n  background: var(--primary-text-color);\n  opacity: 1;\n}\n"
+              styles: ".bubble-separator {\n  margin-top: 0 !important;\n  padding-top: 0 !important;\n}\n.bubble-line {\n  background: var(--primary-text-color);\n  opacity: 1;\n}\n"
             - type: custom:rain-gauge-card
               entity: sensor.vence_daily_precipitation
               fill_drop_colour: '#44739E'
@@ -483,7 +480,7 @@ sections:
               name: ''
               icon: mdi:weather-rainy
               card_mod:
-                style: "ha-card {\n  margin-top: 20px;\n  font-size: 15px;\n  border: none !important;\n  text-align: center;\n  background: none !important;\n  border: none !important;\n}\n"
+                style: "ha-card {\n  margin-top: 4px;\n  font-size: 15px;\n  border: none !important;\n  text-align: center;\n  background: none !important;\n  border: none !important;\n}\n"
           - type: custom:stack-in-card
             mode: vertical
             keep:
@@ -500,8 +497,8 @@ sections:
               card_type: separator
               name: Pluie ces dernières 24 heures (Météo France)
               icon: mdi:weather-pouring
-              rows: 2
-              styles: ".bubble-line {\n  background: var(--primary-text-color);\n  opacity: 1;\n}\n"
+              rows: 1
+              styles: ".bubble-separator {\n  margin-top: 0 !important;\n  padding-top: 0 !important;\n}\n.bubble-line {\n  background: var(--primary-text-color);\n  opacity: 1;\n}\n"
             - type: custom:apexcharts-card
               graph_span: 24h
               header:
@@ -517,7 +514,7 @@ sections:
                   func: avg
                   duration: 1m
               card_mod:
-                style: "ha-card {\n  background: none !important;\n  border: none !important;\n}\n"
+                style: "ha-card {\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n}\n"
   - type: custom:bubble-card
     card_type: horizontal-buttons-stack
     1_link: '#alert'
@@ -579,529 +576,752 @@ sections:
       grid_options:
         columns: 12
         rows: 2
-    - type: heading
-      badges: []
-    - card_layout: normal
-      card_type: separator
-      icon: mdi:flash-alert-outline
-      name: Compteur des points d'impacts
-      rows: 2
-      styles: ".bubble-line {\n  background: var(--primary-text-color);\n  opacity: 1;\n}"
-      type: custom:bubble-card
-    - card_mod:
-        style: "ha-card {\n  background: none !important;\n  box-shadow: none !important;\n  border: none !important;\n}\n"
-      type: custom:stack-in-card
+    - type: custom:stack-in-card
       mode: vertical
       keep:
+        background: false
+        border_radius: true
         box_shadow: false
         margin: false
-        border_radius: false
-        background: false
-        outer_padding: false
+      card_mod:
+        style: "ha-card {\n  margin-top: 14px !important;\n  background: transparent !important;\n  border: 1px solid rgba(255, 255, 255, 0.40) !important;\n  border-radius: 16px !important;\n  padding: 6px !important;\n  box-shadow: none !important;\n  --vertical-stack-card-margin: 0px;\n  --stack-card-margin: 0px;\n}\n"
       cards:
-      - type: horizontal-stack
-        cards:
-        - type: custom:bar-card
-          entities:
-          - entity: sensor.eclair_horaire
-            name: Heure
-          icon: mdi:flash-alert
-          direction: up
-          height: 168px
-          width: 70px
-          columns: 1
-          min: 0
-          max: 3000
-          stack: horizontal
-          positions:
-            indicator: 'off'
-            icon: 'off'
-          severity:
-          - color: Green
-            from: 0
-            to: 428
-          - color: gold
-            from: 429
-            to: 857
-          - color: orange
-            from: 858
-            to: 1285
-          - color: darkorange
-            from: 1286
-            to: 1714
-          - color: red
-            from: 1715
-            to: 2142
-          - color: darkred
-            from: 2143
-            to: 2571
-          - color: purple
-            from: 2572
-            to: 3000
-          card_mod:
-            style: "bar-card-currentbar, bar-card-backgroundbar {\n  border-radius: 10px;\n} states > bar-card-row > bar-card-card > bar-card-background > bar-card-contentbar > bar-card-name {\n  font-weight: bold;\n  font-size: 11px;\n} bar-card-name {\n  margin-top: 10px;\n  margin-left: 5px;\n} ha-card {\n  background: none !important;\n  box-shadow: none !important;\n  border: none !important;\n  margin: 0px 0px 0px 0px;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n"
-        - type: custom:bar-card
-          entities:
-          - entity: sensor.eclair_quotidien
-            name: Jour
-          icon: mdi:flash-alert
-          direction: up
-          height: 168px
-          width: 70px
-          columns: 1
-          min: 0
-          max: 30000
-          stack: horizontal
-          positions:
-            indicator: 'off'
-            icon: 'off'
-          severity:
-          - color: Green
-            from: 0
-            to: 4285
-          - color: gold
-            from: 4286
-            to: 8571
-          - color: orange
-            from: 8572
-            to: 12857
-          - color: darkorange
-            from: 12858
-            to: 17142
-          - color: red
-            from: 17143
-            to: 21428
-          - color: darkred
-            from: 21429
-            to: 25714
-          - color: purple
-            from: 25715
-            to: 30000
-          card_mod:
-            style: "bar-card-currentbar, bar-card-backgroundbar {\n  border-radius: 10px;\n} states > bar-card-row > bar-card-card > bar-card-background > bar-card-contentbar > bar-card-name {\n  font-weight: bold;\n  font-size: 11px;\n} bar-card-name {\n  margin-top: 10px;\n  margin-left: 5px;\n} ha-card {\n  background: none !important;\n  box-shadow: none !important;\n  border: none !important;\n  margin: 0px 0px 0px 0px;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n"
-        - type: custom:bar-card
-          entities:
-          - entity: sensor.eclair_hebdomadaire
-            name: Semaine
-          icon: mdi:flash-alert
-          direction: up
-          height: 168px
-          width: 70px
-          columns: 1
-          min: 0
-          max: 50000
-          stack: horizontal
-          positions:
-            indicator: 'off'
-            icon: 'off'
-          severity:
-          - color: Green
-            from: 0
-            to: 7142
-          - color: gold
-            from: 7143
-            to: 14285
-          - color: orange
-            from: 14286
-            to: 21428
-          - color: darkorange
-            from: 21429
-            to: 28571
-          - color: red
-            from: 28572
-            to: 35714
-          - color: darkred
-            from: 35715
-            to: 42857
-          - color: purple
-            from: 42858
-            to: 50000
-          card_mod:
-            style: "bar-card-currentbar, bar-card-backgroundbar {\n  border-radius: 10px;\n} states > bar-card-row > bar-card-card > bar-card-background > bar-card-contentbar > bar-card-name {\n  font-weight: bold;\n  font-size: 11px;\n} bar-card-name {\n  margin-top: 10px;\n  margin-left: 5px;\n} ha-card {\n  background: none !important;\n  box-shadow: none !important;\n  border: none !important;\n  margin: 0px 0px 0px 0px;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n"
-        - type: custom:bar-card
-          entities:
-          - entity: sensor.eclair_mensuel
-            name: Mois
-          icon: mdi:flash-alert
-          direction: up
-          height: 168px
-          width: 70px
-          columns: 1
-          min: 0
-          max: 70000
-          stack: horizontal
-          positions:
-            indicator: 'off'
-            icon: 'off'
-          severity:
-          - color: Green
-            from: 0
-            to: 10000
-          - color: gold
-            from: 10001
-            to: 20000
-          - color: orange
-            from: 20001
-            to: 30000
-          - color: darkorange
-            from: 30001
-            to: 40000
-          - color: red
-            from: 40001
-            to: 50000
-          - color: darkred
-            from: 50001
-            to: 60000
-          - color: purple
-            from: 60001
-            to: 70000
-          card_mod:
-            style: "bar-card-currentbar, bar-card-backgroundbar {\n  border-radius: 10px;\n} states > bar-card-row > bar-card-card > bar-card-background > bar-card-contentbar > bar-card-name {\n  font-weight: bold;\n  font-size: 11px;\n} bar-card-name {\n  margin-top: 10px;\n  margin-left: 5px;\n} ha-card {\n  background: none !important;\n  box-shadow: none !important;\n  border: none !important;\n  margin: 0px 0px 0px 0px;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n"
-        - type: custom:bar-card
-          entities:
-          - entity: sensor.eclair_annuel
-            name: Année
-          icon: mdi:flash-alert
-          direction: up
-          height: 168px
-          width: 70px
-          columns: 1
-          min: 0
-          max: 150000
-          stack: horizontal
-          positions:
-            indicator: 'off'
-            icon: 'off'
-          severity:
-          - color: Green
-            from: 0
-            to: 22000
-          - color: gold
-            from: 22001
-            to: 44000
-          - color: orange
-            from: 44001
-            to: 66000
-          - color: darkorange
-            from: 66001
-            to: 88000
-          - color: red
-            from: 88001
-            to: 110000
-          - color: darkred
-            from: 110001
-            to: 132000
-          - color: purple
-            from: 132001
-            to: 154000
-          card_mod:
-            style: "bar-card-currentbar, bar-card-backgroundbar {\n  border-radius: 10px;\n} states > bar-card-row > bar-card-card > bar-card-background > bar-card-contentbar > bar-card-name {\n  font-weight: bold;\n  font-size: 11px;\n} bar-card-name {\n  margin-top: 10px;\n  margin-left: 5px;\n} ha-card {\n  background: none !important;\n  box-shadow: none !important;\n  border: none !important;\n  margin: 0px 0px 0px 0px;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n"
-    - card_layout: normal
-      card_type: separator
-      icon: mdi:compass-outline
-      name: Direction et distance du dernier point d'impact
-      rows: 2
-      styles: ".bubble-line {\n  background: var(--primary-text-color);\n  opacity: 1;\n}"
-      type: custom:bubble-card
-    - type: custom:windrose-card
-      windspeed_bar_location: bottom
-      refresh_interval: 60
-      wind_direction_entity:
-        entity: sensor.direction_foudre_deg
-        use_statistics: false
-        direction_compensation: 0
-      windspeed_entities:
-      - entity: sensor.distance_foudre_km
-        name: Distance
-        windspeed_bar_full: true
-        input_speed_unit: kph
-        output_speed_unit: kph
-        speed_unit: kph
-        speed_range_beaufort: false
-        speed_range_step: 10
-        speed_range_max: 20
-        current_speed_arrow: true
-        current_speed_arrow_size: 60
-        current_speed_arrow_location: below
-      rose_config:
-        windrose_draw_north_offset: 0
-        center_calm_percentage: true
-      direction_labels:
-        cardinal_direction_letters: NESO
-        show_cardinal_directions: true
-        show_intercardinal_directions: true
-        show_secondary_intercardinal_directions: true
-        cardinal_directions_text_size: 60
-        intercardinal_directions_text_size: 45
-        secondary_intercardinal_directions_text_size: 30
-        custom_labels:
-          n: Nord
-          e: Est
-          s: Sud
-          w: Ouest
-          ne: NE
-          se: SE
-          sw: SO
-          nw: 'NO'
-          nne: NNE
-          ene: ENE
-          ese: ESE
-          sse: SSE
-          ssw: SSO
-          wsw: OSO
-          wnw: ONO
-          nnw: NNO
-      matching_strategy:
-        name: full-time
-      colors:
-        rose_lines: rgb(0,255,0)
-        rose_cardinal_direction_labels: white
-        rose_intercardinal_direction_labels: white
-        rose_secondary_intercardinal_direction_labels: white
-        rose_center_percentage: white
-        rose_percentages: white
-        rose_current_direction_arrow: purple
-        bar_border: hsl(200, 100%, 60%)
-        bar_unit_name: white
-        bar_name: white
-        bar_unit_values: white
-        bar_percentages: auto
-      buttons_config:
-        location: top
-        default_colors:
-          active_color: black
-          active_bg_color: white
-          color: white
-          bg_color: black
-        buttons:
-        - type: period_selector
-          button_text: 1 jour
-          period_back: -24h
-          active: true
-        - type: period_selector
-          button_text: 7 jours
-          period_back: -168h
-        - type: period_selector
-          button_text: 15 jours
-          period_back: -360h
-        - type: period_selector
-          button_text: 30 jours
-          period_back: -730h
-      current_direction:
-        entity: sensor.direction_foudre_deg
-        show_arrow: true
-        arrow_size: 100
-        center_circle_size: 30
-        hide_direction_below_speed: 1
-      compass_direction:
-        entity: sensor.direction_foudre_deg
-        auto_rotate: false
-        as_heading: false
-      corner_info:
-        top_left:
-          label: Distance de l'éclair
-          unit: ' km'
-          entity: sensor.distance_foudre_km
-          label_text_size: 50
-          value_text_size: 60
-          input_unit: kph
-          output_unit: kph
-          precision: '1'
-        top_right:
-          label: Direction de l'éclair
-          color: white
-          entity: sensor.direction_foudre_label
-          label_text_size: 50
-          value_text_size: 60
-        bottom_left:
-          label: Boussole
-          unit: °
+      - card_layout: normal
+        card_type: separator
+        icon: mdi:compass-outline
+        name: Direction et distance du dernier point d'impact
+        rows: 1
+        styles: ".bubble-separator {\n  margin-top: 0 !important;\n  padding-top: 0 !important;\n}\n.bubble-line {\n  background: var(--primary-text-color);\n  opacity: 1;\n}\n"
+        type: custom:bubble-card
+      - type: custom:windrose-card
+        windspeed_bar_location: bottom
+        refresh_interval: 60
+        wind_direction_entity:
           entity: sensor.direction_foudre_deg
-          label_text_size: 40
-        bottom_right:
-          label: Compteur d'éclairs
-          unit: ' ↯'
-          entity: sensor.eclair_quotidien
-          label_text_size: 40
-      actions:
-        top_left:
-          tap_action:
-            action: none
-        top_right:
-          double_tap_action:
-            action: none
-        windrose:
-          tap_action:
-            action: none
-        bottom_right:
-          tap_action:
-            action: none
-        bottom_left:
-          tap_action:
-            action: none
-        speed_bar_1:
-          tap_action:
-            action: none
-      card_mod:
-        style: "ha-card {\n  border: none !important;\n  box-shadow: none !important;\n  background: none !important;\n}\n.sensor-1 {\n  line-height: 18px;\n}\n.sensor-1 .value {\n  font-weight: bold;\n  font-size: 18px !important;\n}\n.sensor-0 .value {\n  {% if is_state('sensor.distance_foudre_km', 'unknown') %}\n    font-size: 0px !important;\n  {% else %}\n    font-weight: bold;\n    font-size: 26px !important;\n  {% endif %}\n}\n"
-    - card_layout: normal
-      card_type: separator
-      icon: mdi:chart-bar
-      name: Graphiques des points d'impact par période
-      rows: 2
-      styles: ".bubble-line {\n  background: var(--primary-text-color);\n  opacity: 1;\n}"
-      type: custom:bubble-card
-    - type: custom:apexcharts-card
-      experimental:
-        color_threshold: true
-        brush: true
-      graph_span: 24h
-      span:
-        end: day
-      apex_config:
-        chart:
-          height: 250px
-      header:
-        show: true
-        title: Nombre d'éclairs heure par heure
-        show_states: true
-        colorize_states: true
-      yaxis:
-      - id: Eclair
-        min: 0
-        max: auto
-        opposite: true
-        decimals: 0
-        apex_config:
-          tickAmount: 4
-      all_series_config:
-        group_by:
-          func: diff
-          duration: 1h
-          start_with_last: true
-        show:
-          legend_value: true
-          extremas: true
-      series:
-      - entity: sensor.eclair_quotidien
-        yaxis_id: Eclair
-        name: Nb éclairs ce jour
-        color: gainsboro
-        type: column
-        color_threshold:
-        - value: 0
-          color: green
-        - value: 429
-          color: gold
-        - value: 858
-          color: orange
-        - value: 1286
-          color: darkorange
-        - value: 1715
-          color: red
-        - value: 2143
-          color: darkred
-        - value: 2572
-          color: purple
-      card_mod:
-        style: "ha-card {\n  background: none !important;\n  box-shadow: none !important;\n  border: none !important;\n}\n"
-    - type: custom:apexcharts-card
-      experimental:
-        color_threshold: true
-        brush: true
-      graph_span: 730h
-      span:
-        end: day
-      apex_config:
-        chart:
-          height: 250px
-      header:
-        show: true
-        title: Nombre d'éclairs par jour du mois en cours
-        show_states: true
-        colorize_states: true
-      yaxis:
-      - id: Eclair
-        min: 0
-        max: auto
-        opposite: true
-        decimals: 0
-        apex_config:
-          tickAmount: 4
-      all_series_config:
-        group_by:
-          func: diff
-          duration: 24h
-          start_with_last: true
-        show:
-          legend_value: true
-          extremas: true
-      series:
-      - entity: sensor.eclair_mensuel
-        yaxis_id: Eclair
-        name: Nb éclairs ce mois
-        color: gainsboro
-        type: column
-        color_threshold:
-        - value: 0
-          color: green
-        - value: 4286
-          color: gold
-        - value: 8572
-          color: orange
-        - value: 12858
-          color: darkorange
-        - value: 17143
-          color: red
-        - value: 21429
-          color: darkred
-        - value: 25715
-          color: purple
-      card_mod:
-        style: "ha-card {\n  background: none !important;\n  box-shadow: none !important;\n  border: none !important;\n}\n"
-    - card_layout: normal
-      card_type: separator
-      icon: mdi:map-marker-radius-outline
-      name: Cartes des orages et des impacts de foudre
-      rows: 2
-      styles: ".bubble-line {\n  background: var(--primary-text-color);\n  opacity: 1;\n}"
-      type: custom:bubble-card
+          use_statistics: false
+          direction_compensation: 0
+        windspeed_entities:
+        - entity: sensor.distance_foudre_km
+          name: Distance
+          windspeed_bar_full: true
+          input_speed_unit: kph
+          output_speed_unit: kph
+          speed_unit: kph
+          speed_range_beaufort: false
+          speed_range_step: 10
+          speed_range_max: 20
+          current_speed_arrow: true
+          current_speed_arrow_size: 60
+          current_speed_arrow_location: below
+        rose_config:
+          windrose_draw_north_offset: 0
+          center_calm_percentage: true
+        direction_labels:
+          cardinal_direction_letters: NESO
+          show_cardinal_directions: true
+          show_intercardinal_directions: true
+          show_secondary_intercardinal_directions: true
+          cardinal_directions_text_size: 60
+          intercardinal_directions_text_size: 45
+          secondary_intercardinal_directions_text_size: 30
+          custom_labels:
+            n: Nord
+            e: Est
+            s: Sud
+            w: Ouest
+            ne: NE
+            se: SE
+            sw: SO
+            nw: 'NO'
+            nne: NNE
+            ene: ENE
+            ese: ESE
+            sse: SSE
+            ssw: SSO
+            wsw: OSO
+            wnw: ONO
+            nnw: NNO
+        matching_strategy:
+          name: full-time
+        colors:
+          rose_lines: rgb(0,255,0)
+          rose_cardinal_direction_labels: white
+          rose_intercardinal_direction_labels: white
+          rose_secondary_intercardinal_direction_labels: white
+          rose_center_percentage: white
+          rose_percentages: white
+          rose_current_direction_arrow: purple
+          bar_border: hsl(200, 100%, 60%)
+          bar_unit_name: white
+          bar_name: white
+          bar_unit_values: white
+          bar_percentages: auto
+        buttons_config:
+          location: top
+          default_colors:
+            active_color: black
+            active_bg_color: white
+            color: white
+            bg_color: black
+          buttons:
+          - type: period_selector
+            button_text: 1 jour
+            period_back: -24h
+            active: true
+          - type: period_selector
+            button_text: 7 jours
+            period_back: -168h
+          - type: period_selector
+            button_text: 15 jours
+            period_back: -360h
+          - type: period_selector
+            button_text: 30 jours
+            period_back: -730h
+        current_direction:
+          entity: sensor.direction_foudre_deg
+          show_arrow: true
+          arrow_size: 100
+          center_circle_size: 30
+          hide_direction_below_speed: 1
+        compass_direction:
+          entity: sensor.direction_foudre_deg
+          auto_rotate: false
+          as_heading: false
+        corner_info:
+          top_left:
+            label: Distance de l'éclair
+            unit: ' km'
+            entity: sensor.distance_foudre_km
+            label_text_size: 50
+            value_text_size: 60
+            input_unit: kph
+            output_unit: kph
+            precision: '1'
+          top_right:
+            label: Direction de l'éclair
+            color: white
+            entity: sensor.direction_foudre_label
+            label_text_size: 50
+            value_text_size: 60
+          bottom_left:
+            label: Boussole
+            unit: °
+            entity: sensor.direction_foudre_deg
+            label_text_size: 40
+          bottom_right:
+            label: Compteur d'éclairs
+            unit: ' ↯'
+            entity: sensor.eclair_quotidien
+            label_text_size: 40
+        actions:
+          top_left:
+            tap_action:
+              action: none
+          top_right:
+            double_tap_action:
+              action: none
+          windrose:
+            tap_action:
+              action: none
+          bottom_right:
+            tap_action:
+              action: none
+          bottom_left:
+            tap_action:
+              action: none
+          speed_bar_1:
+            tap_action:
+              action: none
+        card_mod:
+          style: "ha-card {\n  border: none !important;\n  box-shadow: none !important;\n  background: none !important;\n}\n.sensor-1 {\n  line-height: 18px;\n}\n.sensor-1 .value {\n  font-weight: bold;\n  font-size: 18px !important;\n}\n.sensor-0 .value {\n  {% if is_state('sensor.distance_foudre_km', 'unknown') %}\n    font-size: 0px !important;\n  {% else %}\n    font-weight: bold;\n    font-size: 26px !important;\n  {% endif %}\n}\n"
     - type: custom:stack-in-card
-      mode: horizontal
+      mode: vertical
       keep:
+        background: false
+        border_radius: true
         box_shadow: false
         margin: false
-        border_radius: false
-        background: false
-        outer_padding: false
+      card_mod:
+        style: "ha-card {\n  background: transparent !important;\n  border: 1px solid rgba(255, 255, 255, 0.40) !important;\n  border-radius: 16px !important;\n  padding: 6px !important;\n  box-shadow: none !important;\n  --vertical-stack-card-margin: 0px;\n  --stack-card-margin: 0px;\n}\n"
       cards:
-      - type: custom:swipe-card
-        parameters:
-          allowTouchMove: false
-          effect: coverflow
-          centeredSlides: true
-          slidesPerView: auto
-          spaceBetween: 8
-          pagination:
-            type: progressbar
+      - card_layout: normal
+        card_type: separator
+        icon: mdi:flash-alert-outline
+        name: Compteur des points d'impacts
+        rows: 1
+        styles: ".bubble-separator {\n  margin-top: 0 !important;\n  padding-top: 0 !important;\n}\n.bubble-line {\n  background: var(--primary-text-color);\n  opacity: 1;\n}\n"
+        type: custom:bubble-card
+      - card_mod:
+          style: "ha-card {\n  background: none !important;\n  box-shadow: none !important;\n  border: none !important;\n}\n"
+        type: custom:stack-in-card
+        mode: vertical
+        keep:
+          box_shadow: false
+          margin: false
+          border_radius: false
+          background: false
+          outer_padding: false
+        cards:
+        - type: horizontal-stack
+          cards:
+          - type: custom:bar-card
+            entities:
+            - entity: sensor.eclair_horaire
+              name: Heure
+            icon: mdi:flash-alert
+            direction: up
+            height: 168px
+            width: 70px
+            columns: 1
+            min: 0
+            max: 3000
+            stack: horizontal
+            positions:
+              indicator: 'off'
+              icon: 'off'
+            severity:
+            - color: Green
+              from: 0
+              to: 428
+            - color: gold
+              from: 429
+              to: 857
+            - color: orange
+              from: 858
+              to: 1285
+            - color: darkorange
+              from: 1286
+              to: 1714
+            - color: red
+              from: 1715
+              to: 2142
+            - color: darkred
+              from: 2143
+              to: 2571
+            - color: purple
+              from: 2572
+              to: 3000
+            card_mod:
+              style: "bar-card-currentbar, bar-card-backgroundbar {\n  border-radius: 10px;\n} states > bar-card-row > bar-card-card > bar-card-background > bar-card-contentbar > bar-card-name {\n  font-weight: bold;\n  font-size: 11px;\n} bar-card-name {\n  margin-top: 10px;\n  margin-left: 5px;\n} ha-card {\n  background: none !important;\n  box-shadow: none !important;\n  border: none !important;\n  margin: 0px 0px 0px 0px;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n"
+          - type: custom:bar-card
+            entities:
+            - entity: sensor.eclair_quotidien
+              name: Jour
+            icon: mdi:flash-alert
+            direction: up
+            height: 168px
+            width: 70px
+            columns: 1
+            min: 0
+            max: 30000
+            stack: horizontal
+            positions:
+              indicator: 'off'
+              icon: 'off'
+            severity:
+            - color: Green
+              from: 0
+              to: 4285
+            - color: gold
+              from: 4286
+              to: 8571
+            - color: orange
+              from: 8572
+              to: 12857
+            - color: darkorange
+              from: 12858
+              to: 17142
+            - color: red
+              from: 17143
+              to: 21428
+            - color: darkred
+              from: 21429
+              to: 25714
+            - color: purple
+              from: 25715
+              to: 30000
+            card_mod:
+              style: "bar-card-currentbar, bar-card-backgroundbar {\n  border-radius: 10px;\n} states > bar-card-row > bar-card-card > bar-card-background > bar-card-contentbar > bar-card-name {\n  font-weight: bold;\n  font-size: 11px;\n} bar-card-name {\n  margin-top: 10px;\n  margin-left: 5px;\n} ha-card {\n  background: none !important;\n  box-shadow: none !important;\n  border: none !important;\n  margin: 0px 0px 0px 0px;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n"
+          - type: custom:bar-card
+            entities:
+            - entity: sensor.eclair_hebdomadaire
+              name: Semaine
+            icon: mdi:flash-alert
+            direction: up
+            height: 168px
+            width: 70px
+            columns: 1
+            min: 0
+            max: 50000
+            stack: horizontal
+            positions:
+              indicator: 'off'
+              icon: 'off'
+            severity:
+            - color: Green
+              from: 0
+              to: 7142
+            - color: gold
+              from: 7143
+              to: 14285
+            - color: orange
+              from: 14286
+              to: 21428
+            - color: darkorange
+              from: 21429
+              to: 28571
+            - color: red
+              from: 28572
+              to: 35714
+            - color: darkred
+              from: 35715
+              to: 42857
+            - color: purple
+              from: 42858
+              to: 50000
+            card_mod:
+              style: "bar-card-currentbar, bar-card-backgroundbar {\n  border-radius: 10px;\n} states > bar-card-row > bar-card-card > bar-card-background > bar-card-contentbar > bar-card-name {\n  font-weight: bold;\n  font-size: 11px;\n} bar-card-name {\n  margin-top: 10px;\n  margin-left: 5px;\n} ha-card {\n  background: none !important;\n  box-shadow: none !important;\n  border: none !important;\n  margin: 0px 0px 0px 0px;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n"
+          - type: custom:bar-card
+            entities:
+            - entity: sensor.eclair_mensuel
+              name: Mois
+            icon: mdi:flash-alert
+            direction: up
+            height: 168px
+            width: 70px
+            columns: 1
+            min: 0
+            max: 70000
+            stack: horizontal
+            positions:
+              indicator: 'off'
+              icon: 'off'
+            severity:
+            - color: Green
+              from: 0
+              to: 10000
+            - color: gold
+              from: 10001
+              to: 20000
+            - color: orange
+              from: 20001
+              to: 30000
+            - color: darkorange
+              from: 30001
+              to: 40000
+            - color: red
+              from: 40001
+              to: 50000
+            - color: darkred
+              from: 50001
+              to: 60000
+            - color: purple
+              from: 60001
+              to: 70000
+            card_mod:
+              style: "bar-card-currentbar, bar-card-backgroundbar {\n  border-radius: 10px;\n} states > bar-card-row > bar-card-card > bar-card-background > bar-card-contentbar > bar-card-name {\n  font-weight: bold;\n  font-size: 11px;\n} bar-card-name {\n  margin-top: 10px;\n  margin-left: 5px;\n} ha-card {\n  background: none !important;\n  box-shadow: none !important;\n  border: none !important;\n  margin: 0px 0px 0px 0px;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n"
+          - type: custom:bar-card
+            entities:
+            - entity: sensor.eclair_annuel
+              name: Année
+            icon: mdi:flash-alert
+            direction: up
+            height: 168px
+            width: 70px
+            columns: 1
+            min: 0
+            max: 150000
+            stack: horizontal
+            positions:
+              indicator: 'off'
+              icon: 'off'
+            severity:
+            - color: Green
+              from: 0
+              to: 22000
+            - color: gold
+              from: 22001
+              to: 44000
+            - color: orange
+              from: 44001
+              to: 66000
+            - color: darkorange
+              from: 66001
+              to: 88000
+            - color: red
+              from: 88001
+              to: 110000
+            - color: darkred
+              from: 110001
+              to: 132000
+            - color: purple
+              from: 132001
+              to: 154000
+            card_mod:
+              style: "bar-card-currentbar, bar-card-backgroundbar {\n  border-radius: 10px;\n} states > bar-card-row > bar-card-card > bar-card-background > bar-card-contentbar > bar-card-name {\n  font-weight: bold;\n  font-size: 11px;\n} bar-card-name {\n  margin-top: 10px;\n  margin-left: 5px;\n} ha-card {\n  background: none !important;\n  box-shadow: none !important;\n  border: none !important;\n  margin: 0px 0px 0px 0px;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n"
+    - type: custom:stack-in-card
+      mode: vertical
+      keep:
+        background: false
+        border_radius: true
+        box_shadow: false
+        margin: false
+      card_mod:
+        style: "ha-card {\n  background: transparent !important;\n  border: 1px solid rgba(255, 255, 255, 0.40) !important;\n  border-radius: 16px !important;\n  padding: 6px !important;\n  box-shadow: none !important;\n  --vertical-stack-card-margin: 0px;\n  --stack-card-margin: 0px;\n}\n"
+      cards:
+      - card_layout: normal
+        card_type: separator
+        icon: mdi:chart-bar
+        name: Graphiques des points d'impact par période
+        rows: 1
+        styles: ".bubble-separator {\n  margin-top: 0 !important;\n  padding-top: 0 !important;\n}\n.bubble-line {\n  background: var(--primary-text-color);\n  opacity: 1;\n}\n"
+        type: custom:bubble-card
+      - type: custom:tabbed-card
+        styles:
+          --mdc-theme-primary: '#FFB347'
+          --mdc-tab-text-label-color-default: rgba(255, 255, 255, 0.6)
+          max-width: 100%
+        attributes:
+          animated: true
+          swipeable: true
+        card_mod:
+          style: "ha-card {\n  border: none !important;\n  box-shadow: none !important;\n  background: transparent;\n  --vertical-stack-card-margin: 6px;\n}\n"
+        tabs:
+        - attributes:
+            label: JOUR.
+            icon: mdi:calendar-today
+          card:
+            type: vertical-stack
+            cards:
+            - type: custom:stack-in-card
+              mode: vertical
+              keep:
+                background: false
+                border_radius: true
+                box_shadow: false
+                margin: false
+              card_mod:
+                style: "ha-card {\n  margin-top: 8px !important;\n  background: transparent !important;\n  border: 1px solid rgba(255, 255, 255, 0.40) !important;\n  border-radius: 16px !important;\n  padding: 6px !important;\n  box-shadow: none !important;\n  --vertical-stack-card-margin: 0px;\n  --stack-card-margin: 0px;\n}\n"
+              cards:
+              - type: custom:apexcharts-card
+                experimental:
+                  color_threshold: true
+                  brush: true
+                graph_span: 24h
+                span:
+                  end: day
+                apex_config:
+                  chart:
+                    height: 250px
+                header:
+                  show: true
+                  title: Nombre d'éclairs heure par heure
+                  show_states: true
+                  colorize_states: true
+                yaxis:
+                - id: Eclair
+                  min: 0
+                  max: auto
+                  opposite: true
+                  decimals: 0
+                  apex_config:
+                    tickAmount: 4
+                all_series_config:
+                  group_by:
+                    func: diff
+                    duration: 1h
+                    start_with_last: true
+                  show:
+                    legend_value: true
+                    extremas: true
+                series:
+                - entity: sensor.eclair_quotidien
+                  yaxis_id: Eclair
+                  name: Nb éclairs ce jour
+                  color: gainsboro
+                  type: column
+                  color_threshold:
+                  - value: 0
+                    color: green
+                  - value: 429
+                    color: gold
+                  - value: 858
+                    color: orange
+                  - value: 1286
+                    color: darkorange
+                  - value: 1715
+                    color: red
+                  - value: 2143
+                    color: darkred
+                  - value: 2572
+                    color: purple
+                card_mod:
+                  style: "ha-card {\n  background: none !important;\n  box-shadow: none !important;\n  border: none !important;\n}\n"
+        - attributes:
+            label: HEBDO.
+            icon: mdi:calendar-week
+          card:
+            type: vertical-stack
+            cards:
+            - type: custom:stack-in-card
+              mode: vertical
+              keep:
+                background: false
+                border_radius: true
+                box_shadow: false
+                margin: false
+              card_mod:
+                style: "ha-card {\n  margin-top: 8px !important;\n    background: transparent !important;\n  border: 1px solid rgba(255, 255, 255, 0.40) !important;\n  border-radius: 16px !important;\n  padding: 6px !important;\n  box-shadow: none !important;\n  --vertical-stack-card-margin: 0px;\n  --stack-card-margin: 0px;\n}\n"
+              cards:
+              - type: custom:apexcharts-card
+                experimental:
+                  color_threshold: true
+                  brush: true
+                graph_span: 7d
+                span:
+                  end: day
+                apex_config:
+                  chart:
+                    height: 250px
+                header:
+                  show: true
+                  title: Nombre d'éclairs par jour (7 derniers jours)
+                  show_states: true
+                  colorize_states: true
+                yaxis:
+                - id: Eclair
+                  min: 0
+                  max: auto
+                  opposite: true
+                  decimals: 0
+                  apex_config:
+                    tickAmount: 4
+                all_series_config:
+                  group_by:
+                    func: diff
+                    duration: 24h
+                    start_with_last: true
+                  show:
+                    legend_value: true
+                    extremas: true
+                series:
+                - entity: sensor.eclair_hebdomadaire
+                  yaxis_id: Eclair
+                  name: Nb éclairs cette semaine
+                  color: gainsboro
+                  type: column
+                  color_threshold:
+                  - value: 0
+                    color: green
+                  - value: 4286
+                    color: gold
+                  - value: 8572
+                    color: orange
+                  - value: 12858
+                    color: darkorange
+                  - value: 17143
+                    color: red
+                  - value: 21429
+                    color: darkred
+                  - value: 25715
+                    color: purple
+                card_mod:
+                  style: "ha-card {\n  background: none !important;\n  box-shadow: none !important;\n  border: none !important;\n}\n"
+        - attributes:
+            label: MOIS
+            icon: mdi:calendar-month
+          card:
+            type: vertical-stack
+            cards:
+            - type: custom:stack-in-card
+              mode: vertical
+              keep:
+                background: false
+                border_radius: true
+                box_shadow: false
+                margin: false
+              card_mod:
+                style: "ha-card {\n  margin-top: 8px !important;\n    background: transparent !important;\n  border: 1px solid rgba(255, 255, 255, 0.40) !important;\n  border-radius: 16px !important;\n  padding: 6px !important;\n  box-shadow: none !important;\n  --vertical-stack-card-margin: 0px;\n  --stack-card-margin: 0px;\n}\n"
+              cards:
+              - type: custom:apexcharts-card
+                experimental:
+                  color_threshold: true
+                  brush: true
+                graph_span: 730h
+                span:
+                  end: day
+                apex_config:
+                  chart:
+                    height: 250px
+                header:
+                  show: true
+                  title: Nombre d'éclairs par jour du mois en cours
+                  show_states: true
+                  colorize_states: true
+                yaxis:
+                - id: Eclair
+                  min: 0
+                  max: auto
+                  opposite: true
+                  decimals: 0
+                  apex_config:
+                    tickAmount: 4
+                all_series_config:
+                  group_by:
+                    func: diff
+                    duration: 24h
+                    start_with_last: true
+                  show:
+                    legend_value: true
+                    extremas: true
+                series:
+                - entity: sensor.eclair_mensuel
+                  yaxis_id: Eclair
+                  name: Nb éclairs ce mois
+                  color: gainsboro
+                  type: column
+                  color_threshold:
+                  - value: 0
+                    color: green
+                  - value: 4286
+                    color: gold
+                  - value: 8572
+                    color: orange
+                  - value: 12858
+                    color: darkorange
+                  - value: 17143
+                    color: red
+                  - value: 21429
+                    color: darkred
+                  - value: 25715
+                    color: purple
+                card_mod:
+                  style: "ha-card {\n  background: none !important;\n  box-shadow: none !important;\n  border: none !important;\n}\n"
+        - attributes:
+            label: AN
+            icon: mdi:calendar-range
+          card:
+            type: vertical-stack
+            cards:
+            - type: custom:stack-in-card
+              mode: vertical
+              keep:
+                background: false
+                border_radius: true
+                box_shadow: false
+                margin: false
+              card_mod:
+                style: "ha-card {\n  margin-top: 8px !important;\n    background: transparent !important;\n  border: 1px solid rgba(255, 255, 255, 0.40) !important;\n  border-radius: 16px !important;\n  padding: 6px !important;\n  box-shadow: none !important;\n  --vertical-stack-card-margin: 0px;\n  --stack-card-margin: 0px;\n}\n"
+              cards:
+              - type: custom:apexcharts-card
+                experimental:
+                  color_threshold: true
+                  brush: true
+                graph_span: 1year
+                span:
+                  start: year
+                apex_config:
+                  chart:
+                    height: 250px
+                header:
+                  show: true
+                  title: Nombre d'éclairs par mois de l'année en cours
+                  show_states: true
+                  colorize_states: true
+                yaxis:
+                - id: Eclair
+                  min: 0
+                  max: auto
+                  opposite: true
+                  decimals: 0
+                  apex_config:
+                    tickAmount: 4
+                all_series_config:
+                  show:
+                    legend_value: true
+                    extremas: true
+                series:
+                - entity: sensor.eclair_annuel
+                  yaxis_id: Eclair
+                  name: Nb éclairs cette année
+                  color: gainsboro
+                  type: column
+                  statistics:
+                    type: change
+                    period: month
+                    align: middle
+                  color_threshold:
+                  - value: 0
+                    color: green
+                  - value: 10000
+                    color: gold
+                  - value: 20000
+                    color: orange
+                  - value: 30000
+                    color: darkorange
+                  - value: 40000
+                    color: red
+                  - value: 50000
+                    color: darkred
+                  - value: 60000
+                    color: purple
+                card_mod:
+                  style: "ha-card {\n  background: none !important;\n  box-shadow: none !important;\n  border: none !important;\n}\n"
+    - type: custom:stack-in-card
+      mode: vertical
+      keep:
+        background: false
+        border_radius: true
+        box_shadow: false
+        margin: false
+      card_mod:
+        style: "ha-card {\n  background: transparent !important;\n  border: 1px solid rgba(255, 255, 255, 0.40) !important;\n  border-radius: 16px !important;\n  padding: 6px !important;\n  box-shadow: none !important;\n  --vertical-stack-card-margin: 0px;\n  --stack-card-margin: 0px;\n}\n"
+      cards:
+      - card_layout: normal
+        card_type: separator
+        icon: mdi:map-marker-radius-outline
+        name: Cartes des orages et des impacts de foudre
+        rows: 1
+        styles: ".bubble-separator {\n  margin-top: 0 !important;\n  padding-top: 0 !important;\n}\n.bubble-line {\n  background: var(--primary-text-color);\n  opacity: 1;\n}\n"
+        type: custom:bubble-card
+      - type: custom:stack-in-card
+        mode: horizontal
+        keep:
+          box_shadow: false
+          margin: false
+          border_radius: false
+          background: false
+          outer_padding: false
+        cards:
+        - type: custom:swipe-card
+          parameters:
+            allowTouchMove: false
+            effect: coverflow
+            centeredSlides: true
+            slidesPerView: auto
+            spaceBetween: 8
+            pagination:
+              type: progressbar
+            navigation: null
+            keyboard:
+              enabled: true
+              onlyInViewport: true
+          card_mod:
+            style: "ha-card {\n  background: none !important;\n  box-shadow: none !important;\n  border: none !important;\n}\n"
           navigation: null
-          keyboard:
-            enabled: true
-            onlyInViewport: true
+          cards:
+          - type: iframe
+            url: https://embed.windy.com/embed.html?type=map&location=coordinates&metricRain=default&metricTemp=default&metricWind=default&zoom=5&overlay=radar&product=radar&level=surface&lat=43.612&lon=7.207
+            aspect_ratio: 99%
+            card_mod:
+              style: "ha-card {\n  filter: invert(0%);\n  background: none !important;\n  box-shadow: none !important;\n  border: none !important;\n  pointer-events: none;\n}\n"
+          - type: iframe
+            url: https://map.blitzortung.org/#6.70/43.7221/7.10878
+            aspect_ratio: 100%
+            card_mod:
+              style: "ha-card {\n  filter: invert(0%);\n  background: none !important;\n  box-shadow: none !important;\n  border: none !important;\n}\n"
         card_mod:
           style: "ha-card {\n  background: none !important;\n  box-shadow: none !important;\n  border: none !important;\n}\n"
-        navigation: null
-        cards:
-        - type: iframe
-          url: https://embed.windy.com/embed.html?type=map&location=coordinates&metricRain=default&metricTemp=default&metricWind=default&zoom=5&overlay=radar&product=radar&level=surface&lat=43.612&lon=7.207
-          aspect_ratio: 99%
-          card_mod:
-            style: "ha-card {\n  filter: invert(0%);\n  background: none !important;\n  box-shadow: none !important;\n  border: none !important;\n  pointer-events: none;\n}\n"
-        - type: iframe
-          url: https://map.blitzortung.org/#6.70/43.7221/7.10878
-          aspect_ratio: 100%
-          card_mod:
-            style: "ha-card {\n  filter: invert(0%);\n  background: none !important;\n  box-shadow: none !important;\n  border: none !important;\n}\n"
   - type: custom:bubble-card
     card_type: pop-up
     hash: '#alert'
@@ -1365,259 +1585,322 @@ sections:
     slider_fill_orientation: left
     slider_value_position: right
     cards:
-    - type: vertical-stack
+    - type: custom:stack-in-card
+      mode: vertical
+      keep:
+        background: false
+        border_radius: true
+        box_shadow: false
+        margin: false
+      card_mod:
+        style: "ha-card {\n  background: transparent !important;\n  border: 1px solid rgba(255, 255, 255, 0.40) !important;\n  border-radius: 16px !important;\n  padding: 6px !important;\n  box-shadow: none !important;\n  --vertical-stack-card-margin: 0px;\n  --stack-card-margin: 0px;\n}\n"
       cards:
-      - type: custom:stack-in-card
-        mode: vertical
-        cards:
-        - card_layout: normal
-          card_type: separator
-          icon: mdi:weather-sunny
-          name: Suivi du soleil
-          rows: 2
-          styles: ".bubble-line {\n  background: var(--primary-text-color);\n  opacity: 1;\n}"
-          type: custom:bubble-card
-        - type: custom:horizon-card
-          title: ' '
-          moon: true
-          refresh_period: 60
-          fields:
-            sunrise: true
-            sunset: true
-            dawn: true
-            noon: true
-            dusk: true
-            azimuth: true
-            sun_azimuth: true
-            moon_azimuth: true
-            elevation: true
-            sun_elevation: true
-            moon_elevation: true
-            moonrise: false
-            moonset: false
-            moon_phase: false
-          southern_flip: false
-          moon_phase_rotation: -10
-          language: fr
-          time_format: fr
-          number_format: fr
-          latitude: 43.716667
-          longitude: 7.116667
-          elevation: 330
-          time_zone: Europe/paris
-          no_card: false
-          debug_level: 0
-          card_mod:
-            style: "ha-card {\n  border: none !important;\n  margin-top: -50px;\n}\n"
-        - type: custom:tsmoon-card
-          title: ''
-          entity: sensor.moon_phase
-          icon_type: round
-          time_format: 24h
-          language: fr
-          hemisphere: N
-          card_mod:
-            style: "ha-card {\n  border: none !important;\n  margin-top: -40px;\n}\n"
-        - type: custom:entity-progress-card-template
-          name: "{% set sunrise = as_datetime(states('sensor.sun_next_rising')) %} {% set sunset = as_datetime(states('sensor.sun_next_setting')) %} {% set now_time = now() %} {% if sunrise and sunset %}\n  {% if sunrise < sunset %}\n    Levé du soleil à {{ sunrise.timestamp() | timestamp_custom('%H:%M', true) }}\n  {% else %}\n    Couché du soleil à {{ sunset.timestamp() | timestamp_custom('%H:%M', true) }}\n  {% endif %}\n{% else %}\n  Suninformation not available\n{% endif %}\n"
-          entity: sun.sun
-          bar_color: "{% if states('sun.sun') == 'below_horizon' %}\n  lightgray\n{% else %}\n  orange\n{% endif %}\n"
-          color: "{% if states('sun.sun') == 'below_horizon' %}\n  none\n{% else %}\n  orange\n{% endif %}\n"
-          secondary: "{% set sunrise = as_datetime(states('sensor.sun_next_rising')) %} {% set sunset = as_datetime(states('sensor.sun_next_setting')) %} {% set now_time = now() %} {% if sunrise and sunset %}\n  {% if sunrise < sunset %}\n    {% set next_event = sunrise %}\n    {% set last_event = sunrise - timedelta(days=1) %}\n  {% else %}\n    {% set next_event = sunset %}\n    {% set last_event = sunset - timedelta(days=1) %}\n  {% endif %}\n  {% set delta = next_event - now_time %}\n  {% set total_seconds = delta.total_seconds() %}\n  {% if total_seconds > 1 %}\n    {% set days = (total_seconds // 86400) | int %}\n    {% set hours = (total_seconds % 86400) // 3600 %}\n    {% set minutes = (total_seconds % 3600) // 60 %}\n    {% set seconds = (total_seconds % 60) %}\n    dans\n    {% if days > 0 %}\n      {{ days }}d\n    {% endif %}\n    {{ '%02d:%02d:%02d' | format(hours | int, minutes | int, seconds | int) }}\n  {% else %}\n    maintenant\n  {% endif %}\n{% else %}\n  --:--:--\n{%\
-            \ endif %}\n"
-          percent: "{% set sunrise = as_datetime(states('sensor.sun_next_rising')) %} {% set sunset = as_datetime(states('sensor.sun_next_setting')) %} {% set now_time = now() %} {% if sunrise and sunset %}\n  {% if sunrise < sunset %}\n    {% set next_event = sunrise %}\n    {% set last_event = sunrise - timedelta(days=1) %}\n  {% else %}\n    {% set next_event = sunset %}\n    {% set last_event = sunset - timedelta(days=1) %}\n  {% endif %}\n  {% set total = (next_event - last_event).total_seconds() %}\n  {% set elapsed = (now_time - last_event).total_seconds() %}\n  {% if total > 0 %}\n    {{ ((elapsed / total) * 100) | round(2) }}\n  {% else %}\n    0\n  {% endif %}\n{% else %}\n  0\n{% endif %}\n"
-          tap_action:
-            action: more-info
-          card_mod:
-            style: "ha-card {\n  border: none !important;\n  margin-top: -30px;\n}\n"
-        - card_layout: normal
-          card_type: separator
-          icon: mdi:sun-clock-outline
-          name: Cycles
-          rows: 2
-          styles: ".bubble-line {\n  background: var(--primary-text-color);\n  opacity: 1;\n}"
-          type: custom:bubble-card
-        - type: glance
-          entities:
-          - entity: sun.sun
-            name: Soleil
-          - entity: sensor.season
-            name: Saison
-          - entity: sensor.duree_du_jour
-            name: Durée
-          - entity: sensor.tendance_duree_jour
-            name: Tendance
-          - entity: sensor.variation_quotidienne
-            name: Variation
-          state_color: true
-          show_name: true
-          show_state: true
-          card_mod:
-            style: "ha-card {\n  border: none !important;\n  margin-top: -35px;\n}\n"
+      - card_layout: normal
+        card_type: separator
+        icon: mdi:weather-sunny
+        name: Suivi du soleil
+        rows: 1
+        styles: ".bubble-separator {\n  margin-top: 0 !important;\n  padding-top: 0 !important;\n}\n.bubble-line {\n  background: var(--primary-text-color);\n  opacity: 1;\n}\n"
+        type: custom:bubble-card
+      - type: custom:horizon-card
+        title: ' '
+        moon: true
+        refresh_period: 60
+        fields:
+          sunrise: true
+          sunset: true
+          dawn: true
+          noon: true
+          dusk: true
+          azimuth: true
+          sun_azimuth: true
+          moon_azimuth: true
+          elevation: true
+          sun_elevation: true
+          moon_elevation: true
+          moonrise: false
+          moonset: false
+          moon_phase: false
+        southern_flip: false
+        moon_phase_rotation: -10
+        language: fr
+        time_format: fr
+        number_format: fr
+        latitude: 43.716667
+        longitude: 7.116667
+        elevation: 330
+        time_zone: Europe/paris
+        no_card: false
+        debug_level: 0
+        card_mod:
+          style: "ha-card {\n  background: transparent !important;\n  border: none !important;\n  box-shadow: none !important;\n  margin-top: -22px;\n}\n"
+    - type: custom:stack-in-card
+      mode: vertical
+      keep:
+        background: false
+        border_radius: true
+        box_shadow: false
+        margin: false
+      card_mod:
+        style: "ha-card {\n  background: transparent !important;\n  border: 1px solid rgba(255, 255, 255, 0.40) !important;\n  border-radius: 16px !important;\n  padding: 6px !important;\n  box-shadow: none !important;\n  --vertical-stack-card-margin: 0px;\n  --stack-card-margin: 0px;\n}\n"
+      cards:
+      - type: custom:bubble-card
+        card_type: separator
+        card_layout: normal
+        rows: 1
+        name: Phase lunaire
+        icon: mdi:moon-waning-crescent
+        styles: ".bubble-separator {\n  margin-top: 0 !important;\n  padding-top: 0 !important;\n}\n.bubble-line {\n  background: var(--primary-text-color);\n  opacity: 1;\n}\n"
+      - type: custom:tsmoon-card
+        title: ''
+        entity: sensor.moon_phase
+        icon_type: round
+        time_format: 24h
+        language: fr
+        hemisphere: N
+        card_mod:
+          style: "ha-card {\n  background: transparent !important;\n  border: none !important;\n  box-shadow: none !important;\n  margin-top: -28px;\n  margin-bottom: -10px;\n}\n"
+    - type: custom:stack-in-card
+      mode: vertical
+      keep:
+        background: false
+        border_radius: true
+        box_shadow: false
+        margin: false
+      card_mod:
+        style: "ha-card {\n  background: transparent !important;\n  border: 1px solid rgba(255, 255, 255, 0.40) !important;\n  border-radius: 16px !important;\n  padding: 6px !important;\n  box-shadow: none !important;\n  --vertical-stack-card-margin: 0px;\n  --stack-card-margin: 0px;\n}\n"
+      cards:
+      - type: custom:bubble-card
+        card_type: separator
+        card_layout: normal
+        rows: 1
+        name: Lever & coucher du soleil
+        icon: mdi:sun-clock-outline
+        styles: ".bubble-separator {\n  margin-top: 0 !important;\n  padding-top: 0 !important;\n}\n.bubble-line {\n  background: var(--primary-text-color);\n  opacity: 1;\n}\n"
+      - type: custom:entity-progress-card-template
+        name: "{% set sunrise = as_datetime(states('sensor.sun_next_rising')) %} {% set sunset = as_datetime(states('sensor.sun_next_setting')) %} {% set now_time = now() %} {% if sunrise and sunset %}\n  {% if sunrise < sunset %}\n    Levé du soleil à {{ sunrise.timestamp() | timestamp_custom('%H:%M', true) }}\n  {% else %}\n    Couché du soleil à {{ sunset.timestamp() | timestamp_custom('%H:%M', true) }}\n  {% endif %}\n{% else %}\n  Suninformation not available\n{% endif %}\n"
+        entity: sun.sun
+        bar_color: "{% if states('sun.sun') == 'below_horizon' %}\n  lightgray\n{% else %}\n  orange\n{% endif %}\n"
+        color: "{% if states('sun.sun') == 'below_horizon' %}\n  none\n{% else %}\n  orange\n{% endif %}\n"
+        secondary: "{% set sunrise = as_datetime(states('sensor.sun_next_rising')) %} {% set sunset = as_datetime(states('sensor.sun_next_setting')) %} {% set now_time = now() %} {% if sunrise and sunset %}\n  {% if sunrise < sunset %}\n    {% set next_event = sunrise %}\n    {% set last_event = sunrise - timedelta(days=1) %}\n  {% else %}\n    {% set next_event = sunset %}\n    {% set last_event = sunset - timedelta(days=1) %}\n  {% endif %}\n  {% set delta = next_event - now_time %}\n  {% set total_seconds = delta.total_seconds() %}\n  {% if total_seconds > 1 %}\n    {% set days = (total_seconds // 86400) | int %}\n    {% set hours = (total_seconds % 86400) // 3600 %}\n    {% set minutes = (total_seconds % 3600) // 60 %}\n    {% set seconds = (total_seconds % 60) %}\n    dans\n    {% if days > 0 %}\n      {{ days }}d\n    {% endif %}\n    {{ '%02d:%02d:%02d' | format(hours | int, minutes | int, seconds | int) }}\n  {% else %}\n    maintenant\n  {% endif %}\n{% else %}\n  --:--:--\n{% endif\
+          \ %}\n"
+        percent: "{% set sunrise = as_datetime(states('sensor.sun_next_rising')) %} {% set sunset = as_datetime(states('sensor.sun_next_setting')) %} {% set now_time = now() %} {% if sunrise and sunset %}\n  {% if sunrise < sunset %}\n    {% set next_event = sunrise %}\n    {% set last_event = sunrise - timedelta(days=1) %}\n  {% else %}\n    {% set next_event = sunset %}\n    {% set last_event = sunset - timedelta(days=1) %}\n  {% endif %}\n  {% set total = (next_event - last_event).total_seconds() %}\n  {% set elapsed = (now_time - last_event).total_seconds() %}\n  {% if total > 0 %}\n    {{ ((elapsed / total) * 100) | round(2) }}\n  {% else %}\n    0\n  {% endif %}\n{% else %}\n  0\n{% endif %}\n"
+        tap_action:
+          action: more-info
+        card_mod:
+          style: "ha-card {\n  background: transparent !important;\n  border: none !important;\n  box-shadow: none !important;\n  margin-top: 0px;\n}\n"
+    - type: custom:stack-in-card
+      mode: vertical
+      keep:
+        background: false
+        border_radius: true
+        box_shadow: false
+        margin: false
+      card_mod:
+        style: "ha-card {\n  background: transparent !important;\n  border: 1px solid rgba(255, 255, 255, 0.40) !important;\n  border-radius: 16px !important;\n  padding: 6px !important;\n  box-shadow: none !important;\n  --vertical-stack-card-margin: 0px;\n  --stack-card-margin: 0px;\n}\n"
+      cards:
+      - card_layout: normal
+        card_type: separator
+        icon: mdi:sun-clock-outline
+        name: Cycles
+        rows: 1
+        styles: ".bubble-separator {\n  margin-top: 0 !important;\n  padding-top: 0 !important;\n}\n.bubble-line {\n  background: var(--primary-text-color);\n  opacity: 1;\n}\n"
+        type: custom:bubble-card
+      - type: glance
+        entities:
+        - entity: sun.sun
+          name: Soleil
+        - entity: sensor.season
+          name: Saison
+        - entity: sensor.duree_du_jour
+          name: Durée
+        - entity: sensor.tendance_duree_jour
+          name: Tendance
+        - entity: sensor.variation_quotidienne
+          name: Variation
+        state_color: true
+        show_name: true
+        show_state: true
+        card_mod:
+          style: "ha-card {\n  background: transparent !important;\n  border: none !important;\n  box-shadow: none !important;\n  margin-top: -14px;\n  margin-bottom: -6px;\n}\n"
+    - type: custom:stack-in-card
+      mode: vertical
+      keep:
+        background: false
+        border_radius: true
+        box_shadow: false
+        margin: false
+      card_mod:
+        style: "ha-card {\n  background: transparent !important;\n  border: 1px solid rgba(255, 255, 255, 0.40) !important;\n  border-radius: 16px !important;\n  padding: 6px !important;\n  box-shadow: none !important;\n  --vertical-stack-card-margin: 0px;\n  --stack-card-margin: 0px;\n}\n"
+      cards:
+      - type: custom:bubble-card
+        card_type: separator
+        card_layout: normal
+        rows: 1
+        name: Évolution de la durée du jour - Vence (2026)
+        icon: mdi:chart-line
+        styles: ".bubble-separator {\n  margin-top: 0 !important;\n  padding-top: 0 !important;\n}\n.bubble-line {\n  background: var(--primary-text-color);\n  opacity: 1;\n}\n"
+      - type: custom:apexcharts-card
+        experimental:
+          color_threshold: true
+        graph_span: 365d
+        span:
+          start: year
+        now:
+          show: true
+          label: ▼
+          color: '#FFFFFF'
+        header:
+          show: true
+          show_states: true
+          colorize_states: true
+        apex_config:
+          chart:
+            type: area
+            height: 350px
+            toolbar:
+              show: true
+          stroke:
+            width: 2
+          grid:
+            borderColor: '#444'
+            strokeDashArray: 3
+          legend:
+            show: true
+            position: top
+          annotations:
+            xaxis:
+            - x: EVAL:new Date('2026-03-20').getTime()
+              borderColor: '#10B981'
+              label:
+                text: 🌱 Printemps
+                offsetY: -10
+                position: top
+                orientation: horizontal
+                style:
+                  background: '#10B981'
+                  color: '#fff'
+            - x: EVAL:new Date('2026-06-21').getTime()
+              borderColor: '#F59E0B'
+              label:
+                text: ☀️ Été
+                offsetY: -10
+                position: top
+                orientation: horizontal
+                style:
+                  background: '#F59E0B'
+                  color: '#fff'
+            - x: EVAL:new Date('2026-09-22').getTime()
+              borderColor: '#EF4444'
+              label:
+                text: 🍂 Automne
+                offsetY: -10
+                position: top
+                orientation: horizontal
+                style:
+                  background: '#EF4444'
+                  color: '#fff'
+            - x: EVAL:new Date('2026-12-21').getTime()
+              borderColor: '#3B82F6'
+              label:
+                text: ❄️ Hiver
+                position: top
+                offsetY: 35
+                style:
+                  background: '#3B82F6'
+                  color: '#fff'
+            yaxis:
+            - y: 8.9
+              borderColor: '#3B82F6'
+              strokeDashArray: 3
+              label:
+                text: Min 8h54
+                offsetY: 20
+                position: right
+                style:
+                  color: '#fff'
+                  background: '#3B82F6'
+            - y: 15.47
+              borderColor: '#EF4444'
+              strokeDashArray: 3
+              label:
+                text: Max 15h28
+                offsetY: 20
+                position: right
+                style:
+                  color: '#fff'
+                  background: '#EF4444'
+        yaxis:
+        - id: hours
+          min: 8
+          max: 16
+          decimals: 2
+          apex_config:
+            tickAmount: 8
+        - id: variation
+          min: -5
+          max: 5
+          decimals: 1
+          opposite: true
+          apex_config:
+            tickAmount: 10
+        series:
+        - entity: sensor.duree_du_jour
+          name: Durée du jour
+          yaxis_id: hours
+          type: area
+          curve: smooth
+          stroke_width: 4
+          opacity: 0.2
+          extend_to: now
+          fill_raw: last
+          data_generator: "const data = [];\nconst lat = hass.states['zone.home']?.attributes?.latitude ?? hass.config.latitude ?? 43.72;\nconst latRad = lat * Math.PI / 180;\nconst now = new Date();\nconst year = now.getFullYear();\nfunction dayLength(dayOfYear) {\n  const g = 2 * Math.PI * (dayOfYear - 1) / 365;\n  const declRad = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.001480 * Math.sin(3 * g);\n  const cosH = Math.cos(90.833 * Math.PI / 180) / (Math.cos(latRad) * Math.cos(declRad)) - Math.tan(latRad) * Math.tan(declRad);\n  const hourAngle = Math.acos(Math.max(-1, Math.min(1, cosH)));\n  return (2 * hourAngle * 180 / Math.PI / 15);\n}\nfor (let i = 1; i <= 365; i++) {\n  const date = new Date(year, 0, i);\n  if (date > now) break;\n  data.push([date.getTime(), Math.round(dayLength(i) * 100) / 100]);\n}\nreturn data;\n"
+          color_threshold:
+          - value: 9
+            color: '#3B82F6'
+          - value: 12
+            color: '#10B981'
+          - value: 15
+            color: '#EF4444'
+          show:
+            in_header: true
+            in_brush: false
+            in_chart: true
+            extremas: true
+            legend_value: false
+        - entity: sun.sun
+          name: ' '
+          yaxis_id: hours
+          type: area
+          curve: smooth
+          color: gold
+          stroke_width: 1
+          opacity: 0.1
+          show:
+            in_header: false
+            in_brush: false
+            in_chart: true
+            extremas: false
+            legend_value: false
+          data_generator: "const data = [];\nconst lat = hass.states['zone.home']?.attributes?.latitude ?? hass.config.latitude ?? 43.72;\nconst latRad = lat * Math.PI / 180;\nconst now = new Date();\nconst year = now.getFullYear();\nfunction dayLength(dayOfYear) {\n  const g = 2 * Math.PI * (dayOfYear - 1) / 365;\n  const declRad = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.001480 * Math.sin(3 * g);\n  const cosH = Math.cos(90.833 * Math.PI / 180) / (Math.cos(latRad) * Math.cos(declRad)) - Math.tan(latRad) * Math.tan(declRad);\n  const hourAngle = Math.acos(Math.max(-1, Math.min(1, cosH)));\n  return (2 * hourAngle * 180 / Math.PI / 15);\n}\nfor (let i = 1; i <= 365; i += 4) {\n  const date = new Date(year, 0, i);\n  data.push([date.getTime(), Math.round(dayLength(i) * 100) / 100]);\n}\nreturn data;\n"
+        - entity: sensor.variation_quotidienne
+          name: Gain/Perte
+          yaxis_id: variation
+          type: area
+          curve: smooth
+          color: '#8B5CF6'
+          stroke_width: 1
+          opacity: 0.1
+          data_generator: "const data = [];\nconst lat = hass.states['zone.home']?.attributes?.latitude ?? hass.config.latitude ?? 43.72;\nconst latRad = lat * Math.PI / 180;\nconst now = new Date();\nconst year = now.getFullYear();\nfunction dayLength(dayOfYear) {\n  const g = 2 * Math.PI * (dayOfYear - 1) / 365;\n  const declRad = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.001480 * Math.sin(3 * g);\n  const cosH = Math.cos(90.833 * Math.PI / 180) / (Math.cos(latRad) * Math.cos(declRad)) - Math.tan(latRad) * Math.tan(declRad);\n  const hourAngle = Math.acos(Math.max(-1, Math.min(1, cosH)));\n  return (2 * hourAngle * 180 / Math.PI / 15);\n}\nfor (let i = 1; i <= 365; i++) {\n  const date = new Date(year, 0, i);\n  // Le break est INDISPENSABLE : in_header affiche la derniere valeur de la serie.\n  // Sans lui, le header montrait +0,80 min (le 31/12) au lieu de la variation du jour.\n\
+            \  if (date > now) break;\n  data.push([date.getTime(), (dayLength(i + 1) - dayLength(i)) * 60]);\n}\nreturn data;\n"
+          show:
+            in_header: true
+            in_brush: false
+            in_chart: true
+            extremas: true
+            legend_value: false
         card_mod:
           style: "ha-card {\n  border: none !important;\n  box-shadow: none !important;\n  background: none !important;\n}\n"
-    - type: custom:apexcharts-card
-      experimental:
-        color_threshold: true
-      graph_span: 365d
-      span:
-        start: year
-      now:
-        show: true
-        label: ▼
-        color: '#FFFFFF'
-      header:
-        show: true
-        title: Évolution de la durée du jour - Vence (2026)
-        show_states: true
-        colorize_states: true
-      apex_config:
-        chart:
-          type: area
-          height: 350px
-          toolbar:
-            show: true
-        stroke:
-          width: 2
-        grid:
-          borderColor: '#444'
-          strokeDashArray: 3
-        legend:
-          show: true
-          position: top
-        annotations:
-          xaxis:
-          - x: EVAL:new Date('2026-03-20').getTime()
-            borderColor: '#10B981'
-            label:
-              text: 🌱 Printemps
-              offsetY: -10
-              position: top
-              orientation: horizontal
-              style:
-                background: '#10B981'
-                color: '#fff'
-          - x: EVAL:new Date('2026-06-21').getTime()
-            borderColor: '#F59E0B'
-            label:
-              text: ☀️ Été
-              offsetY: -10
-              position: top
-              orientation: horizontal
-              style:
-                background: '#F59E0B'
-                color: '#fff'
-          - x: EVAL:new Date('2026-09-22').getTime()
-            borderColor: '#EF4444'
-            label:
-              text: 🍂 Automne
-              offsetY: -10
-              position: top
-              orientation: horizontal
-              style:
-                background: '#EF4444'
-                color: '#fff'
-          - x: EVAL:new Date('2026-12-21').getTime()
-            borderColor: '#3B82F6'
-            label:
-              text: ❄️ Hiver
-              position: top
-              offsetY: 35
-              style:
-                background: '#3B82F6'
-                color: '#fff'
-          yaxis:
-          - y: 8.9
-            borderColor: '#3B82F6'
-            strokeDashArray: 3
-            label:
-              text: Min 8h54
-              offsetY: 20
-              position: right
-              style:
-                color: '#fff'
-                background: '#3B82F6'
-          - y: 15.47
-            borderColor: '#EF4444'
-            strokeDashArray: 3
-            label:
-              text: Max 15h28
-              offsetY: 20
-              position: right
-              style:
-                color: '#fff'
-                background: '#EF4444'
-      yaxis:
-      - id: hours
-        min: 8
-        max: 16
-        decimals: 2
-        apex_config:
-          tickAmount: 8
-      - id: variation
-        min: -5
-        max: 5
-        decimals: 1
-        opposite: true
-        apex_config:
-          tickAmount: 10
-      series:
-      - entity: sensor.duree_du_jour
-        name: Durée du jour
-        yaxis_id: hours
-        type: area
-        curve: smooth
-        stroke_width: 4
-        opacity: 0.2
-        extend_to: now
-        fill_raw: last
-        data_generator: "const data = [];\nconst lat = hass.states['zone.home']?.attributes?.latitude ?? hass.config.latitude ?? 43.72;\nconst latRad = lat * Math.PI / 180;\nconst now = new Date();\nconst year = now.getFullYear();\nfunction dayLength(dayOfYear) {\n  const g = 2 * Math.PI * (dayOfYear - 1) / 365;\n  const declRad = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.001480 * Math.sin(3 * g);\n  const cosH = Math.cos(90.833 * Math.PI / 180) / (Math.cos(latRad) * Math.cos(declRad)) - Math.tan(latRad) * Math.tan(declRad);\n  const hourAngle = Math.acos(Math.max(-1, Math.min(1, cosH)));\n  return (2 * hourAngle * 180 / Math.PI / 15);\n}\nfor (let i = 1; i <= 365; i++) {\n  const date = new Date(year, 0, i);\n  if (date > now) break;\n  data.push([date.getTime(), Math.round(dayLength(i) * 100) / 100]);\n}\nreturn data;\n"
-        color_threshold:
-        - value: 9
-          color: '#3B82F6'
-        - value: 12
-          color: '#10B981'
-        - value: 15
-          color: '#EF4444'
-        show:
-          in_header: true
-          in_brush: false
-          in_chart: true
-          extremas: true
-          legend_value: false
-      - entity: sun.sun
-        name: ' '
-        yaxis_id: hours
-        type: area
-        curve: smooth
-        color: gold
-        stroke_width: 1
-        opacity: 0.1
-        show:
-          in_header: false
-          in_brush: false
-          in_chart: true
-          extremas: false
-          legend_value: false
-        data_generator: "const data = [];\nconst lat = hass.states['zone.home']?.attributes?.latitude ?? hass.config.latitude ?? 43.72;\nconst latRad = lat * Math.PI / 180;\nconst now = new Date();\nconst year = now.getFullYear();\nfunction dayLength(dayOfYear) {\n  const g = 2 * Math.PI * (dayOfYear - 1) / 365;\n  const declRad = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.001480 * Math.sin(3 * g);\n  const cosH = Math.cos(90.833 * Math.PI / 180) / (Math.cos(latRad) * Math.cos(declRad)) - Math.tan(latRad) * Math.tan(declRad);\n  const hourAngle = Math.acos(Math.max(-1, Math.min(1, cosH)));\n  return (2 * hourAngle * 180 / Math.PI / 15);\n}\nfor (let i = 1; i <= 365; i += 4) {\n  const date = new Date(year, 0, i);\n  data.push([date.getTime(), Math.round(dayLength(i) * 100) / 100]);\n}\nreturn data;\n"
-      - entity: sensor.variation_quotidienne
-        name: Gain/Perte
-        yaxis_id: variation
-        type: area
-        curve: smooth
-        color: '#8B5CF6'
-        stroke_width: 1
-        opacity: 0.1
-        data_generator: "const data = [];\nconst lat = hass.states['zone.home']?.attributes?.latitude ?? hass.config.latitude ?? 43.72;\nconst latRad = lat * Math.PI / 180;\nconst now = new Date();\nconst year = now.getFullYear();\nfunction dayLength(dayOfYear) {\n  const g = 2 * Math.PI * (dayOfYear - 1) / 365;\n  const declRad = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.001480 * Math.sin(3 * g);\n  const cosH = Math.cos(90.833 * Math.PI / 180) / (Math.cos(latRad) * Math.cos(declRad)) - Math.tan(latRad) * Math.tan(declRad);\n  const hourAngle = Math.acos(Math.max(-1, Math.min(1, cosH)));\n  return (2 * hourAngle * 180 / Math.PI / 15);\n}\nfor (let i = 1; i <= 365; i++) {\n  const date = new Date(year, 0, i);\n  // Le break est INDISPENSABLE : in_header affiche la derniere valeur de la serie.\n  // Sans lui, le header montrait +0,80 min (le 31/12) au lieu de la variation du jour.\n\
-          \  if (date > now) break;\n  data.push([date.getTime(), (dayLength(i + 1) - dayLength(i)) * 60]);\n}\nreturn data;\n"
-        show:
-          in_header: true
-          in_brush: false
-          in_chart: true
-          extremas: true
-          legend_value: false
-      card_mod:
-        style: "ha-card {\n  border: none !important;\n  box-shadow: none !important;\n  background: none !important;\n}\n"
 cards: []
 # annotations_log:
 # [2026-12-15] L1C1 : meteoalarm-card repointee de sensor.06_weather_alert vers sensor.alerte_meteo (HA 2026.12 renvoie green au lieu de Vert)
@@ -1625,3 +1908,26 @@ cards: []
 # [2026-12-20] L1C1 : ajout 6 encadres transparents (0.40, padding 6px) autour des blocs meteo (Appartement, Prevision/Windy, Vent, Barometre, UV/Pluie, Pluie 24h)
 # [2026-12-20] L1C1 : regroupement Vitesse du Vent - Barometre - UV - Pluie dans un double encadre (cadre externe + 4 sous-cadres)
 # [2026-12-20] L1C1 : conversion Vent / Baro. / U.V. / Pluie en 4 onglets (custom:tabbed-card) dans le cadre externe
+# [2026-12-20] L1C1 : resserrement separateurs bubble-card (rows: 1, margin/padding-top 0), uv-index-card (margin-top 6px), rain-gauge-card (margin-top 4px)
+# [2026-12-20] L1C1 : remplacement heading Vitesse du Vent - Barometre - UV - Pluie par custom:bubble-card separator
+# [2026-12-20] L1C1 : ajout 5 encadres transparents (0.40, padding 6px) dans la pop-up #foudre
+# [2026-12-20] L1C1 : ajout 2 encadres transparents (0.40, padding 6px) dans la pop-up #sun (Suivi soleil/lune + ApexCharts)
+# [2026-12-20] L1C1 : decoupage #sun en 3 cases (Suivi du soleil, Leve du soleil/Lune, Cycles) + case ApexCharts
+# [2026-12-20] L1C1 : correction card_mod tsmoon-card, entity-progress-card-template et glance dans #sun (fond transparent, suppression marges negatives)
+# [2026-12-20] L1C1 : separation tsmoon-card (Phase lunaire) dans son propre encadre dans #sun
+# [2026-12-20] L1C1 : ajout separateurs Phase lunaire et Lever & coucher du soleil dans #sun
+# [2026-12-20] L1C1 : ajustement margin-top horizon-card de -50px a -22px sous Suivi du soleil
+# [2026-12-20] L1C1 : ajustement margin-top tsmoon-card a -20px sous separateur Phase lunaire
+# [2026-12-20] L1C1 : equilibrage espacements #sun (tsmoon-card -28px/-10px, glance -14px/-6px)
+# [2026-12-20] L1C1 : remplacement titre ApexCharts duree du jour par separateur bubble-card dans #sun
+# [2026-12-20] L1C1 : double cadre sur Graphiques des points d impact par periode dans #foudre
+# [2026-12-20] L1C1 : correction ecartement 6px entre les 2 sous-cadres ApexCharts dans #foudre
+# [2026-12-20] L1C1 : passage margin-top a -2px sur le 2e sous-cadre ApexCharts dans #foudre (compense les 8px de stack-in-card)
+# [2026-12-20] L1C1 : affinage margin-top a -5px sur le 2e sous-cadre ApexCharts dans #foudre
+# [2026-12-20] L1C1 : conversion Graphiques des points d impact (#foudre) en 3 onglets JOUR/MOIS/AN avec ajout graphe annuel (sensor.eclair_annuel)
+# [2026-12-20] L1C1 : deplacement Graphiques (#foudre) juste sous Compteur + ajout onglet HEBDO (sensor.eclair_hebdomadaire)
+# [2026-12-20] L1C1 : Direction et distance du dernier point d impact place en premier dans #foudre
+# [2026-12-20] L1C1 : suppression heading vide et double bordure sur button-card foudre dans #foudre
+# [2026-12-20] L1C1 : ajout card_mod transparent sur stack-in-card Cartes des orages dans #foudre
+# [2026-12-20] L1C1 : ajout margin-top 8px sur Direction et distance dans #foudre pour decoller du button-card vert
+# [2026-12-20] L1C1 : passage margin-top a 14px sur Direction et distance dans #foudre

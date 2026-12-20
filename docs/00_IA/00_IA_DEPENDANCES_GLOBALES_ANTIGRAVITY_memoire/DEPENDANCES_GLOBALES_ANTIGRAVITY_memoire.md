@@ -2,7 +2,7 @@
 <div align="center">
 
 [![Statut](https://img.shields.io/badge/Statut-Actif-0f9d58?style=flat-square)](.)&nbsp;
-[![Modifie](https://img.shields.io/badge/MàJ-2026--12--18-44739e?style=flat-square)](.)&nbsp;
+[![Modifie](https://img.shields.io/badge/MàJ-2026--12--20-44739e?style=flat-square)](.)&nbsp;
 [![HA](https://img.shields.io/badge/HA-2026.12.1-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
 [![IA Partner](https://img.shields.io/badge/IA_Partner-Claude_Sonnet_5.5-blueviolet?style=flat-square)](.)&nbsp;
 [![Source](https://img.shields.io/badge/Source-Interne-2196f3?style=flat-square)](.)&nbsp;
@@ -12,7 +12,7 @@
 
 </div>
 
-*Derniere mise a jour : 2026-12-18 21h44 (L1C2 vignette : ajout Balcon S. th_balcon_sud_temperature/_humidity ; 18 vignettes L1C1-L6C3 : aspect-ratio 1/1 -> 1/1.1 ; groups/GRP_04_batteries_nodon.yaml cree et GRP_03 aligne sur H: ; L5C1 vignette + page : ajout NodOn group.nodon_devices ; Store Salon : th_balcon_nord_temperature -> th_balcon_sud_temperature ; L1C2 page : ajout graphe Balcon Sud).*
+*Derniere mise a jour : 2026-12-20 21h54 (M_01_meteo_alertes_card.yaml : H. saison -> Vert sur sensor.alerte_meteo ; L0C0 : condition not Jaune ; L1C3, L2C1, L1C1 + pop-ups #foudre/#sun : refonte visuelle encadres 0.40, onglets, linky-energie-cards.js/.gz).*
 *Derniere mise a jour : 2026-12-17 19h02 (Db_purge_mariadb_repack.yaml/.md alignes sur 20 jours ; P1_Master_gestion_clim_Lisible.yaml aligne sur H:\scripts.yaml ; L6C1_Page_AIR_QUALITE.md mis a jour ; timers/ reorg P1_Consigne_jour_06h00_21h00, P1_Consigne_nuit_21h00_06h00, sous-dossiers 10mn/60mn/2h SDB ; GLOBAL_INDEX_REPO.md et 00_IA corriges).*
 *Derniere mise a jour : 2026-12-16 23h02 (L2C1_Page_ENERGIE_GENERALE_principale.yaml/.md : carte Facture custom:linky-facture-card + 15 separateurs custom:bubble-card ; 7 vues/YAML : 37 separateurs text-divider-row -> custom:bubble-card ; L6C1_Page_AIR_QUALITE.yaml : tap_action navigate pop-ups, suppression ring-tiles et boutons Graph., --icon-symbol-size 32px ; Page_Home.yaml : jauge MARIADB max 4000 -> 6500/8000 MiB suite resize CT 201 +8G ; MAJ HA/HACS et Proxmox/CT).*
 *Derniere mise a jour : 2026-12-09 21h45 (Migration MyElectricalData V2 sur CT 202 : P0_MyElectricalData.yaml et 4 automations P0 adaptes au format V2 yesterday/daily/dailyweek sur L2C1 ; 6 anciennes entites V1 supprimees ; binary_sensor.linky_25481620821301_depassement_puissance_souscrite renomme ; L2C1 Temps Reel max par appareil + NodOn SEM-4-1-00 reporting 5s/60s/15W ; apexcharts-card v2.3.0).*

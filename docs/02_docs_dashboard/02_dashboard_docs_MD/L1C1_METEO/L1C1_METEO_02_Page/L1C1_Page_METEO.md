@@ -1247,3 +1247,21 @@ duree = 2 × acos(cos_h) × (180/π) / 15   [en heures]
 <!-- annotations_log: [2026-12-20] L1C1 : ajout 6 encadres transparents (0.40, padding 6px) autour des blocs meteo -->
 <!-- annotations_log: [2026-12-20] L1C1 : regroupement Vent/Barometre/UV/Pluie en double encadre -->
 <!-- annotations_log: [2026-12-20] L1C1 : conversion Vent / Baro. / U.V. / Pluie en 4 onglets tabbed-card -->
+<!-- annotations_log: [2026-12-20] L1C1 : resserrement espacements et verification card_mod dans les 4 onglets -->
+<!-- annotations_log: [2026-12-20] L1C1 : titre cadre Vent/Baro/UV/Pluie passe en custom:bubble-card separator -->
+<!-- annotations_log: [2026-12-20] L1C1 : ajout 5 encadres transparents (0.40) dans la pop-up #foudre -->
+<!-- annotations_log: [2026-12-20] L1C1 : ajout 2 encadres transparents (0.40) dans la pop-up #sun -->
+<!-- annotations_log: [2026-12-20] L1C1 : decoupage #sun en 3 cases (Suivi du soleil, Leve du soleil, Cycles) + ApexCharts -->
+<!-- annotations_log: [2026-12-20] L1C1 : correction card_mod tsmoon-card, entity-progress et glance dans #sun -->
+<!-- annotations_log: [2026-12-20] L1C1 : separation Phase lunaire (tsmoon-card) dans son propre encadre dans #sun -->
+<!-- annotations_log: [2026-12-20] L1C1 : ajout titres separateurs Phase lunaire et Lever & coucher du soleil dans #sun -->
+<!-- annotations_log: [2026-12-20] L1C1 : ajustement margin-top horizon-card a -22px dans #sun -->
+<!-- annotations_log: [2026-12-20] L1C1 : ajustement margin-top tsmoon-card a -20px dans #sun -->
+<!-- annotations_log: [2026-12-20] L1C1 : equilibrage espacements tsmoon-card et glance dans #sun -->
+<!-- annotations_log: [2026-12-20] L1C1 : titre ApexCharts duree du jour passe en bubble-card separator dans #sun -->
+<!-- annotations_log: [2026-12-20] L1C1 : double cadre sur les 2 graphes ApexCharts dans #foudre -->
+<!-- annotations_log: [2026-12-20] L1C1 : correction ecartement 6px entre sous-cadres ApexCharts dans #foudre -->
+<!-- annotations_log: [2026-12-20] L1C1 : onglets JOUR/MOIS/AN et graphe annuel sensor.eclair_annuel dans #foudre -->
+<!-- annotations_log: [2026-12-20] L1C1 : ajout onglet HEBDO (sensor.eclair_hebdomadaire) et placement Graphiques sous Compteur dans #foudre -->
+<!-- annotations_log: [2026-12-20] L1C1 : Direction et distance place en premier dans #foudre -->
+<!-- annotations_log: [2026-12-20] L1C1 : suppression heading vide, deballage button-card et card_mod Cartes orages dans #foudre -->

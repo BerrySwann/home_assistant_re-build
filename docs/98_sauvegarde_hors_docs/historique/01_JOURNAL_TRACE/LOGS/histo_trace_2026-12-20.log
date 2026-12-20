@@ -1,0 +1,21 @@
+21:52:23.175 | SEQ_DEBUT  | SEQUENCE           | histo-final
+21:52:23.235 | NOTE       | regles             | CLAUDE.md absent (saute), histo-final/histo SKILL.md et 3 refs lus
+21:52:23.292 | NOTE       | menage             | definitif : oui (histo-final)
+21:52:23.352 | NOTE       | tokens             | debut : inconnu (compteur non visible)
+21:52:23.411 | DEBUT      | automation_off     | 
+21:52:31.232 | FIN        | automation_off     | OK state=off
+21:52:31.291 | DEBUT      | journal            | 
+21:52:51.347 | FIN        | journal            | OK histo_2026-12-20_s1.md
+21:52:51.404 | DEBUT      | sync_index         | 
+21:53:20.813 | FIN        | sync_index         | OK 4 index + Recap_index + DEPENDANCES
+21:53:20.871 | DEBUT      | fusionne           | 
+21:53:58.508 | FIN        | fusionne           | OK JOURNAL_FUSIONNE_2026-07-15_2026-12-20.md (5799 lignes)
+21:53:58.565 | DEBUT      | obsidian           | 
+21:54:09.479 | FIN        | obsidian           | OK 2 fichiers MD5 OK
+21:54:09.538 | DEBUT      | pages_html         | 
+21:54:20.568 | FIN        | pages_html         | OK 2 HTML crees, 2 originaux corbeille
+21:54:20.626 | DEBUT      | menage             | 
+21:55:11.948 | FIN        | menage             | OK docs: 15 renommes, 56 corbeille, 3 collisions; hist: 14/6; todo: 2/0; recPurged: 0
+21:55:12.007 | DEBUT      | export_5B          | 
+21:55:12.150 | FIN        | export_5B          | OK prod Dashboard_COMPLET verifie
+21:55:12.208 | DEBUT      | push_docs          | 
