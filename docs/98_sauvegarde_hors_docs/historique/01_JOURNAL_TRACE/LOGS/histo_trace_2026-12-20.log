@@ -19,3 +19,34 @@
 21:55:12.007 | DEBUT      | export_5B          | 
 21:55:12.150 | FIN        | export_5B          | OK prod Dashboard_COMPLET verifie
 21:55:12.208 | DEBUT      | push_docs          | 
+21:55:49.617 | FIN        | push_docs          | OK Push_5C exec + Check_XX_presents OK
+21:55:59.353 | DEBUT      | tree               | 
+21:56:00.706 | FIN        | tree               | OK comptages releves
+21:56:00.763 | DEBUT      | controles_6B       | 
+21:56:01.415 | FIN        | controles_6B       | OK
+21:56:01.472 | DEBUT      | controles_6C       | 
+21:56:01.873 | FIN        | controles_6C       | OK
+21:56:01.932 | DEBUT      | controles_6D       | 
+21:56:04.552 | FIN        | controles_6D       | OK
+21:56:04.609 | DEBUT      | controles_6E       | 
+21:56:04.749 | FIN        | controles_6E       | OK
+21:56:13.816 | DEBUT      | controles_6F       | 
+21:56:20.561 | FIN        | controles_6F       | OK
+21:56:20.619 | DEBUT      | controles_6G       | 
+21:56:20.824 | FIN        | controles_6G       | OK
+21:56:20.883 | DEBUT      | controles_6H       | 
+21:56:36.779 | FIN        | controles_6H       | OK
+21:56:36.837 | DEBUT      | verif_headers      | 
+21:56:37.013 | FIN        | verif_headers      | OK
+21:56:49.488 | DEBUT      | push_docs          | rattrapage
+21:56:49.620 | FIN        | push_docs          | OK rattrapage
+21:57:00.881 | DEBUT      | notification       | 
+21:57:22.124 | FIN        | notification       | OK notify.mobile_app_eric
+21:57:22.183 | DEBUT      | lumieres           | 
+21:57:59.289 | FIN        | lumieres           | OK 3 Hue Play off
+21:57:59.354 | DEBUT      | automation_on      | 
+21:57:59.412 | FIN        | automation_on      | OK state=on
+21:57:59.469 | DEBUT      | arret_pc           | 
+21:57:59.526 | FIN        | arret_pc           | OK arret programme
+21:57:59.581 | NOTE       | tokens             | fin : inconnu (compteur non visible)
+21:57:59.636 | SEQ_FIN    | SEQUENCE           | fin de sequence

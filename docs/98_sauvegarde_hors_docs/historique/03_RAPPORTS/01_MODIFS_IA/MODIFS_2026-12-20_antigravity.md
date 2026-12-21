@@ -86,3 +86,4 @@
 - 21:50 | MODIFIE + PUSH | L1C1 (Page_METEO.yaml & .md + dashboard-tablette/meteo #foudre) | suppression heading vide, deballage button-card (fin double bordure) et card_mod transparent sur Cartes des orages
 - 21:51 | MODIFIE + PUSH | L1C1 (Page_METEO.yaml + dashboard-tablette/meteo #foudre) | ajout margin-top 8px sur Direction et distance pour decoller du button-card vert
 - 21:52 | MODIFIE + PUSH | L1C1 (Page_METEO.yaml + dashboard-tablette/meteo #foudre) | passage margin-top a 14px sur Direction et distance
+- 21:58 | ACTION | PC | arret programme (histo-final)

@@ -712,3 +712,5 @@ valeurs restent en base sous les anciens noms et ne s'affichent plus.
 <!-- annotations_log: [2026-12-21] L1C2 : reduction supplementaire police show_states sur Consommation (8px + gap 2px 4px) -->
 <!-- annotations_log: [2026-12-21] L1C2 : ajout box-sizing border-box, max-width 100%, overflow hidden sur les 11 cadres externes -->
 <!-- annotations_log: [2026-12-21] L1C2 : ajout show.in_header: raw sur Conso. Instan. pour affichage temps reel -->
+<!-- annotations_log: [2026-12-21] L1C2 : renommage Clim Cuisine -> Radiateur Cuisine -->
+<!-- annotations_log: [2026-12-21] L1C2 : ajout sub_button cliquable sur les 9 separateurs bubble-card pour ouvrir les popups -->

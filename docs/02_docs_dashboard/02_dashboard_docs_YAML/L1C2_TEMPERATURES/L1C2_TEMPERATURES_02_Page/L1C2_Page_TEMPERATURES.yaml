@@ -47,6 +47,14 @@ sections:
       styles: ".bubble-separator {\n  margin-top: 0 !important;\n  padding-top: 0\
         \ !important;\n}\n.bubble-line {\n  background: var(--primary-text-color);\n\
         \  opacity: 1;\n}\n"
+      sub_button:
+        main:
+        - icon: mdi:chart-timeline-variant
+          show_background: true
+          tap_action:
+            action: navigate
+            navigation_path: '#exterieur'
+        bottom: []
     - type: custom:tabbed-card
       styles:
         --mdc-theme-primary: '#FFB347'
@@ -241,6 +249,14 @@ sections:
         tap_action:
           action: navigate
           navigation_path: '#exterieur'
+      sub_button:
+        main:
+        - icon: mdi:chart-timeline-variant
+          show_background: true
+          tap_action:
+            action: navigate
+            navigation_path: '#tendances'
+        bottom: []
     - type: custom:tabbed-card
       styles:
         --mdc-theme-primary: '#FFB347'
@@ -914,6 +930,14 @@ sections:
         tap_action:
           action: navigate
           navigation_path: '#salon'
+      sub_button:
+        main:
+        - icon: mdi:chart-timeline-variant
+          show_background: true
+          tap_action:
+            action: navigate
+            navigation_path: '#salon'
+        bottom: []
     - type: custom:stack-in-card
       mode: vertical
       keep:
@@ -1431,6 +1455,14 @@ sections:
         tap_action:
           action: navigate
           navigation_path: '#cellier'
+      sub_button:
+        main:
+        - icon: mdi:chart-timeline-variant
+          show_background: true
+          tap_action:
+            action: navigate
+            navigation_path: '#cellier'
+        bottom: []
     - type: custom:stack-in-card
       mode: vertical
       keep:
@@ -1484,6 +1516,14 @@ sections:
         tap_action:
           action: navigate
           navigation_path: '#cuisine'
+      sub_button:
+        main:
+        - icon: mdi:chart-timeline-variant
+          show_background: true
+          tap_action:
+            action: navigate
+            navigation_path: '#cuisine'
+        bottom: []
     - type: custom:stack-in-card
       mode: vertical
       keep:
@@ -1502,7 +1542,7 @@ sections:
       cards:
       - type: custom:button-card
         entity: climate.radiateur_cuisine
-        name: Clim Cuisine
+        name: Radiateur Cuisine
         show_state: false
         show_label: true
         variables:
@@ -2000,6 +2040,14 @@ sections:
         tap_action:
           action: navigate
           navigation_path: '#bureau'
+      sub_button:
+        main:
+        - icon: mdi:chart-timeline-variant
+          show_background: true
+          tap_action:
+            action: navigate
+            navigation_path: '#bureau'
+        bottom: []
     - type: custom:stack-in-card
       mode: vertical
       keep:
@@ -2516,6 +2564,14 @@ sections:
         tap_action:
           action: navigate
           navigation_path: '#salle_de_bain'
+      sub_button:
+        main:
+        - icon: mdi:chart-timeline-variant
+          show_background: true
+          tap_action:
+            action: navigate
+            navigation_path: '#salle_de_bain'
+        bottom: []
     - type: custom:stack-in-card
       mode: vertical
       keep:
@@ -3032,6 +3088,14 @@ sections:
         tap_action:
           action: navigate
           navigation_path: '#chambre'
+      sub_button:
+        main:
+        - icon: mdi:chart-timeline-variant
+          show_background: true
+          tap_action:
+            action: navigate
+            navigation_path: '#chambre'
+        bottom: []
     - type: custom:stack-in-card
       mode: vertical
       keep:
@@ -3548,6 +3612,14 @@ sections:
         tap_action:
           action: navigate
           navigation_path: '#congelateur'
+      sub_button:
+        main:
+        - icon: mdi:chart-timeline-variant
+          show_background: true
+          tap_action:
+            action: navigate
+            navigation_path: '#congelateur'
+        bottom: []
     - type: custom:stack-in-card
       mode: vertical
       keep:
@@ -4268,3 +4340,5 @@ cards: []
 # [2026-12-21] L1C2 : reduction supplementaire police show_states sur Consommation (8px + gap 2px 4px) pour tenir sur 1 ligne
 # [2026-12-21] L1C2 : ajout box-sizing border-box, max-width 100%, overflow hidden sur les 11 cadres externes pour aligner les bords
 # [2026-12-21] L1C2 : ajout show.in_header: raw sur Conso. Instan. pour afficher la valeur temps reel au lieu du max 1h
+# [2026-12-21] L1C2 : renommage Clim Cuisine -> Radiateur Cuisine
+# [2026-12-21] L1C2 : ajout sub_button cliquable sur les 9 separateurs bubble-card pour ouvrir les popups (#salon, #bureau, etc.)

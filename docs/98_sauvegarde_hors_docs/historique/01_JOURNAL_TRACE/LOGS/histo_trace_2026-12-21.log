@@ -1,0 +1,21 @@
+20:46:23.361 | SEQ_DEBUT  | SEQUENCE           | histo-final
+20:46:23.427 | NOTE       | regles             | CLAUDE.md absent (saute), SKILL.md histo-final/histo et 3 refs lus
+20:46:23.483 | NOTE       | menage             | definitif : oui (histo-final)
+20:46:23.539 | NOTE       | tokens             | inconnu (compteur non visible)
+20:46:23.595 | DEBUT      | automation_off     | 
+20:46:37.152 | FIN        | automation_off     | OK etat off confirme
+20:46:37.217 | DEBUT      | journal            | 
+20:46:52.989 | FIN        | journal            | OK histo_2026-12-21_s1.md ecrit, 3245 octets
+20:46:53.049 | DEBUT      | sync_index         | 
+20:47:05.724 | FIN        | sync_index         | OK 5 generateurs + Recap_index OK, 0 liens casses
+20:47:05.791 | DEBUT      | fusionne           | 
+20:47:35.220 | FIN        | fusionne           | OK JOURNAL_FUSIONNE_2026-07-15_2026-12-21.md ecrit (5834 lignes, CRLF, 784 fences)
+20:47:35.286 | DEBUT      | obsidian           | 
+20:47:36.458 | FIN        | obsidian           | OK histo et fusionne copies, MD5 identiques
+20:47:36.516 | DEBUT      | pages_html         | 
+20:47:37.588 | FIN        | pages_html         | OK pages HTML ok, 2 originaux a la corbeille
+20:47:49.529 | DEBUT      | menage             | 
+20:47:55.423 | FIN        | menage             | OK menage definitif docs execute, Check_badges_fiches --bak --fix fait
+20:48:02.575 | DEBUT      | export_5B          | 
+20:48:02.875 | FIN        | export_5B          | ATTENTION export present a la racine H: : Dashboard_2026_12_16.yaml
+20:48:02.932 | DEBUT      | push_docs          | 

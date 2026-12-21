@@ -706,3 +706,14 @@ Le hash `#tendances` doit être déclaré dans la page. Vérifier que la `bubble
 <!-- annotations_log: [2026-12-21] L2C2 : reduction police show_states sur les 2 donuts a 6px/6.5px + gap 1px 2px (mobile) -->
 <!-- annotations_log: [2026-12-21] L2C2 : remplacement horizontal-stack Tendances par la carte Tendance Temperature de L1C2 -->
 <!-- annotations_log: [2026-12-21] L2C2 : remplacement du graphique Consommation dans Tendance par celui de L1C2 -->
+<!-- annotations_log: [2026-12-21] L2C2 : ajout cadre interne autour des DUT dans Consommation TOTAL -->
+<!-- annotations_log: [2026-12-21] L2C2 : remplacement complet de Tendances et Consommation par les blocs de L1C2 -->
+<!-- annotations_log: [2026-12-21] L2C2 : fusion des graphiques Apex Consommation et D.U.T. en 2 onglets -->
+<!-- annotations_log: [2026-12-21] L2C2 : remplacement icone BUREAU mdi:desk -> mdi:desktop-tower-monitor -->
+<!-- annotations_log: [2026-12-21] L2C2 : suppression titre et icone sur les 5 cartes heading (badges conserves) -->
+<!-- annotations_log: [2026-12-21] L2C2 : passage bar_mode power et encadrement interne des 5 button-card clim/radiateur comme L1C2 -->
+<!-- annotations_log: [2026-12-21] L2C2 : passage en horizontal-stack dans un cadre interne des 6 paires voltage/ampere ring-tile -->
+<!-- annotations_log: [2026-12-21] L2C2 : normalisation ecartements (margin-top 0px sur les 6 cadres V/A + bubble-separator SDB) -->
+<!-- annotations_log: [2026-12-21] L2C2 : encadrement interne des graphiques dans les 6 tabbed-card (INSTANTANE, MENSUEL, DUT) -->
+<!-- annotations_log: [2026-12-21] L2C2 : ajout sub_button programmation sur les 5 separateurs piece -->
+<!-- annotations_log: [2026-12-21] L2C2 : suppression margin -22px sur les 5 cartes heading (badges decales vers le bas) -->
