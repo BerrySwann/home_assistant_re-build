@@ -695,3 +695,14 @@ valeurs restent en base sous les anciens noms et ne s'affichent plus.
 [2026-12-18] L1C2 : ajout graphe Balcon Sud (sensor.th_balcon_sud_humidity / _temperature + vence_temperature) sous le graphe Exterieur (Balcon Nord)
 -->
 <!-- annotations_log: [2026-12-21] L1C2 : ajout 13 encadres transparents (0.40, padding 6px) et separateurs bubble-card -->
+<!-- annotations_log: [2026-12-21] L1C2 : masquage graphique ApexCharts sur Recap. Temperatures et Recap. Humiditee (chiffres seuls) -->
+<!-- annotations_log: [2026-12-21] L1C2 : fusion Recap. Temperature & Humidite en double cadre avec 2 onglets Tempe. et Humidite -->
+<!-- annotations_log: [2026-12-21] L1C2 : renommage onglet Tempe. -> Temperature dans Recap. Temperature & Humidite -->
+<!-- annotations_log: [2026-12-21] L1C2 : reduction police show_states sur Consommation pour eviter retour a la ligne -->
+<!-- annotations_log: [2026-12-21] L1C2 : fusion Balcon Nord et Balcon Sud en double cadre avec 2 onglets (Exterieur) et Balcon Sud en darkgreen -->
+<!-- annotations_log: [2026-12-21] L1C2 : passage de Tendances en double cadre avec 2 onglets (Temperature et Humidite) -->
+<!-- annotations_log: [2026-12-21] L1C2 : integration des infos des popups #tcourbe et #hcourbe directement dans les onglets Tendances -->
+<!-- annotations_log: [2026-12-21] L1C2 : suppression des popups #tcourbe et #hcourbe -->
+<!-- annotations_log: [2026-12-21] L1C2 : encadre separe pour les cartes Apex (temperature_humidite) dans les 5 pieces avec commandes clim -->
+<!-- annotations_log: [2026-12-21] L1C2 : passage de bar_mode temp -> power sur les 5 cartes clim/radiateur -->
+<!-- annotations_log: [2026-12-21] L1C2 : encadre separe pour les 5 button-card clim/radiateur -->
