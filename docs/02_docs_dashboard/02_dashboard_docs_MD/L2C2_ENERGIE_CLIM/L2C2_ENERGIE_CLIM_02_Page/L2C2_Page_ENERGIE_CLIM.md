@@ -2,7 +2,7 @@
 <div align="center">
 
 [![Statut](https://img.shields.io/badge/Statut-Actif-0f9d58?style=flat-square)](.)&nbsp;
-[![MàJ](https://img.shields.io/badge/MàJ-2026--10--30-44739e?style=flat-square)](.)&nbsp;
+[![MàJ](https://img.shields.io/badge/MàJ-2026--12--21-44739e?style=flat-square)](.)&nbsp;
 [![HA](https://img.shields.io/badge/HA-2026.10.4-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
 [![IA Partner](https://img.shields.io/badge/IA_Partner-Claude_Sonnet_5.5-blueviolet?style=flat-square)](.)&nbsp;
 [![Source](https://img.shields.io/badge/Source-Interne-2196f3?style=flat-square)](.)&nbsp;
@@ -12,7 +12,7 @@
 
 </div>
 
-*Dernière mise à jour : 2026-09-20*
+*Dernière mise à jour : 2026-12-21*
 *Path : `/dashboard-tablette/energie-clim`*
 
 ---
@@ -700,3 +700,9 @@ Le hash `#tendances` doit être déclaré dans la page. Vérifier que la `bubble
 <!-- obsidian-wikilinks -->
 ---
 *Liens : [[DEPENDANCES_GLOBALES]]  [[L2C2_Vignette_ENERGIE_CLIM]]  [[L1C3_Vignette_CLIM]]*
+<!-- annotations_log: [2026-12-21] L2C2 : alignement local sur prod HA puis fusion des 2 donuts (Journaliere et Mensuel) en double cadre avec 2 onglets -->
+<!-- annotations_log: [2026-12-21] L2C2 : ajout des cadres externes (custom:stack-in-card) sur toutes les sections de la page -->
+<!-- annotations_log: [2026-12-21] L2C2 : reduction police show_states (7.5px + gap 2px 4px) sur les 2 donuts -->
+<!-- annotations_log: [2026-12-21] L2C2 : reduction police show_states sur les 2 donuts a 6px/6.5px + gap 1px 2px (mobile) -->
+<!-- annotations_log: [2026-12-21] L2C2 : remplacement horizontal-stack Tendances par la carte Tendance Temperature de L1C2 -->
+<!-- annotations_log: [2026-12-21] L2C2 : remplacement du graphique Consommation dans Tendance par celui de L1C2 -->

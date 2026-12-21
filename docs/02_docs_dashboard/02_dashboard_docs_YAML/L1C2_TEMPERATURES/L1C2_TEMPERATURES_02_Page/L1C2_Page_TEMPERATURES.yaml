@@ -33,8 +33,10 @@ sections:
     card_mod:
       style: "ha-card {\n  background: transparent !important;\n  border: 1px solid\
         \ rgba(255, 255, 255, 0.40) !important;\n  border-radius: 16px !important;\n\
-        \  padding: 6px !important;\n  box-shadow: none !important;\n  --vertical-stack-card-margin:\
-        \ 0px;\n  --stack-card-margin: 0px;\n}\n"
+        \  padding: 6px !important;\n  box-shadow: none !important;\n  box-sizing:\
+        \ border-box !important;\n  max-width: 100% !important;\n  overflow: hidden\
+        \ !important;\n  --vertical-stack-card-margin: 0px;\n  --stack-card-margin:\
+        \ 0px;\n}\n"
     cards:
     - type: custom:bubble-card
       card_type: separator
@@ -73,7 +75,7 @@ sections:
             grid_options:
               columns: full
             card_mod:
-              style: "ha-card {\n  margin-top: 8px !important;\n  background: transparent\
+              style: "ha-card {\n  margin-top: 6px !important;\n  background: transparent\
                 \ !important;\n  border: 1px solid rgba(255, 255, 255, 0.40) !important;\n\
                 \  border-radius: 16px !important;\n  padding: 6px !important;\n \
                 \ box-shadow: none !important;\n  --vertical-stack-card-margin: 0px;\n\
@@ -149,7 +151,7 @@ sections:
             grid_options:
               columns: full
             card_mod:
-              style: "ha-card {\n  margin-top: 8px !important;\n  background: transparent\
+              style: "ha-card {\n  margin-top: 6px !important;\n  background: transparent\
                 \ !important;\n  border: 1px solid rgba(255, 255, 255, 0.40) !important;\n\
                 \  border-radius: 16px !important;\n  padding: 6px !important;\n \
                 \ box-shadow: none !important;\n  --vertical-stack-card-margin: 0px;\n\
@@ -221,8 +223,10 @@ sections:
     card_mod:
       style: "ha-card {\n  background: transparent !important;\n  border: 1px solid\
         \ rgba(255, 255, 255, 0.40) !important;\n  border-radius: 16px !important;\n\
-        \  padding: 6px !important;\n  box-shadow: none !important;\n  --vertical-stack-card-margin:\
-        \ 0px;\n  --stack-card-margin: 0px;\n}\n"
+        \  padding: 6px !important;\n  box-shadow: none !important;\n  box-sizing:\
+        \ border-box !important;\n  max-width: 100% !important;\n  overflow: hidden\
+        \ !important;\n  --vertical-stack-card-margin: 0px;\n  --stack-card-margin:\
+        \ 0px;\n}\n"
     cards:
     - type: custom:bubble-card
       card_type: separator
@@ -265,7 +269,7 @@ sections:
             grid_options:
               columns: full
             card_mod:
-              style: "ha-card {\n  margin-top: 8px !important;\n  background: transparent\
+              style: "ha-card {\n  margin-top: 6px !important;\n  background: transparent\
                 \ !important;\n  border: 1px solid rgba(255, 255, 255, 0.40) !important;\n\
                 \  border-radius: 16px !important;\n  padding: 6px !important;\n \
                 \ box-shadow: none !important;\n  --vertical-stack-card-margin: 0px;\n\
@@ -345,7 +349,7 @@ sections:
             grid_options:
               columns: full
             card_mod:
-              style: "ha-card {\n  margin-top: 8px !important;\n  background: transparent\
+              style: "ha-card {\n  margin-top: 6px !important;\n  background: transparent\
                 \ !important;\n  border: 1px solid rgba(255, 255, 255, 0.40) !important;\n\
                 \  border-radius: 16px !important;\n  padding: 6px !important;\n \
                 \ box-shadow: none !important;\n  --vertical-stack-card-margin: 0px;\n\
@@ -423,8 +427,10 @@ sections:
     card_mod:
       style: "ha-card {\n  background: transparent !important;\n  border: 1px solid\
         \ rgba(255, 255, 255, 0.40) !important;\n  border-radius: 16px !important;\n\
-        \  padding: 6px !important;\n  box-shadow: none !important;\n  --vertical-stack-card-margin:\
-        \ 0px;\n  --stack-card-margin: 0px;\n}\n"
+        \  padding: 6px !important;\n  box-shadow: none !important;\n  box-sizing:\
+        \ border-box !important;\n  max-width: 100% !important;\n  overflow: hidden\
+        \ !important;\n  --vertical-stack-card-margin: 0px;\n  --stack-card-margin:\
+        \ 0px;\n}\n"
     cards:
     - type: custom:bubble-card
       card_type: separator
@@ -532,100 +538,119 @@ sections:
           tap_action:
             action: none
       alignment: center
-    - type: custom:apexcharts-card
-      graph_span: 24h
-      cache: true
-      span:
-        start: day
-        offset: -0h
-      apex_config:
-        chart:
-          height: 400px
-      now:
-        show: true
-        color: darkred
-        label: Now
-      header:
-        show: true
-        title: ' '
-        show_states: true
-        colorize_states: true
-      yaxis:
-      - id: temperature
-        min: ~10
-        max: ~32
-        decimals: 2
-        apex_config:
-          tickAmount: 10
-      - id: conso_clim
-        min: ~150
-        max: auto
-        opposite: true
-        decimals: 2
-        apex_config:
-          tickAmount: 10
-      all_series_config:
-        group_by:
-          func: last
-          duration: 60m
-        show:
-          legend_value: false
-      series:
-      - entity: sensor.temperature_moyenne_interieure
-        name: T̄ Appart.
-        yaxis_id: temperature
-        stroke_width: 4
-        fill_raw: last
-        color: orange
-        show:
-          extremas: true
-      - entity: sensor.th_balcon_nord_temperature
-        name: T° Bal.Nrd
-        yaxis_id: temperature
-        stroke_width: 4
-        fill_raw: last
-        color: green
-        show:
-          extremas: true
-      - entity: sensor.conso_clim_rad_total
-        name: Conso. Instan.
-        yaxis_id: conso_clim
-        type: column
-        opacity: 0.6
-        fill_raw: last
-        color: rgb(68,115,158)
-        unit: W
-        group_by:
-          func: max
-          duration: 1h
-          start_with_last: true
-      - entity: sensor.conso_clim_rad_total_quotidien
-        name: Conso. Total
-        color: rgb(68,115,158)
-        unit: kWh
-        show:
-          in_brush: false
-          in_chart: false
-      - entity: sensor.clim_rad_total_avg_watts_quotidien
-        name: Moy.depuis Minuit
-        yaxis_id: conso_clim
-        type: line
-        stroke_width: 2
-        color: red
-        unit: W
-        show:
-          in_brush: false
-          in_chart: true
-      - entity: sensor.conso_clim_rad_total_mensuel
-        name: Mois en cours
-        color: '#F44336'
-        show:
-          in_brush: false
-          in_chart: false
+    - type: custom:stack-in-card
+      mode: vertical
+      keep:
+        background: false
+        border_radius: true
+        box_shadow: false
+        margin: false
+      grid_options:
+        columns: full
       card_mod:
-        style: "div#state__value {\n  font-size: 10px;\n}\ndiv#states__name {\n  font-size:\
-          \ 9.5px;\n}\nha-card {\n  background: none !important;\n  box-shadow: none\
-          \ !important;\n  border: none !important;\n  font-size: 12px;\n}\n"
+        style: "ha-card {\n  margin-top: 6px !important;\n  background: transparent\
+          \ !important;\n  border: 1px solid rgba(255, 255, 255, 0.40) !important;\n\
+          \  border-radius: 16px !important;\n  padding: 6px !important;\n  box-shadow:\
+          \ none !important;\n  --vertical-stack-card-margin: 0px;\n  --stack-card-margin:\
+          \ 0px;\n}\n"
+      cards:
+      - type: custom:apexcharts-card
+        graph_span: 24h
+        cache: true
+        span:
+          start: day
+          offset: -0h
+        apex_config:
+          chart:
+            height: 400px
+        now:
+          show: true
+          color: darkred
+          label: Now
+        header:
+          show: true
+          title: ' '
+          show_states: true
+          colorize_states: true
+        yaxis:
+        - id: temperature
+          min: ~10
+          max: ~32
+          decimals: 2
+          apex_config:
+            tickAmount: 10
+        - id: conso_clim
+          min: ~150
+          max: auto
+          opposite: true
+          decimals: 2
+          apex_config:
+            tickAmount: 10
+        all_series_config:
+          group_by:
+            func: last
+            duration: 60m
+          show:
+            legend_value: false
+        series:
+        - entity: sensor.temperature_moyenne_interieure
+          name: T̄ Appart.
+          yaxis_id: temperature
+          stroke_width: 4
+          fill_raw: last
+          color: orange
+          show:
+            extremas: true
+        - entity: sensor.th_balcon_nord_temperature
+          name: T° Bal.Nrd
+          yaxis_id: temperature
+          stroke_width: 4
+          fill_raw: last
+          color: green
+          show:
+            extremas: true
+        - entity: sensor.conso_clim_rad_total
+          name: Conso. Instan.
+          yaxis_id: conso_clim
+          type: column
+          opacity: 0.6
+          fill_raw: last
+          color: rgb(68,115,158)
+          unit: W
+          group_by:
+            func: max
+            duration: 1h
+            start_with_last: true
+          show:
+            in_header: raw
+        - entity: sensor.conso_clim_rad_total_quotidien
+          name: Conso. Total
+          color: rgb(68,115,158)
+          unit: kWh
+          show:
+            in_brush: false
+            in_chart: false
+        - entity: sensor.clim_rad_total_avg_watts_quotidien
+          name: Moy.depuis Minuit
+          yaxis_id: conso_clim
+          type: line
+          stroke_width: 2
+          color: red
+          unit: W
+          show:
+            in_brush: false
+            in_chart: true
+        - entity: sensor.conso_clim_rad_total_mensuel
+          name: Mois en cours
+          color: '#F44336'
+          show:
+            in_brush: false
+            in_chart: false
+        card_mod:
+          style: "div#header__states {\n  gap: 2px 4px;\n}\ndiv#state__value {\n \
+            \ font-size: 8px;\n}\ndiv#states__name {\n  font-size: 8px;\n}\nha-card\
+            \ {\n  background: none !important;\n  box-shadow: none !important;\n\
+            \  border: none !important;\n  font-size: 10px;\n}\n"
   - type: custom:stack-in-card
     mode: vertical
     keep:
@@ -638,8 +663,10 @@ sections:
     card_mod:
       style: "ha-card {\n  background: transparent !important;\n  border: 1px solid\
         \ rgba(255, 255, 255, 0.40) !important;\n  border-radius: 16px !important;\n\
-        \  padding: 6px !important;\n  box-shadow: none !important;\n  --vertical-stack-card-margin:\
-        \ 0px;\n  --stack-card-margin: 0px;\n}\n"
+        \  padding: 6px !important;\n  box-shadow: none !important;\n  box-sizing:\
+        \ border-box !important;\n  max-width: 100% !important;\n  overflow: hidden\
+        \ !important;\n  --vertical-stack-card-margin: 0px;\n  --stack-card-margin:\
+        \ 0px;\n}\n"
     cards:
     - type: custom:bubble-card
       card_type: separator
@@ -678,7 +705,7 @@ sections:
             grid_options:
               columns: full
             card_mod:
-              style: "ha-card {\n  margin-top: 8px !important;\n  background: transparent\
+              style: "ha-card {\n  margin-top: 6px !important;\n  background: transparent\
                 \ !important;\n  border: 1px solid rgba(255, 255, 255, 0.40) !important;\n\
                 \  border-radius: 16px !important;\n  padding: 6px !important;\n \
                 \ box-shadow: none !important;\n  --vertical-stack-card-margin: 0px;\n\
@@ -775,7 +802,7 @@ sections:
             grid_options:
               columns: full
             card_mod:
-              style: "ha-card {\n  margin-top: 8px !important;\n  background: transparent\
+              style: "ha-card {\n  margin-top: 6px !important;\n  background: transparent\
                 \ !important;\n  border: 1px solid rgba(255, 255, 255, 0.40) !important;\n\
                 \  border-radius: 16px !important;\n  padding: 6px !important;\n \
                 \ box-shadow: none !important;\n  --vertical-stack-card-margin: 0px;\n\
@@ -869,8 +896,10 @@ sections:
     card_mod:
       style: "ha-card {\n  background: transparent !important;\n  border: 1px solid\
         \ rgba(255, 255, 255, 0.40) !important;\n  border-radius: 16px !important;\n\
-        \  padding: 6px !important;\n  box-shadow: none !important;\n  --vertical-stack-card-margin:\
-        \ 0px;\n  --stack-card-margin: 0px;\n}\n"
+        \  padding: 6px !important;\n  box-shadow: none !important;\n  box-sizing:\
+        \ border-box !important;\n  max-width: 100% !important;\n  overflow: hidden\
+        \ !important;\n  --vertical-stack-card-margin: 0px;\n  --stack-card-margin:\
+        \ 0px;\n}\n"
     cards:
     - type: custom:bubble-card
       card_type: separator
@@ -895,7 +924,7 @@ sections:
       grid_options:
         columns: full
       card_mod:
-        style: "ha-card {\n  margin-top: 8px !important;\n  background: transparent\
+        style: "ha-card {\n  margin-top: 6px !important;\n  background: transparent\
           \ !important;\n  border: 1px solid rgba(255, 255, 255, 0.40) !important;\n\
           \  border-radius: 16px !important;\n  padding: 6px !important;\n  box-shadow:\
           \ none !important;\n  --vertical-stack-card-margin: 0px;\n  --stack-card-margin:\
@@ -1358,7 +1387,7 @@ sections:
       grid_options:
         columns: full
       card_mod:
-        style: "ha-card {\n  margin-top: 8px !important;\n  background: transparent\
+        style: "ha-card {\n  margin-top: 0px !important;\n  background: transparent\
           \ !important;\n  border: 1px solid rgba(255, 255, 255, 0.40) !important;\n\
           \  border-radius: 16px !important;\n  padding: 6px !important;\n  box-shadow:\
           \ none !important;\n  --vertical-stack-card-margin: 0px;\n  --stack-card-margin:\
@@ -1384,8 +1413,10 @@ sections:
     card_mod:
       style: "ha-card {\n  background: transparent !important;\n  border: 1px solid\
         \ rgba(255, 255, 255, 0.40) !important;\n  border-radius: 16px !important;\n\
-        \  padding: 6px !important;\n  box-shadow: none !important;\n  --vertical-stack-card-margin:\
-        \ 0px;\n  --stack-card-margin: 0px;\n}\n"
+        \  padding: 6px !important;\n  box-shadow: none !important;\n  box-sizing:\
+        \ border-box !important;\n  max-width: 100% !important;\n  overflow: hidden\
+        \ !important;\n  --vertical-stack-card-margin: 0px;\n  --stack-card-margin:\
+        \ 0px;\n}\n"
     cards:
     - type: custom:bubble-card
       card_type: separator
@@ -1400,13 +1431,29 @@ sections:
         tap_action:
           action: navigate
           navigation_path: '#cellier'
-    - type: custom:streamline-card
-      template: temperature_humidite
-      variables:
-        card_title: Cellier
-        temperature_entity: sensor.th_cellier_temperature
-        humidity_entity: sensor.th_cellier_humidity
-        icon: mdi:food-variant
+    - type: custom:stack-in-card
+      mode: vertical
+      keep:
+        background: false
+        border_radius: true
+        box_shadow: false
+        margin: false
+      grid_options:
+        columns: full
+      card_mod:
+        style: "ha-card {\n  margin-top: 6px !important;\n  background: transparent\
+          \ !important;\n  border: 1px solid rgba(255, 255, 255, 0.40) !important;\n\
+          \  border-radius: 16px !important;\n  padding: 6px !important;\n  box-shadow:\
+          \ none !important;\n  --vertical-stack-card-margin: 0px;\n  --stack-card-margin:\
+          \ 0px;\n}\n"
+      cards:
+      - type: custom:streamline-card
+        template: temperature_humidite
+        variables:
+          card_title: Cellier
+          temperature_entity: sensor.th_cellier_temperature
+          humidity_entity: sensor.th_cellier_humidity
+          icon: mdi:food-variant
   - type: custom:stack-in-card
     mode: vertical
     keep:
@@ -1419,8 +1466,10 @@ sections:
     card_mod:
       style: "ha-card {\n  background: transparent !important;\n  border: 1px solid\
         \ rgba(255, 255, 255, 0.40) !important;\n  border-radius: 16px !important;\n\
-        \  padding: 6px !important;\n  box-shadow: none !important;\n  --vertical-stack-card-margin:\
-        \ 0px;\n  --stack-card-margin: 0px;\n}\n"
+        \  padding: 6px !important;\n  box-shadow: none !important;\n  box-sizing:\
+        \ border-box !important;\n  max-width: 100% !important;\n  overflow: hidden\
+        \ !important;\n  --vertical-stack-card-margin: 0px;\n  --stack-card-margin:\
+        \ 0px;\n}\n"
     cards:
     - type: custom:bubble-card
       card_type: separator
@@ -1445,7 +1494,7 @@ sections:
       grid_options:
         columns: full
       card_mod:
-        style: "ha-card {\n  margin-top: 8px !important;\n  background: transparent\
+        style: "ha-card {\n  margin-top: 6px !important;\n  background: transparent\
           \ !important;\n  border: 1px solid rgba(255, 255, 255, 0.40) !important;\n\
           \  border-radius: 16px !important;\n  padding: 6px !important;\n  box-shadow:\
           \ none !important;\n  --vertical-stack-card-margin: 0px;\n  --stack-card-margin:\
@@ -1908,7 +1957,7 @@ sections:
       grid_options:
         columns: full
       card_mod:
-        style: "ha-card {\n  margin-top: 8px !important;\n  background: transparent\
+        style: "ha-card {\n  margin-top: 0px !important;\n  background: transparent\
           \ !important;\n  border: 1px solid rgba(255, 255, 255, 0.40) !important;\n\
           \  border-radius: 16px !important;\n  padding: 6px !important;\n  box-shadow:\
           \ none !important;\n  --vertical-stack-card-margin: 0px;\n  --stack-card-margin:\
@@ -1933,8 +1982,10 @@ sections:
     card_mod:
       style: "ha-card {\n  background: transparent !important;\n  border: 1px solid\
         \ rgba(255, 255, 255, 0.40) !important;\n  border-radius: 16px !important;\n\
-        \  padding: 6px !important;\n  box-shadow: none !important;\n  --vertical-stack-card-margin:\
-        \ 0px;\n  --stack-card-margin: 0px;\n}\n"
+        \  padding: 6px !important;\n  box-shadow: none !important;\n  box-sizing:\
+        \ border-box !important;\n  max-width: 100% !important;\n  overflow: hidden\
+        \ !important;\n  --vertical-stack-card-margin: 0px;\n  --stack-card-margin:\
+        \ 0px;\n}\n"
     cards:
     - type: custom:bubble-card
       card_type: separator
@@ -1959,7 +2010,7 @@ sections:
       grid_options:
         columns: full
       card_mod:
-        style: "ha-card {\n  margin-top: 8px !important;\n  background: transparent\
+        style: "ha-card {\n  margin-top: 6px !important;\n  background: transparent\
           \ !important;\n  border: 1px solid rgba(255, 255, 255, 0.40) !important;\n\
           \  border-radius: 16px !important;\n  padding: 6px !important;\n  box-shadow:\
           \ none !important;\n  --vertical-stack-card-margin: 0px;\n  --stack-card-margin:\
@@ -2422,7 +2473,7 @@ sections:
       grid_options:
         columns: full
       card_mod:
-        style: "ha-card {\n  margin-top: 8px !important;\n  background: transparent\
+        style: "ha-card {\n  margin-top: 0px !important;\n  background: transparent\
           \ !important;\n  border: 1px solid rgba(255, 255, 255, 0.40) !important;\n\
           \  border-radius: 16px !important;\n  padding: 6px !important;\n  box-shadow:\
           \ none !important;\n  --vertical-stack-card-margin: 0px;\n  --stack-card-margin:\
@@ -2447,8 +2498,10 @@ sections:
     card_mod:
       style: "ha-card {\n  background: transparent !important;\n  border: 1px solid\
         \ rgba(255, 255, 255, 0.40) !important;\n  border-radius: 16px !important;\n\
-        \  padding: 6px !important;\n  box-shadow: none !important;\n  --vertical-stack-card-margin:\
-        \ 0px;\n  --stack-card-margin: 0px;\n}\n"
+        \  padding: 6px !important;\n  box-shadow: none !important;\n  box-sizing:\
+        \ border-box !important;\n  max-width: 100% !important;\n  overflow: hidden\
+        \ !important;\n  --vertical-stack-card-margin: 0px;\n  --stack-card-margin:\
+        \ 0px;\n}\n"
     cards:
     - type: custom:bubble-card
       card_type: separator
@@ -2473,7 +2526,7 @@ sections:
       grid_options:
         columns: full
       card_mod:
-        style: "ha-card {\n  margin-top: 8px !important;\n  background: transparent\
+        style: "ha-card {\n  margin-top: 6px !important;\n  background: transparent\
           \ !important;\n  border: 1px solid rgba(255, 255, 255, 0.40) !important;\n\
           \  border-radius: 16px !important;\n  padding: 6px !important;\n  box-shadow:\
           \ none !important;\n  --vertical-stack-card-margin: 0px;\n  --stack-card-margin:\
@@ -2936,7 +2989,7 @@ sections:
       grid_options:
         columns: full
       card_mod:
-        style: "ha-card {\n  margin-top: 8px !important;\n  background: transparent\
+        style: "ha-card {\n  margin-top: 0px !important;\n  background: transparent\
           \ !important;\n  border: 1px solid rgba(255, 255, 255, 0.40) !important;\n\
           \  border-radius: 16px !important;\n  padding: 6px !important;\n  box-shadow:\
           \ none !important;\n  --vertical-stack-card-margin: 0px;\n  --stack-card-margin:\
@@ -2961,8 +3014,10 @@ sections:
     card_mod:
       style: "ha-card {\n  background: transparent !important;\n  border: 1px solid\
         \ rgba(255, 255, 255, 0.40) !important;\n  border-radius: 16px !important;\n\
-        \  padding: 6px !important;\n  box-shadow: none !important;\n  --vertical-stack-card-margin:\
-        \ 0px;\n  --stack-card-margin: 0px;\n}\n"
+        \  padding: 6px !important;\n  box-shadow: none !important;\n  box-sizing:\
+        \ border-box !important;\n  max-width: 100% !important;\n  overflow: hidden\
+        \ !important;\n  --vertical-stack-card-margin: 0px;\n  --stack-card-margin:\
+        \ 0px;\n}\n"
     cards:
     - type: custom:bubble-card
       card_type: separator
@@ -2987,7 +3042,7 @@ sections:
       grid_options:
         columns: full
       card_mod:
-        style: "ha-card {\n  margin-top: 8px !important;\n  background: transparent\
+        style: "ha-card {\n  margin-top: 6px !important;\n  background: transparent\
           \ !important;\n  border: 1px solid rgba(255, 255, 255, 0.40) !important;\n\
           \  border-radius: 16px !important;\n  padding: 6px !important;\n  box-shadow:\
           \ none !important;\n  --vertical-stack-card-margin: 0px;\n  --stack-card-margin:\
@@ -3450,7 +3505,7 @@ sections:
       grid_options:
         columns: full
       card_mod:
-        style: "ha-card {\n  margin-top: 8px !important;\n  background: transparent\
+        style: "ha-card {\n  margin-top: 0px !important;\n  background: transparent\
           \ !important;\n  border: 1px solid rgba(255, 255, 255, 0.40) !important;\n\
           \  border-radius: 16px !important;\n  padding: 6px !important;\n  box-shadow:\
           \ none !important;\n  --vertical-stack-card-margin: 0px;\n  --stack-card-margin:\
@@ -3475,8 +3530,10 @@ sections:
     card_mod:
       style: "ha-card {\n  background: transparent !important;\n  border: 1px solid\
         \ rgba(255, 255, 255, 0.40) !important;\n  border-radius: 16px !important;\n\
-        \  padding: 6px !important;\n  box-shadow: none !important;\n  --vertical-stack-card-margin:\
-        \ 0px;\n  --stack-card-margin: 0px;\n}\n"
+        \  padding: 6px !important;\n  box-shadow: none !important;\n  box-sizing:\
+        \ border-box !important;\n  max-width: 100% !important;\n  overflow: hidden\
+        \ !important;\n  --vertical-stack-card-margin: 0px;\n  --stack-card-margin:\
+        \ 0px;\n}\n"
     cards:
     - type: custom:bubble-card
       card_type: separator
@@ -3491,132 +3548,149 @@ sections:
         tap_action:
           action: navigate
           navigation_path: '#congelateur'
-    - type: custom:mod-card
+    - type: custom:stack-in-card
+      mode: vertical
+      keep:
+        background: false
+        border_radius: true
+        box_shadow: false
+        margin: false
+      grid_options:
+        columns: full
       card_mod:
-        style: 'ha-card { background: transparent; border: transparent; box-shadow:
-          none; }
+        style: "ha-card {\n  margin-top: 6px !important;\n  background: transparent\
+          \ !important;\n  border: 1px solid rgba(255, 255, 255, 0.40) !important;\n\
+          \  border-radius: 16px !important;\n  padding: 6px !important;\n  box-shadow:\
+          \ none !important;\n  --vertical-stack-card-margin: 0px;\n  --stack-card-margin:\
+          \ 0px;\n}\n"
+      cards:
+      - type: custom:mod-card
+        card_mod:
+          style: 'ha-card { background: transparent; border: transparent; box-shadow:
+            none; }
 
-          '
-      card:
-        type: vertical-stack
-        cards:
-        - type: custom:apexcharts-card
-          chart_type: radialBar
-          cache: true
-          series:
-          - entity: sensor.tongel_humidity
-            max: 100
-            color: rgb(19, 160, 255)
-          - entity: sensor.tongel_temperature
-            name: Température
-            transform: return x + 25;
-            max: -26
-            color: '#ff9800'
-          apex_config:
-            chart:
-              height: 200
-            legend:
-              show: false
-            plotOptions:
-              radialBar:
-                hollow:
-                  size: 70%
-                dataLabels:
-                  name:
-                    show: false
-                  value:
-                    show: false
-          card_mod:
-            style: 'ha-card { background: none; border: none; box-shadow: none; }
-
-              '
-        - type: custom:button-card
-          entity: sensor.tongel_temperature
-          size: 5%
-          icon: mdi:fridge-industrial
-          show_state: false
-          show_name: false
-          label: Congélateur
-          show_label: true
-          styles:
-            grid:
-            - grid-template-areas: '"i" "l" "temp" "hum"'
-          custom_fields:
-            temp: '[[[ const t = states[''sensor.tongel_temperature'']?.state ?? ''-'';
-              return `<ha-icon icon="mdi:thermometer" style="width:15px;height:15px;margin-right:5px;"></ha-icon><span
-              style="font-size:12px;font-weight:bold;">${t}°C</span>`; ]]]
-
-              '
-            hum: '[[[ const h = states[''sensor.tongel_humidity'']?.state ?? ''-'';
-              return `<ha-icon icon="mdi:water" style="width:15px;height:15px;margin-right:5px;"></ha-icon><span
-              style="font-size:12px;font-weight:bold;">${h}%</span>`; ]]]
-
-              '
-          card_mod:
-            style: 'ha-card { margin-top: -170px; background: none; border: none;
-              box-shadow: none; }
-
-              '
-        - type: custom:apexcharts-card
-          graph_span: 24h
-          cache: true
-          span:
-            offset: +2m
-          apex_config:
-            chart:
-              height: 250px
-            legend:
-              show: false
-          now:
-            show: true
-            color: darkred
-            label: Now
-          header:
-            show: true
-            title: Congélateur
-            show_states: true
-            colorize_states: true
-          yaxis:
-          - id: humidity
-            min: ~30
-            max: ~70
-            decimals: 0
+            '
+        card:
+          type: vertical-stack
+          cards:
+          - type: custom:apexcharts-card
+            chart_type: radialBar
+            cache: true
+            series:
+            - entity: sensor.tongel_humidity
+              max: 100
+              color: rgb(19, 160, 255)
+            - entity: sensor.tongel_temperature
+              name: Température
+              transform: return x + 25;
+              max: -26
+              color: '#ff9800'
             apex_config:
-              tickAmount: 10
-          - id: temperature
-            min: ~-25
-            max: ~0
-            opposite: true
-            decimals: 1
-            apex_config:
-              tickAmount: 10
-          all_series_config:
-            group_by:
-              func: last
-              duration: 30m
-            show:
-              legend_value: false
-              extremas: true
-          brush:
-            selection_span: 1h
-          series:
-          - entity: sensor.tongel_temperature
-            name: Température
-            extend_to: now
-            fill_raw: last
-            yaxis_id: temperature
-            type: line
-            color: '#ff9800'
-            stroke_width: 2
-          - entity: sensor.tongel_humidity
-            name: Humidité
-            yaxis_id: humidity
-            type: column
-          card_mod:
-            style: 'ha-card { margin-top: -150px !important; background: none !important;
-              border: none !important; box-shadow: none !important; }
+              chart:
+                height: 200
+              legend:
+                show: false
+              plotOptions:
+                radialBar:
+                  hollow:
+                    size: 70%
+                  dataLabels:
+                    name:
+                      show: false
+                    value:
+                      show: false
+            card_mod:
+              style: 'ha-card { background: none; border: none; box-shadow: none;
+                }
 
-              '
+                '
+          - type: custom:button-card
+            entity: sensor.tongel_temperature
+            size: 5%
+            icon: mdi:fridge-industrial
+            show_state: false
+            show_name: false
+            label: Congélateur
+            show_label: true
+            styles:
+              grid:
+              - grid-template-areas: '"i" "l" "temp" "hum"'
+            custom_fields:
+              temp: '[[[ const t = states[''sensor.tongel_temperature'']?.state ??
+                ''-''; return `<ha-icon icon="mdi:thermometer" style="width:15px;height:15px;margin-right:5px;"></ha-icon><span
+                style="font-size:12px;font-weight:bold;">${t}°C</span>`; ]]]
+
+                '
+              hum: '[[[ const h = states[''sensor.tongel_humidity'']?.state ?? ''-'';
+                return `<ha-icon icon="mdi:water" style="width:15px;height:15px;margin-right:5px;"></ha-icon><span
+                style="font-size:12px;font-weight:bold;">${h}%</span>`; ]]]
+
+                '
+            card_mod:
+              style: 'ha-card { margin-top: -170px; background: none; border: none;
+                box-shadow: none; }
+
+                '
+          - type: custom:apexcharts-card
+            graph_span: 24h
+            cache: true
+            span:
+              offset: +2m
+            apex_config:
+              chart:
+                height: 250px
+              legend:
+                show: false
+            now:
+              show: true
+              color: darkred
+              label: Now
+            header:
+              show: true
+              title: Congélateur
+              show_states: true
+              colorize_states: true
+            yaxis:
+            - id: humidity
+              min: ~30
+              max: ~70
+              decimals: 0
+              apex_config:
+                tickAmount: 10
+            - id: temperature
+              min: ~-25
+              max: ~0
+              opposite: true
+              decimals: 1
+              apex_config:
+                tickAmount: 10
+            all_series_config:
+              group_by:
+                func: last
+                duration: 30m
+              show:
+                legend_value: false
+                extremas: true
+            brush:
+              selection_span: 1h
+            series:
+            - entity: sensor.tongel_temperature
+              name: Température
+              extend_to: now
+              fill_raw: last
+              yaxis_id: temperature
+              type: line
+              color: '#ff9800'
+              stroke_width: 2
+            - entity: sensor.tongel_humidity
+              name: Humidité
+              yaxis_id: humidity
+              type: column
+            card_mod:
+              style: 'ha-card { margin-top: -150px !important; background: none !important;
+                border: none !important; box-shadow: none !important; }
+
+                '
   - type: custom:bubble-card
     card_type: pop-up
     hash: '#tendances'
@@ -4188,3 +4262,9 @@ cards: []
 # [2026-12-21] L1C2 : encadre separe pour les cartes Apex (temperature_humidite) dans les 5 pieces equipees de commandes clim (Salon, Cuisine, Bureau, Salle de bain, Chambre)
 # [2026-12-21] L1C2 : passage de bar_mode temp -> power sur les 5 cartes clim/radiateur (Salon, Cuisine, Bureau, Salle de bain, Chambre)
 # [2026-12-21] L1C2 : encadre separe pour les 5 button-card clim/radiateur (Salon, Cuisine, Bureau, Salle de bain, Chambre)
+# [2026-12-21] L1C2 : uniformisation margin-top 8px -> 6px sur tous les 16 encadres internes
+# [2026-12-21] L1C2 : reduction margin-top a 0px sur le second encadre interne (Apex) des 5 pieces clim pour aligner l'ecart sur 6px
+# [2026-12-21] L1C2 : ajout encadre interne autour des graphiques restants (Consommation, Cellier, Congelateur)
+# [2026-12-21] L1C2 : reduction supplementaire police show_states sur Consommation (8px + gap 2px 4px) pour tenir sur 1 ligne
+# [2026-12-21] L1C2 : ajout box-sizing border-box, max-width 100%, overflow hidden sur les 11 cadres externes pour aligner les bords
+# [2026-12-21] L1C2 : ajout show.in_header: raw sur Conso. Instan. pour afficher la valeur temps reel au lieu du max 1h

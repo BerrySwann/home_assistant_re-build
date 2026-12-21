@@ -29,7 +29,10 @@ cards:
   grid_options:
     columns: full
   card_mod:
-    style: "ha-card {\n  background: transparent !important;\n  border: 1px solid rgba(255, 255, 255, 0.40) !important;\n  border-radius: 16px !important;\n  padding: 2px 6px !important;\n  box-shadow: none !important;\n  --vertical-stack-card-margin: 0px;\n  --stack-card-margin: 0px;\n}\n"
+    style: "ha-card {\n  background: transparent !important;\n  border: 1px solid\
+      \ rgba(255, 255, 255, 0.40) !important;\n  border-radius: 16px !important;\n\
+      \  padding: 2px 6px !important;\n  box-shadow: none !important;\n  --vertical-stack-card-margin:\
+      \ 0px;\n  --stack-card-margin: 0px;\n}\n"
   cards:
   - type: conditional
     conditions:
@@ -59,7 +62,8 @@ cards:
       icon: mdi:lightning-bolt
       name: Consommation TOTAL Climatisations & Radiateurs
       rows: 2
-      styles: ".bubble-line {\n  background: var(--primary-text-color);\n  opacity: 1;\n}"
+      styles: ".bubble-line {\n  background: var(--primary-text-color);\n  opacity:\
+        \ 1;\n}"
       type: custom:bubble-card
   - type: custom:mushroom-chips-card
     chips:
@@ -87,7 +91,8 @@ cards:
       chip:
         type: template
         icon: mdi:heating-coil
-        icon_color: '{% if is_state(''sensor.radiateur_cuisine_etat'', ''Heat'') %} #ff6100
+        icon_color: '{% if is_state(''sensor.radiateur_cuisine_etat'', ''Heat'') %}
+          #ff6100
 
           {% else %} #FF0000 {% endif %}'
         content: 'Cuisine: {{ states(''sensor.radiateur_cuisine_etat'') }}'
@@ -130,7 +135,8 @@ cards:
       chip:
         type: template
         icon: mdi:heating-coil
-        icon_color: '{% if is_state(''sensor.sdb_seche_serviette_etat'', ''Heat'') %} #ff6100
+        icon_color: '{% if is_state(''sensor.sdb_seche_serviette_etat'', ''Heat'')
+          %} #ff6100
 
           {% else %} #FF0000 {% endif %}'
         content: 'SdB Serviette: {{ states(''sensor.sdb_seche_serviette_etat'') }}'
@@ -194,7 +200,15 @@ cards:
           from: 1000
           to: 6000
         card_mod:
-          style: ":host {\n  --ha-card-border-color: none !important;\n  --card-background-color: none !important;\n  }\nha-card {\n  border: none !important;\n  box-shadow: none !important;\n  background: none !important;\n  font-weight: bold;\n  --mdc-icon-size: 25px;\n  --paper-item-icon-color: white;\n}\nbar-card-currentbar, bar-card-backgroundbar {\n  height: 6px !important;\n  margin-top: 35px;\n}\n\nha-card {\n  padding: 0 !important;\n}\nbar-card-card {\n  padding: 0 !important;\n  margin: 0 !important;\n}\n\nbar-card-row {\n  margin: 0 !important;\n  padding: 0 !important;\n}\nbar-card-contentbar {\n  margin: 0 !important;\n}\n"
+          style: ":host {\n  --ha-card-border-color: none !important;\n  --card-background-color:\
+            \ none !important;\n  }\nha-card {\n  border: none !important;\n  box-shadow:\
+            \ none !important;\n  background: none !important;\n  font-weight: bold;\n\
+            \  --mdc-icon-size: 25px;\n  --paper-item-icon-color: white;\n}\nbar-card-currentbar,\
+            \ bar-card-backgroundbar {\n  height: 6px !important;\n  margin-top: 35px;\n\
+            }\n\nha-card {\n  padding: 0 !important;\n}\nbar-card-card {\n  padding:\
+            \ 0 !important;\n  margin: 0 !important;\n}\n\nbar-card-row {\n  margin:\
+            \ 0 !important;\n  padding: 0 !important;\n}\nbar-card-contentbar {\n\
+            \  margin: 0 !important;\n}\n"
       filter:
         include:
         - options: {}
@@ -212,7 +226,8 @@ cards:
       entity: sensor.conso_clim_rad_total
       above: 0.1
     card_mod:
-      style: ":host {\n  display: block;\n  border-top: 1px solid rgba(255, 255, 255, 0.40);\n  padding-top: 0px;\n  margin-top: 0px;\n}\n"
+      style: ":host {\n  display: block;\n  border-top: 1px solid rgba(255, 255, 255,\
+        \ 0.40);\n  padding-top: 0px;\n  margin-top: 0px;\n}\n"
 - type: custom:stack-in-card
   mode: vertical
   keep:
@@ -223,12 +238,16 @@ cards:
   grid_options:
     columns: full
   card_mod:
-    style: "ha-card {\n  background: transparent !important;\n  border: 1px solid rgba(255, 255, 255, 0.40) !important;\n  border-radius: 16px !important;\n  padding: 2px 6px !important;\n  box-shadow: none !important;\n  --vertical-stack-card-margin: 0px;\n  --stack-card-margin: 0px;\n}\n"
+    style: "ha-card {\n  background: transparent !important;\n  border: 1px solid\
+      \ rgba(255, 255, 255, 0.40) !important;\n  border-radius: 16px !important;\n\
+      \  padding: 2px 6px !important;\n  box-shadow: none !important;\n  --vertical-stack-card-margin:\
+      \ 0px;\n  --stack-card-margin: 0px;\n}\n"
   cards:
   - type: custom:stack-in-card
     mode: vertical
     card_mod:
-      style: "ha-card {\n  border: none !important;\n  box-shadow: none !important;\n  background: none !important;\n}\n"
+      style: "ha-card {\n  border: none !important;\n  box-shadow: none !important;\n\
+        \  background: none !important;\n}\n"
     cards:
     - type: conditional
       conditions:
@@ -240,7 +259,8 @@ cards:
         type: custom:mod-card
         card_mod:
           style:
-            .: ":host {\n  --text-divider-color: rgb(234, 67, 53);\n  --text-divider-line-size: 5px;\n}\n"
+            .: ":host {\n  --text-divider-color: rgb(234, 67, 53);\n  --text-divider-line-size:\
+              \ 5px;\n}\n"
         card:
           type: custom:text-divider-row
           text: ⚠️ Clim SALON en cours d'arrêt ⚠️
@@ -256,7 +276,8 @@ cards:
         type: custom:mod-card
         card_mod:
           style:
-            .: ":host {\n  --text-divider-color: #FFA000;\n  --text-divider-line-size: 3px;\n}\n"
+            .: ":host {\n  --text-divider-color: #FFA000;\n  --text-divider-line-size:\
+              \ 3px;\n}\n"
         card:
           type: custom:text-divider-row
           text: La prise extérieure "CLIM SALON" est coupée
@@ -307,7 +328,8 @@ cards:
       action: navigate
       navigation_path: /dashboard-tablette/prog-clim-salon
     card_mod:
-      style: ":host {\n  display: block;\n  border-bottom: 1px solid rgba(255, 255, 255, 0.40);\n  padding-bottom: 2px;\n  margin-bottom: 0px;\n}\n"
+      style: ":host {\n  display: block;\n  border-bottom: 1px solid rgba(255, 255,\
+        \ 255, 0.40);\n  padding-bottom: 2px;\n  margin-bottom: 0px;\n}\n"
   - type: thermostat
     entity: climate.clim_salon_rm4_mini
     features:
@@ -328,7 +350,9 @@ cards:
       - low
     name: Clim SALON
     card_mod:
-      style: "ha-card {\n  background: transparent !important;\n  border: none !important;\n  box-shadow: none !important;\n  padding: 0 !important;\n  margin: -4px 0 !important;\n}\n"
+      style: "ha-card {\n  background: transparent !important;\n  border: none !important;\n\
+        \  box-shadow: none !important;\n  padding: 0 !important;\n  margin: -4px\
+        \ 0 !important;\n}\n"
   - type: vertical-stack
     cards:
     - type: custom:auto-entities
@@ -369,7 +393,15 @@ cards:
           from: 1000
           to: 6000
         card_mod:
-          style: ":host {\n  --ha-card-border-color: none !important;\n  --card-background-color: none !important;\n  }\nha-card {\n  border: none !important;\n  box-shadow: none !important;\n  background: none !important;\n  font-weight: bold;\n  --mdc-icon-size: 25px;\n  --paper-item-icon-color: white;\n}\nbar-card-currentbar, bar-card-backgroundbar {\n  height: 6px !important;\n  margin-top: 35px;\n}\n\nha-card {\n  padding: 0 !important;\n}\nbar-card-card {\n  padding: 0 !important;\n  margin: 0 !important;\n}\n\nbar-card-row {\n  margin: 0 !important;\n  padding: 0 !important;\n}\nbar-card-contentbar {\n  margin: 0 !important;\n}\n"
+          style: ":host {\n  --ha-card-border-color: none !important;\n  --card-background-color:\
+            \ none !important;\n  }\nha-card {\n  border: none !important;\n  box-shadow:\
+            \ none !important;\n  background: none !important;\n  font-weight: bold;\n\
+            \  --mdc-icon-size: 25px;\n  --paper-item-icon-color: white;\n}\nbar-card-currentbar,\
+            \ bar-card-backgroundbar {\n  height: 6px !important;\n  margin-top: 35px;\n\
+            }\n\nha-card {\n  padding: 0 !important;\n}\nbar-card-card {\n  padding:\
+            \ 0 !important;\n  margin: 0 !important;\n}\n\nbar-card-row {\n  margin:\
+            \ 0 !important;\n  padding: 0 !important;\n}\nbar-card-contentbar {\n\
+            \  margin: 0 !important;\n}\n"
       filter:
         include:
         - options: {}
@@ -387,7 +419,8 @@ cards:
       entity: sensor.clim_salon_nous_power
       above: 0.1
     card_mod:
-      style: ":host {\n  display: block;\n  border-top: 1px solid rgba(255, 255, 255, 0.40);\n  padding-top: 0px;\n  margin-top: 0px;\n}\n"
+      style: ":host {\n  display: block;\n  border-top: 1px solid rgba(255, 255, 255,\
+        \ 0.40);\n  padding-top: 0px;\n  margin-top: 0px;\n}\n"
 - type: custom:stack-in-card
   mode: vertical
   keep:
@@ -398,7 +431,10 @@ cards:
   grid_options:
     columns: full
   card_mod:
-    style: "ha-card {\n  background: transparent !important;\n  border: 1px solid rgba(255, 255, 255, 0.40) !important;\n  border-radius: 16px !important;\n  padding: 2px 6px !important;\n  box-shadow: none !important;\n  --vertical-stack-card-margin: 0px;\n  --stack-card-margin: 0px;\n}\n"
+    style: "ha-card {\n  background: transparent !important;\n  border: 1px solid\
+      \ rgba(255, 255, 255, 0.40) !important;\n  border-radius: 16px !important;\n\
+      \  padding: 2px 6px !important;\n  box-shadow: none !important;\n  --vertical-stack-card-margin:\
+      \ 0px;\n  --stack-card-margin: 0px;\n}\n"
   cards:
   - type: heading
     icon: mdi:fridge
@@ -445,14 +481,17 @@ cards:
       action: navigate
       navigation_path: /dashboard-tablette/prog-radiateur-cuisine
     card_mod:
-      style: ":host {\n  display: block;\n  border-bottom: 1px solid rgba(255, 255, 255, 0.40);\n  padding-bottom: 2px;\n  margin-bottom: 0px;\n}\n"
+      style: ":host {\n  display: block;\n  border-bottom: 1px solid rgba(255, 255,\
+        \ 255, 0.40);\n  padding-bottom: 2px;\n  margin-bottom: 0px;\n}\n"
   - type: thermostat
     entity: climate.radiateur_cuisine
     features:
     - type: climate-hvac-modes
     show_current_as_primary: false
     card_mod:
-      style: "ha-card {\n  background: transparent !important;\n  border: none !important;\n  box-shadow: none !important;\n  padding: 0 !important;\n  margin: -4px 0 !important;\n}\n"
+      style: "ha-card {\n  background: transparent !important;\n  border: none !important;\n\
+        \  box-shadow: none !important;\n  padding: 0 !important;\n  margin: -4px\
+        \ 0 !important;\n}\n"
   - type: vertical-stack
     cards:
     - type: custom:auto-entities
@@ -493,7 +532,15 @@ cards:
           from: 1000
           to: 6000
         card_mod:
-          style: ":host {\n  --ha-card-border-color: none !important;\n  --card-background-color: none !important;\n  }\nha-card {\n  border: none !important;\n  box-shadow: none !important;\n  background: none !important;\n  font-weight: bold;\n  --mdc-icon-size: 25px;\n  --paper-item-icon-color: white;\n}\nbar-card-currentbar, bar-card-backgroundbar {\n  height: 6px !important;\n  margin-top: 35px;\n}\n\nha-card {\n  padding: 0 !important;\n}\nbar-card-card {\n  padding: 0 !important;\n  margin: 0 !important;\n}\n\nbar-card-row {\n  margin: 0 !important;\n  padding: 0 !important;\n}\nbar-card-contentbar {\n  margin: 0 !important;\n}\n"
+          style: ":host {\n  --ha-card-border-color: none !important;\n  --card-background-color:\
+            \ none !important;\n  }\nha-card {\n  border: none !important;\n  box-shadow:\
+            \ none !important;\n  background: none !important;\n  font-weight: bold;\n\
+            \  --mdc-icon-size: 25px;\n  --paper-item-icon-color: white;\n}\nbar-card-currentbar,\
+            \ bar-card-backgroundbar {\n  height: 6px !important;\n  margin-top: 35px;\n\
+            }\n\nha-card {\n  padding: 0 !important;\n}\nbar-card-card {\n  padding:\
+            \ 0 !important;\n  margin: 0 !important;\n}\n\nbar-card-row {\n  margin:\
+            \ 0 !important;\n  padding: 0 !important;\n}\nbar-card-contentbar {\n\
+            \  margin: 0 !important;\n}\n"
       filter:
         include:
         - options: {}
@@ -511,7 +558,8 @@ cards:
       entity: sensor.radiateur_elec_cuisine_power
       above: 0.1
     card_mod:
-      style: ":host {\n  display: block;\n  border-top: 1px solid rgba(255, 255, 255, 0.40);\n  padding-top: 0px;\n  margin-top: 0px;\n}\n"
+      style: ":host {\n  display: block;\n  border-top: 1px solid rgba(255, 255, 255,\
+        \ 0.40);\n  padding-top: 0px;\n  margin-top: 0px;\n}\n"
 - type: custom:stack-in-card
   mode: vertical
   keep:
@@ -522,12 +570,16 @@ cards:
   grid_options:
     columns: full
   card_mod:
-    style: "ha-card {\n  background: transparent !important;\n  border: 1px solid rgba(255, 255, 255, 0.40) !important;\n  border-radius: 16px !important;\n  padding: 2px 6px !important;\n  box-shadow: none !important;\n  --vertical-stack-card-margin: 0px;\n  --stack-card-margin: 0px;\n}\n"
+    style: "ha-card {\n  background: transparent !important;\n  border: 1px solid\
+      \ rgba(255, 255, 255, 0.40) !important;\n  border-radius: 16px !important;\n\
+      \  padding: 2px 6px !important;\n  box-shadow: none !important;\n  --vertical-stack-card-margin:\
+      \ 0px;\n  --stack-card-margin: 0px;\n}\n"
   cards:
   - type: custom:stack-in-card
     mode: vertical
     card_mod:
-      style: "ha-card {\n  border: none !important;\n  box-shadow: none !important;\n  background: none !important;\n}\n"
+      style: "ha-card {\n  border: none !important;\n  box-shadow: none !important;\n\
+        \  background: none !important;\n}\n"
     cards:
     - type: conditional
       conditions:
@@ -539,7 +591,8 @@ cards:
         type: custom:mod-card
         card_mod:
           style:
-            .: ":host {\n  --text-divider-color: rgb(234, 67, 53);\n  --text-divider-line-size: 5px;\n}\n"
+            .: ":host {\n  --text-divider-color: rgb(234, 67, 53);\n  --text-divider-line-size:\
+              \ 5px;\n}\n"
         card:
           type: custom:text-divider-row
           text: ⚠️ Clim BUREAU en cours d'arrêt ⚠️
@@ -555,7 +608,8 @@ cards:
         type: custom:mod-card
         card_mod:
           style:
-            .: ":host {\n  --text-divider-color: #FFA000;\n  --text-divider-line-size: 3px;\n}\n"
+            .: ":host {\n  --text-divider-color: #FFA000;\n  --text-divider-line-size:\
+              \ 3px;\n}\n"
         card:
           type: custom:text-divider-row
           text: La prise extérieure "CLIM BUREAU" est coupée
@@ -606,7 +660,8 @@ cards:
       action: navigate
       navigation_path: /dashboard-tablette/prog-clim-bureau
     card_mod:
-      style: ":host {\n  display: block;\n  border-bottom: 1px solid rgba(255, 255, 255, 0.40);\n  padding-bottom: 2px;\n  margin-bottom: 0px;\n}\n"
+      style: ":host {\n  display: block;\n  border-bottom: 1px solid rgba(255, 255,\
+        \ 255, 0.40);\n  padding-bottom: 2px;\n  margin-bottom: 0px;\n}\n"
   - type: thermostat
     entity: climate.clim_bureau_rm4_mini
     features:
@@ -631,7 +686,9 @@ cards:
       - powerful
     name: Clim du BUREAU
     card_mod:
-      style: "ha-card {\n  background: transparent !important;\n  border: none !important;\n  box-shadow: none !important;\n  padding: 0 !important;\n  margin: -4px 0 !important;\n}\n"
+      style: "ha-card {\n  background: transparent !important;\n  border: none !important;\n\
+        \  box-shadow: none !important;\n  padding: 0 !important;\n  margin: -4px\
+        \ 0 !important;\n}\n"
   - type: vertical-stack
     cards:
     - type: custom:auto-entities
@@ -672,7 +729,15 @@ cards:
           from: 1000
           to: 6000
         card_mod:
-          style: ":host {\n  --ha-card-border-color: none !important;\n  --card-background-color: none !important;\n  }\nha-card {\n  border: none !important;\n  box-shadow: none !important;\n  background: none !important;\n  font-weight: bold;\n  --mdc-icon-size: 25px;\n  --paper-item-icon-color: white;\n}\nbar-card-currentbar, bar-card-backgroundbar {\n  height: 6px !important;\n  margin-top: 35px;\n}\n\nha-card {\n  padding: 0 !important;\n}\nbar-card-card {\n  padding: 0 !important;\n  margin: 0 !important;\n}\n\nbar-card-row {\n  margin: 0 !important;\n  padding: 0 !important;\n}\nbar-card-contentbar {\n  margin: 0 !important;\n}\n"
+          style: ":host {\n  --ha-card-border-color: none !important;\n  --card-background-color:\
+            \ none !important;\n  }\nha-card {\n  border: none !important;\n  box-shadow:\
+            \ none !important;\n  background: none !important;\n  font-weight: bold;\n\
+            \  --mdc-icon-size: 25px;\n  --paper-item-icon-color: white;\n}\nbar-card-currentbar,\
+            \ bar-card-backgroundbar {\n  height: 6px !important;\n  margin-top: 35px;\n\
+            }\n\nha-card {\n  padding: 0 !important;\n}\nbar-card-card {\n  padding:\
+            \ 0 !important;\n  margin: 0 !important;\n}\n\nbar-card-row {\n  margin:\
+            \ 0 !important;\n  padding: 0 !important;\n}\nbar-card-contentbar {\n\
+            \  margin: 0 !important;\n}\n"
       filter:
         include:
         - options: {}
@@ -690,7 +755,8 @@ cards:
       entity: sensor.clim_bureau_nous_power
       above: 0.1
     card_mod:
-      style: ":host {\n  display: block;\n  border-top: 1px solid rgba(255, 255, 255, 0.40);\n  padding-top: 0px;\n  margin-top: 0px;\n}\n"
+      style: ":host {\n  display: block;\n  border-top: 1px solid rgba(255, 255, 255,\
+        \ 0.40);\n  padding-top: 0px;\n  margin-top: 0px;\n}\n"
 - type: custom:stack-in-card
   mode: vertical
   keep:
@@ -701,7 +767,10 @@ cards:
   grid_options:
     columns: full
   card_mod:
-    style: "ha-card {\n  background: transparent !important;\n  border: 1px solid rgba(255, 255, 255, 0.40) !important;\n  border-radius: 16px !important;\n  padding: 2px 6px !important;\n  box-shadow: none !important;\n  --vertical-stack-card-margin: 0px;\n  --stack-card-margin: 0px;\n}\n"
+    style: "ha-card {\n  background: transparent !important;\n  border: 1px solid\
+      \ rgba(255, 255, 255, 0.40) !important;\n  border-radius: 16px !important;\n\
+      \  padding: 2px 6px !important;\n  box-shadow: none !important;\n  --vertical-stack-card-margin:\
+      \ 0px;\n  --stack-card-margin: 0px;\n}\n"
   cards:
   - type: heading
     icon: mdi:bathtub
@@ -747,7 +816,8 @@ cards:
       action: navigate
       navigation_path: /dashboard-tablette/prog-soufflant-sdb
     card_mod:
-      style: ":host {\n  display: block;\n  border-bottom: 1px solid rgba(255, 255, 255, 0.40);\n  padding-bottom: 2px;\n  margin-bottom: 0px;\n}\n"
+      style: ":host {\n  display: block;\n  border-bottom: 1px solid rgba(255, 255,\
+        \ 255, 0.40);\n  padding-bottom: 2px;\n  margin-bottom: 0px;\n}\n"
   - type: thermostat
     entity: climate.soufflant_salle_de_bain
     features:
@@ -758,7 +828,9 @@ cards:
       - heat
     show_current_as_primary: true
     card_mod:
-      style: "ha-card {\n  background: transparent !important;\n  border: none !important;\n  box-shadow: none !important;\n  padding: 0 !important;\n  margin: -4px 0 !important;\n}\n"
+      style: "ha-card {\n  background: transparent !important;\n  border: none !important;\n\
+        \  box-shadow: none !important;\n  padding: 0 !important;\n  margin: -4px\
+        \ 0 !important;\n}\n"
   - type: custom:button-card
     entity: sensor.sdb_soufflant_power_status
     triggers_update:
@@ -772,10 +844,14 @@ cards:
     show_state: true
     show_label: true
     name: Soufflant SDB
-    icon: "[[[\n  const power = states['input_select.etat_resistance_soufflant_sdb']?.state;\n  if (power === '2000W') return 'mdi:radiator';\n  if (power === '1000W') return 'mdi:radiator';\n  if (power === '0W') return 'mdi:fan';\n  return 'mdi:radiator-off';\n]]]\n"
+    icon: "[[[\n  const power = states['input_select.etat_resistance_soufflant_sdb']?.state;\n\
+      \  if (power === '2000W') return 'mdi:radiator';\n  if (power === '1000W') return\
+      \ 'mdi:radiator';\n  if (power === '0W') return 'mdi:fan';\n  return 'mdi:radiator-off';\n\
+      ]]]\n"
     styles:
       card:
-      - display: "[[[\n  if (states['switch.inter_soufflant_salle_de_bain']?.state === 'off') return 'none';\n  return 'block';\n]]]\n"
+      - display: "[[[\n  if (states['switch.inter_soufflant_salle_de_bain']?.state\
+          \ === 'off') return 'none';\n  return 'block';\n]]]\n"
       - background: transparent
       - border-radius: 12px
       - padding: 12px
@@ -795,19 +871,31 @@ cards:
       - font-weight: bold
       - justify-self: center
       - margin-top: 2px
-      - color: "[[[\n  const power = states['input_select.etat_resistance_soufflant_sdb']?.state;\n  if (power === '2000W') return '#ff9800';\n  if (power === '1000W') return '#fdd835';\n  if (power === '0W') return '#2196f3';\n  return '#44739e';\n]]]\n"
+      - color: "[[[\n  const power = states['input_select.etat_resistance_soufflant_sdb']?.state;\n\
+          \  if (power === '2000W') return '#ff9800';\n  if (power === '1000W') return\
+          \ '#fdd835';\n  if (power === '0W') return '#2196f3';\n  return '#44739e';\n\
+          ]]]\n"
       label:
       - font-size: 12px
       - color: var(--secondary-text-color)
       - justify-self: center
       - margin-top: 2px
-    state_display: "[[[\n  return states['input_select.etat_resistance_soufflant_sdb']?.state || 'Inconnu';\n]]]\n"
-    label: "[[[\n  const tempState = states['sensor.th_salle_de_bain_temperature'];\n  const climateState = states['climate.soufflant_salle_de_bain'];\n  if (!tempState || !climateState || !climateState.attributes.temperature) return 'Calcul en cours...';\n  const temp = parseFloat(tempState.state).toFixed(1);\n  const target = parseFloat(climateState.attributes.temperature).toFixed(1);\n  const delta = (temp - target).toFixed(1);\n  const sign = delta >= 0 ? '+' : '';\n  return `${temp}°C (${sign}${delta}°C)`;\n]]]\n"
+    state_display: "[[[\n  return states['input_select.etat_resistance_soufflant_sdb']?.state\
+      \ || 'Inconnu';\n]]]\n"
+    label: "[[[\n  const tempState = states['sensor.th_salle_de_bain_temperature'];\n\
+      \  const climateState = states['climate.soufflant_salle_de_bain'];\n  if (!tempState\
+      \ || !climateState || !climateState.attributes.temperature) return 'Calcul en\
+      \ cours...';\n  const temp = parseFloat(tempState.state).toFixed(1);\n  const\
+      \ target = parseFloat(climateState.attributes.temperature).toFixed(1);\n  const\
+      \ delta = (temp - target).toFixed(1);\n  const sign = delta >= 0 ? '+' : '';\n\
+      \  return `${temp}°C (${sign}${delta}°C)`;\n]]]\n"
     tap_action:
       action: more-info
-    extra_styles: "@keyframes blink {\n  0%, 100% { opacity: 1; }\n  50% { opacity: 0.4; }\n}\n"
+    extra_styles: "@keyframes blink {\n  0%, 100% { opacity: 1; }\n  50% { opacity:\
+      \ 0.4; }\n}\n"
     card_mod:
-      style: "ha-card {\n  background: transparent !important;\n  box-shadow: none !important;\n  border: none !important;\n}\n"
+      style: "ha-card {\n  background: transparent !important;\n  box-shadow: none\
+        \ !important;\n  border: none !important;\n}\n"
   - type: vertical-stack
     cards:
     - type: custom:auto-entities
@@ -848,7 +936,15 @@ cards:
           from: 1000
           to: 6000
         card_mod:
-          style: ":host {\n  --ha-card-border-color: none !important;\n  --card-background-color: none !important;\n  }\nha-card {\n  border: none !important;\n  box-shadow: none !important;\n  background: none !important;\n  font-weight: bold;\n  --mdc-icon-size: 25px;\n  --paper-item-icon-color: white;\n}\nbar-card-currentbar, bar-card-backgroundbar {\n  height: 6px !important;\n  margin-top: 35px;\n}\n\nha-card {\n  padding: 0 !important;\n}\nbar-card-card {\n  padding: 0 !important;\n  margin: 0 !important;\n}\n\nbar-card-row {\n  margin: 0 !important;\n  padding: 0 !important;\n}\nbar-card-contentbar {\n  margin: 0 !important;\n}\n"
+          style: ":host {\n  --ha-card-border-color: none !important;\n  --card-background-color:\
+            \ none !important;\n  }\nha-card {\n  border: none !important;\n  box-shadow:\
+            \ none !important;\n  background: none !important;\n  font-weight: bold;\n\
+            \  --mdc-icon-size: 25px;\n  --paper-item-icon-color: white;\n}\nbar-card-currentbar,\
+            \ bar-card-backgroundbar {\n  height: 6px !important;\n  margin-top: 35px;\n\
+            }\n\nha-card {\n  padding: 0 !important;\n}\nbar-card-card {\n  padding:\
+            \ 0 !important;\n  margin: 0 !important;\n}\n\nbar-card-row {\n  margin:\
+            \ 0 !important;\n  padding: 0 !important;\n}\nbar-card-contentbar {\n\
+            \  margin: 0 !important;\n}\n"
       filter:
         include:
         - options: {}
@@ -866,7 +962,8 @@ cards:
       entity: sensor.prise_soufflant_salle_de_bain_nous_power
       above: 1
     card_mod:
-      style: ":host {\n  display: block;\n  border-top: 1px solid rgba(255, 255, 255, 0.40);\n  padding-top: 0px;\n  margin-top: 0px;\n}\n"
+      style: ":host {\n  display: block;\n  border-top: 1px solid rgba(255, 255, 255,\
+        \ 0.40);\n  padding-top: 0px;\n  margin-top: 0px;\n}\n"
 - type: custom:stack-in-card
   mode: vertical
   keep:
@@ -877,12 +974,16 @@ cards:
   grid_options:
     columns: full
   card_mod:
-    style: "ha-card {\n  background: transparent !important;\n  border: 1px solid rgba(255, 255, 255, 0.40) !important;\n  border-radius: 16px !important;\n  padding: 2px 6px !important;\n  box-shadow: none !important;\n  --vertical-stack-card-margin: 0px;\n  --stack-card-margin: 0px;\n}\n"
+    style: "ha-card {\n  background: transparent !important;\n  border: 1px solid\
+      \ rgba(255, 255, 255, 0.40) !important;\n  border-radius: 16px !important;\n\
+      \  padding: 2px 6px !important;\n  box-shadow: none !important;\n  --vertical-stack-card-margin:\
+      \ 0px;\n  --stack-card-margin: 0px;\n}\n"
   cards:
   - type: custom:stack-in-card
     mode: vertical
     card_mod:
-      style: "ha-card {\n  border: none !important;\n  box-shadow: none !important;\n  background: none !important;\n}\n"
+      style: "ha-card {\n  border: none !important;\n  box-shadow: none !important;\n\
+        \  background: none !important;\n}\n"
     cards:
     - type: conditional
       conditions:
@@ -894,7 +995,8 @@ cards:
         type: custom:mod-card
         card_mod:
           style:
-            .: ":host {\n  --text-divider-color: rgb(234, 67, 53);\n  --text-divider-line-size: 5px;\n}\n"
+            .: ":host {\n  --text-divider-color: rgb(234, 67, 53);\n  --text-divider-line-size:\
+              \ 5px;\n}\n"
         card:
           type: custom:text-divider-row
           text: ⚠️ Clim CHAMBRE en cours d'arrêt ⚠️
@@ -910,7 +1012,8 @@ cards:
         type: custom:mod-card
         card_mod:
           style:
-            .: ":host {\n  --text-divider-color: #FFA000;\n  --text-divider-line-size: 3px;\n}\n"
+            .: ":host {\n  --text-divider-color: #FFA000;\n  --text-divider-line-size:\
+              \ 3px;\n}\n"
         card:
           type: custom:text-divider-row
           text: La prise extérieure "CLIM CHAMBRE" est coupée
@@ -961,7 +1064,8 @@ cards:
       action: navigate
       navigation_path: /dashboard-tablette/prog-clim-chambre
     card_mod:
-      style: ":host {\n  display: block;\n  border-bottom: 1px solid rgba(255, 255, 255, 0.40);\n  padding-bottom: 2px;\n  margin-bottom: 0px;\n}\n"
+      style: ":host {\n  display: block;\n  border-bottom: 1px solid rgba(255, 255,\
+        \ 255, 0.40);\n  padding-bottom: 2px;\n  margin-bottom: 0px;\n}\n"
   - type: thermostat
     entity: climate.clim_chambre_rm4_mini
     features:
@@ -986,7 +1090,9 @@ cards:
     name: Clim de la CHAMBRE
     show_current_as_primary: false
     card_mod:
-      style: "ha-card {\n  background: transparent !important;\n  border: none !important;\n  box-shadow: none !important;\n  padding: 0 !important;\n  margin: -4px 0 !important;\n}\n"
+      style: "ha-card {\n  background: transparent !important;\n  border: none !important;\n\
+        \  box-shadow: none !important;\n  padding: 0 !important;\n  margin: -4px\
+        \ 0 !important;\n}\n"
   - type: vertical-stack
     cards:
     - type: custom:auto-entities
@@ -1027,7 +1133,15 @@ cards:
           from: 1000
           to: 6000
         card_mod:
-          style: ":host {\n  --ha-card-border-color: none !important;\n  --card-background-color: none !important;\n  }\nha-card {\n  border: none !important;\n  box-shadow: none !important;\n  background: none !important;\n  font-weight: bold;\n  --mdc-icon-size: 25px;\n  --paper-item-icon-color: white;\n}\nbar-card-currentbar, bar-card-backgroundbar {\n  height: 6px !important;\n  margin-top: 35px;\n}\n\nha-card {\n  padding: 0 !important;\n}\nbar-card-card {\n  padding: 0 !important;\n  margin: 0 !important;\n}\n\nbar-card-row {\n  margin: 0 !important;\n  padding: 0 !important;\n}\nbar-card-contentbar {\n  margin: 0 !important;\n}\n"
+          style: ":host {\n  --ha-card-border-color: none !important;\n  --card-background-color:\
+            \ none !important;\n  }\nha-card {\n  border: none !important;\n  box-shadow:\
+            \ none !important;\n  background: none !important;\n  font-weight: bold;\n\
+            \  --mdc-icon-size: 25px;\n  --paper-item-icon-color: white;\n}\nbar-card-currentbar,\
+            \ bar-card-backgroundbar {\n  height: 6px !important;\n  margin-top: 35px;\n\
+            }\n\nha-card {\n  padding: 0 !important;\n}\nbar-card-card {\n  padding:\
+            \ 0 !important;\n  margin: 0 !important;\n}\n\nbar-card-row {\n  margin:\
+            \ 0 !important;\n  padding: 0 !important;\n}\nbar-card-contentbar {\n\
+            \  margin: 0 !important;\n}\n"
       filter:
         include:
         - options: {}
@@ -1045,7 +1159,8 @@ cards:
       entity: sensor.clim_chambre_nous_power
       above: 0.1
     card_mod:
-      style: ":host {\n  display: block;\n  border-top: 1px solid rgba(255, 255, 255, 0.40);\n  padding-top: 0px;\n  margin-top: 0px;\n}\n"
+      style: ":host {\n  display: block;\n  border-top: 1px solid rgba(255, 255, 255,\
+        \ 0.40);\n  padding-top: 0px;\n  margin-top: 0px;\n}\n"
 - type: custom:bubble-card
   card_type: pop-up
   hash: '#calcul'
@@ -1068,7 +1183,8 @@ cards:
     template: calcule_temp_cible
 - type: custom:streamline-card
   template: nav_bar
-
 # annotations_log:
 # [2026-12-16] Remplacement de 6 separateur(s) text-divider-row par custom:bubble-card separator
 # [2026-12-20] L1C3 : passage en 1 colonne, encadres transparents (0.40) par equipement, barre sous heading, barre au-dessus jauge puissance, section unique
+# [2026-12-21] L1C3 : mise en cadre interne (custom:stack-in-card) des 5 cartes thermostat climate.*
+# [2026-12-21] L1C3 : retour arriere - suppression du cadre interne autour des 5 cartes thermostat climate.*

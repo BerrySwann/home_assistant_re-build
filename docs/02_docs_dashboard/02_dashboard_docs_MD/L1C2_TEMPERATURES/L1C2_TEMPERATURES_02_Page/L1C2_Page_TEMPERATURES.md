@@ -706,3 +706,9 @@ valeurs restent en base sous les anciens noms et ne s'affichent plus.
 <!-- annotations_log: [2026-12-21] L1C2 : encadre separe pour les cartes Apex (temperature_humidite) dans les 5 pieces avec commandes clim -->
 <!-- annotations_log: [2026-12-21] L1C2 : passage de bar_mode temp -> power sur les 5 cartes clim/radiateur -->
 <!-- annotations_log: [2026-12-21] L1C2 : encadre separe pour les 5 button-card clim/radiateur -->
+<!-- annotations_log: [2026-12-21] L1C2 : uniformisation margin-top 8px -> 6px sur tous les encadres internes -->
+<!-- annotations_log: [2026-12-21] L1C2 : reduction margin-top a 0px sur le second encadre interne (Apex) des 5 pieces clim -->
+<!-- annotations_log: [2026-12-21] L1C2 : ajout encadre interne autour des graphiques restants (Consommation, Cellier, Congelateur) -->
+<!-- annotations_log: [2026-12-21] L1C2 : reduction supplementaire police show_states sur Consommation (8px + gap 2px 4px) -->
+<!-- annotations_log: [2026-12-21] L1C2 : ajout box-sizing border-box, max-width 100%, overflow hidden sur les 11 cadres externes -->
+<!-- annotations_log: [2026-12-21] L1C2 : ajout show.in_header: raw sur Conso. Instan. pour affichage temps reel -->
