@@ -1,7 +1,7 @@
 <div align="center">
 
 [![Statut](https://img.shields.io/badge/Statut-Actif-0f9d58?style=flat-square)](.)&nbsp;
-[![Modifié](https://img.shields.io/badge/MàJ-2026--12--18-44739e?style=flat-square)](.)&nbsp;
+[![Modifié](https://img.shields.io/badge/MàJ-2026--12--21-44739e?style=flat-square)](.)&nbsp;
 [![HA](https://img.shields.io/badge/HA-2025.2-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
 [![IA Partner](https://img.shields.io/badge/IA_Partner-Claude_Sonnet_5.5-blueviolet?style=flat-square)](.)&nbsp;
 [![Source](https://img.shields.io/badge/Source-Interne-2196f3?style=flat-square)](.)&nbsp;
@@ -694,3 +694,4 @@ valeurs restent en base sous les anciens noms et ne s'affichent plus.
 [2026-11-28] L1C2 : lot 3 verif fiches: noms corriges apres renommage du 2026-11-03 (corrige_mamour/eric -> salon/bureau), temperature_cible retire de la liste du YAML maitre
 [2026-12-18] L1C2 : ajout graphe Balcon Sud (sensor.th_balcon_sud_humidity / _temperature + vence_temperature) sous le graphe Exterieur (Balcon Nord)
 -->
+<!-- annotations_log: [2026-12-21] L1C2 : ajout 13 encadres transparents (0.40, padding 6px) et separateurs bubble-card -->
