@@ -1075,14 +1075,6 @@ cards:
       styles: ".bubble-line {\n  background: var(--primary-text-color);\n  opacity:\
         \ 1;\n}"
       type: custom:bubble-card
-      sub_button:
-        main:
-        - icon: mdi:calendar-clock
-          show_background: true
-          tap_action:
-            action: navigate
-            navigation_path: /dashboard-tablette/prog-clim-salon
-        bottom: []
   - type: heading
     heading_style: title
     badges:
@@ -1744,14 +1736,6 @@ cards:
       styles: ".bubble-line {\n  background: var(--primary-text-color);\n  opacity:\
         \ 1;\n}"
       type: custom:bubble-card
-      sub_button:
-        main:
-        - icon: mdi:calendar-clock
-          show_background: true
-          tap_action:
-            action: navigate
-            navigation_path: /dashboard-tablette/prog-radiateur-cuisine
-        bottom: []
   - type: heading
     heading_style: title
     badges:
@@ -2415,14 +2399,6 @@ cards:
       styles: ".bubble-line {\n  background: var(--primary-text-color);\n  opacity:\
         \ 1;\n}"
       type: custom:bubble-card
-      sub_button:
-        main:
-        - icon: mdi:calendar-clock
-          show_background: true
-          tap_action:
-            action: navigate
-            navigation_path: /dashboard-tablette/prog-clim-bureau
-        bottom: []
   - type: heading
     heading_style: title
     badges:
@@ -3086,14 +3062,6 @@ cards:
       styles: ".bubble-line {\n  background: var(--primary-text-color);\n  opacity:\
         \ 1;\n}"
       type: custom:bubble-card
-      sub_button:
-        main:
-        - icon: mdi:calendar-clock
-          show_background: true
-          tap_action:
-            action: navigate
-            navigation_path: /dashboard-tablette/prog-soufflant-sdb
-        bottom: []
   - type: heading
     heading: ''
     heading_style: title
@@ -3916,14 +3884,6 @@ cards:
       styles: ".bubble-line {\n  background: var(--primary-text-color);\n  opacity:\
         \ 1;\n}"
       type: custom:bubble-card
-      sub_button:
-        main:
-        - icon: mdi:calendar-clock
-          show_background: true
-          tap_action:
-            action: navigate
-            navigation_path: /dashboard-tablette/prog-clim-chambre
-        bottom: []
   - type: heading
     heading_style: title
     badges:
@@ -4586,3 +4546,4 @@ cards:
 # [2026-12-21] L2C2 : encadrement interne des graphiques dans les 6 tabbed-card (INSTANTANE, MENSUEL, DUT)
 # [2026-12-21] L2C2 : ajout sub_button programmation (mdi:calendar-clock) sur les 5 separateurs piece (Salon, Cuisine, Bureau, SdB, Chambre)
 # [2026-12-21] L2C2 : suppression margin -22px sur les 5 cartes heading (badges Regle a / piece decales vers le bas)
+# [2026-12-22] L2C2 : suppression des sub_button programmation (mdi:calendar-clock) sur les 5 separateurs piece

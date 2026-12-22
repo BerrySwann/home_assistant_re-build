@@ -31,7 +31,7 @@
 # - Source = _um_kwh_tpl (P3_TPL_AMHQ_1_UNITE), PAS les _um bruts du UM.
 # - Slugs CANONIQUES obligatoires (hue_white_lamp_bureau_1, hue_white_lamp_table…).
 # - state_class: total — UM relay pouvant reseter à 0. total_increasing compenserait les resets et accumulerait sur plusieurs cycles. Les sources _um_kwh_tpl se remettent à 0 à chaque cycle → HA détecte le reset et continue l'accumulation.
-# - Multi-sources : pas d'availability (float(default=0) absorbe les unavailable).
+# - Multi-sources : availability stricte (tous les capteurs sources disponibles) pour eviter les chutes a 0 lors d'un reload HA (corrigee le 2026-12-22).
 # - eclairage_appart_3 = ENTRÉE + CUISINE + COULOIR uniquement.
 #
 # ## 🖥️ TABLEAU DE BORD (VIGNETTES PRINCIPALES) :
@@ -97,6 +97,15 @@
           'sensor.hue_color_candle_salon_1_quotidien_um_kwh_tpl'
         ] %}
         {{ sensors | map('states') | map('float', default=0) | sum | round(3) }}
+      availability: >
+        {% set sensors = [
+          'sensor.hue_white_lamp_table_quotidien_um_kwh_tpl',
+          'sensor.hue_ambiance_lamp_salon_1_quotidien_um_kwh_tpl',
+          'sensor.hue_ambiance_lamp_salon_2_quotidien_um_kwh_tpl',
+          'sensor.hue_ambiance_lamp_salon_3_quotidien_um_kwh_tpl',
+          'sensor.hue_color_candle_salon_1_quotidien_um_kwh_tpl'
+        ] %}
+        {{ sensors | map('states') | reject('in', ['unavailable', 'unknown', 'none', '']) | list | count == sensors | count }}
 
     # --- eclairage_salon_5_hebdomadaire_um_kwh_tpl ---
     - name: "Eclairage Salon 5 Hebdomadaire Um Kwh Tpl"
@@ -113,6 +122,15 @@
           'sensor.hue_color_candle_salon_1_hebdomadaire_um_kwh_tpl'
         ] %}
         {{ sensors | map('states') | map('float', default=0) | sum | round(3) }}
+      availability: >
+        {% set sensors = [
+          'sensor.hue_white_lamp_table_hebdomadaire_um_kwh_tpl',
+          'sensor.hue_ambiance_lamp_salon_1_hebdomadaire_um_kwh_tpl',
+          'sensor.hue_ambiance_lamp_salon_2_hebdomadaire_um_kwh_tpl',
+          'sensor.hue_ambiance_lamp_salon_3_hebdomadaire_um_kwh_tpl',
+          'sensor.hue_color_candle_salon_1_hebdomadaire_um_kwh_tpl'
+        ] %}
+        {{ sensors | map('states') | reject('in', ['unavailable', 'unknown', 'none', '']) | list | count == sensors | count }}
 
     # --- eclairage_salon_5_mensuel_um_kwh_tpl ---
     - name: "Eclairage Salon 5 Mensuel Um Kwh Tpl"
@@ -129,6 +147,15 @@
           'sensor.hue_color_candle_salon_1_mensuel_um_kwh_tpl'
         ] %}
         {{ sensors | map('states') | map('float', default=0) | sum | round(3) }}
+      availability: >
+        {% set sensors = [
+          'sensor.hue_white_lamp_table_mensuel_um_kwh_tpl',
+          'sensor.hue_ambiance_lamp_salon_1_mensuel_um_kwh_tpl',
+          'sensor.hue_ambiance_lamp_salon_2_mensuel_um_kwh_tpl',
+          'sensor.hue_ambiance_lamp_salon_3_mensuel_um_kwh_tpl',
+          'sensor.hue_color_candle_salon_1_mensuel_um_kwh_tpl'
+        ] %}
+        {{ sensors | map('states') | reject('in', ['unavailable', 'unknown', 'none', '']) | list | count == sensors | count }}
 
     # --- eclairage_salon_5_annuel_um_kwh_tpl ---
     - name: "Eclairage Salon 5 Annuel Um Kwh Tpl"
@@ -145,6 +172,15 @@
           'sensor.hue_color_candle_salon_1_annuel_um_kwh_tpl'
         ] %}
         {{ sensors | map('states') | map('float', default=0) | sum | round(3) }}
+      availability: >
+        {% set sensors = [
+          'sensor.hue_white_lamp_table_annuel_um_kwh_tpl',
+          'sensor.hue_ambiance_lamp_salon_1_annuel_um_kwh_tpl',
+          'sensor.hue_ambiance_lamp_salon_2_annuel_um_kwh_tpl',
+          'sensor.hue_ambiance_lamp_salon_3_annuel_um_kwh_tpl',
+          'sensor.hue_color_candle_salon_1_annuel_um_kwh_tpl'
+        ] %}
+        {{ sensors | map('states') | reject('in', ['unavailable', 'unknown', 'none', '']) | list | count == sensors | count }}
 
     # ┌───────────────────────────────────┐
     # │         5. CUISINE (1x)           │
@@ -245,6 +281,15 @@
           'sensor.hue_white_lamp_bureau_2_quotidien_um_kwh_tpl'
         ] %}
         {{ sensors | map('states') | map('float', default=0) | sum | round(3) }}
+      availability: >
+        {% set sensors = [
+          'sensor.hue_play_1_pc_bureau_quotidien_um_kwh_tpl',
+          'sensor.hue_play_2_pc_bureau_quotidien_um_kwh_tpl',
+          'sensor.hue_play_3_pc_bureau_quotidien_um_kwh_tpl',
+          'sensor.hue_white_lamp_bureau_1_quotidien_um_kwh_tpl',
+          'sensor.hue_white_lamp_bureau_2_quotidien_um_kwh_tpl'
+        ] %}
+        {{ sensors | map('states') | reject('in', ['unavailable', 'unknown', 'none', '']) | list | count == sensors | count }}
 
     # --- eclairage_bureau_5_hebdomadaire_um_kwh_tpl ---
     - name: "Eclairage Bureau 5 Hebdomadaire Um Kwh Tpl"
@@ -261,6 +306,15 @@
           'sensor.hue_white_lamp_bureau_2_hebdomadaire_um_kwh_tpl'
         ] %}
         {{ sensors | map('states') | map('float', default=0) | sum | round(3) }}
+      availability: >
+        {% set sensors = [
+          'sensor.hue_play_1_pc_bureau_hebdomadaire_um_kwh_tpl',
+          'sensor.hue_play_2_pc_bureau_hebdomadaire_um_kwh_tpl',
+          'sensor.hue_play_3_pc_bureau_hebdomadaire_um_kwh_tpl',
+          'sensor.hue_white_lamp_bureau_1_hebdomadaire_um_kwh_tpl',
+          'sensor.hue_white_lamp_bureau_2_hebdomadaire_um_kwh_tpl'
+        ] %}
+        {{ sensors | map('states') | reject('in', ['unavailable', 'unknown', 'none', '']) | list | count == sensors | count }}
 
     # --- eclairage_bureau_5_mensuel_um_kwh_tpl ---
     - name: "Eclairage Bureau 5 Mensuel Um Kwh Tpl"
@@ -277,6 +331,15 @@
           'sensor.hue_white_lamp_bureau_2_mensuel_um_kwh_tpl'
         ] %}
         {{ sensors | map('states') | map('float', default=0) | sum | round(3) }}
+      availability: >
+        {% set sensors = [
+          'sensor.hue_play_1_pc_bureau_mensuel_um_kwh_tpl',
+          'sensor.hue_play_2_pc_bureau_mensuel_um_kwh_tpl',
+          'sensor.hue_play_3_pc_bureau_mensuel_um_kwh_tpl',
+          'sensor.hue_white_lamp_bureau_1_mensuel_um_kwh_tpl',
+          'sensor.hue_white_lamp_bureau_2_mensuel_um_kwh_tpl'
+        ] %}
+        {{ sensors | map('states') | reject('in', ['unavailable', 'unknown', 'none', '']) | list | count == sensors | count }}
 
     # --- eclairage_bureau_5_annuel_um_kwh_tpl ---
     - name: "Eclairage Bureau 5 Annuel Um Kwh Tpl"
@@ -293,6 +356,15 @@
           'sensor.hue_white_lamp_bureau_2_annuel_um_kwh_tpl'
         ] %}
         {{ sensors | map('states') | map('float', default=0) | sum | round(3) }}
+      availability: >
+        {% set sensors = [
+          'sensor.hue_play_1_pc_bureau_annuel_um_kwh_tpl',
+          'sensor.hue_play_2_pc_bureau_annuel_um_kwh_tpl',
+          'sensor.hue_play_3_pc_bureau_annuel_um_kwh_tpl',
+          'sensor.hue_white_lamp_bureau_1_annuel_um_kwh_tpl',
+          'sensor.hue_white_lamp_bureau_2_annuel_um_kwh_tpl'
+        ] %}
+        {{ sensors | map('states') | reject('in', ['unavailable', 'unknown', 'none', '']) | list | count == sensors | count }}
 
     # ┌───────────────────────────────────┐
     # │         8. SDB (2x)               │
@@ -310,6 +382,12 @@
           'sensor.hue_white_lamp_salle_de_bain_quotidien_um_kwh_tpl'
         ] %}
         {{ sensors | map('states') | map('float', default=0) | sum | round(3) }}
+      availability: >
+        {% set sensors = [
+          'sensor.relais_lumiere_sdb_sonoff_quotidien_um_kwh_tpl',
+          'sensor.hue_white_lamp_salle_de_bain_quotidien_um_kwh_tpl'
+        ] %}
+        {{ sensors | map('states') | reject('in', ['unavailable', 'unknown', 'none', '']) | list | count == sensors | count }}
 
     # --- eclairage_sdb_2_hebdomadaire_um_kwh_tpl ---
     - name: "Eclairage Sdb 2 Hebdomadaire Um Kwh Tpl"
@@ -323,6 +401,12 @@
           'sensor.hue_white_lamp_salle_de_bain_hebdomadaire_um_kwh_tpl'
         ] %}
         {{ sensors | map('states') | map('float', default=0) | sum | round(3) }}
+      availability: >
+        {% set sensors = [
+          'sensor.relais_lumiere_sdb_sonoff_hebdomadaire_um_kwh_tpl',
+          'sensor.hue_white_lamp_salle_de_bain_hebdomadaire_um_kwh_tpl'
+        ] %}
+        {{ sensors | map('states') | reject('in', ['unavailable', 'unknown', 'none', '']) | list | count == sensors | count }}
 
     # --- eclairage_sdb_2_mensuel_um_kwh_tpl ---
     - name: "Eclairage Sdb 2 Mensuel Um Kwh Tpl"
@@ -336,6 +420,12 @@
           'sensor.hue_white_lamp_salle_de_bain_mensuel_um_kwh_tpl'
         ] %}
         {{ sensors | map('states') | map('float', default=0) | sum | round(3) }}
+      availability: >
+        {% set sensors = [
+          'sensor.relais_lumiere_sdb_sonoff_mensuel_um_kwh_tpl',
+          'sensor.hue_white_lamp_salle_de_bain_mensuel_um_kwh_tpl'
+        ] %}
+        {{ sensors | map('states') | reject('in', ['unavailable', 'unknown', 'none', '']) | list | count == sensors | count }}
 
     # --- eclairage_sdb_2_annuel_um_kwh_tpl ---
     - name: "Eclairage Sdb 2 Annuel Um Kwh Tpl"
@@ -349,6 +439,12 @@
           'sensor.hue_white_lamp_salle_de_bain_annuel_um_kwh_tpl'
         ] %}
         {{ sensors | map('states') | map('float', default=0) | sum | round(3) }}
+      availability: >
+        {% set sensors = [
+          'sensor.relais_lumiere_sdb_sonoff_annuel_um_kwh_tpl',
+          'sensor.hue_white_lamp_salle_de_bain_annuel_um_kwh_tpl'
+        ] %}
+        {{ sensors | map('states') | reject('in', ['unavailable', 'unknown', 'none', '']) | list | count == sensors | count }}
 
     # ┌───────────────────────────────────┐
     # │         9. CHAMBRE (4x)           │
@@ -368,6 +464,14 @@
           'sensor.hue_color_candle_chambre_eric_quotidien_um_kwh_tpl'
         ] %}
         {{ sensors | map('states') | map('float', default=0) | sum | round(3) }}
+      availability: >
+        {% set sensors = [
+          'sensor.hue_white_lamp_chambre_1_quotidien_um_kwh_tpl',
+          'sensor.hue_white_lamp_chambre_2_quotidien_um_kwh_tpl',
+          'sensor.hue_color_candle_chambre_gege_quotidien_um_kwh_tpl',
+          'sensor.hue_color_candle_chambre_eric_quotidien_um_kwh_tpl'
+        ] %}
+        {{ sensors | map('states') | reject('in', ['unavailable', 'unknown', 'none', '']) | list | count > 0 }}
 
     # --- eclairage_chambre_4_hebdomadaire_um_kwh_tpl ---
     - name: "Eclairage Chambre 4 Hebdomadaire Um Kwh Tpl"
@@ -383,6 +487,14 @@
           'sensor.hue_color_candle_chambre_eric_hebdomadaire_um_kwh_tpl'
         ] %}
         {{ sensors | map('states') | map('float', default=0) | sum | round(3) }}
+      availability: >
+        {% set sensors = [
+          'sensor.hue_white_lamp_chambre_1_hebdomadaire_um_kwh_tpl',
+          'sensor.hue_white_lamp_chambre_2_hebdomadaire_um_kwh_tpl',
+          'sensor.hue_color_candle_chambre_gege_hebdomadaire_um_kwh_tpl',
+          'sensor.hue_color_candle_chambre_eric_hebdomadaire_um_kwh_tpl'
+        ] %}
+        {{ sensors | map('states') | reject('in', ['unavailable', 'unknown', 'none', '']) | list | count > 0 }}
 
     # --- eclairage_chambre_4_mensuel_um_kwh_tpl ---
     - name: "Eclairage Chambre 4 Mensuel Um Kwh Tpl"
@@ -398,6 +510,14 @@
           'sensor.hue_color_candle_chambre_eric_mensuel_um_kwh_tpl'
         ] %}
         {{ sensors | map('states') | map('float', default=0) | sum | round(3) }}
+      availability: >
+        {% set sensors = [
+          'sensor.hue_white_lamp_chambre_1_mensuel_um_kwh_tpl',
+          'sensor.hue_white_lamp_chambre_2_mensuel_um_kwh_tpl',
+          'sensor.hue_color_candle_chambre_gege_mensuel_um_kwh_tpl',
+          'sensor.hue_color_candle_chambre_eric_mensuel_um_kwh_tpl'
+        ] %}
+        {{ sensors | map('states') | reject('in', ['unavailable', 'unknown', 'none', '']) | list | count > 0 }}
 
     # --- eclairage_chambre_4_annuel_um_kwh_tpl ---
     - name: "Eclairage Chambre 4 Annuel Um Kwh Tpl"
@@ -413,6 +533,14 @@
           'sensor.hue_color_candle_chambre_eric_annuel_um_kwh_tpl'
         ] %}
         {{ sensors | map('states') | map('float', default=0) | sum | round(3) }}
+      availability: >
+        {% set sensors = [
+          'sensor.hue_white_lamp_chambre_1_annuel_um_kwh_tpl',
+          'sensor.hue_white_lamp_chambre_2_annuel_um_kwh_tpl',
+          'sensor.hue_color_candle_chambre_gege_annuel_um_kwh_tpl',
+          'sensor.hue_color_candle_chambre_eric_annuel_um_kwh_tpl'
+        ] %}
+        {{ sensors | map('states') | reject('in', ['unavailable', 'unknown', 'none', '']) | list | count > 0 }}
 
     # ┌───────────────────────────────────┐
     # │  APPART 3 (Entrée+Cuis+Couloir)   │
@@ -431,6 +559,13 @@
           'sensor.hue_white_lamp_couloir_quotidien_um_kwh_tpl'
         ] %}
         {{ sensors | map('states') | map('float', default=0) | sum | round(3) }}
+      availability: >
+        {% set sensors = [
+          'sensor.hue_white_lamp_entree_quotidien_um_kwh_tpl',
+          'sensor.hue_white_lamp_cuisine_quotidien_um_kwh_tpl',
+          'sensor.hue_white_lamp_couloir_quotidien_um_kwh_tpl'
+        ] %}
+        {{ sensors | map('states') | reject('in', ['unavailable', 'unknown', 'none', '']) | list | count == sensors | count }}
 
     # --- eclairage_appart_3_hebdomadaire_um_kwh_tpl ---
     - name: "Eclairage Appart 3 Hebdomadaire Um Kwh Tpl"
@@ -445,6 +580,13 @@
           'sensor.hue_white_lamp_couloir_hebdomadaire_um_kwh_tpl'
         ] %}
         {{ sensors | map('states') | map('float', default=0) | sum | round(3) }}
+      availability: >
+        {% set sensors = [
+          'sensor.hue_white_lamp_entree_hebdomadaire_um_kwh_tpl',
+          'sensor.hue_white_lamp_cuisine_hebdomadaire_um_kwh_tpl',
+          'sensor.hue_white_lamp_couloir_hebdomadaire_um_kwh_tpl'
+        ] %}
+        {{ sensors | map('states') | reject('in', ['unavailable', 'unknown', 'none', '']) | list | count == sensors | count }}
 
     # --- eclairage_appart_3_mensuel_um_kwh_tpl ---
     - name: "Eclairage Appart 3 Mensuel Um Kwh Tpl"
@@ -459,6 +601,13 @@
           'sensor.hue_white_lamp_couloir_mensuel_um_kwh_tpl'
         ] %}
         {{ sensors | map('states') | map('float', default=0) | sum | round(3) }}
+      availability: >
+        {% set sensors = [
+          'sensor.hue_white_lamp_entree_mensuel_um_kwh_tpl',
+          'sensor.hue_white_lamp_cuisine_mensuel_um_kwh_tpl',
+          'sensor.hue_white_lamp_couloir_mensuel_um_kwh_tpl'
+        ] %}
+        {{ sensors | map('states') | reject('in', ['unavailable', 'unknown', 'none', '']) | list | count == sensors | count }}
 
     # --- eclairage_appart_3_annuel_um_kwh_tpl ---
     - name: "Eclairage Appart 3 Annuel Um Kwh Tpl"
@@ -473,6 +622,13 @@
           'sensor.hue_white_lamp_couloir_annuel_um_kwh_tpl'
         ] %}
         {{ sensors | map('states') | map('float', default=0) | sum | round(3) }}
+      availability: >
+        {% set sensors = [
+          'sensor.hue_white_lamp_entree_annuel_um_kwh_tpl',
+          'sensor.hue_white_lamp_cuisine_annuel_um_kwh_tpl',
+          'sensor.hue_white_lamp_couloir_annuel_um_kwh_tpl'
+        ] %}
+        {{ sensors | map('states') | reject('in', ['unavailable', 'unknown', 'none', '']) | list | count == sensors | count }}
 
     # ┌───────────────────────────────────┐
     # │   APPART 2 (Entrée + Couloir)     │
@@ -490,6 +646,12 @@
           'sensor.hue_white_lamp_couloir_quotidien_um_kwh_tpl'
         ] %}
         {{ sensors | map('states') | map('float', default=0) | sum | round(3) }}
+      availability: >
+        {% set sensors = [
+          'sensor.hue_white_lamp_entree_quotidien_um_kwh_tpl',
+          'sensor.hue_white_lamp_couloir_quotidien_um_kwh_tpl'
+        ] %}
+        {{ sensors | map('states') | reject('in', ['unavailable', 'unknown', 'none', '']) | list | count == sensors | count }}
 
     # --- eclairage_appart_2_hebdomadaire_um_kwh_tpl ---
     - name: "Eclairage Appart 2 Hebdomadaire Um Kwh Tpl"
@@ -503,6 +665,12 @@
           'sensor.hue_white_lamp_couloir_hebdomadaire_um_kwh_tpl'
         ] %}
         {{ sensors | map('states') | map('float', default=0) | sum | round(3) }}
+      availability: >
+        {% set sensors = [
+          'sensor.hue_white_lamp_entree_hebdomadaire_um_kwh_tpl',
+          'sensor.hue_white_lamp_couloir_hebdomadaire_um_kwh_tpl'
+        ] %}
+        {{ sensors | map('states') | reject('in', ['unavailable', 'unknown', 'none', '']) | list | count == sensors | count }}
 
     # --- eclairage_appart_2_mensuel_um_kwh_tpl ---
     - name: "Eclairage Appart 2 Mensuel Um Kwh Tpl"
@@ -516,6 +684,12 @@
           'sensor.hue_white_lamp_couloir_mensuel_um_kwh_tpl'
         ] %}
         {{ sensors | map('states') | map('float', default=0) | sum | round(3) }}
+      availability: >
+        {% set sensors = [
+          'sensor.hue_white_lamp_entree_mensuel_um_kwh_tpl',
+          'sensor.hue_white_lamp_couloir_mensuel_um_kwh_tpl'
+        ] %}
+        {{ sensors | map('states') | reject('in', ['unavailable', 'unknown', 'none', '']) | list | count == sensors | count }}
 
     # --- eclairage_appart_2_annuel_um_kwh_tpl ---
     - name: "Eclairage Appart 2 Annuel Um Kwh Tpl"
@@ -529,6 +703,12 @@
           'sensor.hue_white_lamp_couloir_annuel_um_kwh_tpl'
         ] %}
         {{ sensors | map('states') | map('float', default=0) | sum | round(3) }}
+      availability: >
+        {% set sensors = [
+          'sensor.hue_white_lamp_entree_annuel_um_kwh_tpl',
+          'sensor.hue_white_lamp_couloir_annuel_um_kwh_tpl'
+        ] %}
+        {{ sensors | map('states') | reject('in', ['unavailable', 'unknown', 'none', '']) | list | count == sensors | count }}
 
 # annotations_log:
 # - [Création] 9 zones × 4 cycles = 36 sensors _um_kwh_tpl (7 zones pièce + 2 zones appart).
@@ -536,3 +716,5 @@
 #   "10 zones/40 sensors" — les deux etaient faux, le compte reel est 9 zones/36 sensors
 #   (verifie par comptage des unique_id du corps du fichier).
 # - [2026-06-14] state_class: total_increasing → total (relay UM qui reset à chaque cycle — total_increasing accumulerait les kWh entre cycles)
+# [2026-12-22] L2C3/P3 : ajout availability stricte sur tous les sensors multi-sources pour eviter les pics diff (ex: 3448 W le 2026-12-20) au reload HA
+# [2026-12-22] L2C3/P3 : availability chambre_4 assouplie (> 0) car hue_color_candle_chambre_gege est unavailable

@@ -717,3 +717,4 @@ Le hash `#tendances` doit être déclaré dans la page. Vérifier que la `bubble
 <!-- annotations_log: [2026-12-21] L2C2 : encadrement interne des graphiques dans les 6 tabbed-card (INSTANTANE, MENSUEL, DUT) -->
 <!-- annotations_log: [2026-12-21] L2C2 : ajout sub_button programmation sur les 5 separateurs piece -->
 <!-- annotations_log: [2026-12-21] L2C2 : suppression margin -22px sur les 5 cartes heading (badges decales vers le bas) -->
+<!-- annotations_log: [2026-12-22] L2C2 : suppression des sub_button programmation sur les 5 separateurs piece -->

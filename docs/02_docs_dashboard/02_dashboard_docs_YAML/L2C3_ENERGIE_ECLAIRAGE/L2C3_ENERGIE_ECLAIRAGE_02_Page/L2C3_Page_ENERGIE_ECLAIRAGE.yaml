@@ -1,65 +1,112 @@
 type: grid
 cards:
+- type: heading
+  icon: hue:bulb-group-filament-hung
+  heading: LAMPES
+  heading_style: title
+  badges: []
+  tap_action:
+    action: navigate
+    navigation_path: /dashboard-tablette/0
+  layout_options:
+    grid_columns: full
+    grid_rows: 1
+- type: custom:stack-in-card
+  mode: vertical
+  keep:
+    background: false
+    border_radius: true
+    box_shadow: false
+    margin: false
+  grid_options:
+    columns: full
+  card_mod:
+    style: "ha-card {\n  background: transparent !important;\n  border: 1px solid\
+      \ rgba(255, 255, 255, 0.40) !important;\n  border-radius: 16px !important;\n\
+      \  padding: 6px !important;\n  box-shadow: none !important;\n  box-sizing: border-box\
+      \ !important;\n  max-width: 100% !important;\n  overflow: hidden !important;\n\
+      \  --vertical-stack-card-margin: 0px;\n  --stack-card-margin: 0px;\n}\n"
+  cards:
+  - type: custom:bubble-card
+    card_type: separator
+    card_layout: normal
+    rows: 1
+    name: SALON
+    icon: mdi:sofa
+    styles: ".bubble-separator {\n  margin-top: 0 !important;\n  padding-top: 0 !important;\n\
+      }\n.bubble-line {\n  background: var(--primary-text-color);\n  opacity: 1;\n\
+      }\n"
   - type: heading
-    icon: hue:bulb-group-filament-hung
-    heading: LAMPES
     heading_style: title
-    badges: []
-    tap_action:
-      action: navigate
-      navigation_path: /dashboard-tablette/0
+    badges:
+    - type: entity
+      show_state: true
+      show_icon: true
+      entity: light.salon
+      color: state
+      icon: hue:flourish-alt
+      tap_action:
+        action: more-info
+      state_content: state
+    - type: entity
+      show_state: true
+      show_icon: true
+      entity: light.table
+      color: state
+      icon: mdi:ceiling-light
+      tap_action:
+        action: more-info
     layout_options:
       grid_columns: full
       grid_rows: 1
+    heading: ''
+    card_mod:
+      style: "ha-card {\n  border: none !important;\n  box-shadow: none !important;\n\
+        \  background: none !important;\n  margin: 0px !important;\n}\n"
   - type: custom:button-card
     styles:
       card:
-        - height: 1px
-        - background: rgba(255, 255, 255, 1)
-        - border: none
-        - box-shadow: none
-        - border-radius: 0
-        - padding: 0
-        - margin: 10px
-  - type: heading
-    icon: mdi:sofa
-    heading_style: title
-    badges:
-      - type: entity
-        show_state: true
-        show_icon: true
-        entity: light.salon
-        color: state
-        icon: hue:flourish-alt
-        tap_action:
-          action: more-info
-        state_content: state
-      - type: entity
-        show_state: true
-        show_icon: true
-        entity: light.table
-        color: state
-        icon: mdi:ceiling-light
-        tap_action:
-          action: more-info
-    layout_options:
-      grid_columns: full
-      grid_rows: 1
-    heading: SALON
+      - height: 1px
+      - background: rgba(255, 255, 255, 1) !important
+      - border-top: 1px solid rgba(255, 255, 255, 1) !important
+      - border-left: none
+      - border-right: none
+      - border-bottom: none
+      - box-shadow: none
+      - border-radius: 0
+      - padding: 0
+      - margin: 10px
   - type: custom:tabbed-card
     styles:
-      "--mdc-theme-primary": rgb(215, 95, 115)
-      "--mdc-tab-text-label-color-default": rgba(255, 255, 255, 0.6)
+      --mdc-theme-primary: rgb(215, 95, 115)
+      --mdc-tab-text-label-color-default: rgba(255, 255, 255, 0.6)
       max-width: 100%
     attributes:
       animated: true
       swipeable: true
     tabs:
-      - attributes:
-          label: JOUR
-          icon: mdi:weather-sunny
-        card:
-          type: custom:apexcharts-card
+    - attributes:
+        label: JOUR
+        icon: mdi:weather-sunny
+      card:
+        type: custom:stack-in-card
+        mode: vertical
+        keep:
+          background: false
+          border_radius: true
+          box_shadow: false
+          margin: false
+        grid_options:
+          columns: full
+        card_mod:
+          style: "ha-card {\n  margin-top: 6px !important;\n  background: transparent\
+            \ !important;\n  border: 1px solid rgba(255, 255, 255, 0.40) !important;\n\
+            \  border-radius: 16px !important;\n  padding: 6px !important;\n  box-shadow:\
+            \ none !important;\n  box-sizing: border-box !important;\n  max-width:\
+            \ 100% !important;\n  overflow: hidden !important;\n  --vertical-stack-card-margin:\
+            \ 0px;\n  --stack-card-margin: 0px;\n}\n"
+        cards:
+        - type: custom:apexcharts-card
           chart_type: donut
           cache: true
           span:
@@ -83,43 +130,56 @@ cards:
             loading: true
             last_updated: false
           series:
-            - entity: sensor.hue_white_lamp_table_quotidien_um_kwh_tpl
-              name: Table
-              color: rgb(174, 68, 90)
-              transform: return x * 1000;
-              unit: W
-            - entity: sensor.hue_color_candle_salon_1_quotidien_um_kwh_tpl
-              name: Salon 1C (L1)
-              color: rgb(196, 75, 97)
-              transform: return x * 1000;
-              unit: W
-            - entity: sensor.hue_ambiance_lamp_salon_3_quotidien_um_kwh_tpl
-              name: Salon 3A (L1)
-              color: rgb(215, 95, 115)
-              transform: return x * 1000;
-              unit: W
-            - entity: sensor.hue_ambiance_lamp_salon_2_quotidien_um_kwh_tpl
-              name: Salon 2A (B2)
-              color: rgb(235, 165, 175)
-              transform: return x * 1000;
-              unit: W
-            - entity: sensor.hue_ambiance_lamp_salon_1_quotidien_um_kwh_tpl
-              name: Salon 1A (B1)
-              color: rgb(248, 210, 215)
-              transform: return x * 1000;
-              unit: W
+          - entity: sensor.hue_white_lamp_table_quotidien_um_kwh_tpl
+            name: Table
+            color: rgb(174, 68, 90)
+            transform: return x * 1000;
+            unit: W
+          - entity: sensor.hue_color_candle_salon_1_quotidien_um_kwh_tpl
+            name: Salon 1C (L1)
+            color: rgb(196, 75, 97)
+            transform: return x * 1000;
+            unit: W
+          - entity: sensor.hue_ambiance_lamp_salon_3_quotidien_um_kwh_tpl
+            name: Salon 3A (L1)
+            color: rgb(215, 95, 115)
+            transform: return x * 1000;
+            unit: W
+          - entity: sensor.hue_ambiance_lamp_salon_2_quotidien_um_kwh_tpl
+            name: Salon 2A (B2)
+            color: rgb(235, 165, 175)
+            transform: return x * 1000;
+            unit: W
+          - entity: sensor.hue_ambiance_lamp_salon_1_quotidien_um_kwh_tpl
+            name: Salon 1A (B1)
+            color: rgb(248, 210, 215)
+            transform: return x * 1000;
+            unit: W
           card_mod:
-            style: |
-              ha-card {
-                background: none !important;
-                box-shadow: none !important;
-                border: none !important;
-              }
-      - attributes:
-          label: MOIS
-          icon: mdi:calendar-month
-        card:
-          type: custom:apexcharts-card
+            style: "ha-card {\n  background: none !important;\n  box-shadow: none\
+              \ !important;\n  border: none !important;\n}\n"
+    - attributes:
+        label: MOIS
+        icon: mdi:calendar-month
+      card:
+        type: custom:stack-in-card
+        mode: vertical
+        keep:
+          background: false
+          border_radius: true
+          box_shadow: false
+          margin: false
+        grid_options:
+          columns: full
+        card_mod:
+          style: "ha-card {\n  margin-top: 6px !important;\n  background: transparent\
+            \ !important;\n  border: 1px solid rgba(255, 255, 255, 0.40) !important;\n\
+            \  border-radius: 16px !important;\n  padding: 6px !important;\n  box-shadow:\
+            \ none !important;\n  box-sizing: border-box !important;\n  max-width:\
+            \ 100% !important;\n  overflow: hidden !important;\n  --vertical-stack-card-margin:\
+            \ 0px;\n  --stack-card-margin: 0px;\n}\n"
+        cards:
+        - type: custom:apexcharts-card
           chart_type: donut
           cache: true
           span:
@@ -140,43 +200,70 @@ cards:
             loading: true
             last_updated: false
           series:
-            - entity: sensor.hue_white_lamp_table_mensuel_um_kwh_tpl
-              name: Table
-              color: rgb(174, 68, 90)
-              transform: return x * 1000;
-              unit: W
-            - entity: sensor.hue_color_candle_salon_1_mensuel_um_kwh_tpl
-              name: Salon 1C (L1)
-              color: rgb(196, 75, 97)
-              transform: return x * 1000;
-              unit: W
-            - entity: sensor.hue_ambiance_lamp_salon_3_mensuel_um_kwh_tpl
-              name: Salon 3A (L1)
-              color: rgb(215, 95, 115)
-              transform: return x * 1000;
-              unit: W
-            - entity: sensor.hue_ambiance_lamp_salon_2_mensuel_um_kwh_tpl
-              name: Salon 2A (B2)
-              color: rgb(235, 165, 175)
-              transform: return x * 1000;
-              unit: W
-            - entity: sensor.hue_ambiance_lamp_salon_1_mensuel_um_kwh_tpl
-              name: Salon 1A (B1)
-              color: rgb(248, 210, 215)
-              transform: return x * 1000;
-              unit: W
+          - entity: sensor.hue_white_lamp_table_mensuel_um_kwh_tpl
+            name: Table
+            color: rgb(174, 68, 90)
+            transform: return x * 1000;
+            unit: W
+          - entity: sensor.hue_color_candle_salon_1_mensuel_um_kwh_tpl
+            name: Salon 1C (L1)
+            color: rgb(196, 75, 97)
+            transform: return x * 1000;
+            unit: W
+          - entity: sensor.hue_ambiance_lamp_salon_3_mensuel_um_kwh_tpl
+            name: Salon 3A (L1)
+            color: rgb(215, 95, 115)
+            transform: return x * 1000;
+            unit: W
+          - entity: sensor.hue_ambiance_lamp_salon_2_mensuel_um_kwh_tpl
+            name: Salon 2A (B2)
+            color: rgb(235, 165, 175)
+            transform: return x * 1000;
+            unit: W
+          - entity: sensor.hue_ambiance_lamp_salon_1_mensuel_um_kwh_tpl
+            name: Salon 1A (B1)
+            color: rgb(248, 210, 215)
+            transform: return x * 1000;
+            unit: W
           card_mod:
             style: |
+              div#header__states {
+                gap: 2px 4px;
+              }
+              div#state__value {
+                font-size: 7.5px;
+              }
+              div#states__name {
+                font-size: 7.5px;
+              }
               ha-card {
                 background: none !important;
                 box-shadow: none !important;
                 border: none !important;
+                font-size: 10px;
               }
-      - attributes:
-          label: 30 JOURS
-          icon: mdi:chart-bar
-        card:
-          type: custom:apexcharts-card
+    - attributes:
+        label: 30 JOURS
+        icon: mdi:chart-bar
+      card:
+        type: custom:stack-in-card
+        mode: vertical
+        keep:
+          background: false
+          border_radius: true
+          box_shadow: false
+          margin: false
+        grid_options:
+          columns: full
+        card_mod:
+          style: "ha-card {\n  margin-top: 6px !important;\n  background: transparent\
+            \ !important;\n  border: 1px solid rgba(255, 255, 255, 0.40) !important;\n\
+            \  border-radius: 16px !important;\n  padding: 6px !important;\n  box-shadow:\
+            \ none !important;\n  box-sizing: border-box !important;\n  max-width:\
+            \ 100% !important;\n  overflow: hidden !important;\n  --vertical-stack-card-margin:\
+            \ 0px;\n  --stack-card-margin: 0px;\n}\n"
+        cards:
+        - type: custom:apexcharts-card
           graph_span: 730h
           span:
             end: day
@@ -189,20 +276,20 @@ cards:
             show_states: true
             colorize_states: true
           yaxis:
-            - id: Watts
-              min: 0
-              max: auto
-              opposite: false
-              decimals: 0
-              apex_config:
-                tickAmount: 4
-            - id: Avg
-              min: 0
-              max: auto
-              opposite: true
-              decimals: 1
-              apex_config:
-                tickAmount: 4
+          - id: Watts
+            min: 0
+            max: auto
+            opposite: false
+            decimals: 0
+            apex_config:
+              tickAmount: 4
+          - id: Avg
+            min: 0
+            max: auto
+            opposite: true
+            decimals: 1
+            apex_config:
+              tickAmount: 4
           all_series_config:
             group_by:
               func: diff
@@ -211,46 +298,58 @@ cards:
               legend_value: true
               extremas: true
           series:
-            - entity: sensor.eclairage_salon_5_mensuel_um_kwh_tpl
-              transform: return x * 1000;
-              unit: W
-              name: Conso. par jours
-              yaxis_id: Watts
-              color: rgb(215, 95, 115)
-              type: column
-            - entity: sensor.eclairage_salon_5_avg_watts_mensuel
-              yaxis_id: Avg
-              type: line
-              stroke_dash: 8
-              color: red
-              unit: W
-              stroke_width: 1
-              name: Moy. 1er du mois
+          - entity: sensor.eclairage_salon_5_mensuel_um_kwh_tpl
+            transform: return x * 1000;
+            unit: W
+            name: Conso. par jours
+            yaxis_id: Watts
+            color: rgb(215, 95, 115)
+            type: column
+          - entity: sensor.eclairage_salon_5_avg_watts_mensuel
+            yaxis_id: Avg
+            type: line
+            stroke_dash: 8
+            color: red
+            unit: W
+            stroke_width: 1
+            name: Moy. 1er du mois
+            group_by:
+              func: last
+              duration: 24h
           card_mod:
-            style: |
-              ha-card {
-                background: none !important;
-                box-shadow: none !important;
-                border: none !important;
-              }
+            style: "ha-card {\n  background: none !important;\n  box-shadow: none\
+              \ !important;\n  border: none !important;\n}\n"
     card_mod:
-      style: |
-        ha-card {
-          background: none !important;
-          box-shadow: none !important;
-          border: none !important;
-        }
-  - type: heading
-    icon: mdi:sofa
-    heading_style: subtitle
-    badges:
+      style: "ha-card {\n  border: none !important;\n  box-shadow: none !important;\n\
+        \  background: transparent;\n  --vertical-stack-card-margin: 6px;\n}\n"
+  - type: custom:stack-in-card
+    mode: vertical
+    keep:
+      background: false
+      border_radius: true
+      box_shadow: false
+      margin: false
+    grid_options:
+      columns: full
+    card_mod:
+      style: "ha-card {\n  margin-top: 0px !important;\n  background: transparent\
+        \ !important;\n  border: 1px solid rgba(255, 255, 255, 0.40) !important;\n\
+        \  border-radius: 16px !important;\n  padding: 6px !important;\n  box-shadow:\
+        \ none !important;\n  box-sizing: border-box !important;\n  max-width: 100%\
+        \ !important;\n  overflow: hidden !important;\n  --vertical-stack-card-margin:\
+        \ 0px;\n  --stack-card-margin: 0px;\n}\n"
+    cards:
+    - type: heading
+      icon: mdi:sofa
+      heading_style: subtitle
+      badges:
       - type: entity
         show_state: true
         show_icon: true
         color: amber
         state_content:
-          - name
-          - state
+        - name
+        - state
         entity: sensor.eclairage_salon_5_quotidien_um_kwh_tpl
         name: Q
       - type: entity
@@ -260,8 +359,8 @@ cards:
         name: H
         color: orange
         state_content:
-          - name
-          - state
+        - name
+        - state
       - type: entity
         show_state: true
         show_icon: true
@@ -269,8 +368,8 @@ cards:
         name: M
         color: deep-orange
         state_content:
-          - name
-          - state
+        - name
+        - state
       - type: entity
         show_state: true
         show_icon: true
@@ -278,64 +377,114 @@ cards:
         name: A
         color: red
         state_content:
-          - name
-          - state
-    grid_options:
-      columns: 36
-      rows: 1
+        - name
+        - state
+      grid_options:
+        columns: 36
+        rows: 1
+      card_mod:
+        style: "ha-card {\n  border: none !important;\n  box-shadow: none !important;\n\
+          \  background: none !important;\n  margin: 0px !important;\n}\n"
+- type: custom:stack-in-card
+  mode: vertical
+  keep:
+    background: false
+    border_radius: true
+    box_shadow: false
+    margin: false
+  grid_options:
+    columns: full
+  card_mod:
+    style: "ha-card {\n  background: transparent !important;\n  border: 1px solid\
+      \ rgba(255, 255, 255, 0.40) !important;\n  border-radius: 16px !important;\n\
+      \  padding: 6px !important;\n  box-shadow: none !important;\n  box-sizing: border-box\
+      \ !important;\n  max-width: 100% !important;\n  overflow: hidden !important;\n\
+      \  --vertical-stack-card-margin: 0px;\n  --stack-card-margin: 0px;\n}\n"
+  cards:
+  - type: custom:bubble-card
+    card_type: separator
+    card_layout: normal
+    rows: 1
+    name: ENTREE - CUISINE - COULOIR
+    icon: mdi:home
+    styles: ".bubble-separator {\n  margin-top: 0 !important;\n  padding-top: 0 !important;\n\
+      }\n.bubble-line {\n  background: var(--primary-text-color);\n  opacity: 1;\n\
+      }\n"
+  - type: heading
+    heading_style: title
+    badges:
+    - type: entity
+      show_state: true
+      show_icon: true
+      entity: light.entree
+      color: state
+      icon: mdi:ceiling-light
+      tap_action:
+        action: more-info
+    - type: entity
+      show_state: true
+      show_icon: true
+      entity: light.cuisine
+      icon: mdi:ceiling-light
+      color: state
+      tap_action:
+        action: more-info
+    - type: entity
+      show_state: true
+      show_icon: true
+      entity: light.couloir
+      color: state
+      icon: mdi:ceiling-light
+      tap_action:
+        action: more-info
+    heading: ''
+    card_mod:
+      style: "ha-card {\n  border: none !important;\n  box-shadow: none !important;\n\
+        \  background: none !important;\n  margin: 0px !important;\n}\n"
   - type: custom:button-card
     styles:
       card:
-        - height: 1px
-        - background: rgba(255, 255, 255, 1)
-        - border: none
-        - box-shadow: none
-        - border-radius: 0
-        - padding: 0
-        - margin: 10px
-  - type: heading
-    icon: mdi:home
-    heading_style: title
-    badges:
-      - type: entity
-        show_state: true
-        show_icon: true
-        entity: light.entree
-        color: state
-        icon: mdi:ceiling-light
-        tap_action:
-          action: more-info
-      - type: entity
-        show_state: true
-        show_icon: true
-        entity: light.cuisine
-        icon: mdi:ceiling-light
-        color: state
-        tap_action:
-          action: more-info
-      - type: entity
-        show_state: true
-        show_icon: true
-        entity: light.couloir
-        color: state
-        icon: mdi:ceiling-light
-        tap_action:
-          action: more-info
-    heading: ENTREE - CUISINE - COULOIR
+      - height: 1px
+      - background: rgba(255, 255, 255, 1) !important
+      - border-top: 1px solid rgba(255, 255, 255, 1) !important
+      - border-left: none
+      - border-right: none
+      - border-bottom: none
+      - box-shadow: none
+      - border-radius: 0
+      - padding: 0
+      - margin: 10px
   - type: custom:tabbed-card
     styles:
-      "--mdc-theme-primary": (255, 255, 255)
-      "--mdc-tab-text-label-color-default": rgba(255, 255, 255, 0.6)
+      --mdc-theme-primary: (255, 255, 255)
+      --mdc-tab-text-label-color-default: rgba(255, 255, 255, 0.6)
       max-width: 100%
     attributes:
       animated: true
       swipeable: true
     tabs:
-      - attributes:
-          label: JOUR
-          icon: mdi:weather-sunny
-        card:
-          type: custom:apexcharts-card
+    - attributes:
+        label: JOUR
+        icon: mdi:weather-sunny
+      card:
+        type: custom:stack-in-card
+        mode: vertical
+        keep:
+          background: false
+          border_radius: true
+          box_shadow: false
+          margin: false
+        grid_options:
+          columns: full
+        card_mod:
+          style: "ha-card {\n  margin-top: 6px !important;\n  background: transparent\
+            \ !important;\n  border: 1px solid rgba(255, 255, 255, 0.40) !important;\n\
+            \  border-radius: 16px !important;\n  padding: 6px !important;\n  box-shadow:\
+            \ none !important;\n  box-sizing: border-box !important;\n  max-width:\
+            \ 100% !important;\n  overflow: hidden !important;\n  --vertical-stack-card-margin:\
+            \ 0px;\n  --stack-card-margin: 0px;\n}\n"
+        cards:
+        - type: custom:apexcharts-card
           chart_type: donut
           span:
             start: day
@@ -358,33 +507,46 @@ cards:
             loading: true
             last_updated: false
           series:
-            - entity: sensor.hue_white_lamp_entree_quotidien_um_kwh_tpl
-              name: Entrée
-              color: rgb(220, 220, 220)
-              transform: return x * 1000;
-              unit: W
-            - entity: sensor.hue_white_lamp_cuisine_quotidien_um_kwh_tpl
-              name: Cuisine
-              color: rgb(137, 103, 179)
-              transform: return x * 1000;
-              unit: W
-            - entity: sensor.hue_white_lamp_couloir_quotidien_um_kwh_tpl
-              name: Couloir
-              color: rgb(150, 150, 150)
-              transform: return x * 1000;
-              unit: W
+          - entity: sensor.hue_white_lamp_entree_quotidien_um_kwh_tpl
+            name: Entrée
+            color: rgb(220, 220, 220)
+            transform: return x * 1000;
+            unit: W
+          - entity: sensor.hue_white_lamp_cuisine_quotidien_um_kwh_tpl
+            name: Cuisine
+            color: rgb(137, 103, 179)
+            transform: return x * 1000;
+            unit: W
+          - entity: sensor.hue_white_lamp_couloir_quotidien_um_kwh_tpl
+            name: Couloir
+            color: rgb(150, 150, 150)
+            transform: return x * 1000;
+            unit: W
           card_mod:
-            style: |
-              ha-card {
-                background: none !important;
-                box-shadow: none !important;
-                border: none !important;
-              }
-      - attributes:
-          label: MOIS
-          icon: mdi:calendar-month
-        card:
-          type: custom:apexcharts-card
+            style: "ha-card {\n  background: none !important;\n  box-shadow: none\
+              \ !important;\n  border: none !important;\n}\n"
+    - attributes:
+        label: MOIS
+        icon: mdi:calendar-month
+      card:
+        type: custom:stack-in-card
+        mode: vertical
+        keep:
+          background: false
+          border_radius: true
+          box_shadow: false
+          margin: false
+        grid_options:
+          columns: full
+        card_mod:
+          style: "ha-card {\n  margin-top: 6px !important;\n  background: transparent\
+            \ !important;\n  border: 1px solid rgba(255, 255, 255, 0.40) !important;\n\
+            \  border-radius: 16px !important;\n  padding: 6px !important;\n  box-shadow:\
+            \ none !important;\n  box-sizing: border-box !important;\n  max-width:\
+            \ 100% !important;\n  overflow: hidden !important;\n  --vertical-stack-card-margin:\
+            \ 0px;\n  --stack-card-margin: 0px;\n}\n"
+        cards:
+        - type: custom:apexcharts-card
           chart_type: donut
           cache: true
           span:
@@ -405,33 +567,60 @@ cards:
             loading: true
             last_updated: false
           series:
-            - entity: sensor.hue_white_lamp_couloir_mensuel_um_kwh_tpl
-              name: Couloir
-              color: rgb(150, 150, 150)
-              transform: return x * 1000;
-              unit: W
-            - entity: sensor.hue_white_lamp_cuisine_mensuel_um_kwh_tpl
-              name: Cuisine
-              color: rgb(137, 103, 179)
-              transform: return x * 1000;
-              unit: W
-            - entity: sensor.hue_white_lamp_entree_mensuel_um_kwh_tpl
-              name: Entrée
-              color: rgb(220, 220, 220)
-              transform: return x * 1000;
-              unit: W
+          - entity: sensor.hue_white_lamp_couloir_mensuel_um_kwh_tpl
+            name: Couloir
+            color: rgb(150, 150, 150)
+            transform: return x * 1000;
+            unit: W
+          - entity: sensor.hue_white_lamp_cuisine_mensuel_um_kwh_tpl
+            name: Cuisine
+            color: rgb(137, 103, 179)
+            transform: return x * 1000;
+            unit: W
+          - entity: sensor.hue_white_lamp_entree_mensuel_um_kwh_tpl
+            name: Entrée
+            color: rgb(220, 220, 220)
+            transform: return x * 1000;
+            unit: W
           card_mod:
             style: |
+              div#header__states {
+                gap: 2px 4px;
+              }
+              div#state__value {
+                font-size: 7.5px;
+              }
+              div#states__name {
+                font-size: 7.5px;
+              }
               ha-card {
                 background: none !important;
                 box-shadow: none !important;
                 border: none !important;
+                font-size: 10px;
               }
-      - attributes:
-          label: 30 JOURS
-          icon: mdi:chart-bar
-        card:
-          type: custom:apexcharts-card
+    - attributes:
+        label: 30 JOURS
+        icon: mdi:chart-bar
+      card:
+        type: custom:stack-in-card
+        mode: vertical
+        keep:
+          background: false
+          border_radius: true
+          box_shadow: false
+          margin: false
+        grid_options:
+          columns: full
+        card_mod:
+          style: "ha-card {\n  margin-top: 6px !important;\n  background: transparent\
+            \ !important;\n  border: 1px solid rgba(255, 255, 255, 0.40) !important;\n\
+            \  border-radius: 16px !important;\n  padding: 6px !important;\n  box-shadow:\
+            \ none !important;\n  box-sizing: border-box !important;\n  max-width:\
+            \ 100% !important;\n  overflow: hidden !important;\n  --vertical-stack-card-margin:\
+            \ 0px;\n  --stack-card-margin: 0px;\n}\n"
+        cards:
+        - type: custom:apexcharts-card
           graph_span: 730h
           span:
             end: day
@@ -444,20 +633,20 @@ cards:
             show_states: true
             colorize_states: true
           yaxis:
-            - id: Watts
-              min: 0
-              max: auto
-              opposite: false
-              decimals: 0
-              apex_config:
-                tickAmount: 4
-            - id: Avg
-              min: 0
-              max: auto
-              opposite: true
-              decimals: 1
-              apex_config:
-                tickAmount: 4
+          - id: Watts
+            min: 0
+            max: auto
+            opposite: false
+            decimals: 0
+            apex_config:
+              tickAmount: 4
+          - id: Avg
+            min: 0
+            max: auto
+            opposite: true
+            decimals: 1
+            apex_config:
+              tickAmount: 4
           all_series_config:
             group_by:
               func: diff
@@ -466,46 +655,58 @@ cards:
               legend_value: true
               extremas: true
           series:
-            - entity: sensor.eclairage_appart_3_mensuel_um_kwh_tpl
-              transform: return x * 1000;
-              unit: W
-              name: Conso. par jours
-              yaxis_id: Watts
-              color: rgb(118, 93, 160)
-              type: column
-            - entity: sensor.eclairage_appart_3_avg_watts_mensuel
-              yaxis_id: Avg
-              type: line
-              stroke_dash: 8
-              color: red
-              unit: W
-              stroke_width: 1
-              name: Moy. 1er du mois
+          - entity: sensor.eclairage_appart_3_mensuel_um_kwh_tpl
+            transform: return x * 1000;
+            unit: W
+            name: Conso. par jours
+            yaxis_id: Watts
+            color: rgb(118, 93, 160)
+            type: column
+          - entity: sensor.eclairage_appart_3_avg_watts_mensuel
+            yaxis_id: Avg
+            type: line
+            stroke_dash: 8
+            color: red
+            unit: W
+            stroke_width: 1
+            name: Moy. 1er du mois
+            group_by:
+              func: last
+              duration: 24h
           card_mod:
-            style: |
-              ha-card {
-                background: none !important;
-                box-shadow: none !important;
-                border: none !important;
-              }
+            style: "ha-card {\n  background: none !important;\n  box-shadow: none\
+              \ !important;\n  border: none !important;\n}\n"
     card_mod:
-      style: |
-        ha-card {
-          background: none !important;
-          box-shadow: none !important;
-          border: none !important;
-        }
-  - type: heading
-    icon: mdi:home-lightbulb-outline
-    heading_style: subtitle
-    badges:
+      style: "ha-card {\n  border: none !important;\n  box-shadow: none !important;\n\
+        \  background: transparent;\n  --vertical-stack-card-margin: 6px;\n}\n"
+  - type: custom:stack-in-card
+    mode: vertical
+    keep:
+      background: false
+      border_radius: true
+      box_shadow: false
+      margin: false
+    grid_options:
+      columns: full
+    card_mod:
+      style: "ha-card {\n  margin-top: 0px !important;\n  background: transparent\
+        \ !important;\n  border: 1px solid rgba(255, 255, 255, 0.40) !important;\n\
+        \  border-radius: 16px !important;\n  padding: 6px !important;\n  box-shadow:\
+        \ none !important;\n  box-sizing: border-box !important;\n  max-width: 100%\
+        \ !important;\n  overflow: hidden !important;\n  --vertical-stack-card-margin:\
+        \ 0px;\n  --stack-card-margin: 0px;\n}\n"
+    cards:
+    - type: heading
+      icon: mdi:home-lightbulb-outline
+      heading_style: subtitle
+      badges:
       - type: entity
         show_state: true
         show_icon: true
         color: amber
         state_content:
-          - name
-          - state
+        - name
+        - state
         entity: sensor.eclairage_appart_3_quotidien_um_kwh_tpl
         name: Q
       - type: entity
@@ -515,8 +716,8 @@ cards:
         name: H
         color: orange
         state_content:
-          - name
-          - state
+        - name
+        - state
       - type: entity
         show_state: true
         show_icon: true
@@ -524,8 +725,8 @@ cards:
         name: M
         color: deep-orange
         state_content:
-          - name
-          - state
+        - name
+        - state
       - type: entity
         show_state: true
         show_icon: true
@@ -533,60 +734,110 @@ cards:
         name: A
         color: red
         state_content:
-          - name
-          - state
-    grid_options:
-      columns: 36
-      rows: 1
+        - name
+        - state
+      grid_options:
+        columns: 36
+        rows: 1
+      card_mod:
+        style: "ha-card {\n  border: none !important;\n  box-shadow: none !important;\n\
+          \  background: none !important;\n  margin: 0px !important;\n}\n"
+- type: custom:stack-in-card
+  mode: vertical
+  keep:
+    background: false
+    border_radius: true
+    box_shadow: false
+    margin: false
+  grid_options:
+    columns: full
+  card_mod:
+    style: "ha-card {\n  background: transparent !important;\n  border: 1px solid\
+      \ rgba(255, 255, 255, 0.40) !important;\n  border-radius: 16px !important;\n\
+      \  padding: 6px !important;\n  box-shadow: none !important;\n  box-sizing: border-box\
+      \ !important;\n  max-width: 100% !important;\n  overflow: hidden !important;\n\
+      \  --vertical-stack-card-margin: 0px;\n  --stack-card-margin: 0px;\n}\n"
+  cards:
+  - type: custom:bubble-card
+    card_type: separator
+    card_layout: normal
+    rows: 1
+    name: BUREAU
+    icon: mdi:desktop-tower-monitor
+    styles: ".bubble-separator {\n  margin-top: 0 !important;\n  padding-top: 0 !important;\n\
+      }\n.bubble-line {\n  background: var(--primary-text-color);\n  opacity: 1;\n\
+      }\n"
+  - type: heading
+    heading_style: title
+    badges:
+    - type: entity
+      show_state: true
+      show_icon: true
+      entity: binary_sensor.moniteur_pc
+      color: state
+      state_content: name
+      icon: mdi:desktop-tower-monitor
+      name: Pc
+      tap_action:
+        action: more-info
+    - type: entity
+      show_state: true
+      show_icon: true
+      entity: light.bureau
+      name: Bureau
+      icon: hue:wellner-solid
+      color: state
+      state_content: name
+      tap_action:
+        action: more-info
+    heading: ''
+    card_mod:
+      style: "ha-card {\n  border: none !important;\n  box-shadow: none !important;\n\
+        \  background: none !important;\n  margin: 0px !important;\n}\n"
   - type: custom:button-card
     styles:
       card:
-        - height: 1px
-        - background: rgba(255, 255, 255, 1)
-        - border: none
-        - box-shadow: none
-        - border-radius: 0
-        - padding: 0
-        - margin: 10px
-  - type: heading
-    icon: mdi:desktop-tower-monitor
-    heading_style: title
-    badges:
-      - type: entity
-        show_state: true
-        show_icon: true
-        entity: light.bureau
-        color: state
-        state_content: name
-        icon: mdi:desktop-tower-monitor
-        name: Pc
-        tap_action:
-          action: more-info
-      - type: entity
-        show_state: true
-        show_icon: true
-        entity: light.bureau
-        name: Bureau
-        icon: hue:wellner-solid
-        color: state
-        state_content: name
-        tap_action:
-          action: more-info
-    heading: BUREAU
+      - height: 1px
+      - background: rgba(255, 255, 255, 1) !important
+      - border-top: 1px solid rgba(255, 255, 255, 1) !important
+      - border-left: none
+      - border-right: none
+      - border-bottom: none
+      - box-shadow: none
+      - border-radius: 0
+      - padding: 0
+      - margin: 10px
   - type: custom:tabbed-card
     styles:
-      "--mdc-theme-primary": rgb(255, 165, 0)
-      "--mdc-tab-text-label-color-default": rgba(255, 255, 255, 0.6)
+      --mdc-theme-primary: rgb(255, 165, 0)
+      --mdc-tab-text-label-color-default: rgba(255, 255, 255, 0.6)
       max-width: 100%
     attributes:
       animated: true
       swipeable: true
     tabs:
-      - attributes:
-          label: JOUR
-          icon: mdi:weather-sunny
-        card:
-          type: custom:apexcharts-card
+    - attributes:
+        label: JOUR
+        icon: mdi:weather-sunny
+      card:
+        type: custom:stack-in-card
+        mode: vertical
+        keep:
+          background: false
+          border_radius: true
+          box_shadow: false
+          margin: false
+        grid_options:
+          columns: full
+        card_mod:
+          style: "ha-card {\n  margin-top: 6px !important;\n  background: transparent\
+            \ !important;\n  border: 1px solid rgba(255, 255, 255, 0.40) !important;\n\
+            \  border-radius: 16px !important;\n  padding: 6px !important;\n  box-shadow:\
+            \ none !important;\n  box-sizing: border-box !important;\n  max-width:\
+            \ 100% !important;\n  overflow: hidden !important;\n  --vertical-stack-card-margin:\
+            \ 0px;\n  --stack-card-margin: 0px;\n}\n"
+        cards:
+        - type: custom:apexcharts-card
           chart_type: donut
           cache: true
           span:
@@ -610,43 +861,56 @@ cards:
             loading: true
             last_updated: false
           series:
-            - entity: sensor.hue_white_lamp_bureau_2_quotidien_um_kwh_tpl
-              name: Bureau HUE 2
-              color: rgb(255, 165, 0)
-              transform: return x * 1000;
-              unit: W
-            - entity: sensor.hue_white_lamp_bureau_1_quotidien_um_kwh_tpl
-              name: Bureau HUE 1
-              color: rgb(255, 183, 51)
-              transform: return x * 1000;
-              unit: W
-            - entity: sensor.hue_play_3_pc_bureau_quotidien_um_kwh_tpl
-              name: play 3
-              color: rgb(255, 201, 102)
-              transform: return x * 1000;
-              unit: W
-            - entity: sensor.hue_play_2_pc_bureau_quotidien_um_kwh_tpl
-              name: play 2
-              color: rgb(255, 219, 153)
-              transform: return x * 1000;
-              unit: W
-            - entity: sensor.hue_play_1_pc_bureau_quotidien_um_kwh_tpl
-              name: play 1
-              color: rgb(255, 237, 204)
-              transform: return x * 1000;
-              unit: W
+          - entity: sensor.hue_white_lamp_bureau_2_quotidien_um_kwh_tpl
+            name: Bureau HUE 2
+            color: rgb(255, 165, 0)
+            transform: return x * 1000;
+            unit: W
+          - entity: sensor.hue_white_lamp_bureau_1_quotidien_um_kwh_tpl
+            name: Bureau HUE 1
+            color: rgb(255, 183, 51)
+            transform: return x * 1000;
+            unit: W
+          - entity: sensor.hue_play_3_pc_bureau_quotidien_um_kwh_tpl
+            name: play 3
+            color: rgb(255, 201, 102)
+            transform: return x * 1000;
+            unit: W
+          - entity: sensor.hue_play_2_pc_bureau_quotidien_um_kwh_tpl
+            name: play 2
+            color: rgb(255, 219, 153)
+            transform: return x * 1000;
+            unit: W
+          - entity: sensor.hue_play_1_pc_bureau_quotidien_um_kwh_tpl
+            name: play 1
+            color: rgb(255, 237, 204)
+            transform: return x * 1000;
+            unit: W
           card_mod:
-            style: |
-              ha-card {
-                background: none !important;
-                box-shadow: none !important;
-                border: none !important;
-              }
-      - attributes:
-          label: MOIS
-          icon: mdi:calendar-month
-        card:
-          type: custom:apexcharts-card
+            style: "ha-card {\n  background: none !important;\n  box-shadow: none\
+              \ !important;\n  border: none !important;\n}\n"
+    - attributes:
+        label: MOIS
+        icon: mdi:calendar-month
+      card:
+        type: custom:stack-in-card
+        mode: vertical
+        keep:
+          background: false
+          border_radius: true
+          box_shadow: false
+          margin: false
+        grid_options:
+          columns: full
+        card_mod:
+          style: "ha-card {\n  margin-top: 6px !important;\n  background: transparent\
+            \ !important;\n  border: 1px solid rgba(255, 255, 255, 0.40) !important;\n\
+            \  border-radius: 16px !important;\n  padding: 6px !important;\n  box-shadow:\
+            \ none !important;\n  box-sizing: border-box !important;\n  max-width:\
+            \ 100% !important;\n  overflow: hidden !important;\n  --vertical-stack-card-margin:\
+            \ 0px;\n  --stack-card-margin: 0px;\n}\n"
+        cards:
+        - type: custom:apexcharts-card
           chart_type: donut
           cache: true
           span:
@@ -667,43 +931,70 @@ cards:
             loading: true
             last_updated: false
           series:
-            - entity: sensor.hue_white_lamp_bureau_2_mensuel_um_kwh_tpl
-              name: Bureau HUE 2
-              color: rgb(255, 165, 0)
-              transform: return x * 1000;
-              unit: W
-            - entity: sensor.hue_white_lamp_bureau_1_mensuel_um_kwh_tpl
-              name: Bureau HUE 1
-              color: rgb(255, 183, 51)
-              transform: return x * 1000;
-              unit: W
-            - entity: sensor.hue_play_3_pc_bureau_mensuel_um_kwh_tpl
-              name: play 3
-              color: rgb(255, 201, 102)
-              transform: return x * 1000;
-              unit: W
-            - entity: sensor.hue_play_2_pc_bureau_mensuel_um_kwh_tpl
-              name: play 2
-              color: rgb(255, 219, 153)
-              transform: return x * 1000;
-              unit: W
-            - entity: sensor.hue_play_1_pc_bureau_mensuel_um_kwh_tpl
-              name: play 1
-              color: rgb(255, 237, 204)
-              transform: return x * 1000;
-              unit: W
+          - entity: sensor.hue_white_lamp_bureau_2_mensuel_um_kwh_tpl
+            name: Bureau HUE 2
+            color: rgb(255, 165, 0)
+            transform: return x * 1000;
+            unit: W
+          - entity: sensor.hue_white_lamp_bureau_1_mensuel_um_kwh_tpl
+            name: Bureau HUE 1
+            color: rgb(255, 183, 51)
+            transform: return x * 1000;
+            unit: W
+          - entity: sensor.hue_play_3_pc_bureau_mensuel_um_kwh_tpl
+            name: play 3
+            color: rgb(255, 201, 102)
+            transform: return x * 1000;
+            unit: W
+          - entity: sensor.hue_play_2_pc_bureau_mensuel_um_kwh_tpl
+            name: play 2
+            color: rgb(255, 219, 153)
+            transform: return x * 1000;
+            unit: W
+          - entity: sensor.hue_play_1_pc_bureau_mensuel_um_kwh_tpl
+            name: play 1
+            color: rgb(255, 237, 204)
+            transform: return x * 1000;
+            unit: W
           card_mod:
             style: |
+              div#header__states {
+                gap: 2px 4px;
+              }
+              div#state__value {
+                font-size: 7.5px;
+              }
+              div#states__name {
+                font-size: 7.5px;
+              }
               ha-card {
                 background: none !important;
                 box-shadow: none !important;
                 border: none !important;
+                font-size: 10px;
               }
-      - attributes:
-          label: 30 JOURS
-          icon: mdi:chart-bar
-        card:
-          type: custom:apexcharts-card
+    - attributes:
+        label: 30 JOURS
+        icon: mdi:chart-bar
+      card:
+        type: custom:stack-in-card
+        mode: vertical
+        keep:
+          background: false
+          border_radius: true
+          box_shadow: false
+          margin: false
+        grid_options:
+          columns: full
+        card_mod:
+          style: "ha-card {\n  margin-top: 6px !important;\n  background: transparent\
+            \ !important;\n  border: 1px solid rgba(255, 255, 255, 0.40) !important;\n\
+            \  border-radius: 16px !important;\n  padding: 6px !important;\n  box-shadow:\
+            \ none !important;\n  box-sizing: border-box !important;\n  max-width:\
+            \ 100% !important;\n  overflow: hidden !important;\n  --vertical-stack-card-margin:\
+            \ 0px;\n  --stack-card-margin: 0px;\n}\n"
+        cards:
+        - type: custom:apexcharts-card
           graph_span: 730h
           span:
             end: day
@@ -716,20 +1007,20 @@ cards:
             show_states: true
             colorize_states: true
           yaxis:
-            - id: Watts
-              min: 0
-              max: auto
-              opposite: false
-              decimals: 0
-              apex_config:
-                tickAmount: 4
-            - id: Avg
-              min: 0
-              max: auto
-              opposite: true
-              decimals: 1
-              apex_config:
-                tickAmount: 4
+          - id: Watts
+            min: 0
+            max: auto
+            opposite: false
+            decimals: 0
+            apex_config:
+              tickAmount: 4
+          - id: Avg
+            min: 0
+            max: auto
+            opposite: true
+            decimals: 1
+            apex_config:
+              tickAmount: 4
           all_series_config:
             group_by:
               func: diff
@@ -738,46 +1029,58 @@ cards:
               legend_value: true
               extremas: true
           series:
-            - entity: sensor.eclairage_bureau_5_mensuel_um_kwh_tpl
-              transform: return x * 1000;
-              unit: W
-              name: Conso. par jours
-              yaxis_id: Watts
-              color: rgb(255, 165, 0)
-              type: column
-            - entity: sensor.eclairage_bureau_5_avg_watts_mensuel
-              yaxis_id: Avg
-              type: line
-              stroke_dash: 8
-              color: red
-              unit: W
-              stroke_width: 1
-              name: Moy. 1er du mois
+          - entity: sensor.eclairage_bureau_5_mensuel_um_kwh_tpl
+            transform: return x * 1000;
+            unit: W
+            name: Conso. par jours
+            yaxis_id: Watts
+            color: rgb(255, 165, 0)
+            type: column
+          - entity: sensor.eclairage_bureau_5_avg_watts_mensuel
+            yaxis_id: Avg
+            type: line
+            stroke_dash: 8
+            color: red
+            unit: W
+            stroke_width: 1
+            name: Moy. 1er du mois
+            group_by:
+              func: last
+              duration: 24h
           card_mod:
-            style: |
-              ha-card {
-                background: none !important;
-                box-shadow: none !important;
-                border: none !important;
-              }
+            style: "ha-card {\n  background: none !important;\n  box-shadow: none\
+              \ !important;\n  border: none !important;\n}\n"
     card_mod:
-      style: |
-        ha-card {
-          background: none !important;
-          box-shadow: none !important;
-          border: none !important;
-        }
-  - type: heading
-    icon: mdi:sofa
-    heading_style: subtitle
-    badges:
+      style: "ha-card {\n  border: none !important;\n  box-shadow: none !important;\n\
+        \  background: transparent;\n  --vertical-stack-card-margin: 6px;\n}\n"
+  - type: custom:stack-in-card
+    mode: vertical
+    keep:
+      background: false
+      border_radius: true
+      box_shadow: false
+      margin: false
+    grid_options:
+      columns: full
+    card_mod:
+      style: "ha-card {\n  margin-top: 0px !important;\n  background: transparent\
+        \ !important;\n  border: 1px solid rgba(255, 255, 255, 0.40) !important;\n\
+        \  border-radius: 16px !important;\n  padding: 6px !important;\n  box-shadow:\
+        \ none !important;\n  box-sizing: border-box !important;\n  max-width: 100%\
+        \ !important;\n  overflow: hidden !important;\n  --vertical-stack-card-margin:\
+        \ 0px;\n  --stack-card-margin: 0px;\n}\n"
+    cards:
+    - type: heading
+      icon: mdi:desktop-tower-monitor
+      heading_style: subtitle
+      badges:
       - type: entity
         show_state: true
         show_icon: true
         color: amber
         state_content:
-          - name
-          - state
+        - name
+        - state
         entity: sensor.eclairage_bureau_5_quotidien_um_kwh_tpl
         name: Q
       - type: entity
@@ -787,8 +1090,8 @@ cards:
         name: H
         color: orange
         state_content:
-          - name
-          - state
+        - name
+        - state
       - type: entity
         show_state: true
         show_icon: true
@@ -796,8 +1099,8 @@ cards:
         name: M
         color: deep-orange
         state_content:
-          - name
-          - state
+        - name
+        - state
       - type: entity
         show_state: true
         show_icon: true
@@ -805,56 +1108,106 @@ cards:
         name: A
         color: red
         state_content:
-          - name
-          - state
-    layout_options:
-      grid_columns: full
-      grid_rows: 1
+        - name
+        - state
+      layout_options:
+        grid_columns: full
+        grid_rows: 1
+      card_mod:
+        style: "ha-card {\n  border: none !important;\n  box-shadow: none !important;\n\
+          \  background: none !important;\n  margin: 0px !important;\n}\n"
+- type: custom:stack-in-card
+  mode: vertical
+  keep:
+    background: false
+    border_radius: true
+    box_shadow: false
+    margin: false
+  grid_options:
+    columns: full
+  card_mod:
+    style: "ha-card {\n  background: transparent !important;\n  border: 1px solid\
+      \ rgba(255, 255, 255, 0.40) !important;\n  border-radius: 16px !important;\n\
+      \  padding: 6px !important;\n  box-shadow: none !important;\n  box-sizing: border-box\
+      \ !important;\n  max-width: 100% !important;\n  overflow: hidden !important;\n\
+      \  --vertical-stack-card-margin: 0px;\n  --stack-card-margin: 0px;\n}\n"
+  cards:
+  - type: custom:bubble-card
+    card_type: separator
+    card_layout: normal
+    rows: 1
+    name: SALLE DE BAIN
+    icon: mdi:shower
+    styles: ".bubble-separator {\n  margin-top: 0 !important;\n  padding-top: 0 !important;\n\
+      }\n.bubble-line {\n  background: var(--primary-text-color);\n  opacity: 1;\n\
+      }\n"
+  - type: heading
+    heading_style: title
+    badges:
+    - type: entity
+      show_state: true
+      show_icon: true
+      entity: light.hue_white_lamp_salle_de_bain
+      color: state
+      icon: mdi:ceiling-light
+      tap_action:
+        action: more-info
+    - type: entity
+      show_state: true
+      show_icon: true
+      entity: switch.relais_lumiere_sdb_sonoff
+      icon: hue:adore-alt
+      color: state
+      tap_action:
+        action: more-info
+    heading: ''
+    card_mod:
+      style: "ha-card {\n  border: none !important;\n  box-shadow: none !important;\n\
+        \  background: none !important;\n  margin: 0px !important;\n}\n"
   - type: custom:button-card
     styles:
       card:
-        - height: 1px
-        - background: rgba(255, 255, 255, 1)
-        - border: none
-        - box-shadow: none
-        - border-radius: 0
-        - padding: 0
-        - margin: 10px
-  - type: heading
-    icon: mdi:shower
-    heading_style: title
-    badges:
-      - type: entity
-        show_state: true
-        show_icon: true
-        entity: light.hue_white_lamp_salle_de_bain
-        color: state
-        icon: mdi:ceiling-light
-        tap_action:
-          action: more-info
-      - type: entity
-        show_state: true
-        show_icon: true
-        entity: switch.relais_lumiere_sdb_sonoff
-        icon: hue:adore-alt
-        color: state
-        tap_action:
-          action: more-info
-    heading: SALLE DE BAIN
+      - height: 1px
+      - background: rgba(255, 255, 255, 1) !important
+      - border-top: 1px solid rgba(255, 255, 255, 1) !important
+      - border-left: none
+      - border-right: none
+      - border-bottom: none
+      - box-shadow: none
+      - border-radius: 0
+      - padding: 0
+      - margin: 10px
   - type: custom:tabbed-card
     styles:
-      "--mdc-theme-primary": rgb(3, 155, 229)
-      "--mdc-tab-text-label-color-default": rgba(255, 255, 255, 0.6)
+      --mdc-theme-primary: rgb(3, 155, 229)
+      --mdc-tab-text-label-color-default: rgba(255, 255, 255, 0.6)
       max-width: 100%
     attributes:
       animated: true
       swipeable: true
     tabs:
-      - attributes:
-          label: JOUR
-          icon: mdi:weather-sunny
-        card:
-          type: custom:apexcharts-card
+    - attributes:
+        label: JOUR
+        icon: mdi:weather-sunny
+      card:
+        type: custom:stack-in-card
+        mode: vertical
+        keep:
+          background: false
+          border_radius: true
+          box_shadow: false
+          margin: false
+        grid_options:
+          columns: full
+        card_mod:
+          style: "ha-card {\n  margin-top: 6px !important;\n  background: transparent\
+            \ !important;\n  border: 1px solid rgba(255, 255, 255, 0.40) !important;\n\
+            \  border-radius: 16px !important;\n  padding: 6px !important;\n  box-shadow:\
+            \ none !important;\n  box-sizing: border-box !important;\n  max-width:\
+            \ 100% !important;\n  overflow: hidden !important;\n  --vertical-stack-card-margin:\
+            \ 0px;\n  --stack-card-margin: 0px;\n}\n"
+        cards:
+        - type: custom:apexcharts-card
           chart_type: donut
           span:
             start: day
@@ -877,28 +1230,41 @@ cards:
             loading: true
             last_updated: false
           series:
-            - entity: sensor.relais_lumiere_sdb_sonoff_quotidien_um_kwh_tpl
-              name: Miroir
-              color: rgb(3, 155, 229)
-              transform: return x * 1000;
-              unit: W
-            - entity: sensor.hue_white_lamp_salle_de_bain_quotidien_um_kwh_tpl
-              name: Salle de bain
-              color: rgb(119, 210, 235)
-              transform: return x * 1000;
-              unit: W
+          - entity: sensor.relais_lumiere_sdb_sonoff_quotidien_um_kwh_tpl
+            name: Miroir
+            color: rgb(3, 155, 229)
+            transform: return x * 1000;
+            unit: W
+          - entity: sensor.hue_white_lamp_salle_de_bain_quotidien_um_kwh_tpl
+            name: Salle de bain
+            color: rgb(119, 210, 235)
+            transform: return x * 1000;
+            unit: W
           card_mod:
-            style: |
-              ha-card {
-                background: none !important;
-                box-shadow: none !important;
-                border: none !important;
-              }
-      - attributes:
-          label: MOIS
-          icon: mdi:calendar-month
-        card:
-          type: custom:apexcharts-card
+            style: "ha-card {\n  background: none !important;\n  box-shadow: none\
+              \ !important;\n  border: none !important;\n}\n"
+    - attributes:
+        label: MOIS
+        icon: mdi:calendar-month
+      card:
+        type: custom:stack-in-card
+        mode: vertical
+        keep:
+          background: false
+          border_radius: true
+          box_shadow: false
+          margin: false
+        grid_options:
+          columns: full
+        card_mod:
+          style: "ha-card {\n  margin-top: 6px !important;\n  background: transparent\
+            \ !important;\n  border: 1px solid rgba(255, 255, 255, 0.40) !important;\n\
+            \  border-radius: 16px !important;\n  padding: 6px !important;\n  box-shadow:\
+            \ none !important;\n  box-sizing: border-box !important;\n  max-width:\
+            \ 100% !important;\n  overflow: hidden !important;\n  --vertical-stack-card-margin:\
+            \ 0px;\n  --stack-card-margin: 0px;\n}\n"
+        cards:
+        - type: custom:apexcharts-card
           chart_type: donut
           cache: true
           span:
@@ -919,28 +1285,55 @@ cards:
             loading: true
             last_updated: false
           series:
-            - entity: sensor.relais_lumiere_sdb_sonoff_mensuel_um_kwh_tpl
-              name: Miroir
-              color: rgb(3, 155, 229)
-              transform: return x * 1000;
-              unit: W
-            - entity: sensor.hue_white_lamp_salle_de_bain_mensuel_um_kwh_tpl
-              name: Salle de bain
-              color: rgb(119, 210, 235)
-              transform: return x * 1000;
-              unit: W
+          - entity: sensor.relais_lumiere_sdb_sonoff_mensuel_um_kwh_tpl
+            name: Miroir
+            color: rgb(3, 155, 229)
+            transform: return x * 1000;
+            unit: W
+          - entity: sensor.hue_white_lamp_salle_de_bain_mensuel_um_kwh_tpl
+            name: Salle de bain
+            color: rgb(119, 210, 235)
+            transform: return x * 1000;
+            unit: W
           card_mod:
             style: |
+              div#header__states {
+                gap: 2px 4px;
+              }
+              div#state__value {
+                font-size: 7.5px;
+              }
+              div#states__name {
+                font-size: 7.5px;
+              }
               ha-card {
                 background: none !important;
                 box-shadow: none !important;
                 border: none !important;
+                font-size: 10px;
               }
-      - attributes:
-          label: 30 JOURS
-          icon: mdi:chart-bar
-        card:
-          type: custom:apexcharts-card
+    - attributes:
+        label: 30 JOURS
+        icon: mdi:chart-bar
+      card:
+        type: custom:stack-in-card
+        mode: vertical
+        keep:
+          background: false
+          border_radius: true
+          box_shadow: false
+          margin: false
+        grid_options:
+          columns: full
+        card_mod:
+          style: "ha-card {\n  margin-top: 6px !important;\n  background: transparent\
+            \ !important;\n  border: 1px solid rgba(255, 255, 255, 0.40) !important;\n\
+            \  border-radius: 16px !important;\n  padding: 6px !important;\n  box-shadow:\
+            \ none !important;\n  box-sizing: border-box !important;\n  max-width:\
+            \ 100% !important;\n  overflow: hidden !important;\n  --vertical-stack-card-margin:\
+            \ 0px;\n  --stack-card-margin: 0px;\n}\n"
+        cards:
+        - type: custom:apexcharts-card
           graph_span: 730h
           span:
             end: day
@@ -953,20 +1346,20 @@ cards:
             show_states: true
             colorize_states: true
           yaxis:
-            - id: Watts
-              min: 0
-              max: auto
-              opposite: false
-              decimals: 0
-              apex_config:
-                tickAmount: 4
-            - id: Avg
-              min: 0
-              max: auto
-              opposite: true
-              decimals: 1
-              apex_config:
-                tickAmount: 4
+          - id: Watts
+            min: 0
+            max: auto
+            opposite: false
+            decimals: 0
+            apex_config:
+              tickAmount: 4
+          - id: Avg
+            min: 0
+            max: auto
+            opposite: true
+            decimals: 1
+            apex_config:
+              tickAmount: 4
           all_series_config:
             group_by:
               func: diff
@@ -975,46 +1368,58 @@ cards:
               legend_value: true
               extremas: true
           series:
-            - entity: sensor.eclairage_sdb_2_mensuel_um_kwh_tpl
-              transform: return x * 1000;
-              unit: W
-              name: Conso. par jours
-              yaxis_id: Watts
-              color: rgb(3, 155, 229)
-              type: column
-            - entity: sensor.eclairage_sdb_2_avg_watts_mensuel
-              yaxis_id: Avg
-              type: line
-              stroke_dash: 8
-              color: red
-              unit: W
-              stroke_width: 1
-              name: Moy. 1er du mois
+          - entity: sensor.eclairage_sdb_2_mensuel_um_kwh_tpl
+            transform: return x * 1000;
+            unit: W
+            name: Conso. par jours
+            yaxis_id: Watts
+            color: rgb(3, 155, 229)
+            type: column
+          - entity: sensor.eclairage_sdb_2_avg_watts_mensuel
+            yaxis_id: Avg
+            type: line
+            stroke_dash: 8
+            color: red
+            unit: W
+            stroke_width: 1
+            name: Moy. 1er du mois
+            group_by:
+              func: last
+              duration: 24h
           card_mod:
-            style: |
-              ha-card {
-                background: none !important;
-                box-shadow: none !important;
-                border: none !important;
-              }
+            style: "ha-card {\n  background: none !important;\n  box-shadow: none\
+              \ !important;\n  border: none !important;\n}\n"
     card_mod:
-      style: |
-        ha-card {
-          background: none !important;
-          box-shadow: none !important;
-          border: none !important;
-        }
-  - type: heading
-    icon: mdi:shower
-    heading_style: subtitle
-    badges:
+      style: "ha-card {\n  border: none !important;\n  box-shadow: none !important;\n\
+        \  background: transparent;\n  --vertical-stack-card-margin: 6px;\n}\n"
+  - type: custom:stack-in-card
+    mode: vertical
+    keep:
+      background: false
+      border_radius: true
+      box_shadow: false
+      margin: false
+    grid_options:
+      columns: full
+    card_mod:
+      style: "ha-card {\n  margin-top: 0px !important;\n  background: transparent\
+        \ !important;\n  border: 1px solid rgba(255, 255, 255, 0.40) !important;\n\
+        \  border-radius: 16px !important;\n  padding: 6px !important;\n  box-shadow:\
+        \ none !important;\n  box-sizing: border-box !important;\n  max-width: 100%\
+        \ !important;\n  overflow: hidden !important;\n  --vertical-stack-card-margin:\
+        \ 0px;\n  --stack-card-margin: 0px;\n}\n"
+    cards:
+    - type: heading
+      icon: mdi:shower
+      heading_style: subtitle
+      badges:
       - type: entity
         show_state: true
         show_icon: true
         color: amber
         state_content:
-          - name
-          - state
+        - name
+        - state
         entity: sensor.eclairage_sdb_2_quotidien_um_kwh_tpl
         name: Q
       - type: entity
@@ -1024,8 +1429,8 @@ cards:
         name: H
         color: orange
         state_content:
-          - name
-          - state
+        - name
+        - state
       - type: entity
         show_state: true
         show_icon: true
@@ -1033,8 +1438,8 @@ cards:
         name: M
         color: deep-orange
         state_content:
-          - name
-          - state
+        - name
+        - state
       - type: entity
         show_state: true
         show_icon: true
@@ -1042,56 +1447,106 @@ cards:
         name: A
         color: red
         state_content:
-          - name
-          - state
-    layout_options:
-      grid_columns: full
-      grid_rows: 1
+        - name
+        - state
+      layout_options:
+        grid_columns: full
+        grid_rows: 1
+      card_mod:
+        style: "ha-card {\n  border: none !important;\n  box-shadow: none !important;\n\
+          \  background: none !important;\n  margin: 0px !important;\n}\n"
+- type: custom:stack-in-card
+  mode: vertical
+  keep:
+    background: false
+    border_radius: true
+    box_shadow: false
+    margin: false
+  grid_options:
+    columns: full
+  card_mod:
+    style: "ha-card {\n  background: transparent !important;\n  border: 1px solid\
+      \ rgba(255, 255, 255, 0.40) !important;\n  border-radius: 16px !important;\n\
+      \  padding: 6px !important;\n  box-shadow: none !important;\n  box-sizing: border-box\
+      \ !important;\n  max-width: 100% !important;\n  overflow: hidden !important;\n\
+      \  --vertical-stack-card-margin: 0px;\n  --stack-card-margin: 0px;\n}\n"
+  cards:
+  - type: custom:bubble-card
+    card_type: separator
+    card_layout: normal
+    rows: 1
+    name: CHAMBRE
+    icon: mdi:bed
+    styles: ".bubble-separator {\n  margin-top: 0 !important;\n  padding-top: 0 !important;\n\
+      }\n.bubble-line {\n  background: var(--primary-text-color);\n  opacity: 1;\n\
+      }\n"
+  - type: heading
+    heading_style: title
+    badges:
+    - type: entity
+      show_state: true
+      show_icon: true
+      entity: light.chambre
+      color: state
+      icon: hue:flourish-alt
+      tap_action:
+        action: more-info
+    - type: entity
+      show_state: true
+      show_icon: true
+      entity: light.lit
+      icon: mdi:bed
+      color: state
+      tap_action:
+        action: more-info
+    heading: ''
+    card_mod:
+      style: "ha-card {\n  border: none !important;\n  box-shadow: none !important;\n\
+        \  background: none !important;\n  margin: 0px !important;\n}\n"
   - type: custom:button-card
     styles:
       card:
-        - height: 1px
-        - background: rgba(255, 255, 255, 1)
-        - border: none
-        - box-shadow: none
-        - border-radius: 0
-        - padding: 0
-        - margin: 10px
-  - type: heading
-    icon: mdi:bed
-    heading_style: title
-    badges:
-      - type: entity
-        show_state: true
-        show_icon: true
-        entity: light.chambre
-        color: state
-        icon: hue:flourish-alt
-        tap_action:
-          action: more-info
-      - type: entity
-        show_state: true
-        show_icon: true
-        entity: light.lit
-        icon: mdi:bed
-        color: state
-        tap_action:
-          action: more-info
-    heading: CHAMBRE
+      - height: 1px
+      - background: rgba(255, 255, 255, 1) !important
+      - border-top: 1px solid rgba(255, 255, 255, 1) !important
+      - border-left: none
+      - border-right: none
+      - border-bottom: none
+      - box-shadow: none
+      - border-radius: 0
+      - padding: 0
+      - margin: 10px
   - type: custom:tabbed-card
     styles:
-      "--mdc-theme-primary": rgb(88, 130, 70)
-      "--mdc-tab-text-label-color-default": rgba(255, 255, 255, 0.6)
+      --mdc-theme-primary: rgb(88, 130, 70)
+      --mdc-tab-text-label-color-default: rgba(255, 255, 255, 0.6)
       max-width: 100%
     attributes:
       animated: true
       swipeable: true
     tabs:
-      - attributes:
-          label: JOUR
-          icon: mdi:weather-sunny
-        card:
-          type: custom:apexcharts-card
+    - attributes:
+        label: JOUR
+        icon: mdi:weather-sunny
+      card:
+        type: custom:stack-in-card
+        mode: vertical
+        keep:
+          background: false
+          border_radius: true
+          box_shadow: false
+          margin: false
+        grid_options:
+          columns: full
+        card_mod:
+          style: "ha-card {\n  margin-top: 6px !important;\n  background: transparent\
+            \ !important;\n  border: 1px solid rgba(255, 255, 255, 0.40) !important;\n\
+            \  border-radius: 16px !important;\n  padding: 6px !important;\n  box-shadow:\
+            \ none !important;\n  box-sizing: border-box !important;\n  max-width:\
+            \ 100% !important;\n  overflow: hidden !important;\n  --vertical-stack-card-margin:\
+            \ 0px;\n  --stack-card-margin: 0px;\n}\n"
+        cards:
+        - type: custom:apexcharts-card
           chart_type: donut
           cache: true
           span:
@@ -1115,38 +1570,51 @@ cards:
             loading: true
             last_updated: false
           series:
-            - entity: sensor.hue_color_candle_chambre_eric_quotidien_um_kwh_tpl
-              name: Eric (TL2)
-              color: rgb(75, 130, 85)
-              transform: return x * 1000;
-              unit: W
-            - entity: sensor.hue_color_candle_chambre_gege_quotidien_um_kwh_tpl
-              name: Géraldine (TL1)
-              color: rgb(105, 155, 110)
-              transform: return x * 1000;
-              unit: W
-            - entity: sensor.hue_white_lamp_chambre_2_quotidien_um_kwh_tpl
-              name: Chambre 2 (B2)
-              color: rgb(135, 180, 135)
-              transform: return x * 1000;
-              unit: W
-            - entity: sensor.hue_white_lamp_chambre_1_quotidien_um_kwh_tpl
-              name: Chambre 1 (B1)
-              color: rgb(165, 205, 160)
-              transform: return x * 1000;
-              unit: W
+          - entity: sensor.hue_color_candle_chambre_eric_quotidien_um_kwh_tpl
+            name: Eric (TL2)
+            color: rgb(75, 130, 85)
+            transform: return x * 1000;
+            unit: W
+          - entity: sensor.hue_color_candle_chambre_gege_quotidien_um_kwh_tpl
+            name: Géraldine (TL1)
+            color: rgb(105, 155, 110)
+            transform: return x * 1000;
+            unit: W
+          - entity: sensor.hue_white_lamp_chambre_2_quotidien_um_kwh_tpl
+            name: Chambre 2 (B2)
+            color: rgb(135, 180, 135)
+            transform: return x * 1000;
+            unit: W
+          - entity: sensor.hue_white_lamp_chambre_1_quotidien_um_kwh_tpl
+            name: Chambre 1 (B1)
+            color: rgb(165, 205, 160)
+            transform: return x * 1000;
+            unit: W
           card_mod:
-            style: |
-              ha-card {
-                background: none !important;
-                box-shadow: none !important;
-                border: none !important;
-              }
-      - attributes:
-          label: MOIS
-          icon: mdi:calendar-month
-        card:
-          type: custom:apexcharts-card
+            style: "ha-card {\n  background: none !important;\n  box-shadow: none\
+              \ !important;\n  border: none !important;\n}\n"
+    - attributes:
+        label: MOIS
+        icon: mdi:calendar-month
+      card:
+        type: custom:stack-in-card
+        mode: vertical
+        keep:
+          background: false
+          border_radius: true
+          box_shadow: false
+          margin: false
+        grid_options:
+          columns: full
+        card_mod:
+          style: "ha-card {\n  margin-top: 6px !important;\n  background: transparent\
+            \ !important;\n  border: 1px solid rgba(255, 255, 255, 0.40) !important;\n\
+            \  border-radius: 16px !important;\n  padding: 6px !important;\n  box-shadow:\
+            \ none !important;\n  box-sizing: border-box !important;\n  max-width:\
+            \ 100% !important;\n  overflow: hidden !important;\n  --vertical-stack-card-margin:\
+            \ 0px;\n  --stack-card-margin: 0px;\n}\n"
+        cards:
+        - type: custom:apexcharts-card
           chart_type: donut
           cache: true
           span:
@@ -1167,38 +1635,65 @@ cards:
             loading: true
             last_updated: false
           series:
-            - entity: sensor.hue_white_lamp_chambre_1_mensuel_um_kwh_tpl
-              name: Chambre 1 (B1)
-              color: rgb(165, 205, 160)
-              transform: return x * 1000;
-              unit: W
-            - entity: sensor.hue_white_lamp_chambre_2_mensuel_um_kwh_tpl
-              name: Chambre 2 (B2)
-              color: rgb(135, 180, 135)
-              transform: return x * 1000;
-              unit: W
-            - entity: sensor.hue_color_candle_chambre_gege_mensuel_um_kwh_tpl
-              name: Géraldine (TL1)
-              color: rgb(105, 155, 110)
-              transform: return x * 1000;
-              unit: W
-            - entity: sensor.hue_color_candle_chambre_eric_mensuel_um_kwh_tpl
-              name: Eric (TL2)
-              color: rgb(75, 130, 85)
-              transform: return x * 1000;
-              unit: W
+          - entity: sensor.hue_white_lamp_chambre_1_mensuel_um_kwh_tpl
+            name: Chambre 1 (B1)
+            color: rgb(165, 205, 160)
+            transform: return x * 1000;
+            unit: W
+          - entity: sensor.hue_white_lamp_chambre_2_mensuel_um_kwh_tpl
+            name: Chambre 2 (B2)
+            color: rgb(135, 180, 135)
+            transform: return x * 1000;
+            unit: W
+          - entity: sensor.hue_color_candle_chambre_gege_mensuel_um_kwh_tpl
+            name: Géraldine (TL1)
+            color: rgb(105, 155, 110)
+            transform: return x * 1000;
+            unit: W
+          - entity: sensor.hue_color_candle_chambre_eric_mensuel_um_kwh_tpl
+            name: Eric (TL2)
+            color: rgb(75, 130, 85)
+            transform: return x * 1000;
+            unit: W
           card_mod:
             style: |
+              div#header__states {
+                gap: 2px 4px;
+              }
+              div#state__value {
+                font-size: 7.5px;
+              }
+              div#states__name {
+                font-size: 7.5px;
+              }
               ha-card {
                 background: none !important;
                 box-shadow: none !important;
                 border: none !important;
+                font-size: 10px;
               }
-      - attributes:
-          label: 30 JOURS
-          icon: mdi:chart-bar
-        card:
-          type: custom:apexcharts-card
+    - attributes:
+        label: 30 JOURS
+        icon: mdi:chart-bar
+      card:
+        type: custom:stack-in-card
+        mode: vertical
+        keep:
+          background: false
+          border_radius: true
+          box_shadow: false
+          margin: false
+        grid_options:
+          columns: full
+        card_mod:
+          style: "ha-card {\n  margin-top: 6px !important;\n  background: transparent\
+            \ !important;\n  border: 1px solid rgba(255, 255, 255, 0.40) !important;\n\
+            \  border-radius: 16px !important;\n  padding: 6px !important;\n  box-shadow:\
+            \ none !important;\n  box-sizing: border-box !important;\n  max-width:\
+            \ 100% !important;\n  overflow: hidden !important;\n  --vertical-stack-card-margin:\
+            \ 0px;\n  --stack-card-margin: 0px;\n}\n"
+        cards:
+        - type: custom:apexcharts-card
           graph_span: 730h
           span:
             end: day
@@ -1211,20 +1706,20 @@ cards:
             show_states: true
             colorize_states: true
           yaxis:
-            - id: Watts
-              min: 0
-              max: auto
-              opposite: false
-              decimals: 0
-              apex_config:
-                tickAmount: 4
-            - id: Avg
-              min: 0
-              max: auto
-              opposite: true
-              decimals: 1
-              apex_config:
-                tickAmount: 4
+          - id: Watts
+            min: 0
+            max: auto
+            opposite: false
+            decimals: 0
+            apex_config:
+              tickAmount: 4
+          - id: Avg
+            min: 0
+            max: auto
+            opposite: true
+            decimals: 1
+            apex_config:
+              tickAmount: 4
           all_series_config:
             group_by:
               func: diff
@@ -1233,46 +1728,58 @@ cards:
               legend_value: true
               extremas: true
           series:
-            - entity: sensor.eclairage_chambre_4_mensuel_um_kwh_tpl
-              transform: return x * 1000;
-              unit: W
-              name: Conso. par jours
-              yaxis_id: Watts
-              color: rgb(75, 130, 85)
-              type: column
-            - entity: sensor.eclairage_chambre_4_avg_watts_mensuel
-              yaxis_id: Avg
-              type: line
-              stroke_dash: 8
-              color: red
-              unit: W
-              stroke_width: 1
-              name: Moy. 1er du mois
+          - entity: sensor.eclairage_chambre_4_mensuel_um_kwh_tpl
+            transform: return x * 1000;
+            unit: W
+            name: Conso. par jours
+            yaxis_id: Watts
+            color: rgb(75, 130, 85)
+            type: column
+          - entity: sensor.eclairage_chambre_4_avg_watts_mensuel
+            yaxis_id: Avg
+            type: line
+            stroke_dash: 8
+            color: red
+            unit: W
+            stroke_width: 1
+            name: Moy. 1er du mois
+            group_by:
+              func: last
+              duration: 24h
           card_mod:
-            style: |
-              ha-card {
-                background: none !important;
-                box-shadow: none !important;
-                border: none !important;
-              }
+            style: "ha-card {\n  background: none !important;\n  box-shadow: none\
+              \ !important;\n  border: none !important;\n}\n"
     card_mod:
-      style: |
-        ha-card {
-          background: none !important;
-          box-shadow: none !important;
-          border: none !important;
-        }
-  - type: heading
-    icon: mdi:bed
-    heading_style: subtitle
-    badges:
+      style: "ha-card {\n  border: none !important;\n  box-shadow: none !important;\n\
+        \  background: transparent;\n  --vertical-stack-card-margin: 6px;\n}\n"
+  - type: custom:stack-in-card
+    mode: vertical
+    keep:
+      background: false
+      border_radius: true
+      box_shadow: false
+      margin: false
+    grid_options:
+      columns: full
+    card_mod:
+      style: "ha-card {\n  margin-top: 0px !important;\n  background: transparent\
+        \ !important;\n  border: 1px solid rgba(255, 255, 255, 0.40) !important;\n\
+        \  border-radius: 16px !important;\n  padding: 6px !important;\n  box-shadow:\
+        \ none !important;\n  box-sizing: border-box !important;\n  max-width: 100%\
+        \ !important;\n  overflow: hidden !important;\n  --vertical-stack-card-margin:\
+        \ 0px;\n  --stack-card-margin: 0px;\n}\n"
+    cards:
+    - type: heading
+      icon: mdi:bed
+      heading_style: subtitle
+      badges:
       - type: entity
         show_state: true
         show_icon: true
         color: amber
         state_content:
-          - name
-          - state
+        - name
+        - state
         entity: sensor.eclairage_chambre_4_quotidien_um_kwh_tpl
         name: Q
       - type: entity
@@ -1282,8 +1789,8 @@ cards:
         name: H
         color: orange
         state_content:
-          - name
-          - state
+        - name
+        - state
       - type: entity
         show_state: true
         show_icon: true
@@ -1291,8 +1798,8 @@ cards:
         name: M
         color: deep-orange
         state_content:
-          - name
-          - state
+        - name
+        - state
       - type: entity
         show_state: true
         show_icon: true
@@ -1300,9 +1807,23 @@ cards:
         name: A
         color: red
         state_content:
-          - name
-          - state
-    layout_options:
-      grid_columns: full
-      grid_rows: 1
+        - name
+        - state
+      layout_options:
+        grid_columns: full
+        grid_rows: 1
+      card_mod:
+        style: "ha-card {\n  border: none !important;\n  box-shadow: none !important;\n\
+          \  background: none !important;\n  margin: 0px !important;\n}\n"
 column_span: 3
+# [2026-12-22] L2C3 : alignement local sur prod HA (binary_sensor.moniteur_pc sur BUREAU) + encadrement complet des 5 pieces (separateurs bubble-card, badges, button-card, 15 graphiques onglets)
+# [2026-12-22] L2C3 : suppression de la bordure interne autour des 5 lignes button-card
+# [2026-12-22] L2C3 : retablissement des 5 traits blancs button-card (background + border-top !important)
+# [2026-12-22] L2C3 : retablissement des 5 cartes heading Q/H/M/A en bas de chaque piece
+# [2026-12-22] L2C3 : encadrement interne des 5 cartes heading Q/H/M/A
+# [2026-12-22] L2C3 : margin-top 0px sur les 5 cadres Q/H/M/A pour aligner l'ecartement sur 6px
+# [2026-12-22] L2C3 : icone Q/H/M/A de BUREAU mdi:sofa -> mdi:desktop-tower-monitor
+
+# annotations_log:
+# [2026-12-22] L2C3 : police uniforme reduite sur onglet MOIS des 5 pieces (div#header__states gap 2px 4px, state__value/states__name 7.5px, ha-card 10px) pour eviter le retour a la ligne
+# [2026-12-22] L2C3 : ajout group_by func last (24h) sur serie Moy. 1er du mois des 5 graphiques 30 JOURS (evite le func diff herite de all_series_config)

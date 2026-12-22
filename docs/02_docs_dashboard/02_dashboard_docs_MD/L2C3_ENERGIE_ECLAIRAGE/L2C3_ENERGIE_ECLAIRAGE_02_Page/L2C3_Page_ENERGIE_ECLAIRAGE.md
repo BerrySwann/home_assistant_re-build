@@ -1,7 +1,7 @@
 <div align="center">
 
 [![Statut](https://img.shields.io/badge/Statut-Actif-0f9d58?style=flat-square)](.)&nbsp;
-[![Modifié](https://img.shields.io/badge/MàJ-2026--11--28-44739e?style=flat-square)](.)&nbsp;
+[![Modifié](https://img.shields.io/badge/MàJ-2026--12--22-44739e?style=flat-square)](.)&nbsp;
 [![HA](https://img.shields.io/badge/HA-2026.11.3-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
 [![IA Partner](https://img.shields.io/badge/IA_Partner-Claude_Sonnet_5.5-blueviolet?style=flat-square)](.)&nbsp;
 [![Source](https://img.shields.io/badge/Source-Interne-2196f3?style=flat-square)](.)&nbsp;
@@ -1517,3 +1517,12 @@ column_span: 3
 ---
 *Liens : [[DEPENDANCES_GLOBALES]]  [[L2C3_Vignette_ENERGIE_ECLAIRAGE]]  [[L3C1_Vignette_ECLAIRAGE]]*
 <!-- annotations_log: [2026-11-28] L2C3 : lot 1 verif fiches: badges SDB: light.hue_white_lamp_salle_de_bain + switch.relais_lumiere_sdb_sonoff -->
+<!-- annotations_log: [2026-12-22] L2C3 : alignement local sur prod HA (binary_sensor.moniteur_pc) + encadrement complet des 5 pieces -->
+<!-- annotations_log: [2026-12-22] L2C3 : suppression bordure interne autour des 5 lignes button-card -->
+<!-- annotations_log: [2026-12-22] L2C3 : retablissement des 5 traits blancs button-card (!important) -->
+<!-- annotations_log: [2026-12-22] L2C3 : retablissement des 5 cartes heading Q/H/M/A en bas de chaque piece -->
+<!-- annotations_log: [2026-12-22] L2C3 : encadrement interne des 5 cartes heading Q/H/M/A -->
+<!-- annotations_log: [2026-12-22] L2C3 : margin-top 0px sur les 5 cadres Q/H/M/A -->
+<!-- annotations_log: [2026-12-22] L2C3 : icone Q/H/M/A de BUREAU mdi:sofa -> mdi:desktop-tower-monitor [2026-12-22] L2C3 : police uniforme reduite sur onglet MOIS des 5 pieces (7.5px / 10px, gap 2px 4px) pour eviter le retour a la ligne
+[2026-12-22] L2C3 : correction serie Moy. 1er du mois onglet 30 JOURS (group_by func last 24h sur les 5 pieces)
+-->

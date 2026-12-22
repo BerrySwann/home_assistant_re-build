@@ -21,7 +21,7 @@
 # - Source = _um_kwh_tpl (P3_TPL_AMHQ_1_UNITE), PAS les _um bruts du UM.
 # - 19 ampoules : 1 Entrée, 5 Salon, 1 Cuisine, 1 Couloir, 5 Bureau, 2 SDB, 4 Chambre.
 # - state_class: total — UM relay pouvant reseter à 0 (total_increasing accumulerait les cycles).
-# - Pas d'availability : float(default=0) absorbe les unavailable.
+# - Availability stricte : tous les capteurs sources doivent etre disponibles pour eviter les chutes a 0 lors d'un reload HA (corrigee le 2026-12-22).
 #
 # ## 🖥️ TABLEAU DE BORD (VIGNETTES PRINCIPALES) :
 # - L2C3 Conso Énergie Éclairage (total appartement)
@@ -56,6 +56,29 @@
           'sensor.hue_color_candle_chambre_eric_quotidien_um_kwh_tpl'
         ] %}
         {{ sensors | map('states') | map('float', default=0) | sum | round(3) }}
+      availability: >
+        {% set sensors = [
+          'sensor.hue_white_lamp_entree_quotidien_um_kwh_tpl',
+          'sensor.hue_white_lamp_table_quotidien_um_kwh_tpl',
+          'sensor.hue_ambiance_lamp_salon_1_quotidien_um_kwh_tpl',
+          'sensor.hue_ambiance_lamp_salon_2_quotidien_um_kwh_tpl',
+          'sensor.hue_ambiance_lamp_salon_3_quotidien_um_kwh_tpl',
+          'sensor.hue_color_candle_salon_1_quotidien_um_kwh_tpl',
+          'sensor.hue_white_lamp_cuisine_quotidien_um_kwh_tpl',
+          'sensor.hue_white_lamp_couloir_quotidien_um_kwh_tpl',
+          'sensor.hue_play_1_pc_bureau_quotidien_um_kwh_tpl',
+          'sensor.hue_play_2_pc_bureau_quotidien_um_kwh_tpl',
+          'sensor.hue_play_3_pc_bureau_quotidien_um_kwh_tpl',
+          'sensor.hue_white_lamp_bureau_1_quotidien_um_kwh_tpl',
+          'sensor.hue_white_lamp_bureau_2_quotidien_um_kwh_tpl',
+          'sensor.relais_lumiere_sdb_sonoff_quotidien_um_kwh_tpl',
+          'sensor.hue_white_lamp_salle_de_bain_quotidien_um_kwh_tpl',
+          'sensor.hue_white_lamp_chambre_1_quotidien_um_kwh_tpl',
+          'sensor.hue_white_lamp_chambre_2_quotidien_um_kwh_tpl',
+          'sensor.hue_color_candle_chambre_gege_quotidien_um_kwh_tpl',
+          'sensor.hue_color_candle_chambre_eric_quotidien_um_kwh_tpl'
+        ] %}
+        {{ sensors | map('states') | reject('in', ['unavailable', 'unknown', 'none', '']) | list | count > 0 }}
 
     # --- eclairage_total_unit_hebdomadaire_kwh_tpl ---
     - name: "Eclairage Total Unit Hebdomadaire Kwh Tpl"
@@ -86,6 +109,29 @@
           'sensor.hue_color_candle_chambre_eric_hebdomadaire_um_kwh_tpl'
         ] %}
         {{ sensors | map('states') | map('float', default=0) | sum | round(3) }}
+      availability: >
+        {% set sensors = [
+          'sensor.hue_white_lamp_entree_hebdomadaire_um_kwh_tpl',
+          'sensor.hue_white_lamp_table_hebdomadaire_um_kwh_tpl',
+          'sensor.hue_ambiance_lamp_salon_1_hebdomadaire_um_kwh_tpl',
+          'sensor.hue_ambiance_lamp_salon_2_hebdomadaire_um_kwh_tpl',
+          'sensor.hue_ambiance_lamp_salon_3_hebdomadaire_um_kwh_tpl',
+          'sensor.hue_color_candle_salon_1_hebdomadaire_um_kwh_tpl',
+          'sensor.hue_white_lamp_cuisine_hebdomadaire_um_kwh_tpl',
+          'sensor.hue_white_lamp_couloir_hebdomadaire_um_kwh_tpl',
+          'sensor.hue_play_1_pc_bureau_hebdomadaire_um_kwh_tpl',
+          'sensor.hue_play_2_pc_bureau_hebdomadaire_um_kwh_tpl',
+          'sensor.hue_play_3_pc_bureau_hebdomadaire_um_kwh_tpl',
+          'sensor.hue_white_lamp_bureau_1_hebdomadaire_um_kwh_tpl',
+          'sensor.hue_white_lamp_bureau_2_hebdomadaire_um_kwh_tpl',
+          'sensor.relais_lumiere_sdb_sonoff_hebdomadaire_um_kwh_tpl',
+          'sensor.hue_white_lamp_salle_de_bain_hebdomadaire_um_kwh_tpl',
+          'sensor.hue_white_lamp_chambre_1_hebdomadaire_um_kwh_tpl',
+          'sensor.hue_white_lamp_chambre_2_hebdomadaire_um_kwh_tpl',
+          'sensor.hue_color_candle_chambre_gege_hebdomadaire_um_kwh_tpl',
+          'sensor.hue_color_candle_chambre_eric_hebdomadaire_um_kwh_tpl'
+        ] %}
+        {{ sensors | map('states') | reject('in', ['unavailable', 'unknown', 'none', '']) | list | count > 0 }}
 
     # --- eclairage_total_unit_mensuel_kwh_tpl ---
     - name: "Eclairage Total Unit Mensuel Kwh Tpl"
@@ -116,6 +162,29 @@
           'sensor.hue_color_candle_chambre_eric_mensuel_um_kwh_tpl'
         ] %}
         {{ sensors | map('states') | map('float', default=0) | sum | round(3) }}
+      availability: >
+        {% set sensors = [
+          'sensor.hue_white_lamp_entree_mensuel_um_kwh_tpl',
+          'sensor.hue_white_lamp_table_mensuel_um_kwh_tpl',
+          'sensor.hue_ambiance_lamp_salon_1_mensuel_um_kwh_tpl',
+          'sensor.hue_ambiance_lamp_salon_2_mensuel_um_kwh_tpl',
+          'sensor.hue_ambiance_lamp_salon_3_mensuel_um_kwh_tpl',
+          'sensor.hue_color_candle_salon_1_mensuel_um_kwh_tpl',
+          'sensor.hue_white_lamp_cuisine_mensuel_um_kwh_tpl',
+          'sensor.hue_white_lamp_couloir_mensuel_um_kwh_tpl',
+          'sensor.hue_play_1_pc_bureau_mensuel_um_kwh_tpl',
+          'sensor.hue_play_2_pc_bureau_mensuel_um_kwh_tpl',
+          'sensor.hue_play_3_pc_bureau_mensuel_um_kwh_tpl',
+          'sensor.hue_white_lamp_bureau_1_mensuel_um_kwh_tpl',
+          'sensor.hue_white_lamp_bureau_2_mensuel_um_kwh_tpl',
+          'sensor.relais_lumiere_sdb_sonoff_mensuel_um_kwh_tpl',
+          'sensor.hue_white_lamp_salle_de_bain_mensuel_um_kwh_tpl',
+          'sensor.hue_white_lamp_chambre_1_mensuel_um_kwh_tpl',
+          'sensor.hue_white_lamp_chambre_2_mensuel_um_kwh_tpl',
+          'sensor.hue_color_candle_chambre_gege_mensuel_um_kwh_tpl',
+          'sensor.hue_color_candle_chambre_eric_mensuel_um_kwh_tpl'
+        ] %}
+        {{ sensors | map('states') | reject('in', ['unavailable', 'unknown', 'none', '']) | list | count > 0 }}
 
     # --- eclairage_total_unit_annuel_kwh_tpl ---
     - name: "Eclairage Total Unit Annuel Kwh Tpl"
@@ -146,7 +215,32 @@
           'sensor.hue_color_candle_chambre_eric_annuel_um_kwh_tpl'
         ] %}
         {{ sensors | map('states') | map('float', default=0) | sum | round(3) }}
+      availability: >
+        {% set sensors = [
+          'sensor.hue_white_lamp_entree_annuel_um_kwh_tpl',
+          'sensor.hue_white_lamp_table_annuel_um_kwh_tpl',
+          'sensor.hue_ambiance_lamp_salon_1_annuel_um_kwh_tpl',
+          'sensor.hue_ambiance_lamp_salon_2_annuel_um_kwh_tpl',
+          'sensor.hue_ambiance_lamp_salon_3_annuel_um_kwh_tpl',
+          'sensor.hue_color_candle_salon_1_annuel_um_kwh_tpl',
+          'sensor.hue_white_lamp_cuisine_annuel_um_kwh_tpl',
+          'sensor.hue_white_lamp_couloir_annuel_um_kwh_tpl',
+          'sensor.hue_play_1_pc_bureau_annuel_um_kwh_tpl',
+          'sensor.hue_play_2_pc_bureau_annuel_um_kwh_tpl',
+          'sensor.hue_play_3_pc_bureau_annuel_um_kwh_tpl',
+          'sensor.hue_white_lamp_bureau_1_annuel_um_kwh_tpl',
+          'sensor.hue_white_lamp_bureau_2_annuel_um_kwh_tpl',
+          'sensor.relais_lumiere_sdb_sonoff_annuel_um_kwh_tpl',
+          'sensor.hue_white_lamp_salle_de_bain_annuel_um_kwh_tpl',
+          'sensor.hue_white_lamp_chambre_1_annuel_um_kwh_tpl',
+          'sensor.hue_white_lamp_chambre_2_annuel_um_kwh_tpl',
+          'sensor.hue_color_candle_chambre_gege_annuel_um_kwh_tpl',
+          'sensor.hue_color_candle_chambre_eric_annuel_um_kwh_tpl'
+        ] %}
+        {{ sensors | map('states') | reject('in', ['unavailable', 'unknown', 'none', '']) | list | count > 0 }}
 
 # annotations_log:
 # - [Création] 1 total appart × 4 cycles = 4 sensors _kwh_tpl.
 # - [2026-06-14] state_class: total_increasing → total (relay UM qui reset à chaque cycle — total_increasing accumulerait les kWh entre cycles)
+# [2026-12-22] L2C3/P3 : ajout availability stricte sur tous les sensors multi-sources pour eviter les pics diff (ex: 3448 W le 2026-12-20) au reload HA
+# [2026-12-22] L2C3/P3 : availability total_unit assouplie (> 0) car hue_color_candle_chambre_gege est unavailable
