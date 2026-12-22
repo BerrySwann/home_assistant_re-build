@@ -784,4 +784,6 @@ cards:
 <!-- obsidian-wikilinks -->
 ---
 *Liens : [[DEPENDANCES_GLOBALES]]  [[L4C3_Vignette_MAJ_HA]]  [[PAGE_MAJ_GAUCHE]]*
-<!-- annotations_log: [2026-11-28] L4C3 : lot 2 verif fiches: chemin YAML cite mis au reel (L4C3_Page_MAJ_HA_droite.yaml) -->
+<!-- annotations_log: [2026-11-28] L4C3 : lot 2 verif fiches: chemin YAML cite mis au reel (L4C3_Page_MAJ_HA_droite.yaml) [2026-12-22] L4C3 droite : ajout cadre externe + 3 cadres internes style L3C3/L4C1/L4C2
+[2026-12-22] L4C3 droite (maj) : mise en 3 colonnes (H.A. SERVER, H.A. UPDATE, H.A. ADD-ON) avec cadres style L3C3/L4C1/L4C2
+-->

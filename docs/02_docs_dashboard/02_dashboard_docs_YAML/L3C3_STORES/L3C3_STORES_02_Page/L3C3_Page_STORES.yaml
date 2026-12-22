@@ -1,45 +1,93 @@
 type: grid
 cards:
-  - type: heading
-    icon: mdi:window-shutter
-    heading: STORES
-    heading_style: title
-    badges: []
-    tap_action:
-      action: navigate
-      navigation_path: /dashboard-tablette/0
-    layout_options:
-      grid_columns: full
-      grid_rows: 1
-  - card_mod:
-      style: |
-        ha-card {
-          border: none !important;
-          box-shadow: none !important;
-          background: none !important;
-          margin: 0px 0px -20px 0px;
-          padding: 0;
-        }
-    type: custom:stack-in-card
+- type: heading
+  icon: mdi:window-shutter
+  heading: STORES
+  heading_style: title
+  badges: []
+  tap_action:
+    action: navigate
+    navigation_path: /dashboard-tablette/0
+  layout_options:
+    grid_columns: full
+    grid_rows: 1
+- type: custom:stack-in-card
+  mode: vertical
+  keep:
+    background: false
+    border_radius: true
+    box_shadow: false
+    margin: false
+  card_mod:
+    style: |
+      ha-card {
+        margin-top: 0px !important;
+        background: transparent !important;
+        border: 1px solid rgba(255, 255, 255, 0.40) !important;
+        border-radius: 16px !important;
+        padding: 6px !important;
+        box-shadow: none !important;
+        box-sizing: border-box !important;
+        max-width: 100% !important;
+        overflow: hidden !important;
+        --vertical-stack-card-margin: 0px;
+        --stack-card-margin: 0px;
+        --stack-card-gap: 6px;
+      }
+  cards:
+  - type: custom:stack-in-card
     mode: vertical
     keep:
+      background: false
+      border_radius: true
       box_shadow: false
       margin: false
-      border_radius: false
-      background: false
-      outer_padding: false
+    card_mod:
+      style: |
+        ha-card {
+          margin-top: 0px !important;
+          background: transparent !important;
+          border: 1px solid rgba(255, 255, 255, 0.40) !important;
+          border-radius: 16px !important;
+          padding: 6px !important;
+          box-shadow: none !important;
+          box-sizing: border-box !important;
+          max-width: 100% !important;
+          overflow: hidden !important;
+          --vertical-stack-card-margin: 0px;
+          --stack-card-margin: 0px;
+          --stack-card-gap: 6px;
+        }
     cards:
-      - type: custom:bubble-card
+    - card_mod:
+        style: |
+          ha-card {
+            border: none !important;
+            box-shadow: none !important;
+            background: none !important;
+            margin: 0px 0px -20px 0px;
+            padding: 0;
+          }
+      type: custom:stack-in-card
+      mode: vertical
+      keep:
+        box_shadow: false
+        margin: false
+        border_radius: false
+        background: false
+        outer_padding: false
+      cards:
+      - card_layout: normal
         card_type: separator
-        name: CONDITIONS
         icon: mdi:weather-partly-cloudy
+        name: CONDITIONS
         rows: 2
         styles: |-
           .bubble-line {
             background: var(--primary-text-color);
             opacity: 1;
           }
-        card_layout: normal
+        type: custom:bubble-card
       - type: custom:mod-card
         card_mod:
           style: |
@@ -50,53 +98,78 @@ cards:
             ha-card {
               margin: 0;
             }
-  - type: heading
-    icon: ""
-    heading_style: title
-    badges:
+    - type: heading
+      icon: ''
+      heading_style: title
+      badges:
       - type: entity
         show_state: true
         show_icon: true
         entity: sensor.th_balcon_nord_temperature
         color: green
-    heading: Auto close at +34°
+      heading: Auto close at +34°
+      card_mod:
+        style: |
+          ha-card {
+            border: none !important;
+            box-shadow: none !important;
+            background: none !important;
+            margin: 3px 0px 0px 165px;
+
+          }
+  - type: custom:stack-in-card
+    mode: vertical
+    keep:
+      background: false
+      border_radius: true
+      box_shadow: false
+      margin: false
     card_mod:
       style: |
         ha-card {
-          border: none !important;
+          margin-top: 0px !important;
+          background: transparent !important;
+          border: 1px solid rgba(255, 255, 255, 0.40) !important;
+          border-radius: 16px !important;
+          padding: 6px !important;
           box-shadow: none !important;
-          background: none !important;
-          margin: 3px 0px 0px 165px;
+          box-sizing: border-box !important;
+          max-width: 100% !important;
+          overflow: hidden !important;
+          --vertical-stack-card-margin: 0px;
+          --stack-card-margin: 0px;
+          --stack-card-gap: 6px;
         }
-  - card_mod:
-      style: |
-        ha-card {
-          border: none !important;
-          box-shadow: none !important;
-          background: none !important;
-          margin: 0px 0px 0px 0px;
-          padding: 0;
-        }
-    type: custom:stack-in-card
-    mode: vertical
-    keep:
-      box_shadow: false
-      margin: false
-      border_radius: false
-      background: false
-      outer_padding: false
     cards:
-      - type: custom:bubble-card
+    - card_mod:
+        style: |
+          ha-card {
+            border: none !important;
+            box-shadow: none !important;
+            background: none !important;
+            margin: 0px 0px 0px 0px;
+            padding: 0;
+          }
+      type: custom:stack-in-card
+      mode: vertical
+      keep:
+        box_shadow: false
+        margin: false
+        border_radius: false
+        background: false
+        outer_padding: false
+      cards:
+      - card_layout: normal
         card_type: separator
-        name: STORE SALON
         icon: mdi:window-shutter
+        name: STORE SALON
         rows: 2
         styles: |-
           .bubble-line {
             background: var(--primary-text-color);
             opacity: 1;
           }
-        card_layout: normal
+        type: custom:bubble-card
       - type: custom:mod-card
         card_mod:
           style: |
@@ -107,19 +180,19 @@ cards:
             ha-card {
               margin: 0;
             }
-  - card_mod:
-      style: |
-        ha-card {
-          border: none !important;
-          box-shadow: none !important;
-          background: none !important;
-          margin: 0px 0px 0px 0px;
-          padding: 0;
-        }
-    type: heading
-    icon: phu:sliding-window-door-close
-    heading_style: title
-    badges:
+    - card_mod:
+        style: |
+          ha-card {
+            border: none !important;
+            box-shadow: none !important;
+            background: none !important;
+            margin: 0px 0px 0px 0px;
+            padding: 0;
+          }
+      type: heading
+      icon: phu:sliding-window-door-close
+      heading_style: title
+      badges:
       - type: entity
         show_state: true
         show_icon: true
@@ -133,26 +206,26 @@ cards:
         color: state
         tap_action:
           action: more-info
-    heading: Fenêtre Salon
-  - type: vertical-stack
-    cards:
+      heading: Fenêtre Salon
+    - type: vertical-stack
+      cards:
       - type: custom:enhanced-shutter-card
         entities:
-          - entity: cover.store_salon
-            name: Salon
-            name_disabled: true
-            opening_disabled: true
-            passive_mode: false
-            resize_height_pct: 100
-            resize_width_pct: 130
-            title_position: bottom
-            opening_position: bottom
-            inline_header: true
-            view_image: " "
-            buttons_position: left
-            signal_entity: sensor.store_salon_signal_strength
-            shutter_slat_image: esc-shutter-slat.png
-            shutter_bottom_image: esc-shutter-bottom.png
+        - entity: cover.store_salon
+          name: Salon
+          name_disabled: true
+          opening_disabled: true
+          passive_mode: false
+          resize_height_pct: 100
+          resize_width_pct: 130
+          title_position: bottom
+          opening_position: bottom
+          inline_header: true
+          view_image: ' '
+          buttons_position: left
+          signal_entity: sensor.store_salon_signal_strength
+          shutter_slat_image: esc-shutter-slat.png
+          shutter_bottom_image: esc-shutter-bottom.png
         card_mod:
           style: |
             ha-card {
@@ -164,239 +237,335 @@ cards:
       - type: custom:button-card
         entity: sensor.store_salon_status
         entities:
-          - sensor.store_salon_status
-          - cover.store_salon
+        - sensor.store_salon_status
+        - cover.store_salon
         triggers_update:
-          - sensor.store_salon_status
-          - cover.store_salon
+        - sensor.store_salon_status
+        - cover.store_salon
         show_name: false
         show_icon: false
         show_state: true
         styles:
           card:
-            - background: transparent
-            - border: none
-            - box-shadow: none
-            - margin-top: "-40px"
-            - height: 30px
+          - background: transparent
+          - border: none
+          - box-shadow: none
+          - margin-top: -40px
+          - height: 30px
           state:
-            - font-size: 14px
-            - justify-self: center
+          - font-size: 14px
+          - justify-self: center
         state_display: |
           [[[
             return 'Salon : ' + entity.state;
           ]]]
       - type: horizontal-stack
         cards:
-          - type: custom:button-card
-            entity: cover.store_salon
-            name: 100%
-            tap_action:
-              action: call-service
-              service: cover.set_cover_position
-              service_data:
-                entity_id: cover.store_salon
-                position: 100
-            styles:
-              card:
-                - background-color: |
-                    [[[
-                      const pos = states['cover.store_salon']?.attributes?.current_position ?? -1;
-                      return Math.abs(pos - 100) <= 2 ? 'rgba(0,180,0,0.25)' : 'transparent';
-                    ]]]
-                - border: 1px solid white
-                - border-radius: 5px
-                - padding: 10px
-                - height: 40px
-              name:
-                - color: white
-                - font-size: 12px
-                - font-weight: bold
-          - type: custom:button-card
-            entity: cover.store_salon
-            name: 75%
-            tap_action:
-              action: call-service
-              service: cover.set_cover_position
-              service_data:
-                entity_id: cover.store_salon
-                position: 85
-            styles:
-              card:
-                - background-color: |
-                    [[[
-                      const pos = states['cover.store_salon']?.attributes?.current_position ?? -1;
-                      return Math.abs(pos - 85) <= 2 ? 'rgba(0,180,0,0.25)' : 'transparent';
-                    ]]]
-                - border: 1px solid white
-                - border-radius: 5px
-                - padding: 10px
-                - height: 40px
-              name:
-                - color: white
-                - font-size: 12px
-                - font-weight: bold
-          - type: custom:button-card
-            entity: cover.store_salon
-            name: 50%
-            tap_action:
-              action: call-service
-              service: cover.set_cover_position
-              service_data:
-                entity_id: cover.store_salon
-                position: 70
-            styles:
-              card:
-                - background-color: |
-                    [[[
-                      const pos = states['cover.store_salon']?.attributes?.current_position ?? -1;
-                      return Math.abs(pos - 70) <= 2 ? 'rgba(0,180,0,0.25)' : 'transparent';
-                    ]]]
-                - border: 1px solid white
-                - border-radius: 5px
-                - padding: 10px
-                - height: 40px
-              name:
-                - color: white
-                - font-size: 12px
-                - font-weight: bold
-          - type: custom:button-card
-            entity: cover.store_salon
-            name: 25%
-            tap_action:
-              action: call-service
-              service: cover.set_cover_position
-              service_data:
-                entity_id: cover.store_salon
-                position: 49
-            styles:
-              card:
-                - background-color: |
-                    [[[
-                      const pos = states['cover.store_salon']?.attributes?.current_position ?? -1;
-                      return Math.abs(pos - 49) <= 2 ? 'rgba(0,180,0,0.25)' : 'transparent';
-                    ]]]
-                - border: 1px solid white
-                - border-radius: 5px
-                - padding: 10px
-                - height: 40px
-              name:
-                - color: white
-                - font-size: 12px
-                - font-weight: bold
-          - type: custom:button-card
-            entity: cover.store_salon
-            name: 10%
-            tap_action:
-              action: call-service
-              service: cover.set_cover_position
-              service_data:
-                entity_id: cover.store_salon
-                position: 30
-            styles:
-              card:
-                - background-color: |
-                    [[[
-                      const pos = states['cover.store_salon']?.attributes?.current_position ?? -1;
-                      return Math.abs(pos - 30) <= 2 ? 'rgba(0,180,0,0.25)' : 'transparent';
-                    ]]]
-                - border: 1px solid white
-                - border-radius: 5px
-                - padding: 10px
-                - height: 40px
-              name:
-                - color: white
-                - font-size: 12px
-                - font-weight: bold
-          - type: custom:button-card
-            entity: cover.store_salon
-            name: 0%
-            tap_action:
-              action: call-service
-              service: cover.set_cover_position
-              service_data:
-                entity_id: cover.store_salon
-                position: 0
-            styles:
-              card:
-                - background-color: |
-                    [[[
-                      const pos = states['cover.store_salon']?.attributes?.current_position ?? -1;
-                      return Math.abs(pos - 0) <= 2 ? 'rgba(0,180,0,0.25)' : 'transparent';
-                    ]]]
-                - border: 1px solid white
-                - border-radius: 5px
-                - padding: 10px
-                - height: 40px
-              name:
-                - color: white
-                - font-size: 12px
-                - font-weight: bold
-  - type: custom:mushroom-light-card
-    entity: light.store_salon_dnd
-    grid_options:
-      columns: full
-      rows: 1
-    primary_info: name
-    secondary_info: state
-    fill_container: true
-    use_light_color: false
-    tap_action:
-      action: toggle
-    icon: phu:roller-shutter-switch
-    icon_color: green
-    icon_type: icon
-    hold_action:
-      action: none
-    double_tap_action:
-      action: none
-    name: Store Salon (Voyants commandes)
+        - type: custom:button-card
+          entity: cover.store_salon
+          name: 100%
+          tap_action:
+            action: call-service
+            service: cover.set_cover_position
+            service_data:
+              entity_id: cover.store_salon
+              position: 100
+          styles:
+            card:
+            - background-color: |
+                [[[
+                  const pos = states['cover.store_salon']?.attributes?.current_position ?? -1;
+                  return Math.abs(pos - 100) <= 2 ? 'rgba(0,180,0,0.25)' : 'transparent';
+                ]]]
+            - border: 1px solid white
+            - border-radius: 5px
+            - padding: 10px
+            - height: 40px
+            name:
+            - color: white
+            - font-size: 12px
+            - font-weight: bold
+        - type: custom:button-card
+          entity: cover.store_salon
+          name: 75%
+          tap_action:
+            action: call-service
+            service: cover.set_cover_position
+            service_data:
+              entity_id: cover.store_salon
+              position: 85
+          styles:
+            card:
+            - background-color: |
+                [[[
+                  const pos = states['cover.store_salon']?.attributes?.current_position ?? -1;
+                  return Math.abs(pos - 85) <= 2 ? 'rgba(0,180,0,0.25)' : 'transparent';
+                ]]]
+            - border: 1px solid white
+            - border-radius: 5px
+            - padding: 10px
+            - height: 40px
+            name:
+            - color: white
+            - font-size: 12px
+            - font-weight: bold
+        - type: custom:button-card
+          entity: cover.store_salon
+          name: 50%
+          tap_action:
+            action: call-service
+            service: cover.set_cover_position
+            service_data:
+              entity_id: cover.store_salon
+              position: 70
+          styles:
+            card:
+            - background-color: |
+                [[[
+                  const pos = states['cover.store_salon']?.attributes?.current_position ?? -1;
+                  return Math.abs(pos - 70) <= 2 ? 'rgba(0,180,0,0.25)' : 'transparent';
+                ]]]
+            - border: 1px solid white
+            - border-radius: 5px
+            - padding: 10px
+            - height: 40px
+            name:
+            - color: white
+            - font-size: 12px
+            - font-weight: bold
+        - type: custom:button-card
+          entity: cover.store_salon
+          name: 25%
+          tap_action:
+            action: call-service
+            service: cover.set_cover_position
+            service_data:
+              entity_id: cover.store_salon
+              position: 49
+          styles:
+            card:
+            - background-color: |
+                [[[
+                  const pos = states['cover.store_salon']?.attributes?.current_position ?? -1;
+                  return Math.abs(pos - 49) <= 2 ? 'rgba(0,180,0,0.25)' : 'transparent';
+                ]]]
+            - border: 1px solid white
+            - border-radius: 5px
+            - padding: 10px
+            - height: 40px
+            name:
+            - color: white
+            - font-size: 12px
+            - font-weight: bold
+        - type: custom:button-card
+          entity: cover.store_salon
+          name: 15%
+          tap_action:
+            action: call-service
+            service: cover.set_cover_position
+            service_data:
+              entity_id: cover.store_salon
+              position: 40
+          styles:
+            card:
+            - background-color: |
+                [[[
+                  const pos = states['cover.store_salon']?.attributes?.current_position ?? -1;
+                  return Math.abs(pos - 40) <= 2 ? 'rgba(0,180,0,0.25)' : 'transparent';
+                ]]]
+            - border: 1px solid white
+            - border-radius: 5px
+            - padding: 10px
+            - height: 40px
+            name:
+            - color: white
+            - font-size: 12px
+            - font-weight: bold
+        - type: custom:button-card
+          entity: cover.store_salon
+          name: 5%
+          tap_action:
+            action: call-service
+            service: cover.set_cover_position
+            service_data:
+              entity_id: cover.store_salon
+              position: 30
+          styles:
+            card:
+            - background-color: |
+                [[[
+                  const pos = states['cover.store_salon']?.attributes?.current_position ?? -1;
+                  return Math.abs(pos - 30) <= 2 ? 'rgba(0,180,0,0.25)' : 'transparent';
+                ]]]
+            - border: 1px solid white
+            - border-radius: 5px
+            - padding: 10px
+            - height: 40px
+            name:
+            - color: white
+            - font-size: 12px
+            - font-weight: bold
+        - type: custom:button-card
+          entity: cover.store_salon
+          name: 0%
+          tap_action:
+            action: call-service
+            service: cover.set_cover_position
+            service_data:
+              entity_id: cover.store_salon
+              position: 0
+          styles:
+            card:
+            - background-color: |
+                [[[
+                  const pos = states['cover.store_salon']?.attributes?.current_position ?? -1;
+                  return Math.abs(pos - 0) <= 2 ? 'rgba(0,180,0,0.25)' : 'transparent';
+                ]]]
+            - border: 1px solid white
+            - border-radius: 5px
+            - padding: 10px
+            - height: 40px
+            name:
+            - color: white
+            - font-size: 12px
+            - font-weight: bold
+  - type: custom:stack-in-card
+    mode: vertical
+    keep:
+      background: false
+      border_radius: true
+      box_shadow: false
+      margin: false
     card_mod:
       style: |
         ha-card {
-          background: transparent;
-          border: transparent;
-        }
-  - type: heading
-    icon: mdi:window-shutter
-    heading: STORES
-    heading_style: title
-    badges: []
-    tap_action:
-      action: navigate
-      navigation_path: /dashboard-tablette/0
-    layout_options:
-      grid_columns: full
-      grid_rows: 1
-  - card_mod:
-      style: |
-        ha-card {
-          border: none !important;
+          margin-top: 0px !important;
+          background: transparent !important;
+          border: 1px solid rgba(255, 255, 255, 0.40) !important;
+          border-radius: 16px !important;
+          padding: 6px !important;
           box-shadow: none !important;
-          background: none !important;
-          margin: 0px 0px -20px 0px;
-          padding: 0;
+          box-sizing: border-box !important;
+          max-width: 100% !important;
+          overflow: hidden !important;
+          --vertical-stack-card-margin: 0px;
+          --stack-card-margin: 0px;
+          --stack-card-gap: 6px;
         }
-    type: custom:stack-in-card
+    cards:
+    - type: custom:mushroom-light-card
+      entity: light.store_salon_dnd
+      grid_options:
+        columns: full
+        rows: 1
+      primary_info: name
+      secondary_info: state
+      fill_container: true
+      use_light_color: false
+      tap_action:
+        action: toggle
+      icon: phu:roller-shutter-switch
+      icon_color: green
+      icon_type: icon
+      hold_action:
+        action: none
+      double_tap_action:
+        action: none
+      name: Store Salon (Voyants commandes)
+      card_mod:
+        style: |
+          ha-card {
+            background: transparent;
+            border: transparent;
+          }
+- type: heading
+  icon: mdi:window-shutter
+  heading: STORES
+  heading_style: title
+  badges: []
+  tap_action:
+    action: navigate
+    navigation_path: /dashboard-tablette/0
+  layout_options:
+    grid_columns: full
+    grid_rows: 1
+- type: custom:stack-in-card
+  mode: vertical
+  keep:
+    background: false
+    border_radius: true
+    box_shadow: false
+    margin: false
+  card_mod:
+    style: |
+      ha-card {
+        margin-top: 0px !important;
+        background: transparent !important;
+        border: 1px solid rgba(255, 255, 255, 0.40) !important;
+        border-radius: 16px !important;
+        padding: 6px !important;
+        box-shadow: none !important;
+        box-sizing: border-box !important;
+        max-width: 100% !important;
+        overflow: hidden !important;
+        --vertical-stack-card-margin: 0px;
+        --stack-card-margin: 0px;
+        --stack-card-gap: 6px;
+      }
+  cards:
+  - type: custom:stack-in-card
     mode: vertical
     keep:
+      background: false
+      border_radius: true
       box_shadow: false
       margin: false
-      border_radius: false
-      background: false
-      outer_padding: false
+    card_mod:
+      style: |
+        ha-card {
+          margin-top: 0px !important;
+          background: transparent !important;
+          border: 1px solid rgba(255, 255, 255, 0.40) !important;
+          border-radius: 16px !important;
+          padding: 6px !important;
+          box-shadow: none !important;
+          box-sizing: border-box !important;
+          max-width: 100% !important;
+          overflow: hidden !important;
+          --vertical-stack-card-margin: 0px;
+          --stack-card-margin: 0px;
+          --stack-card-gap: 6px;
+        }
     cards:
-      - type: custom:bubble-card
+    - card_mod:
+        style: |
+          ha-card {
+            border: none !important;
+            box-shadow: none !important;
+            background: none !important;
+            margin: 0px 0px -20px 0px;
+            padding: 0;
+          }
+      type: custom:stack-in-card
+      mode: vertical
+      keep:
+        box_shadow: false
+        margin: false
+        border_radius: false
+        background: false
+        outer_padding: false
+      cards:
+      - card_layout: normal
         card_type: separator
-        name: CONDITIONS
         icon: mdi:weather-partly-cloudy
+        name: CONDITIONS
         rows: 2
         styles: |-
           .bubble-line {
             background: var(--primary-text-color);
             opacity: 1;
           }
-        card_layout: normal
+        type: custom:bubble-card
       - type: custom:mod-card
         card_mod:
           style: |
@@ -407,54 +576,78 @@ cards:
             ha-card {
               margin: 0;
             }
-  - type: heading
-    icon: ""
-    heading_style: title
-    badges:
+    - type: heading
+      icon: ''
+      heading_style: title
+      badges:
       - type: entity
         show_state: true
         show_icon: true
         entity: sensor.th_balcon_nord_temperature
         color: green
-    heading: Auto open at +18° or auto close at +25°
+      heading: Auto open at +18° or auto close at +25°
+      card_mod:
+        style: |
+          ha-card {
+            border: none !important;
+            box-shadow: none !important;
+            background: none !important;
+            margin: 3px 0px 0px 90px;
+            padding: 0;
+          }
+  - type: custom:stack-in-card
+    mode: vertical
+    keep:
+      background: false
+      border_radius: true
+      box_shadow: false
+      margin: false
     card_mod:
       style: |
         ha-card {
-          border: none !important;
+          margin-top: 0px !important;
+          background: transparent !important;
+          border: 1px solid rgba(255, 255, 255, 0.40) !important;
+          border-radius: 16px !important;
+          padding: 6px !important;
           box-shadow: none !important;
-          background: none !important;
-          margin: 3px 0px 0px 90px;
-          padding: 0;
+          box-sizing: border-box !important;
+          max-width: 100% !important;
+          overflow: hidden !important;
+          --vertical-stack-card-margin: 0px;
+          --stack-card-margin: 0px;
+          --stack-card-gap: 6px;
         }
-  - card_mod:
-      style: |
-        ha-card {
-          border: none !important;
-          box-shadow: none !important;
-          background: none !important;
-          margin: 0px 0px 0px 0px;
-          padding: 0;
-        }
-    type: custom:stack-in-card
-    mode: vertical
-    keep:
-      box_shadow: false
-      margin: false
-      border_radius: false
-      background: false
-      outer_padding: false
     cards:
-      - type: custom:bubble-card
+    - card_mod:
+        style: |
+          ha-card {
+            border: none !important;
+            box-shadow: none !important;
+            background: none !important;
+            margin: 0px 0px 0px 0px;
+            padding: 0;
+          }
+      type: custom:stack-in-card
+      mode: vertical
+      keep:
+        box_shadow: false
+        margin: false
+        border_radius: false
+        background: false
+        outer_padding: false
+      cards:
+      - card_layout: normal
         card_type: separator
-        name: STORE BUREAU
         icon: mdi:window-shutter
+        name: STORE BUREAU
         rows: 2
         styles: |-
           .bubble-line {
             background: var(--primary-text-color);
             opacity: 1;
           }
-        card_layout: normal
+        type: custom:bubble-card
       - type: custom:mod-card
         card_mod:
           style: |
@@ -465,10 +658,10 @@ cards:
             ha-card {
               margin: 0;
             }
-  - type: heading
-    icon: phu:sliding-window-door-close
-    heading_style: title
-    badges:
+    - type: heading
+      icon: phu:sliding-window-door-close
+      heading_style: title
+      badges:
       - type: entity
         show_state: true
         show_icon: true
@@ -483,35 +676,35 @@ cards:
         color: state
         tap_action:
           action: more-info
-    heading: Fenêtre Bureau
-    card_mod:
-      style: |
-        ha-card {
-          border: none !important;
-          box-shadow: none !important;
-          background: none !important;
-          margin: 0px 0px 0px 0px;
-          padding: 0;
-        }
-  - type: vertical-stack
-    cards:
+      heading: Fenêtre Bureau
+      card_mod:
+        style: |
+          ha-card {
+            border: none !important;
+            box-shadow: none !important;
+            background: none !important;
+            margin: 0px 0px 0px 0px;
+            padding: 0;
+          }
+    - type: vertical-stack
+      cards:
       - type: custom:enhanced-shutter-card
         entities:
-          - entity: cover.store_bureau
-            name: Bureau
-            name_disabled: true
-            opening_disabled: true
-            passive_mode: false
-            resize_height_pct: 100
-            resize_width_pct: 130
-            title_position: bottom
-            opening_position: bottom
-            inline_header: true
-            view_image: " "
-            buttons_position: left
-            signal_entity: sensor.store_bureau_signal_strength
-            shutter_slat_image: esc-shutter-slat.png
-            shutter_bottom_image: esc-shutter-bottom.png
+        - entity: cover.store_bureau
+          name: Bureau
+          name_disabled: true
+          opening_disabled: true
+          passive_mode: false
+          resize_height_pct: 100
+          resize_width_pct: 130
+          title_position: bottom
+          opening_position: bottom
+          inline_header: true
+          view_image: ' '
+          buttons_position: left
+          signal_entity: sensor.store_bureau_signal_strength
+          shutter_slat_image: esc-shutter-slat.png
+          shutter_bottom_image: esc-shutter-bottom.png
         card_mod:
           style: |
             ha-card {
@@ -523,201 +716,253 @@ cards:
       - type: custom:button-card
         entity: sensor.store_bureau_status
         entities:
-          - sensor.store_bureau_status
-          - cover.store_bureau
+        - sensor.store_bureau_status
+        - cover.store_bureau
         triggers_update:
-          - sensor.store_bureau_status
-          - cover.store_bureau
+        - sensor.store_bureau_status
+        - cover.store_bureau
         show_name: false
         show_icon: false
         show_state: true
         styles:
           card:
-            - background: transparent
-            - border: none
-            - box-shadow: none
-            - margin-top: "-40px"
-            - height: 30px
+          - background: transparent
+          - border: none
+          - box-shadow: none
+          - margin-top: -40px
+          - height: 30px
           state:
-            - font-size: 14px
-            - justify-self: center
+          - font-size: 14px
+          - justify-self: center
         state_display: |
           [[[
             return 'Bureau : ' + entity.state;
           ]]]
       - type: horizontal-stack
         cards:
-          - type: custom:button-card
-            entity: cover.store_bureau
-            name: 100%
-            tap_action:
-              action: call-service
-              service: cover.set_cover_position
-              service_data:
-                entity_id: cover.store_bureau
-                position: 100
-            styles:
-              card:
-                - background-color: |
-                    [[[
-                      const pos = states['cover.store_bureau']?.attributes?.current_position ?? -1;
-                      return Math.abs(pos - 100) <= 2 ? 'rgba(0,180,0,0.25)' : 'transparent';
-                    ]]]
-                - border: 1px solid white
-                - border-radius: 5px
-                - padding: 10px
-                - height: 40px
-              name:
-                - color: white
-                - font-size: 12px
-                - font-weight: bold
-          - type: custom:button-card
-            entity: cover.store_bureau
-            name: 75%
-            tap_action:
-              action: call-service
-              service: cover.set_cover_position
-              service_data:
-                entity_id: cover.store_bureau
-                position: 85
-            styles:
-              card:
-                - background-color: |
-                    [[[
-                      const pos = states['cover.store_bureau']?.attributes?.current_position ?? -1;
-                      return Math.abs(pos - 85) <= 2 ? 'rgba(0,180,0,0.25)' : 'transparent';
-                    ]]]
-                - border: 1px solid white
-                - border-radius: 5px
-                - padding: 10px
-                - height: 40px
-              name:
-                - color: white
-                - font-size: 12px
-                - font-weight: bold
-          - type: custom:button-card
-            entity: cover.store_bureau
-            name: 50%
-            tap_action:
-              action: call-service
-              service: cover.set_cover_position
-              service_data:
-                entity_id: cover.store_bureau
-                position: 70
-            styles:
-              card:
-                - background-color: |
-                    [[[
-                      const pos = states['cover.store_bureau']?.attributes?.current_position ?? -1;
-                      return Math.abs(pos - 70) <= 2 ? 'rgba(0,180,0,0.25)' : 'transparent';
-                    ]]]
-                - border: 1px solid white
-                - border-radius: 5px
-                - padding: 10px
-                - height: 40px
-              name:
-                - color: white
-                - font-size: 12px
-                - font-weight: bold
-          - type: custom:button-card
-            entity: cover.store_bureau
-            name: 25%
-            tap_action:
-              action: call-service
-              service: cover.set_cover_position
-              service_data:
-                entity_id: cover.store_bureau
-                position: 49
-            styles:
-              card:
-                - background-color: |
-                    [[[
-                      const pos = states['cover.store_bureau']?.attributes?.current_position ?? -1;
-                      return Math.abs(pos - 49) <= 2 ? 'rgba(0,180,0,0.25)' : 'transparent';
-                    ]]]
-                - border: 1px solid white
-                - border-radius: 5px
-                - padding: 10px
-                - height: 40px
-              name:
-                - color: white
-                - font-size: 12px
-                - font-weight: bold
-          - type: custom:button-card
-            entity: cover.store_bureau
-            name: 10%
-            tap_action:
-              action: call-service
-              service: cover.set_cover_position
-              service_data:
-                entity_id: cover.store_bureau
-                position: 30
-            styles:
-              card:
-                - background-color: |
-                    [[[
-                      const pos = states['cover.store_bureau']?.attributes?.current_position ?? -1;
-                      return Math.abs(pos - 30) <= 2 ? 'rgba(0,180,0,0.25)' : 'transparent';
-                    ]]]
-                - border: 1px solid white
-                - border-radius: 5px
-                - padding: 10px
-                - height: 40px
-              name:
-                - color: white
-                - font-size: 12px
-                - font-weight: bold
-          - type: custom:button-card
-            entity: cover.store_bureau
-            name: 0%
-            tap_action:
-              action: call-service
-              service: cover.set_cover_position
-              service_data:
-                entity_id: cover.store_bureau
-                position: 0
-            styles:
-              card:
-                - background-color: |
-                    [[[
-                      const pos = states['cover.store_bureau']?.attributes?.current_position ?? -1;
-                      return Math.abs(pos - 0) <= 2 ? 'rgba(0,180,0,0.25)' : 'transparent';
-                    ]]]
-                - border: 1px solid white
-                - border-radius: 5px
-                - padding: 10px
-                - height: 40px
-              name:
-                - color: white
-                - font-size: 12px
-                - font-weight: bold
-  - type: custom:mushroom-light-card
-    entity: light.store_bureau_dnd
-    grid_options:
-      columns: full
-      rows: 1
-    primary_info: name
-    secondary_info: state
-    fill_container: true
-    use_light_color: false
-    tap_action:
-      action: toggle
-    icon: phu:roller-shutter-switch
-    icon_color: green
-    icon_type: icon
-    hold_action:
-      action: none
-    double_tap_action:
-      action: none
-    name: Store Bureau (Voyants commandes)
+        - type: custom:button-card
+          entity: cover.store_bureau
+          name: 100%
+          tap_action:
+            action: call-service
+            service: cover.set_cover_position
+            service_data:
+              entity_id: cover.store_bureau
+              position: 100
+          styles:
+            card:
+            - background-color: |
+                [[[
+                  const pos = states['cover.store_bureau']?.attributes?.current_position ?? -1;
+                  return Math.abs(pos - 100) <= 2 ? 'rgba(0,180,0,0.25)' : 'transparent';
+                ]]]
+            - border: 1px solid white
+            - border-radius: 5px
+            - padding: 10px
+            - height: 40px
+            name:
+            - color: white
+            - font-size: 12px
+            - font-weight: bold
+        - type: custom:button-card
+          entity: cover.store_bureau
+          name: 75%
+          tap_action:
+            action: call-service
+            service: cover.set_cover_position
+            service_data:
+              entity_id: cover.store_bureau
+              position: 85
+          styles:
+            card:
+            - background-color: |
+                [[[
+                  const pos = states['cover.store_bureau']?.attributes?.current_position ?? -1;
+                  return Math.abs(pos - 85) <= 2 ? 'rgba(0,180,0,0.25)' : 'transparent';
+                ]]]
+            - border: 1px solid white
+            - border-radius: 5px
+            - padding: 10px
+            - height: 40px
+            name:
+            - color: white
+            - font-size: 12px
+            - font-weight: bold
+        - type: custom:button-card
+          entity: cover.store_bureau
+          name: 50%
+          tap_action:
+            action: call-service
+            service: cover.set_cover_position
+            service_data:
+              entity_id: cover.store_bureau
+              position: 70
+          styles:
+            card:
+            - background-color: |
+                [[[
+                  const pos = states['cover.store_bureau']?.attributes?.current_position ?? -1;
+                  return Math.abs(pos - 70) <= 2 ? 'rgba(0,180,0,0.25)' : 'transparent';
+                ]]]
+            - border: 1px solid white
+            - border-radius: 5px
+            - padding: 10px
+            - height: 40px
+            name:
+            - color: white
+            - font-size: 12px
+            - font-weight: bold
+        - type: custom:button-card
+          entity: cover.store_bureau
+          name: 25%
+          tap_action:
+            action: call-service
+            service: cover.set_cover_position
+            service_data:
+              entity_id: cover.store_bureau
+              position: 49
+          styles:
+            card:
+            - background-color: |
+                [[[
+                  const pos = states['cover.store_bureau']?.attributes?.current_position ?? -1;
+                  return Math.abs(pos - 49) <= 2 ? 'rgba(0,180,0,0.25)' : 'transparent';
+                ]]]
+            - border: 1px solid white
+            - border-radius: 5px
+            - padding: 10px
+            - height: 40px
+            name:
+            - color: white
+            - font-size: 12px
+            - font-weight: bold
+        - type: custom:button-card
+          entity: cover.store_bureau
+          name: 15%
+          tap_action:
+            action: call-service
+            service: cover.set_cover_position
+            service_data:
+              entity_id: cover.store_bureau
+              position: 35
+          styles:
+            card:
+            - background-color: |
+                [[[
+                  const pos = states['cover.store_bureau']?.attributes?.current_position ?? -1;
+                  return Math.abs(pos - 35) <= 2 ? 'rgba(0,180,0,0.25)' : 'transparent';
+                ]]]
+            - border: 1px solid white
+            - border-radius: 5px
+            - padding: 10px
+            - height: 40px
+            name:
+            - color: white
+            - font-size: 12px
+            - font-weight: bold
+        - type: custom:button-card
+          entity: cover.store_bureau
+          name: 5%
+          tap_action:
+            action: call-service
+            service: cover.set_cover_position
+            service_data:
+              entity_id: cover.store_bureau
+              position: 22
+          styles:
+            card:
+            - background-color: |
+                [[[
+                  const pos = states['cover.store_bureau']?.attributes?.current_position ?? -1;
+                  return Math.abs(pos - 22) <= 2 ? 'rgba(0,180,0,0.25)' : 'transparent';
+                ]]]
+            - border: 1px solid white
+            - border-radius: 5px
+            - padding: 10px
+            - height: 40px
+            name:
+            - color: white
+            - font-size: 12px
+            - font-weight: bold
+        - type: custom:button-card
+          entity: cover.store_bureau
+          name: 0%
+          tap_action:
+            action: call-service
+            service: cover.set_cover_position
+            service_data:
+              entity_id: cover.store_bureau
+              position: 0
+          styles:
+            card:
+            - background-color: |
+                [[[
+                  const pos = states['cover.store_bureau']?.attributes?.current_position ?? -1;
+                  return Math.abs(pos - 0) <= 2 ? 'rgba(0,180,0,0.25)' : 'transparent';
+                ]]]
+            - border: 1px solid white
+            - border-radius: 5px
+            - padding: 10px
+            - height: 40px
+            name:
+            - color: white
+            - font-size: 12px
+            - font-weight: bold
+  - type: custom:stack-in-card
+    mode: vertical
+    keep:
+      background: false
+      border_radius: true
+      box_shadow: false
+      margin: false
     card_mod:
       style: |
         ha-card {
-          border: none !important;
+          margin-top: 0px !important;
+          background: transparent !important;
+          border: 1px solid rgba(255, 255, 255, 0.40) !important;
+          border-radius: 16px !important;
+          padding: 6px !important;
           box-shadow: none !important;
-          background: none !important;
+          box-sizing: border-box !important;
+          max-width: 100% !important;
+          overflow: hidden !important;
+          --vertical-stack-card-margin: 0px;
+          --stack-card-margin: 0px;
+          --stack-card-gap: 6px;
         }
-  - type: custom:streamline-card
-    template: nav_bar
+    cards:
+    - type: custom:mushroom-light-card
+      entity: light.store_bureau_dnd
+      grid_options:
+        columns: full
+        rows: 1
+      primary_info: name
+      secondary_info: state
+      fill_container: true
+      use_light_color: false
+      tap_action:
+        action: toggle
+      icon: phu:roller-shutter-switch
+      icon_color: green
+      icon_type: icon
+      hold_action:
+        action: none
+      double_tap_action:
+        action: none
+      name: Store Bureau (Voyants commandes)
+      card_mod:
+        style: |
+          ha-card {
+            border: none !important;
+            box-shadow: none !important;
+            background: none !important;
+          }
+- type: custom:streamline-card
+  template: nav_bar
+
 # annotations_log:
 # [2026-12-16] Remplacement de 4 separateur(s) text-divider-row par custom:bubble-card separator
+# [2026-12-22] L3C3 : alignement du local sur la prod HA (7 boutons preset Salon/Bureau, config_hash 56b7a7cbff7a2280)
+# [2026-12-22] L3C3 : ajout des cadres externes et internes (style L2C3, border 1px rgba 0.40, radius 16px, padding 6px, gap 6px) pour Store Salon et Store Bureau
+# [2026-12-22] L3C3 : correction ecart vertical des cadres internes (margin-top 6px -> 0px + --stack-card-gap 6px)

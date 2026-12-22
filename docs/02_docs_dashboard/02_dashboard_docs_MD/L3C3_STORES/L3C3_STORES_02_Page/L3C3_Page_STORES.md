@@ -364,4 +364,6 @@ Affichées via `custom:mushroom-light-card` avec icône `phu:roller-shutter-swit
 <!-- obsidian-wikilinks -->
 ---
 *Liens : [[DEPENDANCES_GLOBALES]]  [[L3C3_Vignette_STORES]]*
-<!-- annotations_log: [2026-11-28] L3C3 : lot 2 verif fiches: chemin YAML cite mis au reel (L3C3_Page_STORES.yaml) -->
+<!-- annotations_log: [2026-11-28] L3C3 : lot 2 verif fiches: chemin YAML cite mis au reel (L3C3_Page_STORES.yaml) [2026-12-22] L3C3 : ajout des cadres externes et internes (style L2C3, padding 6px, gap 6px) pour Store Salon et Store Bureau
+[2026-12-22] L3C3 : correction ecart vertical des cadres internes (margin-top 0px + --stack-card-gap 6px)
+-->

@@ -1,5 +1,400 @@
-type: grid
-cards:
+max_columns: 3
+sections:
+- type: grid
+  cards:
+  - type: heading
+    icon: mdi:home-assistant
+    heading: H.A. SERVER
+    heading_style: title
+    badges: []
+    tap_action:
+      action: navigate
+      navigation_path: /dashboard-tablette/0
+    layout_options:
+      grid_columns: full
+      grid_rows: 1
+  - type: shortcut
+    label: Marketplace
+    icon: mdi:store
+    tap_action:
+      action: navigate
+      navigation_path: /marketplace
+    grid_options:
+      columns: full
+  - type: custom:stack-in-card
+    mode: vertical
+    keep:
+      background: false
+      border_radius: true
+      box_shadow: false
+      margin: false
+    card_mod:
+      style: |
+        ha-card {
+          margin-top: 0px !important;
+          background: transparent !important;
+          border: 1px solid rgba(255, 255, 255, 0.40) !important;
+          border-radius: 16px !important;
+          padding: 6px !important;
+          box-shadow: none !important;
+          box-sizing: border-box !important;
+          max-width: 100% !important;
+          overflow: hidden !important;
+          --vertical-stack-card-margin: 0px;
+          --stack-card-margin: 0px;
+          --stack-card-gap: 6px;
+        }
+    cards:
+    - type: custom:stack-in-card
+      mode: vertical
+      keep:
+        background: false
+        border_radius: true
+        box_shadow: false
+        margin: false
+      card_mod:
+        style: |
+          ha-card {
+            margin-top: 0px !important;
+            background: transparent !important;
+            border: 1px solid rgba(255, 255, 255, 0.40) !important;
+            border-radius: 16px !important;
+            padding: 6px !important;
+            box-shadow: none !important;
+            box-sizing: border-box !important;
+            max-width: 100% !important;
+            overflow: hidden !important;
+            --vertical-stack-card-margin: 0px;
+            --stack-card-margin: 0px;
+            --stack-card-gap: 6px;
+          }
+      cards:
+      - type: custom:button-card
+        show_name: false
+        show_icon: false
+        show_state: false
+        card_mod:
+          style: |
+            ha-card {
+              pointer-events: none;
+              background: transparent !important;
+              box-shadow: none !important;
+              border: none !important;
+            }
+        styles:
+          grid:
+          - grid-template-areas: '"card1 card2 card3" '
+          - grid-template-columns: 1fr auto 0.02fr
+          - grid-template-rows: auto
+          card:
+          - margin-top: 0px
+          - padding: 5px 0px 5px 10px
+          - background: rgba(0,0,0,0)
+          - overflow: visible
+          custom_fields:
+            card1: null
+            card2:
+            - align-self: top
+            - height: 100%
+        custom_fields:
+          card1:
+            card:
+              type: custom:mushroom-title-card
+              title: Home Assistant Server
+              subtitle: |-
+                Supervisor v{{ state_attr('update.home_assistant_supervisor_update', 'installed_version') }}
+                Core v{{ state_attr('update.home_assistant_core_update', 'installed_version') }}
+                OS v{{ state_attr('update.home_assistant_operating_system_update', 'installed_version') }}
+              alignment: start
+              card_mod:
+                style: |
+                  .header {
+                    padding: 0px !important;
+                  }
+                  .subtitle {
+                    white-space: pre-line !important;
+                  }
+          card2:
+            card:
+              type: markdown
+              content: |-
+                {% set maj=integration_entities('hassio')|select('search','update.home')|select('is_state','on')|list|count|int(2) %}  {% set total=integration_entities('hassio')|select('search','update.home')|list|count|int(2) %}  {% if maj == 0 %} <ha-alert alert-type="success" title="{{maj}}  MàJ
+                 sur {{total}}"></ha-alert> {% elif maj == 1 %} <ha-alert
+                alert-type="warning" title="{{maj}} MàJ sur {{total}}"></ha-alert> {% elif maj > 1 %} <ha-alert alert-type="warning" title="{{maj}} mises a jour sur {{total}}"></ha-alert></ha-alert> {% else %} {% endif %}
+              card_mod:
+                style: |
+                  :host {
+                    --ha-card-margin: 0px;
+                    --ha-card-border-color: transparent !important;
+                    --card-background-color: transparent !important;
+                  }
+                  ha-markdown.no-header {
+                    margin: 0px !important;
+                  }
+                  ha-card {
+                      font-size: 1rem;
+                    --mdc-icon-size: 1.3rem;
+                    white-space: nowrap;
+                   }
+    - type: custom:stack-in-card
+      mode: vertical
+      keep:
+        background: false
+        border_radius: true
+        box_shadow: false
+        margin: false
+      card_mod:
+        style: |
+          ha-card {
+            margin-top: 0px !important;
+            background: transparent !important;
+            border: 1px solid rgba(255, 255, 255, 0.40) !important;
+            border-radius: 16px !important;
+            padding: 6px !important;
+            box-shadow: none !important;
+            box-sizing: border-box !important;
+            max-width: 100% !important;
+            overflow: hidden !important;
+            --vertical-stack-card-margin: 0px;
+            --stack-card-margin: 0px;
+            --stack-card-gap: 6px;
+          }
+      cards:
+      - type: vertical-stack
+        cards:
+        - type: horizontal-stack
+          cards:
+          - type: custom:mushroom-update-card
+            entity: update.home_assistant_supervisor_update
+            name: HA Supervisor
+            show_buttons_control: true
+            icon_type: entity-picture
+            card_mod:
+              style: |
+                ha-card {
+                  border: 1px solid rgba(255, 255, 255, 0.40) !important;
+                }
+          - type: custom:mushroom-template-card
+            primary: Version Information
+            secondary: |-
+              Installed v{{ state_attr('update.home_assistant_supervisor_update', 'installed_version')}}
+              Latest v{{ state_attr('update.home_assistant_supervisor_update', 'latest_version')}}
+            icon: mdi:package-variant-closed
+            multiline_secondary: true
+            fill_container: true
+            entity: update.home_assistant_core_update
+            tap_action:
+              action: more-info
+            icon_color: |-
+              {% if is_state('update.home_assistant_supervisor_update', 'on') %}
+                orange
+              {% else %}
+                green
+              {% endif %}
+            badge_color: |-
+              {% if is_state('update.home_assistant_supervisor_update', 'on') %}
+                red
+              {% else %}
+                blue
+              {% endif %}
+            badge_icon: |-
+              {% if is_state('update.home_assistant_supervisor_update', 'on') %}
+                mdi:help
+              {% else %}
+                mdi:check-bold
+              {% endif %}
+            card_mod:
+              style: |
+                ha-card {
+                  pointer-events: none;
+                  border: 1px solid rgba(255, 255, 255, 0.40) !important;
+                }
+        - type: horizontal-stack
+          cards:
+          - type: custom:mushroom-update-card
+            entity: update.home_assistant_core_update
+            name: HA Core
+            show_buttons_control: true
+            icon_type: entity-picture
+            fill_container: false
+            card_mod:
+              style: |
+                ha-card {
+                  border: 1px solid rgba(255, 255, 255, 0.40) !important;
+                }
+          - type: custom:mushroom-template-card
+            primary: Version Information
+            secondary: |-
+              Installed v{{ state_attr('update.home_assistant_core_update', 'installed_version')}}
+              Latest v{{ state_attr('update.home_assistant_core_update', 'latest_version')}}
+            icon: mdi:package-variant-closed
+            multiline_secondary: true
+            fill_container: true
+            entity: update.home_assistant_core_update
+            tap_action:
+              action: more-info
+            icon_color: |-
+              {% if is_state('update.home_assistant_core_update', 'on') %}
+                orange
+              {% else %}
+                green
+              {% endif %}
+            badge_color: |-
+              {% if is_state('update.home_assistant_core_update', 'on') %}
+                red
+              {% else %}
+                blue
+              {% endif %}
+            badge_icon: |-
+              {% if is_state('update.home_assistant_core_update', 'on') %}
+                mdi:help
+              {% else %}
+                mdi:check-bold
+              {% endif %}
+            card_mod:
+              style: |
+                ha-card {
+                  pointer-events: none;
+                  border: 1px solid rgba(255, 255, 255, 0.40) !important;
+                }
+        - type: horizontal-stack
+          cards:
+          - type: custom:mushroom-update-card
+            entity: update.home_assistant_operating_system_update
+            name: HA OS
+            show_buttons_control: true
+            icon_type: entity-picture
+            card_mod:
+              style: |
+                ha-card {
+                  border: 1px solid rgba(255, 255, 255, 0.40) !important;
+                }
+          - type: custom:mushroom-template-card
+            primary: Version Information
+            secondary: |-
+              Installed v{{ state_attr('update.home_assistant_operating_system_update', 'installed_version')}}
+              Latest v{{ state_attr('update.home_assistant_operating_system_update', 'latest_version')}}
+            icon: mdi:package-variant-closed
+            multiline_secondary: true
+            fill_container: true
+            entity: update.home_assistant_operating_system_update
+            tap_action:
+              action: more-info
+            icon_color: |-
+              {% if is_state('update.home_assistant_operating_system_update', 'on') %}
+                orange
+              {% else %}
+                green
+              {% endif %}
+            badge_color: |-
+              {% if is_state('update.home_assistant_operating_system_update', 'on') %}
+                red
+              {% else %}
+                blue
+              {% endif %}
+            badge_icon: |-
+              {% if is_state('update.home_assistant_operating_system_update', 'on') %}
+                mdi:help
+              {% else %}
+                mdi:check-bold
+              {% endif %}
+            card_mod:
+              style: |
+                ha-card {
+                  pointer-events: none;
+                  border: 1px solid rgba(255, 255, 255, 0.40) !important;
+                }
+    - type: custom:stack-in-card
+      mode: vertical
+      keep:
+        background: false
+        border_radius: true
+        box_shadow: false
+        margin: false
+      card_mod:
+        style: |
+          ha-card {
+            margin-top: 0px !important;
+            background: transparent !important;
+            border: 1px solid rgba(255, 255, 255, 0.40) !important;
+            border-radius: 16px !important;
+            padding: 6px !important;
+            box-shadow: none !important;
+            box-sizing: border-box !important;
+            max-width: 100% !important;
+            overflow: hidden !important;
+            --vertical-stack-card-margin: 0px;
+            --stack-card-margin: 0px;
+            --stack-card-gap: 6px;
+          }
+      cards:
+      - type: vertical-stack
+        cards:
+        - type: custom:button-card
+          show_name: false
+          show_icon: false
+          show_state: false
+          card_mod:
+            style: |
+              ha-card {
+                pointer-events: none;
+                background: transparent !important;
+                box-shadow: none !important;
+                border: none !important;
+              }
+          styles:
+            grid:
+            - grid-template-areas: '"card1 card2 card3" '
+            - grid-template-columns: 1fr auto 0.02fr
+            - grid-template-rows: auto
+            card:
+            - padding: 5px 0px 5px 10px
+            - background: rgba(0,0,0,0)
+            - overflow: visible
+            custom_fields:
+              card1: null
+              card2:
+              - align-self: top
+              - height: 100%
+          custom_fields:
+            card1:
+              card:
+                type: custom:mushroom-title-card
+                title: Marketplace
+                subtitle: Intégré au core v{{ state_attr('update.home_assistant_core_update', 'installed_version') }}
+                alignment: start
+                card_mod:
+                  style: ".header {\n  padding: 0px !important;\n}\nha-card {\n    \n }\n"
+            card2:
+              card:
+                type: markdown
+                content: '{% set maj=integration_entities(''marketplace'')|select(''match'',''update.'')|select(''is_state'',''on'')|list|count|int(0) %}  {% set total=integration_entities(''marketplace'')|select(''match'',''update.'')|list|count|int(0) %}  {% if maj == 0 %} <ha-alert alert-type="success" title="Marketplace : {{maj}} MàJ sur {{total}}"></ha-alert> {% else %} <ha-alert alert-type="warning" title="Marketplace : {{maj}} MàJ sur {{total}}"></ha-alert> {% endif %}'
+                card_mod:
+                  style: |
+                    :host {
+                      --ha-card-margin: 0px;
+                      --ha-card-border-color: transparent !important;
+                      --card-background-color: transparent !important;
+                    }
+                    ha-markdown.no-header {
+                      margin: 0px !important;
+                    }
+                    ha-card {
+                            font-size: 1rem;
+                      --mdc-icon-size: 1.3rem;
+                      white-space: nowrap;
+                     }
+        - type: custom:mushroom-chips-card
+          chips:
+          - type: template
+            icon: mdi:web
+            icon_color: blue
+            content: Release Changelog
+            tap_action:
+              action: url
+              url_path: https://www.home-assistant.io/latest-release-notes/
+- type: grid
+  cards:
   - type: heading
     icon: mdi:home-assistant
     heading: H.A. UPDATE
@@ -11,8 +406,54 @@ cards:
     layout_options:
       grid_columns: full
       grid_rows: 1
-  - type: vertical-stack
+  - type: custom:stack-in-card
+    mode: vertical
+    keep:
+      background: false
+      border_radius: true
+      box_shadow: false
+      margin: false
+    card_mod:
+      style: |
+        ha-card {
+          margin-top: 0px !important;
+          background: transparent !important;
+          border: 1px solid rgba(255, 255, 255, 0.40) !important;
+          border-radius: 16px !important;
+          padding: 6px !important;
+          box-shadow: none !important;
+          box-sizing: border-box !important;
+          max-width: 100% !important;
+          overflow: hidden !important;
+          --vertical-stack-card-margin: 0px;
+          --stack-card-margin: 0px;
+          --stack-card-gap: 6px;
+        }
     cards:
+    - type: custom:stack-in-card
+      mode: vertical
+      keep:
+        background: false
+        border_radius: true
+        box_shadow: false
+        margin: false
+      card_mod:
+        style: |
+          ha-card {
+            margin-top: 0px !important;
+            background: transparent !important;
+            border: 1px solid rgba(255, 255, 255, 0.40) !important;
+            border-radius: 16px !important;
+            padding: 6px !important;
+            box-shadow: none !important;
+            box-sizing: border-box !important;
+            max-width: 100% !important;
+            overflow: hidden !important;
+            --vertical-stack-card-margin: 0px;
+            --stack-card-margin: 0px;
+            --stack-card-gap: 6px;
+          }
+      cards:
       - type: custom:button-card
         show_name: false
         show_icon: false
@@ -21,22 +462,25 @@ cards:
           style: |
             ha-card {
               pointer-events: none;
+              background: transparent !important;
+              box-shadow: none !important;
+              border: none !important;
             }
         styles:
           grid:
-            - grid-template-areas: '"card1 card2 card3"'
-            - grid-template-columns: 1fr 0.63fr 0.1fr
-            - grid-template-rows: 1fr
+          - grid-template-areas: '"card1 card2 card3"'
+          - grid-template-columns: 1fr 0.63fr 0.1fr
+          - grid-template-rows: 1fr
           card:
-            - margin-top: 1.5rem
-            - padding: 5px 0px 5px 10px
-            - background: rgba(0,0,0,0)
+          - margin-top: 0px
+          - padding: 5px 0px 5px 10px
+          - background: rgba(0,0,0,0)
           custom_fields:
             card1:
-              - width: 90%
+            - width: 90%
             card2:
-              - align-self: top
-              - height: 100%
+            - align-self: top
+            - height: 100%
         custom_fields:
           card1:
             card:
@@ -54,19 +498,7 @@ cards:
           card2:
             card:
               type: markdown
-              content: >-
-                {% set
-                rejet=['update.home_assistant_core_update','update.home_assistant_operating_system_update','update.home_assistant_supervisor_update']
-                %}  {% set
-                maj=integration_entities('hassio')|select('search','update.')|select('is_state','on')|reject('in',rejet)|list|count|int(2)
-                %}  {% set
-                total=integration_entities('hassio')|select('search','update.')|reject('in',rejet)|list|count|int(2)
-                %}  {% if maj == 0 %} <ha-alert alert-type="success"
-                title="{{maj}} MàJ sur {{total}}" > {% elif maj == 1 %}
-                <ha-alert alert-type="warning" title="{{maj}} MàJ sur {{total}}"
-                > {% elif maj > 1 %} <ha-alert alert-type="warning"
-                title="{{maj}} Màj sur {{total}}" ></ha-alert> {% else %} {%
-                endif %}
+              content: '{% set rejet=[''update.home_assistant_core_update'',''update.home_assistant_operating_system_update'',''update.home_assistant_supervisor_update''] %}  {% set maj=integration_entities(''hassio'')|select(''search'',''update.'')|select(''is_state'',''on'')|reject(''in'',rejet)|list|count|int(2) %}  {% set total=integration_entities(''hassio'')|select(''search'',''update.'')|reject(''in'',rejet)|list|count|int(2) %}  {% if maj == 0 %} <ha-alert alert-type="success" title="{{maj}} MàJ sur {{total}}"></ha-alert> {% elif maj == 1 %} <ha-alert alert-type="warning" title="{{maj}} MàJ sur {{total}}"></ha-alert> {% elif maj > 1 %} <ha-alert alert-type="warning" title="{{maj}} Màj sur {{total}}" ></ha-alert> {% else %} {% endif %}'
               card_mod:
                 style: |
                   :host {
@@ -77,9 +509,7 @@ cards:
                   ha-markdown.no-header {
                     padding: 0px !important;
                     margin: 0px !important;
-                    margin-right: 3em !important;
-                    margin-left: -3em !important;
-                  }
+                      }
                   ha-card {
                     font-size: 1rem;
                     --mdc-icon-size: 1.3rem;
@@ -90,96 +520,131 @@ cards:
         card_param: cards
         filter:
           include:
-            - domain: update
-              state: 'on'
-              options:
-                type: custom:button-card
-                show_name: true
-                show_icon: true
-                show_state: true
-                show_entity_picture: true
-                variables:
-                  sensor: |
-                    [[[
-                      let name = Object.values(entity)
-                     return name[0]
-                      ]]]
-                name: |
+          - domain: update
+            state: 'on'
+            options:
+              type: custom:button-card
+              show_name: true
+              show_icon: true
+              show_state: true
+              show_entity_picture: true
+              variables:
+                sensor: |
                   [[[
-                    return entity.attributes.friendly_name.replace('Home Assistant','HA').replace('Update','')
-                  ]]]
-                state_display: |
-                  [[[ if(entity.state== "on")
-                   return 'v' + entity.attributes.installed_version +' - v' + entity.attributes.latest_version
-                  else if(entity.state== "off")
-                   return helpers.localize(entity) +' - v'+ entity.attributes.installed_version
-                  else
-                   return "instal - "+entity.attributes.in_progress+"%"
-                  ]]]
-                styles:
-                  grid:
-                    - grid-template-areas: '"i n n cardupload" "i s s cardupload"'
-                    - grid-template-columns: 0.6fr 1fr 1.6fr 1fr;
-                    - grid-template-rows: repeat(2, 50%);
-                    - gap: 0px 0px;
+                    let name = Object.values(entity)
+                   return name[0]
+                    ]]]
+              name: |
+                [[[
+                  return entity.attributes.friendly_name.replace('Home Assistant','HA').replace('Update','')
+                ]]]
+              state_display: |
+                [[[ if(entity.state== "on")
+                 return 'v' + entity.attributes.installed_version +' - v' + entity.attributes.latest_version
+                else if(entity.state== "off")
+                 return helpers.localize(entity) +' - v'+ entity.attributes.installed_version
+                else
+                 return "instal - "+entity.attributes.in_progress+"%"
+                ]]]
+              styles:
+                grid:
+                - grid-template-areas: '"i n n cardupload" "i s s cardupload"'
+                - grid-template-columns: 0.6fr 1fr 1.6fr 1fr;
+                - grid-template-rows: repeat(2, 50%);
+                - gap: 0px 0px;
+                card:
+                - padding: 0px
+                - height: 100%
+                - width: 100%
+                icon:
+                - align-self: center
+                - left: 25%
+                - width: 55%
+                - color: '[[[ return entity.entity_id === ''update.bureau_pve_software_update'' ? ''#E57000'' : ''''; ]]]'
+                name:
+                - justify-self: start
+                - font-size: 0.9em
+                - font-weight: 450
+                - padding-top: 8px
+                - max-width: 100%
+                - overflow: hidden
+                - text-overflow: ellipsis
+                - white-space: nowrap
+                state:
+                - justify-self: start
+                - font-size: 0.75em
+                - padding-bottom: 0.7em
+                - max-width: 100%
+                - overflow: hidden
+                - text-overflow: ellipsis
+                - white-space: nowrap
+              custom_fields:
+                cardupload:
                   card:
-                    - padding: 0px
-                    - height: 100%
-                    - width: 100%
-                  icon:
-                    - align-self: center
-                    - left: 25%
-                    - width: 55%
-                  name:
-                    - justify-self: start
-                    - font-size: 0.9em
-                    - font-weight: 450
-                    - padding-top: 8px
-                  state:
-                    - justify-self: start
-                    - font-size: 0.75em
-                    - padding-bottom: 0.7em
-                custom_fields:
-                  cardupload:
-                    card:
-                      show_icon: true
-                      type: custom:button-card
-                      icon: |
-                        [[[
-                         if(entity.state == "off")
-                         return ""
-                         if(entity.attributes.in_progress == false)
-                         return 'mdi:upload-circle'
-                         else return 'mdi:rotate-right'
-                        ]]]
-                      styles:
-                        card:
-                          - background: none
-                          - border: none
-                        icon:
-                          - animation: |
-                              [[[
-                               if(entity.attributes.in_progress == false)
-                                return '' 
-                               else return 'rotating 1s linear infinite'
-                              ]]]
-                          - color: |
-                              [[[
-                               if(entity.state == 'on' & entity.attributes.in_progress != false)
-                               return 'green'
-                               else return 'rgba(85,252,252, 1)'
-                              ]]]
-                          - left: 17%
-                      tap_action:
-                        action: perform-action
-                        perform_action: update.install
-                        target:
-                          entity_id: '[[[return variables.sensor]]]'
+                    show_icon: true
+                    type: custom:button-card
+                    icon: |
+                      [[[
+                       if(entity.state == "off")
+                       return ""
+                       if(entity.attributes.in_progress == false)
+                       return 'mdi:upload-circle'
+                       else return 'mdi:rotate-right'
+                      ]]]
+                    styles:
+                      card:
+                      - background: none
+                      - border: none
+                      icon:
+                      - animation: "[[[\n if(entity.attributes.in_progress == false)\n  return '' \n else return 'rotating 1s linear infinite'\n]]]\n"
+                      - color: |
+                          [[[
+                           if(entity.state == 'on' & entity.attributes.in_progress != false)
+                           return 'green'
+                           else return 'rgba(85,252,252, 1)'
+                          ]]]
+                      - left: 17%
+                    tap_action:
+                      action: perform-action
+                      perform_action: update.install
+                      target:
+                        entity_id: '[[[return variables.sensor]]]'
+              card_mod:
+                style: |
+                  ha-card {
+                    border: 1px solid rgba(255, 255, 255, 0.40) !important;
+                  }
+              entity_picture: '[[[ return entity.entity_id === ''update.bureau_pve_software_update'' ? ''/local/proxmox.png'' : entity.attributes.entity_picture; ]]]'
+              icon: '[[[ return entity.entity_id === ''update.bureau_pve_software_update'' ? ''mdi:server'' : (entity.attributes.icon || ''mdi:package-up''); ]]]'
           exclude:
-            - name: Home*
-            - integration: hacs
-            - integration: mqtt
+          - name: Home*
+          - integration: marketplace
+          - integration: mqtt
           card_param: cards
+    - type: custom:stack-in-card
+      mode: vertical
+      keep:
+        background: false
+        border_radius: true
+        box_shadow: false
+        margin: false
+      card_mod:
+        style: |
+          ha-card {
+            margin-top: 0px !important;
+            background: transparent !important;
+            border: 1px solid rgba(255, 255, 255, 0.40) !important;
+            border-radius: 16px !important;
+            padding: 6px !important;
+            box-shadow: none !important;
+            box-sizing: border-box !important;
+            max-width: 100% !important;
+            overflow: hidden !important;
+            --vertical-stack-card-margin: 0px;
+            --stack-card-margin: 0px;
+            --stack-card-gap: 6px;
+          }
+      cards:
       - type: custom:button-card
         show_name: false
         show_icon: false
@@ -188,26 +653,29 @@ cards:
           style: |
             ha-card {
               pointer-events: none;
+              background: transparent !important;
+              box-shadow: none !important;
+              border: none !important;
             }
         styles:
           grid:
-            - grid-template-areas: '"card1 card2 card3"'
-            - grid-template-columns: 1fr 0.63fr 0.1fr
-            - grid-template-rows: 1fr
+          - grid-template-areas: '"card1 card2 card3"'
+          - grid-template-columns: 1fr 0.63fr 0.1fr
+          - grid-template-rows: 1fr
           card:
-            - padding: 5px 0px 5px 10px
-            - background: rgba(0,0,0,0)
+          - padding: 5px 0px 5px 10px
+          - background: rgba(0,0,0,0)
           custom_fields:
             card1:
-              - width: 90%
+            - width: 90%
             card2:
-              - align-self: top
-              - height: 100%
+            - align-self: top
+            - height: 100%
         custom_fields:
           card1:
             card:
               type: custom:mushroom-title-card
-              title: HACS updates
+              title: Marketplace updates
               alignment: start
               card_mod:
                 style: |
@@ -220,17 +688,7 @@ cards:
           card2:
             card:
               type: markdown
-              content: >-
-                {% set
-                maj=integration_entities('hacs')|select('search','update.')|select('is_state','on')|reject('in','update.hacs_update')|list|count|int(2)
-                %}  {% set
-                total=integration_entities('hacs')|select('search','update.')|reject('in','update.hacs_update')|list|count|int(2)
-                %}  {% if maj == 0 %} <ha-alert alert-type="success"
-                title="{{maj}} MàJ sur {{total}}" > {% elif maj == 1 %}
-                <ha-alert alert-type="warning" title="{{maj}} MàJ sur {{total}}"
-                > {% elif maj > 1 %} <ha-alert alert-type="warning"
-                title="{{maj}}  màj sur {{total}}" ></ha-alert> {% else %} {%
-                endif %}
+              content: '{% set maj=integration_entities(''marketplace'')|select(''match'',''update.'')|select(''is_state'',''on'')|list|count|int(0) %}  {% set total=integration_entities(''marketplace'')|select(''match'',''update.'')|list|count|int(0) %}  {% if maj == 0 %} <ha-alert alert-type="success" title="{{maj}} MàJ sur {{total}}"></ha-alert> {% else %} <ha-alert alert-type="warning" title="{{maj}} MàJ sur {{total}}"></ha-alert> {% endif %}'
               card_mod:
                 style: |
                   :host {
@@ -241,36 +699,21 @@ cards:
                   ha-markdown.no-header {
                     padding: 0px !important;
                     margin: 0px !important;
-                    margin-right: 3em !important;
-                    margin-left: -3em !important;
-                  }
+                      }
                   ha-card {
                     font-size: 1rem;
                     --mdc-icon-size: 1.3rem;
                    }
       - type: markdown
-        content: >-
-          {% set maj = states.update |
-          selectattr('attributes.release_summary','defined') |
-          selectattr('attributes.release_summary','eq','<ha-alert
-          alert-type=\'error\'>Restart of Home Assistant required</ha-alert>')
-          |map(attribute='name') |list %}
-
+        content: |-
+          {% set maj = states.update | selectattr('attributes.release_summary','defined') | selectattr('attributes.release_summary','eq','<ha-alert alert-type=\'error\'>Restart of Home Assistant required</ha-alert>') |map(attribute='name') |list %}
           {% set maj_count = maj|count|int(2) %}
-
-          {% if maj_count >= 1 %} <ha-alert alert-type="error"
-          title="{{maj_count}} intégrations nécessitent un redémarrage">
-
+          {% if maj_count >= 1 %} <ha-alert alert-type="error" title="{{maj_count}} intégrations nécessitent un redémarrage">
           <hr>
-
           <ul>{% for i in maj%}
-
           <li>{{i}}</li>
-
           {% endfor%}</ul>
-
           {% else %}
-
           {% endif %}</ha-alert>
         card_mod:
           style: |
@@ -284,145 +727,171 @@ cards:
               padding-top: 0rem !important;
               padding-bottom: 0rem !important;
             }
+        visibility:
+        - condition: template
+          value_template: '{{ (states.update | selectattr(''attributes.release_summary'',''defined'') | selectattr(''attributes.release_summary'',''eq'',''<ha-alert alert-type=\''error\''>Restart of Home Assistant required</ha-alert>'') | list | count) >= 1 }}'
       - type: custom:auto-entities
         card:
           type: vertical-stack
         card_param: cards
         filter:
           include:
-            - domain: update
-              state: 'on'
-              integration: hacs
-              options:
-                type: custom:button-card
-                show_name: true
-                show_icon: true
-                show_state: true
-                show_entity_picture: true
-                variables:
-                  url: |
-                    [[[
-                      return entity.attributes.release_url
-                    ]]]
-                  sensor: |
-                    [[[
-                      let name = Object.values(entity)
-                     return name[0]
-                      ]]]
-                name: |
+          - domain: update
+            state: 'on'
+            integration: marketplace
+            options:
+              type: custom:button-card
+              show_name: true
+              show_icon: true
+              show_state: true
+              show_entity_picture: true
+              variables:
+                url: |
                   [[[
-                    return entity.attributes.friendly_name.replace('update','')
+                    return entity.attributes.release_url
                   ]]]
-                state_display: >
-                  [[[ 
-
-                  if(entity.state== "on" & entity.attributes.in_progress ==
-                  false)
-                     return  entity.attributes.installed_version +' - ' + entity.attributes.latest_version
-                  else if(entity.state== "off")
-                   return helpers.localize(entity) +' - '+ entity.attributes.installed_version
-                  else
-                    return "instal - "+entity.attributes.in_progress+"%"
-                  ]]]
-                styles:
-                  grid:
-                    - grid-template-areas: '"i n n cardupload" "i s cardurl cardupload"'
-                    - grid-template-columns: 1fr 1fr 1fr 1.5fr;
-                    - grid-template-rows: repeat(2, 50%);
-                    - gap: 0px 0px;
-                  card:
-                    - padding: 0px
-                    - height: 100%
-                    - width: 100%
-                  icon:
-                    - align-self: center
-                    - left: 25%
-                    - width: 55%
-                  name:
-                    - justify-self: start
-                    - font-size: 0.9em
-                    - font-weight: 450
-                    - padding-top: 8px
-                  state:
-                    - justify-self: start
-                    - font-size: 0.75em
-                    - padding-bottom: 0.7em
-                    - padding-right: 8rem
-                  custom_fields:
-                    cardurl:
-                      - justify-self: center
-                      - margin-bottom: 0.7em
-                      - margin-left: 2rem
-                      - margin-right: -2rem
+                sensor: |
+                  [[[
+                    let name = Object.values(entity)
+                   return name[0]
+                    ]]]
+              name: |
+                [[[
+                  return entity.attributes.friendly_name.replace('update','')
+                ]]]
+              state_display: "[[[ \nif(entity.state== \"on\" & entity.attributes.in_progress == false)\n   return  entity.attributes.installed_version +' - ' + entity.attributes.latest_version\nelse if(entity.state== \"off\")\n return helpers.localize(entity) +' - '+ entity.attributes.installed_version\nelse\n  return \"instal - \"+entity.attributes.in_progress+\"%\"\n]]]\n"
+              styles:
+                grid:
+                - grid-template-areas: '"i n n cardupload" "i s cardurl cardupload"'
+                - grid-template-columns: 0.6fr 1.4fr 1.2fr 0.8fr;
+                - grid-template-rows: repeat(2, 50%);
+                - gap: 0px 0px;
+                card:
+                - padding: 0px
+                - height: 100%
+                - width: 100%
+                icon:
+                - align-self: center
+                - left: 25%
+                - width: 55%
+                name:
+                - justify-self: start
+                - font-size: 0.9em
+                - font-weight: 450
+                - padding-top: 8px
+                - max-width: 100%
+                - overflow: hidden
+                - text-overflow: ellipsis
+                - white-space: nowrap
+                state:
+                - justify-self: start
+                - font-size: 0.75em
+                - padding-bottom: 0.7em
+                - max-width: 100%
+                - overflow: hidden
+                - text-overflow: ellipsis
+                - white-space: nowrap
                 custom_fields:
                   cardurl:
-                    card:
-                      type: custom:button-card
-                      show_icon: false
-                      name: |
+                  - justify-self: center
+                  - margin-bottom: 0.7em
+                  - max-width: 100%
+                  - overflow: hidden
+              custom_fields:
+                cardurl:
+                  card:
+                    type: custom:button-card
+                    show_icon: false
+                    name: |
+                      [[[
+                       if (variables.url == null) return "";
+                       return '<a style="color:white" href="' + variables.url + '">' + variables.url.substr(8, 18).toLowerCase() + '</a>';
+                      ]]]
+                    tap_action:
+                      action: url
+                      url_path: |
                         [[[
-                         if (variables.url == null)return ""
-                         else
-                          {return '<a style="color:white" href="'+[variables.url]+'">'+[variables.url.substr(8,18).toLowerCase()]+'</a>'}
-                         endif
+                         return variables.url
                         ]]]
-                      tap_action:
-                        action: url
-                        url_path: |
+                    styles:
+                      card:
+                      - background: rgba(100,150,255,0.5)
+                      - width: 100%
+                      - max-width: 100%
+                      - box-sizing: border-box
+                      - padding: 0px 6px
+                      - overflow: hidden
+                      name:
+                      - font-size: 1.2rem
+                      - font-weight: bold
+                      - font-style: italic
+                      - overflow: hidden
+                      - text-overflow: ellipsis
+                      - white-space: nowrap
+                cardupload:
+                  card:
+                    show_icon: true
+                    type: custom:button-card
+                    icon: |
+                      [[[
+                       if(entity.state == "off")
+                       return ""
+                       if(entity.attributes.in_progress == false)
+                       return 'mdi:upload-circle'
+                       else return 'mdi:rotate-right'
+                      ]]]
+                    styles:
+                      card:
+                      - background: none
+                      - border: none
+                      icon:
+                      - animation: "[[[\n if(entity.attributes.in_progress == false)\n  return '' \n else return 'rotating 1s linear infinite'\n]]]\n"
+                      - color: |
                           [[[
-                           return variables.url
+                           if(entity.state == 'on' & entity.attributes.in_progress != false)
+                           return 'green'
+                           else return 'rgba(85,252,252, 1)'
                           ]]]
-                      styles:
-                        card:
-                          - background: rgba(100,150,255,0.5)
-                          - width: 13rem
-                          - box-sizing: border-box
-                          - padding: 0px
-                        name:
-                          - font-size: 1.2rem
-                          - font-weight: bold
-                          - font-style: italic
-                  cardupload:
-                    card:
-                      show_icon: true
-                      type: custom:button-card
-                      icon: |
-                        [[[
-                         if(entity.state == "off")
-                         return ""
-                         if(entity.attributes.in_progress == false)
-                         return 'mdi:upload-circle'
-                         else return 'mdi:rotate-right'
-                        ]]]
-                      styles:
-                        card:
-                          - background: none
-                          - border: none
-                        icon:
-                          - animation: |
-                              [[[
-                               if(entity.attributes.in_progress == false)
-                                return '' 
-                               else return 'rotating 1s linear infinite'
-                              ]]]
-                          - color: |
-                              [[[
-                               if(entity.state == 'on' & entity.attributes.in_progress != false)
-                               return 'green'
-                               else return 'rgba(85,252,252, 1)'
-                              ]]]
-                          - left: 18%
-                          - width: 40%
-                      tap_action:
-                        action: perform-action
-                        perform_action: update.install
-                        target:
-                          entity_id: '[[[return variables.sensor]]]'
-          exclude:
-            - entity_id: update.hacs_update
+                      - left: 18%
+                      - width: 40%
+                    tap_action:
+                      action: perform-action
+                      perform_action: update.install
+                      target:
+                        entity_id: '[[[return variables.sensor]]]'
+              card_mod:
+                style: |
+                  ha-card {
+                    border: 1px solid rgba(255, 255, 255, 0.40) !important;
+                  }
+          exclude: []
           card_param: cards
         sort:
           method: friendly_name
+    - type: custom:stack-in-card
+      mode: vertical
+      keep:
+        background: false
+        border_radius: true
+        box_shadow: false
+        margin: false
+      card_mod:
+        style: |
+          ha-card {
+            margin-top: 0px !important;
+            background: transparent !important;
+            border: 1px solid rgba(255, 255, 255, 0.40) !important;
+            border-radius: 16px !important;
+            padding: 6px !important;
+            box-shadow: none !important;
+            box-sizing: border-box !important;
+            max-width: 100% !important;
+            overflow: hidden !important;
+            --vertical-stack-card-margin: 0px;
+            --stack-card-margin: 0px;
+            --stack-card-gap: 6px;
+          }
+      cards:
       - type: custom:button-card
         show_name: false
         show_icon: false
@@ -431,21 +900,24 @@ cards:
           style: |
             ha-card {
               pointer-events: none;
+              background: transparent !important;
+              box-shadow: none !important;
+              border: none !important;
             }
         styles:
           grid:
-            - grid-template-areas: '"card1 card2 card3"'
-            - grid-template-columns: 1fr 0.63fr 0.1fr
-            - grid-template-rows: 1fr
+          - grid-template-areas: '"card1 card2 card3"'
+          - grid-template-columns: 1fr 0.63fr 0.1fr
+          - grid-template-rows: 1fr
           card:
-            - padding: 5px 0px 5px 10px
-            - background: rgba(0,0,0,0)
+          - padding: 5px 0px 5px 10px
+          - background: rgba(0,0,0,0)
           custom_fields:
             card1:
-              - width: 90%
+            - width: 90%
             card2:
-              - align-self: top
-              - height: 100%
+            - align-self: top
+            - height: 100%
         custom_fields:
           card1:
             card:
@@ -463,17 +935,7 @@ cards:
           card2:
             card:
               type: markdown
-              content: >-
-                {% set
-                maj=integration_entities('mqtt')|select('search','update.')|select('is_state','on')|list|count|int(2)
-                %}  {% set
-                total=integration_entities('mqtt')|select('search','update.')|list|count|int(2)
-                %}  {% if maj == 0 %} <ha-alert alert-type="success"
-                title="{{maj}} MàJ sur {{total}}" > {% elif maj == 1 %}
-                <ha-alert alert-type="warning" title="{{maj}} Màj sur {{total}}"
-                > {% elif maj > 1 %} <ha-alert alert-type="warning"
-                title="{{maj}} mises a jour sur {{total}}" ></ha-alert> {% else
-                %} {% endif %}
+              content: '{% set maj=integration_entities(''mqtt'')|select(''search'',''update.'')|select(''is_state'',''on'')|list|count|int(2) %}  {% set total=integration_entities(''mqtt'')|select(''search'',''update.'')|list|count|int(2) %}  {% if maj == 0 %} <ha-alert alert-type="success" title="{{maj}} MàJ sur {{total}}"></ha-alert> {% elif maj == 1 %} <ha-alert alert-type="warning" title="{{maj}} Màj sur {{total}}" > {% elif maj > 1 %} <ha-alert alert-type="warning" title="{{maj}} mises a jour sur {{total}}" ></ha-alert> {% else %} {% endif %}'
               card_mod:
                 style: |
                   :host {
@@ -484,9 +946,7 @@ cards:
                   ha-markdown.no-header {
                     padding: 0px !important;
                     margin: 0px !important;
-                    margin-right: 3em !important;
-                    margin-left: -3em !important;
-                  }
+                      }
                   ha-card {
                     font-size: 1rem;
                     --mdc-icon-size: 1.3rem;
@@ -497,97 +957,101 @@ cards:
         card_param: cards
         filter:
           include:
-            - domain: update
-              state: 'on'
-              integration: mqtt
-              options:
-                type: custom:button-card
-                show_name: true
-                show_icon: true
-                show_state: true
-                show_entity_picture: true
-                variables:
-                  sensor: |
-                    [[[
-                      let name = Object.values(entity)
-                     return name[0]
-                      ]]]
-                name: |
+          - domain: update
+            state: 'on'
+            integration: mqtt
+            options:
+              type: custom:button-card
+              show_name: true
+              show_icon: true
+              show_state: true
+              show_entity_picture: true
+              variables:
+                sensor: |
                   [[[
-                    return entity.attributes.friendly_name.replace('Home Assistant','HA').replace('Update','')
-                  ]]]
-                state_display: >
-                  [[[ if(entity.state== "on" & entity.attributes.in_progress ==
-                  false)
-                   return 'v' + entity.attributes.installed_version +' - v' + entity.attributes.latest_version
-                  else if(entity.state== "off")
-                   return helpers.localize(entity) +' - v'+ entity.attributes.installed_version
-                  else
-                   return "instal - "+entity.attributes.in_progress+"%"
-                  ]]]
-                styles:
-                  grid:
-                    - grid-template-areas: '"i n n cardupload" "i s s cardupload"'
-                    - grid-template-columns: 0.6fr 1fr 1.6fr 1fr;
-                    - grid-template-rows: repeat(2, 50%);
-                    - gap: 0px 0px;
+                    let name = Object.values(entity)
+                   return name[0]
+                    ]]]
+              name: |
+                [[[
+                  return entity.attributes.friendly_name.replace('Home Assistant','HA').replace('Update','')
+                ]]]
+              state_display: |
+                [[[ if(entity.state== "on" & entity.attributes.in_progress == false)
+                 return 'v' + entity.attributes.installed_version +' - v' + entity.attributes.latest_version
+                else if(entity.state== "off")
+                 return helpers.localize(entity) +' - v'+ entity.attributes.installed_version
+                else
+                 return "instal - "+entity.attributes.in_progress+"%"
+                ]]]
+              styles:
+                grid:
+                - grid-template-areas: '"i n n cardupload" "i s s cardupload"'
+                - grid-template-columns: 0.6fr 1fr 1.6fr 1fr;
+                - grid-template-rows: repeat(2, 50%);
+                - gap: 0px 0px;
+                card:
+                - padding: 0px
+                - height: 100%
+                - width: 100%
+                icon:
+                - align-self: center
+                - left: 25%
+                - width: 55%
+                name:
+                - justify-self: start
+                - font-size: 0.9em
+                - font-weight: 450
+                - padding-top: 8px
+                - max-width: 100%
+                - overflow: hidden
+                - text-overflow: ellipsis
+                - white-space: nowrap
+                state:
+                - justify-self: start
+                - font-size: 0.75em
+                - padding-bottom: 0.7em
+                - max-width: 100%
+                - overflow: hidden
+                - text-overflow: ellipsis
+                - white-space: nowrap
+              custom_fields:
+                cardupload:
                   card:
-                    - padding: 0px
-                    - height: 100%
-                    - width: 100%
-                  icon:
-                    - align-self: center
-                    - left: 25%
-                    - width: 55%
-                  name:
-                    - justify-self: start
-                    - font-size: 0.9em
-                    - font-weight: 450
-                    - padding-top: 8px
-                  state:
-                    - justify-self: start
-                    - font-size: 0.75em
-                    - padding-bottom: 0.7em
-                custom_fields:
-                  cardupload:
-                    card:
-                      show_icon: true
-                      type: custom:button-card
-                      icon: |
-                        [[[
-                         if(entity.state == "off")
-                         return ""
-                         if(entity.attributes.in_progress == false)
-                         return 'mdi:upload-circle'
-                         else return 'mdi:rotate-right'
-                        ]]]
-                      styles:
-                        card:
-                          - background: none
-                          - border: none
-                        icon:
-                          - animation: |
-                              [[[
-                               if(entity.attributes.in_progress == false)
-                                return '' 
-                               else return 'rotating 1s linear infinite'
-                              ]]]
-                          - color: |
-                              [[[
-                               if(entity.state == 'on' & entity.attributes.in_progress != false)
-                               return 'green'
-                               else return 'rgba(85,252,252, 1)' 
-                              ]]]
-                          - left: 17%
-                      tap_action:
-                        action: perform-action
-                        perform_action: update.install
-                        target:
-                          entity_id: '[[[return variables.sensor]]]'
+                    show_icon: true
+                    type: custom:button-card
+                    icon: |
+                      [[[
+                       if(entity.state == "off")
+                       return ""
+                       if(entity.attributes.in_progress == false)
+                       return 'mdi:upload-circle'
+                       else return 'mdi:rotate-right'
+                      ]]]
+                    styles:
+                      card:
+                      - background: none
+                      - border: none
+                      icon:
+                      - animation: "[[[\n if(entity.attributes.in_progress == false)\n  return '' \n else return 'rotating 1s linear infinite'\n]]]\n"
+                      - color: "[[[\n if(entity.state == 'on' & entity.attributes.in_progress != false)\n return 'green'\n else return 'rgba(85,252,252, 1)' \n]]]\n"
+                      - left: 17%
+                    tap_action:
+                      action: perform-action
+                      perform_action: update.install
+                      target:
+                        entity_id: '[[[return variables.sensor]]]'
+              card_mod:
+                style: |
+                  ha-card {
+                    border: 1px solid rgba(255, 255, 255, 0.40) !important;
+                  }
           exclude: []
           card_param: cards
         sort:
           method: friendly_name
+- type: grid
+  cards:
   - type: heading
     icon: mdi:home-assistant
     heading: H.A. ADD-ON
@@ -599,63 +1063,145 @@ cards:
     layout_options:
       grid_columns: full
       grid_rows: 1
-  - type: vertical-stack
+  - type: custom:stack-in-card
+    mode: vertical
+    keep:
+      background: false
+      border_radius: true
+      box_shadow: false
+      margin: false
+    card_mod:
+      style: |
+        ha-card {
+          margin-top: 0px !important;
+          background: transparent !important;
+          border: 1px solid rgba(255, 255, 255, 0.40) !important;
+          border-radius: 16px !important;
+          padding: 6px !important;
+          box-shadow: none !important;
+          box-sizing: border-box !important;
+          max-width: 100% !important;
+          overflow: hidden !important;
+          --vertical-stack-card-margin: 0px;
+          --stack-card-margin: 0px;
+          --stack-card-gap: 6px;
+        }
     cards:
+    - type: custom:stack-in-card
+      mode: vertical
+      keep:
+        background: false
+        border_radius: true
+        box_shadow: false
+        margin: false
+      card_mod:
+        style: |
+          ha-card {
+            margin-top: 0px !important;
+            background: transparent !important;
+            border: 1px solid rgba(255, 255, 255, 0.40) !important;
+            border-radius: 16px !important;
+            padding: 6px !important;
+            box-shadow: none !important;
+            box-sizing: border-box !important;
+            max-width: 100% !important;
+            overflow: hidden !important;
+            --vertical-stack-card-margin: 0px;
+            --stack-card-margin: 0px;
+            --stack-card-gap: 6px;
+          }
+      cards:
       - type: vertical-stack
         cards:
-          - type: custom:mushroom-update-card
-            entity: update.home_assistant_core_update
-            show_buttons_control: false
-            icon_type: entity-picture
-            layout: horizontal
-            secondary_info: none
-            name: Home Assistant Core
-            card_mod:
-              style: |
-                ha-card {
-                    --card-primary-line-height: 2.5rem;
-                    --card-primary-font-size: 1.7rem;
-                    --card-primary-font-weight: normal;
-                    border: none !important;
-                    box-shadow: none !important;
-                    background: rgba(0,0,0,0);
-                    margin-top: 1rem;
-                 }
-          - type: custom:mushroom-chips-card
-            chips:
-              - type: template
-                icon: mdi:web
-                icon_color: blue
-                content: Release Changelog
-                tap_action:
-                  action: url
-                  url_path: https://www.home-assistant.io/latest-release-notes/
+        - type: custom:mushroom-update-card
+          entity: update.home_assistant_core_update
+          show_buttons_control: false
+          icon_type: entity-picture
+          layout: horizontal
+          secondary_info: none
+          name: Home Assistant Core
+          card_mod:
+            style: |
+              ha-card {
+                  --card-primary-line-height: 2.5rem;
+                  --card-primary-font-size: 1.7rem;
+                  --card-primary-font-weight: normal;
+                  border: none !important;
+                  box-shadow: none !important;
+                  background: rgba(0,0,0,0);
+                  margin-top: 0px;
+               }
+        - type: custom:mushroom-chips-card
+          chips:
+          - type: template
+            icon: mdi:web
+            icon_color: blue
+            content: Release Changelog
+            tap_action:
+              action: url
+              url_path: https://www.home-assistant.io/latest-release-notes/
+    - type: custom:stack-in-card
+      mode: vertical
+      keep:
+        background: false
+        border_radius: true
+        box_shadow: false
+        margin: false
+      card_mod:
+        style: |
+          ha-card {
+            margin-top: 0px !important;
+            background: transparent !important;
+            border: 1px solid rgba(255, 255, 255, 0.40) !important;
+            border-radius: 16px !important;
+            padding: 6px !important;
+            box-shadow: none !important;
+            box-sizing: border-box !important;
+            max-width: 100% !important;
+            overflow: hidden !important;
+            --vertical-stack-card-margin: 0px;
+            --stack-card-margin: 0px;
+            --stack-card-gap: 6px;
+          }
+      cards:
       - type: vertical-stack
         cards:
-          - type: custom:mushroom-update-card
-            entity: update.home_assistant_supervisor_update
-            show_buttons_control: false
-            icon_type: entity-picture
-            layout: horizontal
-            secondary_info: none
-            name: Home Assistant Supervisor
-            card_mod:
-              style: |
-                ha-card {
-                    --card-primary-line-height: 2.5rem;
-                    --card-primary-font-size: 1.7rem;
-                    --card-primary-font-weight: normal;
-                    border: none !important;
-                    box-shadow: none !important;
-                    background: rgba(0,0,0,0);
-                    margin-top: 1.2rem;
-                 }
-          - type: custom:mushroom-chips-card
-            chips:
-              - type: template
-                icon: mdi:web
-                icon_color: blue
-                content: Release Changelog
-                tap_action:
-                  action: url
-                  url_path: https://github.com/home-assistant/supervisor/releases/latest
+        - type: custom:mushroom-update-card
+          entity: update.home_assistant_supervisor_update
+          show_buttons_control: false
+          icon_type: entity-picture
+          layout: horizontal
+          secondary_info: none
+          name: Home Assistant Supervisor
+          card_mod:
+            style: |
+              ha-card {
+                  --card-primary-line-height: 2.5rem;
+                  --card-primary-font-size: 1.7rem;
+                  --card-primary-font-weight: normal;
+                  border: none !important;
+                  box-shadow: none !important;
+                  background: rgba(0,0,0,0);
+                  margin-top: 0px;
+               }
+        - type: custom:mushroom-chips-card
+          chips:
+          - type: template
+            icon: mdi:web
+            icon_color: blue
+            content: Release Changelog
+            tap_action:
+              action: url
+              url_path: https://github.com/home-assistant/supervisor/releases/latest
+
+# annotations_log:
+# [2026-12-22] L4C3 droite : alignement du local sur la prod HA (vue maj, config_hash e76a1203111cb300)
+# [2026-12-22] L4C3 droite : ajout cadre externe + 3 cadres internes style L3C3/L4C1/L4C2
+# [2026-12-22] L4C3 droite (maj) : mise en 3 colonnes (H.A. SERVER, H.A. UPDATE, H.A. ADD-ON) avec cadres style L3C3/L4C1/L4C2
+# [2026-12-22] L4C3 droite (maj) : bordures des 6 cartes HA Server/Version Information harmonisees (1px solid rgba(255, 255, 255, 0.40))
+# [2026-12-22] L4C3 droite (maj) : suppression bordure foncee interne et margin-top 1.5rem sur Home Assistant Server (et Marketplace)
+# [2026-12-22] L4C3 droite (maj) : suppression bordure foncee interne et margin-top 0px sur Addons updates, Marketplace updates et ZigBee2MQTT
+# [2026-12-22] L4C3 droite (maj) : bordures des cartes auto-entities (H.A. UPDATE) harmonisees et margin-top 0px sur H.A. ADD-ON
+# [2026-12-22] L4C3 droite (maj) : condition visibility sur markdown Restart required (Marketplace updates) pour supprimer l espace vide quand aucun redemarrage requis
+# [2026-12-22] L4C3 droite (maj) : remplacement logo casse proxmoxve par mdi:server orange (#E57000) dans Addons updates
+# [2026-12-22] L4C3 droite (maj) : logo proxmox local /local/proxmox.png (H:\www\proxmox.png, md5 b4881aeb) pour update.bureau_pve_software_update

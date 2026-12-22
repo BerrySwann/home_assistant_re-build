@@ -212,4 +212,6 @@ Le template actuel calcule la duree depuis la date de demarrage :
 ---
 
 ← Retour : `L4C1_Vignette_MINI_PC.md` | → Suivant : `docs/L4C3_MAJ_HA/`
-<!-- annotations_log: [2026-11-28] L4C1 : lot 2 verif fiches: chemin YAML cite mis au reel (L4C1_Page_MINI_PC.yaml) -->
+<!-- annotations_log: [2026-11-28] L4C1 : lot 2 verif fiches: chemin YAML cite mis au reel (L4C1_Page_MINI_PC.yaml) [2026-12-22] L4C1 : ajout cadre externe + 6 cadres internes (style L2C3/L3C3, padding 6px, --stack-card-gap 6px)
+[2026-12-22] L4C1 : ajout 2 sous-cadres dans Cadre 1 (IP/Uptime + 4 lignes barres CPU/Mem/Disque/Reseau)
+-->

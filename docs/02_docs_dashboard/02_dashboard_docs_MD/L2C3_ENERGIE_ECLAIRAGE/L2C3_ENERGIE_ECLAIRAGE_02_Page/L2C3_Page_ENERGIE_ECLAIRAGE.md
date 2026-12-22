@@ -1525,4 +1525,5 @@ column_span: 3
 <!-- annotations_log: [2026-12-22] L2C3 : margin-top 0px sur les 5 cadres Q/H/M/A -->
 <!-- annotations_log: [2026-12-22] L2C3 : icone Q/H/M/A de BUREAU mdi:sofa -> mdi:desktop-tower-monitor [2026-12-22] L2C3 : police uniforme reduite sur onglet MOIS des 5 pieces (7.5px / 10px, gap 2px 4px) pour eviter le retour a la ligne
 [2026-12-22] L2C3 : correction serie Moy. 1er du mois onglet 30 JOURS (group_by func last 24h sur les 5 pieces)
+[2026-12-22] L2C3 : serie Conso. par jours onglet 30 JOURS passee sur *_quotidien_um_kwh_tpl + group_by func max 24h (5 pieces, supprime pics negatifs du 1er du mois)
 -->

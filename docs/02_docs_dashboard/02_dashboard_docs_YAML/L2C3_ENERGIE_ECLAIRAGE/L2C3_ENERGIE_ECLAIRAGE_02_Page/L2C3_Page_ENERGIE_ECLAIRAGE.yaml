@@ -298,7 +298,10 @@ cards:
               legend_value: true
               extremas: true
           series:
-          - entity: sensor.eclairage_salon_5_mensuel_um_kwh_tpl
+          - entity: sensor.eclairage_salon_5_quotidien_um_kwh_tpl
+            group_by:
+              func: max
+              duration: 24h
             transform: return x * 1000;
             unit: W
             name: Conso. par jours
@@ -655,7 +658,10 @@ cards:
               legend_value: true
               extremas: true
           series:
-          - entity: sensor.eclairage_appart_3_mensuel_um_kwh_tpl
+          - entity: sensor.eclairage_appart_3_quotidien_um_kwh_tpl
+            group_by:
+              func: max
+              duration: 24h
             transform: return x * 1000;
             unit: W
             name: Conso. par jours
@@ -1029,7 +1035,10 @@ cards:
               legend_value: true
               extremas: true
           series:
-          - entity: sensor.eclairage_bureau_5_mensuel_um_kwh_tpl
+          - entity: sensor.eclairage_bureau_5_quotidien_um_kwh_tpl
+            group_by:
+              func: max
+              duration: 24h
             transform: return x * 1000;
             unit: W
             name: Conso. par jours
@@ -1368,7 +1377,10 @@ cards:
               legend_value: true
               extremas: true
           series:
-          - entity: sensor.eclairage_sdb_2_mensuel_um_kwh_tpl
+          - entity: sensor.eclairage_sdb_2_quotidien_um_kwh_tpl
+            group_by:
+              func: max
+              duration: 24h
             transform: return x * 1000;
             unit: W
             name: Conso. par jours
@@ -1728,7 +1740,10 @@ cards:
               legend_value: true
               extremas: true
           series:
-          - entity: sensor.eclairage_chambre_4_mensuel_um_kwh_tpl
+          - entity: sensor.eclairage_chambre_4_quotidien_um_kwh_tpl
+            group_by:
+              func: max
+              duration: 24h
             transform: return x * 1000;
             unit: W
             name: Conso. par jours
@@ -1827,3 +1842,4 @@ column_span: 3
 # annotations_log:
 # [2026-12-22] L2C3 : police uniforme reduite sur onglet MOIS des 5 pieces (div#header__states gap 2px 4px, state__value/states__name 7.5px, ha-card 10px) pour eviter le retour a la ligne
 # [2026-12-22] L2C3 : ajout group_by func last (24h) sur serie Moy. 1er du mois des 5 graphiques 30 JOURS (evite le func diff herite de all_series_config)
+# [2026-12-22] L2C3 : remplacement sensor.*_mensuel_um_kwh_tpl par *_quotidien_um_kwh_tpl + group_by func max (24h) sur serie Conso. par jours des 5 graphiques 30 JOURS (supprime les pics negatifs du 1er du mois)

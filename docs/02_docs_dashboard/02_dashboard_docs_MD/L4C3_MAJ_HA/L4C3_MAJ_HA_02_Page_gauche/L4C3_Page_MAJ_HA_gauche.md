@@ -607,4 +607,5 @@ Constatés dans le YAML tel qu'exporté le 2026-10-11, **non corrigés** (le fic
 ---
 *Liens : [[DEPENDANCES_GLOBALES]]  [[L4C3_Vignette_MAJ_HA]]  [[PAGE_MAJ_DROITE]]*
 <!-- annotations_log: [2026-11-28] L4C3 : lot 2 verif fiches: chemin YAML cite mis au reel (L4C3_Page_MAJ_HA_gauche.yaml) -->
-<!-- annotations_log: [2026-12-12] L4C3 (R112) : bloc HACS remplace par Marketplace (integre au Core), ordre Supervisor/Core/OS et correctifs CSS -->
+<!-- annotations_log: [2026-12-12] L4C3 (R112) : bloc HACS remplace par Marketplace (integre au Core), ordre Supervisor/Core/OS et correctifs CSS [2026-12-22] L4C3 gauche : ajout cadres style L3C3/L4C1/L4C2 (Audit GitHub, Audit Docs, GitHub, MariaDB)
+-->

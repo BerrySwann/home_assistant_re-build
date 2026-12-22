@@ -231,4 +231,8 @@ Page de supervision de l'infrastructure Proxmox VE. 6 sections indépendantes : 
 ---
 
 ← Retour : `L4C2_Vignette_PROXMOX.md` | → Suivant : `docs/L4C1_MINI_PC/`
-<!-- annotations_log: [2026-11-28] L4C2 : lot 2 verif fiches: chemin YAML cite mis au reel (L4C2_Page_PROXMOX.yaml) -->
+<!-- annotations_log: [2026-11-28] L4C2 : lot 2 verif fiches: chemin YAML cite mis au reel (L4C2_Page_PROXMOX.yaml) [2026-12-22] L4C2 : ajout des cadres externes et internes (style L3C3/L4C1) sur les 6 blocs (Proxmox VE, HA, Z2M, MariaDB, MyElectricalData, SearXNG)
+[2026-12-22] L4C2 : echelle Y auto (suppression max 100), tooltip actif et float_precision 2 sur les 6 graphiques CPU
+[2026-12-22] L4C2 : ajout color_threshold vert (0-50), orange (50-85), rouge (85-100) sur les 6 graphiques CPU
+[2026-12-22] L4C2 : activation header titre CPU (1h) + etat colore sur les 6 graphiques
+-->
