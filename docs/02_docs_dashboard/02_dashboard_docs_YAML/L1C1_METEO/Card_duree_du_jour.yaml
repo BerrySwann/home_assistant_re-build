@@ -18,7 +18,7 @@ apex_config:
     type: area
     height: 350px
     toolbar:
-      show: true
+      show: false
   stroke:
     width: 2
   grid:
@@ -249,3 +249,6 @@ card_mod:
       box-shadow: none !important;
       background: none !important;
     }
+
+# annotations_log:
+# [2026-12-23] L1C1 duree du jour : masquage barre d'outils ApexCharts (toolbar.show: false)

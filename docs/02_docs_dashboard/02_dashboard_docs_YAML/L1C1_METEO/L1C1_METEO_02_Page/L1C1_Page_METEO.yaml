@@ -1759,7 +1759,7 @@ sections:
             type: area
             height: 350px
             toolbar:
-              show: true
+              show: false
           stroke:
             width: 2
           grid:
@@ -1931,3 +1931,4 @@ cards: []
 # [2026-12-20] L1C1 : ajout card_mod transparent sur stack-in-card Cartes des orages dans #foudre
 # [2026-12-20] L1C1 : ajout margin-top 8px sur Direction et distance dans #foudre pour decoller du button-card vert
 # [2026-12-20] L1C1 : passage margin-top a 14px sur Direction et distance dans #foudre
+# [2026-12-23] L1C1 duree du jour : masquage barre d'outils ApexCharts (toolbar.show: false)
