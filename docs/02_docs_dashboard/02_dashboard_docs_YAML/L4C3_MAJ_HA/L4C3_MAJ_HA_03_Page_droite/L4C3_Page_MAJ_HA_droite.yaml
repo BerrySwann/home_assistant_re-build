@@ -13,14 +13,6 @@ sections:
     layout_options:
       grid_columns: full
       grid_rows: 1
-  - type: shortcut
-    label: Marketplace
-    icon: mdi:store
-    tap_action:
-      action: navigate
-      navigation_path: /marketplace
-    grid_options:
-      columns: full
   - type: custom:stack-in-card
     mode: vertical
     keep:
@@ -1205,3 +1197,4 @@ sections:
 # [2026-12-22] L4C3 droite (maj) : condition visibility sur markdown Restart required (Marketplace updates) pour supprimer l espace vide quand aucun redemarrage requis
 # [2026-12-22] L4C3 droite (maj) : remplacement logo casse proxmoxve par mdi:server orange (#E57000) dans Addons updates
 # [2026-12-22] L4C3 droite (maj) : logo proxmox local /local/proxmox.png (H:\www\proxmox.png, md5 b4881aeb) pour update.bureau_pve_software_update
+# [2026-12-23] L4C3 droite (maj) : suppression du bouton shortcut Marketplace au-dessus de Home Assistant Server

@@ -11,1024 +11,493 @@ cards:
   layout_options:
     grid_columns: full
     grid_rows: 1
-- type: heading
-  icon: mdi:desktop-tower-monitor
-  heading_style: title
-  heading: Bureau
-  badges:
-  - type: entity
-    entity: sensor.th_bureau_temperature
-    color: green
-    show_state: true
-  - type: entity
-    entity: sensor.lumiere_bureau_etat
-    icon: hue:flourish-alt
-    card_mod:
-      style: |
-        :host {
-          {% set etat = states('sensor.lumiere_bureau_etat') %}
-          {% if etat in ['Bureau', 'Allumé'] %}
-            --label-badge-red: #FFBF00 !important;
-            --ha-label-badge-color: #FFBF00 !important;
-            color: #FFBF00 !important;
-          {% else %}
-            --ha-label-badge-color: grey !important;
-            color: grey !important;
-          {% endif %}
-        }
-        ha-state-icon {
-          color: {% if states('sensor.lumiere_bureau_etat') in ['Bureau', 'Allumé'] %} #FFBF00 {% else %} grey {% endif %} !important;
-        }
-  - type: entity
-    entity: sensor.lumiere_ecran_etat
-    icon: mdi:monitor-dashboard
-    card_mod:
-      style: |
-        :host {
-          {% set etat = states('sensor.lumiere_ecran_etat') %}
-          {% if etat == 'Éco.' %}
-            /* Couleur Verte quand Éco. */
-            --label-badge-red: var(--green-color) !important;
-            --ha-label-badge-color: var(--green-color) !important;
-            color: var(--green-color) !important;
-          {% elif etat in ['Écran', 'Allumé'] %}
-            /* Couleur Ambre pour le reste */
-            --label-badge-red: #FFBF00 !important;
-            --ha-label-badge-color: #FFBF00 !important;
-            color: #FFBF00 !important;
-          {% else %}
-            /* Gris par défaut */
-            --ha-label-badge-color: grey !important;
-            color: grey !important;
-          {% endif %}
-        }
-        ha-state-icon {
-          {% set etat = states('sensor.lumiere_ecran_etat') %}
-          color: {% if etat == 'Éco.' %} var(--green-color) {% elif etat in ['Allumé & Sync.','Synchro.','Écran', 'Allumé'] %} #FFBF00 {% else %} grey {% endif %} !important;
-        }
-  - type: entity
-    entity: cover.store_bureau
-    color: state
-- type: custom:vertical-stack-in-card
-  cards:
-  - type: custom:mushroom-entity-card
-    entity: sensor.lumiere_bureau_etat
-    secondary_info: state
-    icon_color: deep-orange
-    name: Bureau
-    tap_action:
-      action: call-service
-      service: light.toggle
-      target:
-        entity_id:
-        - light.hue_white_lamp_bureau_1
-        - light.hue_white_lamp_bureau_2
-    layout: horizontal
-    card_mod:
-      style:
-        mushroom-shape-icon$: |
-          .shape {
-            {% set trigger_active = states('sensor.lumiere_bureau_etat') in ['Allumé', 'Bureau'] %}
-            
-            {% if trigger_active %}
-              --shape-animation: flame-core 1.4s infinite;
-              --flame-layer1: flame-layers 1.8s infinite;
-              --flame-layer2: ember-pulse 2.4s infinite;
-              opacity: 1;
-            {% else %}
-              --shape-animation: none;
-              --flame-layer1: none;
-              --flame-layer2: none;
-              opacity: 0.6;
-            {% endif %}
-            position: relative;
-            transform-origin: 50% 75%;
-            animation: var(--shape-animation);
-          }
-          .shape::before, .shape::after {
-            content: "";
-            position: absolute;
-            inset: -8px;
-            border-radius: inherit;
-            pointer-events: none;
-            filter: blur(3px);
-          }
-          .shape::before { animation: var(--flame-layer1); }
-          .shape::after { animation: var(--flame-layer2); }
-          /* Core flame motion: chaotic vertical flicker + heat ripple */
-            @keyframes flame-core {
-              0%   { transform: translateY(0)    scale(1);     filter: brightness(1.1) hue-rotate(0deg); }
-              12%  { transform: translateY(-2px) scale(1.05);  filter: brightness(1.4) hue-rotate(-10deg); }
-              25%  { transform: translateY(1px)  scale(0.98);  filter: brightness(0.9) hue-rotate(8deg); }
-              40%  { transform: translateY(-3px) scale(1.07);  filter: brightness(1.5) hue-rotate(-18deg); }
-              55%  { transform: translateY(0)    scale(1.02);  filter: brightness(1.2) hue-rotate(10deg); }
-              70%  { transform: translateY(-1px) scale(1.04);  filter: brightness(1.35) hue-rotate(-6deg); }
-              85%  { transform: translateY(2px)  scale(0.97);  filter: brightness(0.95) hue-rotate(6deg); }
-              100% { transform: translateY(0)    scale(1);     filter: brightness(1.1) hue-rotate(0deg); }
-            }
-            /* Outer flame shape: shifting blurred glow */
-            @keyframes flame-layers {
-              0% {
-                box-shadow:
-                  0 0 14px 8px rgba(var(--rgb-{{ config.icon_color }}), 0.8),
-                  0 -12px 24px -6px rgba(255, 200, 0, 0.4);
-              }
-              33% {
-                box-shadow:
-                  0 0 20px 10px rgba(var(--rgb-{{ config.icon_color }}), 1),
-                  0 -16px 30px -8px rgba(255, 160, 0, 0.5);
-              }
-              66% {
-                box-shadow:
-                  0 0 18px 9px rgba(var(--rgb-{{ config.icon_color }}), 0.9),
-                  0 -8px 20px -6px rgba(255, 220, 0, 0.35);
-              }
-              100% {
-                box-shadow:
-                  0 0 14px 8px rgba(var(--rgb-{{ config.icon_color }}), 0.8),
-                  0 -12px 24px -6px rgba(255, 200, 0, 0.4);
-              }
-            }
-            /* Ember pulse: slow breathing glow */
-            @keyframes ember-pulse {
-              0% {
-                box-shadow:
-                  0 0 30px 10px rgba(var(--rgb-{{ config.icon_color }}), 0.25),
-                  0 0 60px 20px rgba(255, 120, 0, 0.15);
-              }
-              50% {
-                box-shadow:
-                  0 0 50px 18px rgba(var(--rgb-{{ config.icon_color }}), 0.5),
-                  0 0 90px 35px rgba(255, 150, 0, 0.25);
-              }
-              100% {
-                box-shadow:
-                  0 0 30px 10px rgba(var(--rgb-{{ config.icon_color }}), 0.25),
-                  0 0 60px 20px rgba(255, 120, 0, 0.15);
-              }
-            }
-        .: |
-          mushroom-shape-icon {
-            {% set active = states('sensor.lumiere_bureau_etat') in ['Allumé', 'Bureau'] %}
-            --shape-color: {% if active %} rgba(var(--rgb-deep-orange), 0.2) {% else %} rgba(var(--rgb-disabled), 0.1) {% endif %} !important;
-            --icon-color: {% if active %} rgb(var(--rgb-deep-orange)) {% else %} rgb(var(--rgb-disabled)) {% endif %} !important;
-            --icon-size: 65px;
-            display: flex;
-            margin: -18px 30px -20px !important;
-            padding-right: 20px;
-          }
-          mushroom-state-info {
-            position: absolute !important;
-            top: 27px !important;  
-            left: 137px !important; 
-            text-align: left !important;
-          }
-          ha-card {
-            border: 1px solid {% if states('sensor.lumiere_bureau_etat') in ['Allumé', 'Bureau'] %} transparent {% else %} grey {% endif %} !important;
-            background-color: {% if states('sensor.lumiere_bureau_etat') in ['Allumé', 'Bureau'] %} rgba(255, 160, 0, 0.1) {% else %} transparent {% endif %} !important;
-            height: 120px !important;
-          }
-  - type: custom:mushroom-chips-card
-    chips:
-    - type: template
-      entity: sensor.lumiere_bureau_etat
-      tap_action:
-        action: navigate
-        navigation_path: "#bureau"
-      icon: >
-        {{ 'hue:flourish-alt' if states('sensor.lumiere_bureau_etat') in
-        ['Allumé', 'Bureau'] else 'hue:flourish' }}
-      icon_color: >
-        {{ '#FFA000A9' if states('sensor.lumiere_bureau_etat') in
-        ['Allumé', 'Bureau'] else 'grey' }}
-    card_mod:
-      style: |
-        ha-card {
-          --chip-border-color: {% if states('sensor.lumiere_bureau_etat') in ['Allumé', 'Bureau'] %} rgb(255, 160, 0) {% else %} rgba(var(--rgb-disabled), 0.1) {% endif %};
-          background: transparent !important;
-          border: none !important;
-          box-shadow: none !important;
-          margin-left: 180px;
-          bottom: 47px;
-          height: 0px !important;
-        }
-  grid_options:
-    columns: 6
-    rows: 2
+- type: custom:stack-in-card
+  mode: vertical
+  keep:
+    background: false
+    border_radius: true
+    box_shadow: false
+    margin: false
   card_mod:
     style: |
       ha-card {
+        margin-top: 0px !important;
         background: transparent !important;
-        border: 1px solid {% if states('sensor.lumiere_bureau_etat') in ['Allumé', 'Bureau'] %} transparent {% else %} grey {% endif %};
+        border: 1px solid rgba(255, 255, 255, 0.40) !important;
+        border-radius: 16px !important;
+        padding: 6px !important;
         box-shadow: none !important;
+        box-sizing: border-box !important;
+        max-width: 100% !important;
+        overflow: hidden !important;
+        --vertical-stack-card-margin: 0px;
+        --stack-card-margin: 0px;
+        --stack-card-gap: 6px;
       }
-- type: conditional
-  conditions:
-  - entity: switch.ecran_p_c_3_play_hue
-    state: "on"
-  card:
-    type: custom:vertical-stack-in-card
+  cards:
+  - type: custom:stack-in-card
+    mode: vertical
+    keep:
+      background: false
+      border_radius: true
+      box_shadow: false
+      margin: false
     card_mod:
       style: |
         ha-card {
+          margin-top: 0px !important;
           background: transparent !important;
-          border: 1px solid {% if is_state('light.moniteur_pc', 'on') %} transparent {% else %} grey {% endif %};
-          box-shadow: transparent !important;
+          border: 1px solid rgba(255, 255, 255, 0.40) !important;
+          border-radius: 16px !important;
+          padding: 6px !important;
+          box-shadow: none !important;
+          box-sizing: border-box !important;
+          max-width: 100% !important;
+          overflow: hidden !important;
+          --vertical-stack-card-margin: 0px;
+          --stack-card-margin: 0px;
+          --stack-card-gap: 6px;
         }
     cards:
+    - type: heading
+      icon: mdi:desktop-tower-monitor
+      heading_style: title
+      heading: Bureau
+      badges:
+      - type: entity
+        entity: sensor.th_bureau_temperature
+        color: green
+        show_state: true
+      - type: entity
+        entity: sensor.lumiere_bureau_etat
+        icon: hue:flourish-alt
+        card_mod:
+          style: |
+            :host {
+              {% set etat = states('sensor.lumiere_bureau_etat') %}
+              {% if etat in ['Bureau', 'Allumé'] %}
+                --label-badge-red: #FFBF00 !important;
+                --ha-label-badge-color: #FFBF00 !important;
+                color: #FFBF00 !important;
+              {% else %}
+                --ha-label-badge-color: grey !important;
+                color: grey !important;
+              {% endif %}
+            }
+            ha-state-icon {
+              color: {% if states('sensor.lumiere_bureau_etat') in ['Bureau', 'Allumé'] %} #FFBF00 {% else %} grey {% endif %} !important;
+            }
+      - type: entity
+        entity: sensor.lumiere_ecran_etat
+        icon: mdi:monitor-dashboard
+        card_mod:
+          style: |
+            :host {
+              {% set etat = states('sensor.lumiere_ecran_etat') %}
+              {% if etat == 'Éco.' %}
+                /* Couleur Verte quand Éco. */
+                --label-badge-red: var(--green-color) !important;
+                --ha-label-badge-color: var(--green-color) !important;
+                color: var(--green-color) !important;
+              {% elif etat in ['Écran', 'Allumé'] %}
+                /* Couleur Ambre pour le reste */
+                --label-badge-red: #FFBF00 !important;
+                --ha-label-badge-color: #FFBF00 !important;
+                color: #FFBF00 !important;
+              {% else %}
+                /* Gris par défaut */
+                --ha-label-badge-color: grey !important;
+                color: grey !important;
+              {% endif %}
+            }
+            ha-state-icon {
+              {% set etat = states('sensor.lumiere_ecran_etat') %}
+              color: {% if etat == 'Éco.' %} var(--green-color) {% elif etat in ['Allumé & Sync.','Synchro.','Écran', 'Allumé'] %} #FFBF00 {% else %} grey {% endif %} !important;
+            }
+      - type: entity
+        entity: cover.store_bureau
+        color: state
+    - type: custom:vertical-stack-in-card
+      cards:
+      - type: custom:mushroom-entity-card
+        entity: sensor.lumiere_bureau_etat
+        secondary_info: state
+        icon_color: deep-orange
+        name: Bureau
+        tap_action:
+          action: call-service
+          service: light.toggle
+          target:
+            entity_id:
+            - light.hue_white_lamp_bureau_1
+            - light.hue_white_lamp_bureau_2
+        layout: horizontal
+        card_mod:
+          style:
+            mushroom-shape-icon$: ".shape {\n  {% set trigger_active = states('sensor.lumiere_bureau_etat') in ['Allumé', 'Bureau'] %}\n  \n  {% if trigger_active %}\n    --shape-animation: flame-core 1.4s infinite;\n    --flame-layer1: flame-layers 1.8s infinite;\n    --flame-layer2: ember-pulse 2.4s infinite;\n    opacity: 1;\n  {% else %}\n    --shape-animation: none;\n    --flame-layer1: none;\n    --flame-layer2: none;\n    opacity: 0.6;\n  {% endif %}\n  position: relative;\n  transform-origin: 50% 75%;\n  animation: var(--shape-animation);\n}\n.shape::before, .shape::after {\n  content: \"\";\n  position: absolute;\n  inset: -8px;\n  border-radius: inherit;\n  pointer-events: none;\n  filter: blur(3px);\n}\n.shape::before { animation: var(--flame-layer1); }\n.shape::after { animation: var(--flame-layer2); }\n/* Core flame motion: chaotic vertical flicker + heat ripple */\n  @keyframes flame-core {\n    0%   { transform: translateY(0)    scale(1);     filter: brightness(1.1) hue-rotate(0deg);\
+              \ }\n    12%  { transform: translateY(-2px) scale(1.05);  filter: brightness(1.4) hue-rotate(-10deg); }\n    25%  { transform: translateY(1px)  scale(0.98);  filter: brightness(0.9) hue-rotate(8deg); }\n    40%  { transform: translateY(-3px) scale(1.07);  filter: brightness(1.5) hue-rotate(-18deg); }\n    55%  { transform: translateY(0)    scale(1.02);  filter: brightness(1.2) hue-rotate(10deg); }\n    70%  { transform: translateY(-1px) scale(1.04);  filter: brightness(1.35) hue-rotate(-6deg); }\n    85%  { transform: translateY(2px)  scale(0.97);  filter: brightness(0.95) hue-rotate(6deg); }\n    100% { transform: translateY(0)    scale(1);     filter: brightness(1.1) hue-rotate(0deg); }\n  }\n  /* Outer flame shape: shifting blurred glow */\n  @keyframes flame-layers {\n    0% {\n      box-shadow:\n        0 0 14px 8px rgba(var(--rgb-{{ config.icon_color }}), 0.8),\n        0 -12px 24px -6px rgba(255, 200, 0, 0.4);\n    }\n    33% {\n      box-shadow:\n        0 0 20px 10px\
+              \ rgba(var(--rgb-{{ config.icon_color }}), 1),\n        0 -16px 30px -8px rgba(255, 160, 0, 0.5);\n    }\n    66% {\n      box-shadow:\n        0 0 18px 9px rgba(var(--rgb-{{ config.icon_color }}), 0.9),\n        0 -8px 20px -6px rgba(255, 220, 0, 0.35);\n    }\n    100% {\n      box-shadow:\n        0 0 14px 8px rgba(var(--rgb-{{ config.icon_color }}), 0.8),\n        0 -12px 24px -6px rgba(255, 200, 0, 0.4);\n    }\n  }\n  /* Ember pulse: slow breathing glow */\n  @keyframes ember-pulse {\n    0% {\n      box-shadow:\n        0 0 30px 10px rgba(var(--rgb-{{ config.icon_color }}), 0.25),\n        0 0 60px 20px rgba(255, 120, 0, 0.15);\n    }\n    50% {\n      box-shadow:\n        0 0 50px 18px rgba(var(--rgb-{{ config.icon_color }}), 0.5),\n        0 0 90px 35px rgba(255, 150, 0, 0.25);\n    }\n    100% {\n      box-shadow:\n        0 0 30px 10px rgba(var(--rgb-{{ config.icon_color }}), 0.25),\n        0 0 60px 20px rgba(255, 120, 0, 0.15);\n    }\n  }\n"
+            .: "mushroom-shape-icon {\n  {% set active = states('sensor.lumiere_bureau_etat') in ['Allumé', 'Bureau'] %}\n  --shape-color: {% if active %} rgba(var(--rgb-deep-orange), 0.2) {% else %} rgba(var(--rgb-disabled), 0.1) {% endif %} !important;\n  --icon-color: {% if active %} rgb(var(--rgb-deep-orange)) {% else %} rgb(var(--rgb-disabled)) {% endif %} !important;\n  --icon-size: 65px;\n  display: flex;\n  margin: -18px 30px -20px !important;\n  padding-right: 20px;\n}\nmushroom-state-info {\n  position: absolute !important;\n  top: 27px !important;  \n  left: 137px !important; \n  text-align: left !important;\n}\nha-card {\n  border: 1px solid {% if states('sensor.lumiere_bureau_etat') in ['Allumé', 'Bureau'] %} rgba(255, 160, 0, 0.75) {% else %} grey {% endif %} !important;\n  background-color: {% if states('sensor.lumiere_bureau_etat') in ['Allumé', 'Bureau'] %} rgba(255, 160, 0, 0.05) {% else %} transparent {% endif %} !important;\n  height: 120px !important;\n}\n"
+      - type: custom:mushroom-chips-card
+        chips:
+        - type: template
+          entity: sensor.lumiere_bureau_etat
+          tap_action:
+            action: navigate
+            navigation_path: '#bureau'
+          icon: |
+            {{ 'hue:flourish-alt' if states('sensor.lumiere_bureau_etat') in ['Allumé', 'Bureau'] else 'hue:flourish' }}
+          icon_color: |
+            {{ '#FFA000A9' if states('sensor.lumiere_bureau_etat') in ['Allumé', 'Bureau'] else 'grey' }}
+        card_mod:
+          style: |
+            ha-card {
+              --chip-border-color: {% if states('sensor.lumiere_bureau_etat') in ['Allumé', 'Bureau'] %} rgb(255, 160, 0) {% else %} rgba(var(--rgb-disabled), 0.1) {% endif %};
+              background: transparent !important;
+              border: none !important;
+              box-shadow: none !important;
+              margin-left: 180px;
+              bottom: 47px;
+              height: 0px !important;
+            }
+      grid_options:
+        columns: 6
+        rows: 2
+      card_mod:
+        style: |
+          ha-card {
+            background: transparent !important;
+            border: 1px solid {% if states('sensor.lumiere_bureau_etat') in ['Allumé', 'Bureau'] %} rgba(255, 160, 0, 0.75) {% else %} grey {% endif %};
+            box-shadow: none !important;
+          }
+    - type: conditional
+      conditions:
+      - entity: switch.ecran_p_c_3_play_hue
+        state: 'on'
+      card:
+        type: custom:vertical-stack-in-card
+        card_mod:
+          style: |
+            ha-card {
+              background: transparent !important;
+              border: 1px solid {% if is_state('light.moniteur_pc', 'on') %} rgba(255, 160, 0, 0.75) {% else %} grey {% endif %};
+              box-shadow: transparent !important;
+            }
+        cards:
+        - type: custom:mushroom-entity-card
+          entity: sensor.lumiere_ecran_etat
+          secondary_info: state
+          icon_color: deep-orange
+          name: Ecran
+          tap_action:
+            action: call-service
+            service: light.toggle
+            target:
+              entity_id:
+              - light.hue_play_1_pc_bureau
+              - light.hue_play_2_pc_bureau
+              - light.hue_play_3_pc_bureau
+          layout: horizontal
+          card_mod:
+            style:
+              mushroom-shape-icon$: ".shape {\n  {# ========== USER CONFIG ========== #}\n  {# true = number mode, false = state mode #}\n  {% set use_number      = false %}\n  {# STATE MODE SETTINGS #}\n  {% set state_entity    = 'light.moniteur_pc' %}\n  {% set active_value    = 'on' %}\n  {# OPTIONAL: NUMBER MODE SETTINGS #}\n  {% set number_entity   = 'sensor.plug_power' %}\n  \n  {# '>' '<' '=' '>=' '<=' #}\n  {% set number_operator = '>' %}\n  \n  {% set threshold       = 0.0 %}\n  {# ========== END USER CONFIG ====== #}\n  {# ----------- TRIGGER LOGIC ----------- #}\n  {% if use_number %}\n    {% set num = states(number_entity) | float(0) %}\n    {% if number_operator == '>' %}\n      {% set trigger_active = (num > threshold) %}\n    {% elif number_operator == '<' %}\n      {% set trigger_active = (num < threshold) %}\n    {% elif number_operator == '=' %}\n      {% set trigger_active = (num == threshold) %}\n    {% elif number_operator == '>=' %}\n      {% set trigger_active = (num\
+                \ >= threshold) %}\n    {% elif number_operator == '<=' %}\n      {% set trigger_active = (num <= threshold) %}\n    {% else %}\n      {% set trigger_active = false %}\n    {% endif %}\n  {% else %}\n    {% set trigger_active = (states(state_entity) == active_value) %}\n  {% endif %}\n  {# --------- END TRIGGER LOGIC --------- #}\n  {% if trigger_active %}\n    --shape-animation: flame-core 1.4s infinite;\n    --flame-layer1: flame-layers 1.8s infinite;\n    --flame-layer2: ember-pulse 2.4s infinite;\n    opacity: 1;\n  {% else %}\n    --shape-animation: none;\n    --flame-layer1: none;\n    --flame-layer2: none;\n    opacity: 0.6;\n  {% endif %}\n  position: relative;\n  transform-origin: 50% 75%;\n}\n/* Flame layers */\n.shape::before,\n.shape::after {\n  content: \"\";\n  position: absolute;\n  inset: -8px;\n  border-radius: inherit;\n  pointer-events: none;\n  filter: blur(3px);\n}\n.shape::before {\n  animation: var(--flame-layer1);\n}\n.shape::after {\n  animation:\
+                \ var(--flame-layer2);\n}\n/* Core flame motion: chaotic vertical flicker + heat ripple */\n@keyframes flame-core {\n  0%   { transform: translateY(0)    scale(1);     filter: brightness(1.1) hue-rotate(0deg); }\n  12%  { transform: translateY(-2px) scale(1.05);  filter: brightness(1.4) hue-rotate(-10deg); }\n  25%  { transform: translateY(1px)  scale(0.98);  filter: brightness(0.9) hue-rotate(8deg); }\n  40%  { transform: translateY(-3px) scale(1.07);  filter: brightness(1.5) hue-rotate(-18deg); }\n  55%  { transform: translateY(0)    scale(1.02);  filter: brightness(1.2) hue-rotate(10deg); }\n  70%  { transform: translateY(-1px) scale(1.04);  filter: brightness(1.35) hue-rotate(-6deg); }\n  85%  { transform: translateY(2px)  scale(0.97);  filter: brightness(0.95) hue-rotate(6deg); }\n  100% { transform: translateY(0)    scale(1);     filter: brightness(1.1) hue-rotate(0deg); }\n}\n/* Outer flame shape: shifting blurred glow */\n@keyframes flame-layers {\n  0% {\n    box-shadow:\n\
+                \      0 0 14px 8px rgba(var(--rgb-{{ config.icon_color }}), 0.8),\n      0 -12px 24px -6px rgba(255, 200, 0, 0.4);\n  }\n  33% {\n    box-shadow:\n      0 0 20px 10px rgba(var(--rgb-{{ config.icon_color }}), 1),\n      0 -16px 30px -8px rgba(255, 160, 0, 0.5);\n  }\n  66% {\n    box-shadow:\n      0 0 18px 9px rgba(var(--rgb-{{ config.icon_color }}), 0.9),\n      0 -8px 20px -6px rgba(255, 220, 0, 0.35);\n  }\n  100% {\n    box-shadow:\n      0 0 14px 8px rgba(var(--rgb-{{ config.icon_color }}), 0.8),\n      0 -12px 24px -6px rgba(255, 200, 0, 0.4);\n  }\n}\n/* Ember pulse: slow breathing glow */\n@keyframes ember-pulse {\n  0% {\n    box-shadow:\n      0 0 30px 10px rgba(var(--rgb-{{ config.icon_color }}), 0.25),\n      0 0 60px 20px rgba(255, 120, 0, 0.15);\n  }\n  50% {\n    box-shadow:\n      0 0 50px 18px rgba(var(--rgb-{{ config.icon_color }}), 0.5),\n      0 0 90px 35px rgba(255, 150, 0, 0.25);\n  }\n  100% {\n    box-shadow:\n      0 0 30px 10px rgba(var(--rgb-{{\
+                \ config.icon_color }}), 0.25),\n      0 0 60px 20px rgba(255, 120, 0, 0.15);\n  }\n}\n"
+              .: "mushroom-shape-icon {\n  /* On définit les variables directment sur le composant */\n  {% if is_state('light.moniteur_pc', 'on') %}\n    --shape-color: rgba(var(--rgb-deep-orange), 0.2) !important;\n    --icon-color: rgb(var(--rgb-deep-orange)) !important;\n  {% else %}\n    --shape-color: rgba(var(--rgb-disabled), 0.1) !important;\n    --icon-color: rgb(var(--rgb-disabled)) !important;\n  {% endif %}\n  \n  --icon-size: 65px;\n  display: flex;\n  margin: -18px 30px -20px !important;\n  padding-right: 20px;\n}\nmushroom-state-info {\n  position: absolute !important;\n  top: 27px !important;  \n  left: 137px !important; \n  text-align: left !important;\n}\nha-card {\n  clip-path: inset(0 0 0 0 round var(--ha-card-border-radius, 12px));\n  border: 1px solid {% if is_state('light.moniteur_pc', 'on') %} rgba(255, 160, 0, 0.75) {% else %} grey {% endif %};\n  background-color: {% if is_state('light.moniteur_pc', 'on') %} rgba(255, 160, 0, 0.05) {% else %} transparent {% endif\
+                \ %} !important;\n  height: 120px !important;\n  width: auto !important;\n}\n"
+        - type: custom:mushroom-chips-card
+          chips:
+          - type: template
+            entity: sensor.lumiere_ecran_etat
+            tap_action:
+              action: navigate
+              navigation_path: '#ecranpc'
+            icon: |
+              {% set actif = states('sensor.lumiere_ecran_etat') in ['Écran', 'Allumé', 'Allumé & Sync.', 'Synchro.'] %} {{ 'mdi:monitor-dashboard' if actif else 'mdi:monitor' }}
+            icon_color: |
+              {% set actif = states('sensor.lumiere_ecran_etat') in ['Écran', 'Allumé', 'Allumé & Sync.', 'Synchro.'] %} {{ '#FFA000A9' if actif else 'grey' }}
+          card_mod:
+            style: |
+              ha-card {
+                --chip-border-color: {{ '#FFA000A9' if is_state('light.moniteur_pc', 'on') else 'grey' }};
+                background: transparent !important;
+                border: none !important;
+                box-shadow: none !important;
+                margin-left: 180px;
+                bottom: 47px;
+                height: 0px !important;
+                {% if states('sensor.lumiere_ecran_etat') not in ['Écran', 'Allumé'] %}
+                display: none !important;                                    {# [L1] modif — pastille masquée si état ≠ Écran/Allumé #}
+                {% endif %}
+              }
+      grid_options:
+        columns: 6
+        rows: 2
+  - type: custom:stack-in-card
+    mode: vertical
+    keep:
+      background: false
+      border_radius: true
+      box_shadow: false
+      margin: false
+    card_mod:
+      style: |
+        ha-card {
+          margin-top: 0px !important;
+          background: transparent !important;
+          border: 1px solid rgba(255, 255, 255, 0.40) !important;
+          border-radius: 16px !important;
+          padding: 6px !important;
+          box-shadow: none !important;
+          box-sizing: border-box !important;
+          max-width: 100% !important;
+          overflow: hidden !important;
+          --vertical-stack-card-margin: 0px;
+          --stack-card-margin: 0px;
+          --stack-card-gap: 6px;
+        }
+    cards:
+    - type: heading
+      icon: mdi:bathtub
+      heading: Salle de Bain
+      heading_style: title
+      badges:
+      - type: entity
+        show_state: true
+        show_icon: true
+        entity: sensor.th_salle_de_bain_temperature
+        color: green
+      - type: entity
+        show_state: true
+        show_icon: true
+        entity: light.hue_white_lamp_salle_de_bain
+        icon: mdi:ceiling-light
+        color: state
+        state_content: state
+      - type: entity
+        show_state: true
+        show_icon: true
+        entity: switch.relais_lumiere_sdb_sonoff
+        color: state
+        icon: mdi:mirror-rectangle
     - type: custom:mushroom-entity-card
-      entity: sensor.lumiere_ecran_etat
+      entity: sensor.lumiere_salle_de_bain_etat
       secondary_info: state
       icon_color: deep-orange
-      name: Ecran
+      name: Salle de Bain
       tap_action:
         action: call-service
         service: light.toggle
         target:
           entity_id:
-          - light.hue_play_1_pc_bureau
-          - light.hue_play_2_pc_bureau
-          - light.hue_play_3_pc_bureau
+          - light.hue_white_lamp_salle_de_bain
+          - switch.relais_lumiere_sdb_sonoff
       layout: horizontal
       card_mod:
         style:
-          mushroom-shape-icon$: |
-            .shape {
-              {# ========== USER CONFIG ========== #}
-              {# true = number mode, false = state mode #}
-              {% set use_number      = false %}
-              {# STATE MODE SETTINGS #}
-              {% set state_entity    = 'light.moniteur_pc' %}
-              {% set active_value    = 'on' %}
-              {# OPTIONAL: NUMBER MODE SETTINGS #}
-              {% set number_entity   = 'sensor.plug_power' %}
-              
-              {# '>' '<' '=' '>=' '<=' #}
-              {% set number_operator = '>' %}
-              
-              {% set threshold       = 0.0 %}
-              {# ========== END USER CONFIG ====== #}
-              {# ----------- TRIGGER LOGIC ----------- #}
-              {% if use_number %}
-                {% set num = states(number_entity) | float(0) %}
-                {% if number_operator == '>' %}
-                  {% set trigger_active = (num > threshold) %}
-                {% elif number_operator == '<' %}
-                  {% set trigger_active = (num < threshold) %}
-                {% elif number_operator == '=' %}
-                  {% set trigger_active = (num == threshold) %}
-                {% elif number_operator == '>=' %}
-                  {% set trigger_active = (num >= threshold) %}
-                {% elif number_operator == '<=' %}
-                  {% set trigger_active = (num <= threshold) %}
-                {% else %}
-                  {% set trigger_active = false %}
-                {% endif %}
-              {% else %}
-                {% set trigger_active = (states(state_entity) == active_value) %}
-              {% endif %}
-              {# --------- END TRIGGER LOGIC --------- #}
-              {% if trigger_active %}
-                --shape-animation: flame-core 1.4s infinite;
-                --flame-layer1: flame-layers 1.8s infinite;
-                --flame-layer2: ember-pulse 2.4s infinite;
-                opacity: 1;
-              {% else %}
-                --shape-animation: none;
-                --flame-layer1: none;
-                --flame-layer2: none;
-                opacity: 0.6;
-              {% endif %}
-              position: relative;
-              transform-origin: 50% 75%;
-            }
-            /* Flame layers */
-            .shape::before,
-            .shape::after {
-              content: "";
-              position: absolute;
-              inset: -8px;
-              border-radius: inherit;
-              pointer-events: none;
-              filter: blur(3px);
-            }
-            .shape::before {
-              animation: var(--flame-layer1);
-            }
-            .shape::after {
-              animation: var(--flame-layer2);
-            }
-            /* Core flame motion: chaotic vertical flicker + heat ripple */
-            @keyframes flame-core {
-              0%   { transform: translateY(0)    scale(1);     filter: brightness(1.1) hue-rotate(0deg); }
-              12%  { transform: translateY(-2px) scale(1.05);  filter: brightness(1.4) hue-rotate(-10deg); }
-              25%  { transform: translateY(1px)  scale(0.98);  filter: brightness(0.9) hue-rotate(8deg); }
-              40%  { transform: translateY(-3px) scale(1.07);  filter: brightness(1.5) hue-rotate(-18deg); }
-              55%  { transform: translateY(0)    scale(1.02);  filter: brightness(1.2) hue-rotate(10deg); }
-              70%  { transform: translateY(-1px) scale(1.04);  filter: brightness(1.35) hue-rotate(-6deg); }
-              85%  { transform: translateY(2px)  scale(0.97);  filter: brightness(0.95) hue-rotate(6deg); }
-              100% { transform: translateY(0)    scale(1);     filter: brightness(1.1) hue-rotate(0deg); }
-            }
-            /* Outer flame shape: shifting blurred glow */
-            @keyframes flame-layers {
-              0% {
-                box-shadow:
-                  0 0 14px 8px rgba(var(--rgb-{{ config.icon_color }}), 0.8),
-                  0 -12px 24px -6px rgba(255, 200, 0, 0.4);
-              }
-              33% {
-                box-shadow:
-                  0 0 20px 10px rgba(var(--rgb-{{ config.icon_color }}), 1),
-                  0 -16px 30px -8px rgba(255, 160, 0, 0.5);
-              }
-              66% {
-                box-shadow:
-                  0 0 18px 9px rgba(var(--rgb-{{ config.icon_color }}), 0.9),
-                  0 -8px 20px -6px rgba(255, 220, 0, 0.35);
-              }
-              100% {
-                box-shadow:
-                  0 0 14px 8px rgba(var(--rgb-{{ config.icon_color }}), 0.8),
-                  0 -12px 24px -6px rgba(255, 200, 0, 0.4);
-              }
-            }
-            /* Ember pulse: slow breathing glow */
-            @keyframes ember-pulse {
-              0% {
-                box-shadow:
-                  0 0 30px 10px rgba(var(--rgb-{{ config.icon_color }}), 0.25),
-                  0 0 60px 20px rgba(255, 120, 0, 0.15);
-              }
-              50% {
-                box-shadow:
-                  0 0 50px 18px rgba(var(--rgb-{{ config.icon_color }}), 0.5),
-                  0 0 90px 35px rgba(255, 150, 0, 0.25);
-              }
-              100% {
-                box-shadow:
-                  0 0 30px 10px rgba(var(--rgb-{{ config.icon_color }}), 0.25),
-                  0 0 60px 20px rgba(255, 120, 0, 0.15);
-              }
-            }
-          .: |
-            mushroom-shape-icon {
-              /* On définit les variables directment sur le composant */
-              {% if is_state('light.moniteur_pc', 'on') %}
-                --shape-color: rgba(var(--rgb-deep-orange), 0.2) !important;
-                --icon-color: rgb(var(--rgb-deep-orange)) !important;
-              {% else %}
-                --shape-color: rgba(var(--rgb-disabled), 0.1) !important;
-                --icon-color: rgb(var(--rgb-disabled)) !important;
-              {% endif %}
-              
-              --icon-size: 65px;
-              display: flex;
-              margin: -18px 30px -20px !important;
-              padding-right: 20px;
-            }
-            mushroom-state-info {
-              position: absolute !important;
-              top: 27px !important;  
-              left: 137px !important; 
-              text-align: left !important;
-            }
-            ha-card {
-              clip-path: inset(0 0 0 0 round var(--ha-card-border-radius, 12px));
-              border: 1px solid {% if is_state('light.moniteur_pc', 'on') %} transparent {% else %} grey {% endif %};
-              background-color: {% if is_state('light.moniteur_pc', 'on') %} rgba(255, 160, 0, 0.1) {% else %} transparent {% endif %};
-              height: 120px !important;
-              width: auto !important;
-            }
-    - type: custom:mushroom-chips-card
-      chips:
-      - type: template
-        entity: sensor.lumiere_ecran_etat
-        tap_action:
-          action: navigate
-          navigation_path: "#ecranpc"
-        icon: >
-          {% set actif = states('sensor.lumiere_ecran_etat') in ['Écran',
-          'Allumé', 'Allumé & Sync.', 'Synchro.'] %} {{
-          'mdi:monitor-dashboard' if actif else 'mdi:monitor' }}
-        icon_color: >
-          {% set actif = states('sensor.lumiere_ecran_etat') in ['Écran',
-          'Allumé', 'Allumé & Sync.', 'Synchro.'] %} {{ '#FFA000A9' if
-          actif else 'grey' }}
-      card_mod:
-        style: |
-          ha-card {
-            --chip-border-color: {{ '#FFA000A9' if is_state('light.moniteur_pc', 'on') else 'grey' }};
-            background: transparent !important;
-            border: none !important;
-            box-shadow: none !important;
-            margin-left: 180px;
-            bottom: 47px;
-            height: 0px !important;
-            {% if states('sensor.lumiere_ecran_etat') not in ['Écran', 'Allumé'] %}
-            display: none !important;                                    {# [L1] modif — pastille masquée si état ≠ Écran/Allumé #}
-            {% endif %}
-          }
-  grid_options:
-    columns: 6
-    rows: 2
-- type: heading
-  icon: mdi:bathtub
-  heading: Salle de Bain
-  heading_style: title
-  badges:
-  - type: entity
-    show_state: true
-    show_icon: true
-    entity: sensor.th_salle_de_bain_temperature
-    color: green
-  - type: entity
-    show_state: true
-    show_icon: true
-    entity: light.hue_white_lamp_salle_de_bain
-    icon: mdi:ceiling-light
-    color: state
-    state_content: state
-  - type: entity
-    show_state: true
-    show_icon: true
-    entity: switch.relais_lumiere_sdb_sonoff
-    color: state
-    icon: mdi:mirror-rectangle
-- type: custom:mushroom-entity-card
-  entity: sensor.lumiere_salle_de_bain_etat
-  secondary_info: state
-  icon_color: deep-orange
-  name: Salle de Bain
-  tap_action:
-    action: call-service
-    service: light.toggle
-    target:
-      entity_id:
-      - light.hue_white_lamp_salle_de_bain
-      - switch.relais_lumiere_sdb_sonoff
-  layout: horizontal
-  card_mod:
-    style:
-      mushroom-shape-icon$: |
-        .shape {
-          {# ========== USER CONFIG ========== #}
-          {# true = number mode, false = state mode #}
-          {% set use_number      = false %}
-          {# STATE MODE SETTINGS #}
-          {% set state_entity    = 'light.hue_white_lamp_salle_de_bain' %}
-          {% set active_value    = 'on' %}
-          {# OPTIONAL: NUMBER MODE SETTINGS #}
-          {% set number_entity   = 'sensor.plug_power' %}
-          
-          {# '>' '<' '=' '>=' '<=' #}
-          {% set number_operator = '>' %}
-          
-          {% set threshold       = 0.0 %}
-          {# ========== END USER CONFIG ====== #}
-          {# ----------- TRIGGER LOGIC ----------- #}
-          {% if use_number %}
-            {% set num = states(number_entity) | float(0) %}
-            {% if number_operator == '>' %}
-              {% set trigger_active = (num > threshold) %}
-            {% elif number_operator == '<' %}
-              {% set trigger_active = (num < threshold) %}
-            {% elif number_operator == '=' %}
-              {% set trigger_active = (num == threshold) %}
-            {% elif number_operator == '>=' %}
-              {% set trigger_active = (num >= threshold) %}
-            {% elif number_operator == '<=' %}
-              {% set trigger_active = (num <= threshold) %}
-            {% else %}
-              {% set trigger_active = false %}
-            {% endif %}
-          {% else %}
-            {% set trigger_active = (states(state_entity) == active_value) %}
-          {% endif %}
-          {# --------- END TRIGGER LOGIC --------- #}
-          {% if trigger_active %}
-            --shape-animation: flame-core 1.4s infinite;
-            --flame-layer1: flame-layers 1.8s infinite;
-            --flame-layer2: ember-pulse 2.4s infinite;
-            opacity: 1;
-          {% else %}
-            --shape-animation: none;
-            --flame-layer1: none;
-            --flame-layer2: none;
-            opacity: 0.6;
-          {% endif %}
-          position: relative;
-          transform-origin: 50% 75%;
-        }
-        /* Flame layers */
-        .shape::before,
-        .shape::after {
-          content: "";
-          position: absolute;
-          inset: -8px;
-          border-radius: inherit;
-          pointer-events: none;
-          filter: blur(3px);
-        }
-        .shape::before {
-          animation: var(--flame-layer1);
-        }
-        .shape::after {
-          animation: var(--flame-layer2);
-        }
-        /* Core flame motion: chaotic vertical flicker + heat ripple */
-        @keyframes flame-core {
-          0%   { transform: translateY(0)    scale(1);     filter: brightness(1.1) hue-rotate(0deg); }
-          12%  { transform: translateY(-2px) scale(1.05);  filter: brightness(1.4) hue-rotate(-10deg); }
-          25%  { transform: translateY(1px)  scale(0.98);  filter: brightness(0.9) hue-rotate(8deg); }
-          40%  { transform: translateY(-3px) scale(1.07);  filter: brightness(1.5) hue-rotate(-18deg); }
-          55%  { transform: translateY(0)    scale(1.02);  filter: brightness(1.2) hue-rotate(10deg); }
-          70%  { transform: translateY(-1px) scale(1.04);  filter: brightness(1.35) hue-rotate(-6deg); }
-          85%  { transform: translateY(2px)  scale(0.97);  filter: brightness(0.95) hue-rotate(6deg); }
-          100% { transform: translateY(0)    scale(1);     filter: brightness(1.1) hue-rotate(0deg); }
-        }
-        /* Outer flame shape: shifting blurred glow */
-        @keyframes flame-layers {
-          0% {
-            box-shadow:
-              0 0 14px 8px rgba(var(--rgb-{{ config.icon_color }}), 0.8),
-              0 -12px 24px -6px rgba(255, 200, 0, 0.4);
-          }
-          33% {
-            box-shadow:
-              0 0 20px 10px rgba(var(--rgb-{{ config.icon_color }}), 1),
-              0 -16px 30px -8px rgba(255, 160, 0, 0.5);
-          }
-          66% {
-            box-shadow:
-              0 0 18px 9px rgba(var(--rgb-{{ config.icon_color }}), 0.9),
-              0 -8px 20px -6px rgba(255, 220, 0, 0.35);
-          }
-          100% {
-            box-shadow:
-              0 0 14px 8px rgba(var(--rgb-{{ config.icon_color }}), 0.8),
-              0 -12px 24px -6px rgba(255, 200, 0, 0.4);
-          }
-        }
-        /* Ember pulse: slow breathing glow */
-        @keyframes ember-pulse {
-          0% {
-            box-shadow:
-              0 0 30px 10px rgba(var(--rgb-{{ config.icon_color }}), 0.25),
-              0 0 60px 20px rgba(255, 120, 0, 0.15);
-          }
-          50% {
-            box-shadow:
-              0 0 50px 18px rgba(var(--rgb-{{ config.icon_color }}), 0.5),
-              0 0 90px 35px rgba(255, 150, 0, 0.25);
-          }
-          100% {
-            box-shadow:
-              0 0 30px 10px rgba(var(--rgb-{{ config.icon_color }}), 0.25),
-              0 0 60px 20px rgba(255, 120, 0, 0.15);
-          }
-        }
-      .: |
-        mushroom-shape-icon {
-          /* On définit les variables directment sur le composant */
-          {% if is_state('light.hue_white_lamp_salle_de_bain', 'on') %}
-            --shape-color: rgba(var(--rgb-deep-orange), 0.2) !important;
-            --icon-color: rgb(var(--rgb-deep-orange)) !important;
-          {% else %}
-            --shape-color: rgba(var(--rgb-disabled), 0.1) !important;
-            --icon-color: rgb(var(--rgb-disabled)) !important;
-          {% endif %}
-          
-          --icon-size: 65px;
-          display: flex;
-          margin: -18px 30px -20px !important;
-          padding-right: 20px;
-        }
-        ha-card {
-          clip-path: inset(0 0 0 0 round var(--ha-card-border-radius, 12px));
-          border: 1px solid {% if is_state('light.hue_white_lamp_salle_de_bain', 'on') %} transparent {% else %} grey {% endif %};
-          background-color: {% if is_state('light.hue_white_lamp_salle_de_bain', 'on') %} rgba(255, 160, 0, 0.1) {% else %} transparent {% endif %};
-          height: 120px !important;
-          width: auto !important;
-        }
-  grid_options:
-    columns: 12
-    rows: 2
-- type: heading
-  icon: mdi:bed
-  heading: Chambre
-  heading_style: title
-  badges:
-  - type: entity
-    show_state: true
-    show_icon: true
-    entity: sensor.th_chambre_temperature
-    color: green
-  - type: entity
-    show_state: true
-    show_icon: true
-    entity: light.chambre
-    icon: hue:flourish-alt
-    color: state
-    state_content: state
-  - type: entity                    # [L3C1 modif] badge x/x lumières chambre coloré
-    show_state: true
-    show_icon: false
-    entity: sensor.chambre_nb_allumes
-    card_mod:
-      style: |
-        :host {
-          {% set s = states('sensor.chambre_nb_allumes') %}
-          --badge-color:
-            {% if s in ['3/3', '1/1'] %}lightgreen
-            {% elif s == '0/3' %}rgb(244,67,54)
-            {% else %}#FFA500
-            {% endif %};
-        }
-- type: custom:mushroom-entity-card
-  entity: sensor.lumiere_chambre_etat
-  secondary_info: state
-  icon_color: deep-orange
-  name: Chambre
-  tap_action:
-    action: call-service
-    service: light.toggle
-    target:
-      entity_id:
-      - light.chambre
-  layout: horizontal
-  grid_options:
-    columns: 12
-    rows: 2
-  card_mod:
-    style:
-      mushroom-shape-icon$: |
-        .shape {
-          {# ========== USER CONFIG ========== #}
-          {# true = number mode, false = state mode #}
-          {% set use_number      = false %}
-          {# STATE MODE SETTINGS #}
-          {% set state_entity    = 'light.chambre' %}
-          {% set active_value    = 'on' %}
-          {# OPTIONAL: NUMBER MODE SETTINGS #}
-          {% set number_entity   = 'sensor.plug_power' %}
-          
-          {# '>' '<' '=' '>=' '<=' #}
-          {% set number_operator = '>' %}
-          
-          {% set threshold       = 0.0 %}
-          {# ========== END USER CONFIG ====== #}
-          {# ----------- TRIGGER LOGIC ----------- #}
-          {% if use_number %}
-            {% set num = states(number_entity) | float(0) %}
-            {% if number_operator == '>' %}
-              {% set trigger_active = (num > threshold) %}
-            {% elif number_operator == '<' %}
-              {% set trigger_active = (num < threshold) %}
-            {% elif number_operator == '=' %}
-              {% set trigger_active = (num == threshold) %}
-            {% elif number_operator == '>=' %}
-              {% set trigger_active = (num >= threshold) %}
-            {% elif number_operator == '<=' %}
-              {% set trigger_active = (num <= threshold) %}
-            {% else %}
-              {% set trigger_active = false %}
-            {% endif %}
-          {% else %}
-            {% set trigger_active = (states(state_entity) == active_value) %}
-          {% endif %}
-          {# --------- END TRIGGER LOGIC --------- #}
-          {% if trigger_active %}
-            --shape-animation: flame-core 1.4s infinite;
-            --flame-layer1: flame-layers 1.8s infinite;
-            --flame-layer2: ember-pulse 2.4s infinite;
-            opacity: 1;
-          {% else %}
-            --shape-animation: none;
-            --flame-layer1: none;
-            --flame-layer2: none;
-            opacity: 0.6;
-          {% endif %}
-          position: relative;
-          transform-origin: 50% 75%;
-        }
-        /* Flame layers */
-        .shape::before,
-        .shape::after {
-          content: "";
-          position: absolute;
-          inset: -8px;
-          border-radius: inherit;
-          pointer-events: none;
-          filter: blur(3px);
-        }
-        .shape::before {
-          animation: var(--flame-layer1);
-        }
-        .shape::after {
-          animation: var(--flame-layer2);
-        }
-        /* Core flame motion: chaotic vertical flicker + heat ripple */
-        @keyframes flame-core {
-          0%   { transform: translateY(0)    scale(1);     filter: brightness(1.1) hue-rotate(0deg); }
-          12%  { transform: translateY(-2px) scale(1.05);  filter: brightness(1.4) hue-rotate(-10deg); }
-          25%  { transform: translateY(1px)  scale(0.98);  filter: brightness(0.9) hue-rotate(8deg); }
-          40%  { transform: translateY(-3px) scale(1.07);  filter: brightness(1.5) hue-rotate(-18deg); }
-          55%  { transform: translateY(0)    scale(1.02);  filter: brightness(1.2) hue-rotate(10deg); }
-          70%  { transform: translateY(-1px) scale(1.04);  filter: brightness(1.35) hue-rotate(-6deg); }
-          85%  { transform: translateY(2px)  scale(0.97);  filter: brightness(0.95) hue-rotate(6deg); }
-          100% { transform: translateY(0)    scale(1);     filter: brightness(1.1) hue-rotate(0deg); }
-        }
-        /* Outer flame shape: shifting blurred glow */
-        @keyframes flame-layers {
-          0% {
-            box-shadow:
-              0 0 14px 8px rgba(var(--rgb-{{ config.icon_color }}), 0.8),
-              0 -12px 24px -6px rgba(255, 200, 0, 0.4);
-          }
-          33% {
-            box-shadow:
-              0 0 20px 10px rgba(var(--rgb-{{ config.icon_color }}), 1),
-              0 -16px 30px -8px rgba(255, 160, 0, 0.5);
-          }
-          66% {
-            box-shadow:
-              0 0 18px 9px rgba(var(--rgb-{{ config.icon_color }}), 0.9),
-              0 -8px 20px -6px rgba(255, 220, 0, 0.35);
-          }
-          100% {
-            box-shadow:
-              0 0 14px 8px rgba(var(--rgb-{{ config.icon_color }}), 0.8),
-              0 -12px 24px -6px rgba(255, 200, 0, 0.4);
-          }
-        }
-        /* Ember pulse: slow breathing glow */
-        @keyframes ember-pulse {
-          0% {
-            box-shadow:
-              0 0 30px 10px rgba(var(--rgb-{{ config.icon_color }}), 0.25),
-              0 0 60px 20px rgba(255, 120, 0, 0.15);
-          }
-          50% {
-            box-shadow:
-              0 0 50px 18px rgba(var(--rgb-{{ config.icon_color }}), 0.5),
-              0 0 90px 35px rgba(255, 150, 0, 0.25);
-          }
-          100% {
-            box-shadow:
-              0 0 30px 10px rgba(var(--rgb-{{ config.icon_color }}), 0.25),
-              0 0 60px 20px rgba(255, 120, 0, 0.15);
-          }
-        }
-      .: |
-        mushroom-shape-icon {
-          /* On définit les variables directment sur le composant */
-          {% if is_state('light.chambre', 'on') %}
-            --shape-color: rgba(var(--rgb-deep-orange), 0.2) !important;
-            --icon-color: rgb(var(--rgb-deep-orange)) !important;
-          {% else %}
-            --shape-color: rgba(var(--rgb-disabled), 0.1) !important;
-            --icon-color: rgb(var(--rgb-disabled)) !important;
-          {% endif %}
-          
-          --icon-size: 65px;
-          display: flex;
-          margin: -18px 30px -20px !important;
-          padding-right: 20px;
-        }
-        ha-card {
-          clip-path: inset(0 0 0 0 round var(--ha-card-border-radius, 12px));
-          border: 1px solid {% if is_state('light.chambre', 'on') %} transparent {% else %} grey {% endif %};
-          background-color: {% if is_state('light.chambre', 'on') %} rgba(255, 160, 0, 0.1) {% else %} transparent {% endif %};
-          height: 120px !important;
-          width: auto !important;
-        }
-- type: heading
-  icon: mdi:bed
-  heading: Têtes de Lit
-  heading_style: title
-  badges:
-  - type: entity
-    show_state: true
-    show_icon: true
-    entity: light.zone_eric
-    color: state
-    icon: hue:wall-impress-narrow
-    name: zE
-    state_content:
-    - name
-    - state
-    - brightness
-  - type: entity
-    show_state: true
-    show_icon: true
-    entity: light.zone_gege
-    name: zG
-    icon: hue:wall-impress-narrow
-    state_content:
-    - name
-    - state
-    - brightness
-    color: state
-  visibility:
-  - condition: state
-    entity: switch.prise_tete_de_lit_chambre
-    state: "on"
-- type: conditional
-  conditions:
-  - entity: switch.prise_tete_de_lit_chambre
-    state: "on"
-  card:
-    type: custom:vertical-stack-in-card
+          mushroom-shape-icon$: ".shape {\n  {# ========== USER CONFIG ========== #}\n  {# true = number mode, false = state mode #}\n  {% set use_number      = false %}\n  {# STATE MODE SETTINGS #}\n  {% set state_entity    = 'light.hue_white_lamp_salle_de_bain' %}\n  {% set active_value    = 'on' %}\n  {# OPTIONAL: NUMBER MODE SETTINGS #}\n  {% set number_entity   = 'sensor.plug_power' %}\n  \n  {# '>' '<' '=' '>=' '<=' #}\n  {% set number_operator = '>' %}\n  \n  {% set threshold       = 0.0 %}\n  {# ========== END USER CONFIG ====== #}\n  {# ----------- TRIGGER LOGIC ----------- #}\n  {% if use_number %}\n    {% set num = states(number_entity) | float(0) %}\n    {% if number_operator == '>' %}\n      {% set trigger_active = (num > threshold) %}\n    {% elif number_operator == '<' %}\n      {% set trigger_active = (num < threshold) %}\n    {% elif number_operator == '=' %}\n      {% set trigger_active = (num == threshold) %}\n    {% elif number_operator == '>=' %}\n      {% set trigger_active\
+            \ = (num >= threshold) %}\n    {% elif number_operator == '<=' %}\n      {% set trigger_active = (num <= threshold) %}\n    {% else %}\n      {% set trigger_active = false %}\n    {% endif %}\n  {% else %}\n    {% set trigger_active = (states(state_entity) == active_value) %}\n  {% endif %}\n  {# --------- END TRIGGER LOGIC --------- #}\n  {% if trigger_active %}\n    --shape-animation: flame-core 1.4s infinite;\n    --flame-layer1: flame-layers 1.8s infinite;\n    --flame-layer2: ember-pulse 2.4s infinite;\n    opacity: 1;\n  {% else %}\n    --shape-animation: none;\n    --flame-layer1: none;\n    --flame-layer2: none;\n    opacity: 0.6;\n  {% endif %}\n  position: relative;\n  transform-origin: 50% 75%;\n}\n/* Flame layers */\n.shape::before,\n.shape::after {\n  content: \"\";\n  position: absolute;\n  inset: -8px;\n  border-radius: inherit;\n  pointer-events: none;\n  filter: blur(3px);\n}\n.shape::before {\n  animation: var(--flame-layer1);\n}\n.shape::after {\n  animation:\
+            \ var(--flame-layer2);\n}\n/* Core flame motion: chaotic vertical flicker + heat ripple */\n@keyframes flame-core {\n  0%   { transform: translateY(0)    scale(1);     filter: brightness(1.1) hue-rotate(0deg); }\n  12%  { transform: translateY(-2px) scale(1.05);  filter: brightness(1.4) hue-rotate(-10deg); }\n  25%  { transform: translateY(1px)  scale(0.98);  filter: brightness(0.9) hue-rotate(8deg); }\n  40%  { transform: translateY(-3px) scale(1.07);  filter: brightness(1.5) hue-rotate(-18deg); }\n  55%  { transform: translateY(0)    scale(1.02);  filter: brightness(1.2) hue-rotate(10deg); }\n  70%  { transform: translateY(-1px) scale(1.04);  filter: brightness(1.35) hue-rotate(-6deg); }\n  85%  { transform: translateY(2px)  scale(0.97);  filter: brightness(0.95) hue-rotate(6deg); }\n  100% { transform: translateY(0)    scale(1);     filter: brightness(1.1) hue-rotate(0deg); }\n}\n/* Outer flame shape: shifting blurred glow */\n@keyframes flame-layers {\n  0% {\n    box-shadow:\n\
+            \      0 0 14px 8px rgba(var(--rgb-{{ config.icon_color }}), 0.8),\n      0 -12px 24px -6px rgba(255, 200, 0, 0.4);\n  }\n  33% {\n    box-shadow:\n      0 0 20px 10px rgba(var(--rgb-{{ config.icon_color }}), 1),\n      0 -16px 30px -8px rgba(255, 160, 0, 0.5);\n  }\n  66% {\n    box-shadow:\n      0 0 18px 9px rgba(var(--rgb-{{ config.icon_color }}), 0.9),\n      0 -8px 20px -6px rgba(255, 220, 0, 0.35);\n  }\n  100% {\n    box-shadow:\n      0 0 14px 8px rgba(var(--rgb-{{ config.icon_color }}), 0.8),\n      0 -12px 24px -6px rgba(255, 200, 0, 0.4);\n  }\n}\n/* Ember pulse: slow breathing glow */\n@keyframes ember-pulse {\n  0% {\n    box-shadow:\n      0 0 30px 10px rgba(var(--rgb-{{ config.icon_color }}), 0.25),\n      0 0 60px 20px rgba(255, 120, 0, 0.15);\n  }\n  50% {\n    box-shadow:\n      0 0 50px 18px rgba(var(--rgb-{{ config.icon_color }}), 0.5),\n      0 0 90px 35px rgba(255, 150, 0, 0.25);\n  }\n  100% {\n    box-shadow:\n      0 0 30px 10px rgba(var(--rgb-{{ config.icon_color\
+            \ }}), 0.25),\n      0 0 60px 20px rgba(255, 120, 0, 0.15);\n  }\n}\n"
+          .: "mushroom-shape-icon {\n  /* On définit les variables directment sur le composant */\n  {% if is_state('light.hue_white_lamp_salle_de_bain', 'on') %}\n    --shape-color: rgba(var(--rgb-deep-orange), 0.2) !important;\n    --icon-color: rgb(var(--rgb-deep-orange)) !important;\n  {% else %}\n    --shape-color: rgba(var(--rgb-disabled), 0.1) !important;\n    --icon-color: rgb(var(--rgb-disabled)) !important;\n  {% endif %}\n  \n  --icon-size: 65px;\n  display: flex;\n  margin: -18px 30px -20px !important;\n  padding-right: 20px;\n}\nha-card {\n  clip-path: inset(0 0 0 0 round var(--ha-card-border-radius, 12px));\n  border: 1px solid {% if is_state('light.hue_white_lamp_salle_de_bain', 'on') %} rgba(255, 160, 0, 0.75) {% else %} grey {% endif %};\n  background-color: {% if is_state('light.hue_white_lamp_salle_de_bain', 'on') %} rgba(255, 160, 0, 0.05) {% else %} transparent {% endif %} !important;\n  height: 120px !important;\n  width: auto !important;\n}\n"
+      grid_options:
+        columns: 12
+        rows: 2
+  - type: custom:stack-in-card
+    mode: vertical
+    keep:
+      background: false
+      border_radius: true
+      box_shadow: false
+      margin: false
     card_mod:
       style: |
         ha-card {
+          margin-top: 0px !important;
           background: transparent !important;
-          border: 1px solid {% if is_state('light.lit', 'on') %} transparent {% else %} grey {% endif %};
-          box-shadow: transparent !important;
+          border: 1px solid rgba(255, 255, 255, 0.40) !important;
+          border-radius: 16px !important;
+          padding: 6px !important;
+          box-shadow: none !important;
+          box-sizing: border-box !important;
+          max-width: 100% !important;
+          overflow: hidden !important;
+          --vertical-stack-card-margin: 0px;
+          --stack-card-margin: 0px;
+          --stack-card-gap: 6px;
         }
     cards:
+    - type: heading
+      icon: mdi:bed
+      heading: Chambre
+      heading_style: title
+      badges:
+      - type: entity
+        show_state: true
+        show_icon: true
+        entity: sensor.th_chambre_temperature
+        color: green
+      - type: entity
+        show_state: true
+        show_icon: true
+        entity: light.chambre
+        icon: hue:flourish-alt
+        color: state
+        state_content: state
+      - type: entity
+        show_state: true
+        show_icon: false
+        entity: sensor.chambre_nb_allumes
+        card_mod:
+          style: |
+            :host {
+              {% set s = states('sensor.chambre_nb_allumes') %}
+              --badge-color:
+                {% if s in ['3/3', '1/1'] %}lightgreen
+                {% elif s == '0/3' %}rgb(244,67,54)
+                {% else %}#FFA500
+                {% endif %};
+            }
     - type: custom:mushroom-entity-card
-      entity: sensor.lumiere_tete_de_lit_etat
+      entity: sensor.lumiere_chambre_etat
       secondary_info: state
       icon_color: deep-orange
-      name: Tête de Lit
+      name: Chambre
       tap_action:
         action: call-service
         service: light.toggle
         target:
-          entity_id: light.lit     # [L841 modif] cible le groupe — évite l'alternance gege/eric
+          entity_id:
+          - light.chambre
       layout: horizontal
+      grid_options:
+        columns: 12
+        rows: 2
       card_mod:
         style:
-          mushroom-shape-icon$: |
-            .shape {
-              {# ========== USER CONFIG ========== #}
-              {# true = number mode, false = state mode #}
-              {% set use_number      = false %}
-              {# STATE MODE SETTINGS #}
-              {% set state_entity    = 'light.lit' %}
-              {% set active_value    = 'on' %}
-              {# OPTIONAL: NUMBER MODE SETTINGS #}
-              {% set number_entity   = 'sensor.plug_power' %}
-              
-              {# '>' '<' '=' '>=' '<=' #}
-              {% set number_operator = '>' %}
-              
-              {% set threshold       = 0.0 %}
-              {# ========== END USER CONFIG ====== #}
-              {# ----------- TRIGGER LOGIC ----------- #}
-              {% if use_number %}
-                {% set num = states(number_entity) | float(0) %}
-                {% if number_operator == '>' %}
-                  {% set trigger_active = (num > threshold) %}
-                {% elif number_operator == '<' %}
-                  {% set trigger_active = (num < threshold) %}
-                {% elif number_operator == '=' %}
-                  {% set trigger_active = (num == threshold) %}
-                {% elif number_operator == '>=' %}
-                  {% set trigger_active = (num >= threshold) %}
-                {% elif number_operator == '<=' %}
-                  {% set trigger_active = (num <= threshold) %}
-                {% else %}
-                  {% set trigger_active = false %}
-                {% endif %}
-              {% else %}
-                {% set trigger_active = (states(state_entity) == active_value) %}
-              {% endif %}
-              {# --------- END TRIGGER LOGIC --------- #}
-              {% if trigger_active %}
-                --shape-animation: flame-core 1.4s infinite;
-                --flame-layer1: flame-layers 1.8s infinite;
-                --flame-layer2: ember-pulse 2.4s infinite;
-                opacity: 1;
-              {% else %}
-                --shape-animation: none;
-                --flame-layer1: none;
-                --flame-layer2: none;
-                opacity: 0.6;
-              {% endif %}
-              position: relative;
-              transform-origin: 50% 75%;
-            }
-            /* Flame layers */
-            .shape::before,
-            .shape::after {
-              content: "";
-              position: absolute;
-              inset: -8px;
-              border-radius: inherit;
-              pointer-events: none;
-              filter: blur(3px);
-            }
-            .shape::before {
-              animation: var(--flame-layer1);
-            }
-            .shape::after {
-              animation: var(--flame-layer2);
-            }
-            /* Core flame motion: chaotic vertical flicker + heat ripple */
-            @keyframes flame-core {
-              0%   { transform: translateY(0)    scale(1);     filter: brightness(1.1) hue-rotate(0deg); }
-              12%  { transform: translateY(-2px) scale(1.05);  filter: brightness(1.4) hue-rotate(-10deg); }
-              25%  { transform: translateY(1px)  scale(0.98);  filter: brightness(0.9) hue-rotate(8deg); }
-              40%  { transform: translateY(-3px) scale(1.07);  filter: brightness(1.5) hue-rotate(-18deg); }
-              55%  { transform: translateY(0)    scale(1.02);  filter: brightness(1.2) hue-rotate(10deg); }
-              70%  { transform: translateY(-1px) scale(1.04);  filter: brightness(1.35) hue-rotate(-6deg); }
-              85%  { transform: translateY(2px)  scale(0.97);  filter: brightness(0.95) hue-rotate(6deg); }
-              100% { transform: translateY(0)    scale(1);     filter: brightness(1.1) hue-rotate(0deg); }
-            }
-            /* Outer flame shape: shifting blurred glow */
-            @keyframes flame-layers {
-              0% {
-                box-shadow:
-                  0 0 14px 8px rgba(var(--rgb-{{ config.icon_color }}), 0.8),
-                  0 -12px 24px -6px rgba(255, 200, 0, 0.4);
-              }
-              33% {
-                box-shadow:
-                  0 0 20px 10px rgba(var(--rgb-{{ config.icon_color }}), 1),
-                  0 -16px 30px -8px rgba(255, 160, 0, 0.5);
-              }
-              66% {
-                box-shadow:
-                  0 0 18px 9px rgba(var(--rgb-{{ config.icon_color }}), 0.9),
-                  0 -8px 20px -6px rgba(255, 220, 0, 0.35);
-              }
-              100% {
-                box-shadow:
-                  0 0 14px 8px rgba(var(--rgb-{{ config.icon_color }}), 0.8),
-                  0 -12px 24px -6px rgba(255, 200, 0, 0.4);
-              }
-            }
-            /* Ember pulse: slow breathing glow */
-            @keyframes ember-pulse {
-              0% {
-                box-shadow:
-                  0 0 30px 10px rgba(var(--rgb-{{ config.icon_color }}), 0.25),
-                  0 0 60px 20px rgba(255, 120, 0, 0.15);
-              }
-              50% {
-                box-shadow:
-                  0 0 50px 18px rgba(var(--rgb-{{ config.icon_color }}), 0.5),
-                  0 0 90px 35px rgba(255, 150, 0, 0.25);
-              }
-              100% {
-                box-shadow:
-                  0 0 30px 10px rgba(var(--rgb-{{ config.icon_color }}), 0.25),
-                  0 0 60px 20px rgba(255, 120, 0, 0.15);
-              }
-            }
-          .: |
-            mushroom-shape-icon {
-              /* On définit les variables directment sur le composant */
-              {% if is_state('light.lit', 'on') %}
-                --shape-color: rgba(var(--rgb-deep-orange), 0.2) !important;
-                --icon-color: rgb(var(--rgb-deep-orange)) !important;
-              {% else %}
-                --shape-color: rgba(var(--rgb-disabled), 0.1) !important;
-                --icon-color: rgb(var(--rgb-disabled)) !important;
-              {% endif %}
-              
-              --icon-size: 65px;
-              display: flex;
-              margin: -18px 30px -20px !important;
-              padding-right: 20px;
-            }
+          mushroom-shape-icon$: ".shape {\n  {# ========== USER CONFIG ========== #}\n  {# true = number mode, false = state mode #}\n  {% set use_number      = false %}\n  {# STATE MODE SETTINGS #}\n  {% set state_entity    = 'light.chambre' %}\n  {% set active_value    = 'on' %}\n  {# OPTIONAL: NUMBER MODE SETTINGS #}\n  {% set number_entity   = 'sensor.plug_power' %}\n  \n  {# '>' '<' '=' '>=' '<=' #}\n  {% set number_operator = '>' %}\n  \n  {% set threshold       = 0.0 %}\n  {# ========== END USER CONFIG ====== #}\n  {# ----------- TRIGGER LOGIC ----------- #}\n  {% if use_number %}\n    {% set num = states(number_entity) | float(0) %}\n    {% if number_operator == '>' %}\n      {% set trigger_active = (num > threshold) %}\n    {% elif number_operator == '<' %}\n      {% set trigger_active = (num < threshold) %}\n    {% elif number_operator == '=' %}\n      {% set trigger_active = (num == threshold) %}\n    {% elif number_operator == '>=' %}\n      {% set trigger_active = (num >= threshold)\
+            \ %}\n    {% elif number_operator == '<=' %}\n      {% set trigger_active = (num <= threshold) %}\n    {% else %}\n      {% set trigger_active = false %}\n    {% endif %}\n  {% else %}\n    {% set trigger_active = (states(state_entity) == active_value) %}\n  {% endif %}\n  {# --------- END TRIGGER LOGIC --------- #}\n  {% if trigger_active %}\n    --shape-animation: flame-core 1.4s infinite;\n    --flame-layer1: flame-layers 1.8s infinite;\n    --flame-layer2: ember-pulse 2.4s infinite;\n    opacity: 1;\n  {% else %}\n    --shape-animation: none;\n    --flame-layer1: none;\n    --flame-layer2: none;\n    opacity: 0.6;\n  {% endif %}\n  position: relative;\n  transform-origin: 50% 75%;\n}\n/* Flame layers */\n.shape::before,\n.shape::after {\n  content: \"\";\n  position: absolute;\n  inset: -8px;\n  border-radius: inherit;\n  pointer-events: none;\n  filter: blur(3px);\n}\n.shape::before {\n  animation: var(--flame-layer1);\n}\n.shape::after {\n  animation: var(--flame-layer2);\n\
+            }\n/* Core flame motion: chaotic vertical flicker + heat ripple */\n@keyframes flame-core {\n  0%   { transform: translateY(0)    scale(1);     filter: brightness(1.1) hue-rotate(0deg); }\n  12%  { transform: translateY(-2px) scale(1.05);  filter: brightness(1.4) hue-rotate(-10deg); }\n  25%  { transform: translateY(1px)  scale(0.98);  filter: brightness(0.9) hue-rotate(8deg); }\n  40%  { transform: translateY(-3px) scale(1.07);  filter: brightness(1.5) hue-rotate(-18deg); }\n  55%  { transform: translateY(0)    scale(1.02);  filter: brightness(1.2) hue-rotate(10deg); }\n  70%  { transform: translateY(-1px) scale(1.04);  filter: brightness(1.35) hue-rotate(-6deg); }\n  85%  { transform: translateY(2px)  scale(0.97);  filter: brightness(0.95) hue-rotate(6deg); }\n  100% { transform: translateY(0)    scale(1);     filter: brightness(1.1) hue-rotate(0deg); }\n}\n/* Outer flame shape: shifting blurred glow */\n@keyframes flame-layers {\n  0% {\n    box-shadow:\n      0 0 14px 8px\
+            \ rgba(var(--rgb-{{ config.icon_color }}), 0.8),\n      0 -12px 24px -6px rgba(255, 200, 0, 0.4);\n  }\n  33% {\n    box-shadow:\n      0 0 20px 10px rgba(var(--rgb-{{ config.icon_color }}), 1),\n      0 -16px 30px -8px rgba(255, 160, 0, 0.5);\n  }\n  66% {\n    box-shadow:\n      0 0 18px 9px rgba(var(--rgb-{{ config.icon_color }}), 0.9),\n      0 -8px 20px -6px rgba(255, 220, 0, 0.35);\n  }\n  100% {\n    box-shadow:\n      0 0 14px 8px rgba(var(--rgb-{{ config.icon_color }}), 0.8),\n      0 -12px 24px -6px rgba(255, 200, 0, 0.4);\n  }\n}\n/* Ember pulse: slow breathing glow */\n@keyframes ember-pulse {\n  0% {\n    box-shadow:\n      0 0 30px 10px rgba(var(--rgb-{{ config.icon_color }}), 0.25),\n      0 0 60px 20px rgba(255, 120, 0, 0.15);\n  }\n  50% {\n    box-shadow:\n      0 0 50px 18px rgba(var(--rgb-{{ config.icon_color }}), 0.5),\n      0 0 90px 35px rgba(255, 150, 0, 0.25);\n  }\n  100% {\n    box-shadow:\n      0 0 30px 10px rgba(var(--rgb-{{ config.icon_color }}),\
+            \ 0.25),\n      0 0 60px 20px rgba(255, 120, 0, 0.15);\n  }\n}\n"
+          .: "mushroom-shape-icon {\n  /* On définit les variables directment sur le composant */\n  {% if is_state('light.chambre', 'on') %}\n    --shape-color: rgba(var(--rgb-deep-orange), 0.2) !important;\n    --icon-color: rgb(var(--rgb-deep-orange)) !important;\n  {% else %}\n    --shape-color: rgba(var(--rgb-disabled), 0.1) !important;\n    --icon-color: rgb(var(--rgb-disabled)) !important;\n  {% endif %}\n  \n  --icon-size: 65px;\n  display: flex;\n  margin: -18px 30px -20px !important;\n  padding-right: 20px;\n}\nha-card {\n  clip-path: inset(0 0 0 0 round var(--ha-card-border-radius, 12px));\n  border: 1px solid {% if is_state('light.chambre', 'on') %} rgba(255, 160, 0, 0.75) {% else %} grey {% endif %};\n  background-color: {% if is_state('light.chambre', 'on') %} rgba(255, 160, 0, 0.05) {% else %} transparent {% endif %} !important;\n  height: 120px !important;\n  width: auto !important;\n}\n"
+  - type: custom:stack-in-card
+    mode: vertical
+    keep:
+      background: false
+      border_radius: true
+      box_shadow: false
+      margin: false
+    card_mod:
+      style: |
+        ha-card {
+          margin-top: 0px !important;
+          background: transparent !important;
+          border: 1px solid rgba(255, 255, 255, 0.40) !important;
+          border-radius: 16px !important;
+          padding: 6px !important;
+          box-shadow: none !important;
+          box-sizing: border-box !important;
+          max-width: 100% !important;
+          overflow: hidden !important;
+          --vertical-stack-card-margin: 0px;
+          --stack-card-margin: 0px;
+          --stack-card-gap: 6px;
+        }
+    cards:
+    - type: heading
+      icon: mdi:bed
+      heading: Têtes de Lit
+      heading_style: title
+      badges:
+      - type: entity
+        show_state: true
+        show_icon: true
+        entity: light.zone_eric
+        color: state
+        icon: hue:wall-impress-narrow
+        name: zE
+        state_content:
+        - name
+        - state
+        - brightness
+      - type: entity
+        show_state: true
+        show_icon: true
+        entity: light.zone_gege
+        name: zG
+        icon: hue:wall-impress-narrow
+        state_content:
+        - name
+        - state
+        - brightness
+        color: state
+      visibility:
+      - condition: state
+        entity: switch.prise_tete_de_lit_chambre
+        state: 'on'
+    - type: conditional
+      conditions:
+      - entity: switch.prise_tete_de_lit_chambre
+        state: 'on'
+      card:
+        type: custom:vertical-stack-in-card
+        card_mod:
+          style: |
             ha-card {
-              clip-path: inset(0 0 0 0 round var(--ha-card-border-radius, 12px));
-              border: 1px solid {% if is_state('light.lit', 'on') %} transparent {% else %} grey {% endif %};
-              background-color: {% if is_state('light.lit', 'on') %} rgba(255, 160, 0, 0.1) {% else %} transparent {% endif %};
-              height: 120px !important;
-              width: auto !important;
+              background: transparent !important;
+              border: 1px solid {% if is_state('light.lit', 'on') %} rgba(255, 160, 0, 0.75) {% else %} grey {% endif %};
+              box-shadow: transparent !important;
             }
-    - type: custom:mushroom-chips-card
-      chips:
-      - type: template
-        entity: light.lit
-        tap_action:
-          action: navigate
-          navigation_path: "#tete_de_lit"
-        icon: >-
-          {{ 'mdi:floor-lamp' if is_state('light.lit', 'on') else
-          'mdi:floor-lamp-outline' }}
-        icon_color: "{{ '#FFA000A9' if is_state('light.lit', 'on') else 'grey' }}"
-      card_mod:
-        style: |
-          ha-card {
-            --chip-border-color: {{ '#FFA000A9' if is_state('light.lit', 'on') else 'grey' }};
-            background: transparent !important;
-            border: transparent !important;
-            box-shadow: transparent !important;
-            margin-left: 400px;
-            bottom: 80px;
-            height: 0px !important;
-          }
-  grid_options:
-    columns: 12
-    rows: 2
+        cards:
+        - type: custom:mushroom-entity-card
+          entity: sensor.lumiere_tete_de_lit_etat
+          secondary_info: state
+          icon_color: deep-orange
+          name: Tête de Lit
+          tap_action:
+            action: call-service
+            service: light.toggle
+            target:
+              entity_id: light.lit
+          layout: horizontal
+          card_mod:
+            style:
+              mushroom-shape-icon$: ".shape {\n  {# ========== USER CONFIG ========== #}\n  {# true = number mode, false = state mode #}\n  {% set use_number      = false %}\n  {# STATE MODE SETTINGS #}\n  {% set state_entity    = 'light.lit' %}\n  {% set active_value    = 'on' %}\n  {# OPTIONAL: NUMBER MODE SETTINGS #}\n  {% set number_entity   = 'sensor.plug_power' %}\n  \n  {# '>' '<' '=' '>=' '<=' #}\n  {% set number_operator = '>' %}\n  \n  {% set threshold       = 0.0 %}\n  {# ========== END USER CONFIG ====== #}\n  {# ----------- TRIGGER LOGIC ----------- #}\n  {% if use_number %}\n    {% set num = states(number_entity) | float(0) %}\n    {% if number_operator == '>' %}\n      {% set trigger_active = (num > threshold) %}\n    {% elif number_operator == '<' %}\n      {% set trigger_active = (num < threshold) %}\n    {% elif number_operator == '=' %}\n      {% set trigger_active = (num == threshold) %}\n    {% elif number_operator == '>=' %}\n      {% set trigger_active = (num >= threshold)\
+                \ %}\n    {% elif number_operator == '<=' %}\n      {% set trigger_active = (num <= threshold) %}\n    {% else %}\n      {% set trigger_active = false %}\n    {% endif %}\n  {% else %}\n    {% set trigger_active = (states(state_entity) == active_value) %}\n  {% endif %}\n  {# --------- END TRIGGER LOGIC --------- #}\n  {% if trigger_active %}\n    --shape-animation: flame-core 1.4s infinite;\n    --flame-layer1: flame-layers 1.8s infinite;\n    --flame-layer2: ember-pulse 2.4s infinite;\n    opacity: 1;\n  {% else %}\n    --shape-animation: none;\n    --flame-layer1: none;\n    --flame-layer2: none;\n    opacity: 0.6;\n  {% endif %}\n  position: relative;\n  transform-origin: 50% 75%;\n}\n/* Flame layers */\n.shape::before,\n.shape::after {\n  content: \"\";\n  position: absolute;\n  inset: -8px;\n  border-radius: inherit;\n  pointer-events: none;\n  filter: blur(3px);\n}\n.shape::before {\n  animation: var(--flame-layer1);\n}\n.shape::after {\n  animation: var(--flame-layer2);\n\
+                }\n/* Core flame motion: chaotic vertical flicker + heat ripple */\n@keyframes flame-core {\n  0%   { transform: translateY(0)    scale(1);     filter: brightness(1.1) hue-rotate(0deg); }\n  12%  { transform: translateY(-2px) scale(1.05);  filter: brightness(1.4) hue-rotate(-10deg); }\n  25%  { transform: translateY(1px)  scale(0.98);  filter: brightness(0.9) hue-rotate(8deg); }\n  40%  { transform: translateY(-3px) scale(1.07);  filter: brightness(1.5) hue-rotate(-18deg); }\n  55%  { transform: translateY(0)    scale(1.02);  filter: brightness(1.2) hue-rotate(10deg); }\n  70%  { transform: translateY(-1px) scale(1.04);  filter: brightness(1.35) hue-rotate(-6deg); }\n  85%  { transform: translateY(2px)  scale(0.97);  filter: brightness(0.95) hue-rotate(6deg); }\n  100% { transform: translateY(0)    scale(1);     filter: brightness(1.1) hue-rotate(0deg); }\n}\n/* Outer flame shape: shifting blurred glow */\n@keyframes flame-layers {\n  0% {\n    box-shadow:\n      0 0 14px\
+                \ 8px rgba(var(--rgb-{{ config.icon_color }}), 0.8),\n      0 -12px 24px -6px rgba(255, 200, 0, 0.4);\n  }\n  33% {\n    box-shadow:\n      0 0 20px 10px rgba(var(--rgb-{{ config.icon_color }}), 1),\n      0 -16px 30px -8px rgba(255, 160, 0, 0.5);\n  }\n  66% {\n    box-shadow:\n      0 0 18px 9px rgba(var(--rgb-{{ config.icon_color }}), 0.9),\n      0 -8px 20px -6px rgba(255, 220, 0, 0.35);\n  }\n  100% {\n    box-shadow:\n      0 0 14px 8px rgba(var(--rgb-{{ config.icon_color }}), 0.8),\n      0 -12px 24px -6px rgba(255, 200, 0, 0.4);\n  }\n}\n/* Ember pulse: slow breathing glow */\n@keyframes ember-pulse {\n  0% {\n    box-shadow:\n      0 0 30px 10px rgba(var(--rgb-{{ config.icon_color }}), 0.25),\n      0 0 60px 20px rgba(255, 120, 0, 0.15);\n  }\n  50% {\n    box-shadow:\n      0 0 50px 18px rgba(var(--rgb-{{ config.icon_color }}), 0.5),\n      0 0 90px 35px rgba(255, 150, 0, 0.25);\n  }\n  100% {\n    box-shadow:\n      0 0 30px 10px rgba(var(--rgb-{{ config.icon_color\
+                \ }}), 0.25),\n      0 0 60px 20px rgba(255, 120, 0, 0.15);\n  }\n}\n"
+              .: "mushroom-shape-icon {\n  /* On définit les variables directment sur le composant */\n  {% if is_state('light.lit', 'on') %}\n    --shape-color: rgba(var(--rgb-deep-orange), 0.2) !important;\n    --icon-color: rgb(var(--rgb-deep-orange)) !important;\n  {% else %}\n    --shape-color: rgba(var(--rgb-disabled), 0.1) !important;\n    --icon-color: rgb(var(--rgb-disabled)) !important;\n  {% endif %}\n  \n  --icon-size: 65px;\n  display: flex;\n  margin: -18px 30px -20px !important;\n  padding-right: 20px;\n}\nha-card {\n  clip-path: inset(0 0 0 0 round var(--ha-card-border-radius, 12px));\n  border: 1px solid {% if is_state('light.lit', 'on') %} rgba(255, 160, 0, 0.75) {% else %} grey {% endif %};\n  background-color: {% if is_state('light.lit', 'on') %} rgba(255, 160, 0, 0.05) {% else %} transparent {% endif %} !important;\n  height: 120px !important;\n  width: auto !important;\n}\n"
+        - type: custom:mushroom-chips-card
+          chips:
+          - type: template
+            entity: light.lit
+            tap_action:
+              action: navigate
+              navigation_path: '#tete_de_lit'
+            icon: '{{ ''mdi:floor-lamp'' if is_state(''light.lit'', ''on'') else ''mdi:floor-lamp-outline'' }}'
+            icon_color: '{{ ''#FFA000A9'' if is_state(''light.lit'', ''on'') else ''grey'' }}'
+          card_mod:
+            style: |
+              ha-card {
+                --chip-border-color: {{ '#FFA000A9' if is_state('light.lit', 'on') else 'grey' }};
+                background: transparent !important;
+                border: transparent !important;
+                box-shadow: transparent !important;
+                margin-left: 400px;
+                bottom: 80px;
+                height: 0px !important;
+              }
+      grid_options:
+        columns: 12
+        rows: 2
 - type: custom:bubble-card
   card_type: pop-up
-  hash: "#tete_de_lit"
+  hash: '#tete_de_lit'
   show_header: true
   force_icon: false
   show_state: false
@@ -1042,7 +511,7 @@ cards:
   card_layout: normal
   hide_backdrop: false
   close_on_click: false
-  bg_opacity: "0"
+  bg_opacity: '0'
   sub_button:
     main: []
     bottom: []
@@ -1053,7 +522,7 @@ cards:
       entity: light.hue_color_candle_chambre_gege
       name: Tête de Lit Gégé
       icon: mdi:floor-lamp
-      icon_color:
+      icon_color: null
       layout: normal
       use_light_color: false
       show_brightness_control: true
@@ -1087,7 +556,7 @@ cards:
             brightness_pct: 25
         styles:
           grid:
-          - grid-template-areas: "\"i\" \"n\" \"l\""
+          - grid-template-areas: '"i" "n" "l"'
           - grid-template-rows: min-content min-content 1fr
           card:
           - aspect-ratio: 1/1
@@ -1140,7 +609,7 @@ cards:
             brightness_pct: 50
         styles:
           grid:
-          - grid-template-areas: "\"i\" \"n\" \"l\""
+          - grid-template-areas: '"i" "n" "l"'
           - grid-template-rows: min-content min-content 1fr
           card:
           - aspect-ratio: 1/1
@@ -1193,7 +662,7 @@ cards:
             brightness_pct: 75
         styles:
           grid:
-          - grid-template-areas: "\"i\" \"n\" \"l\""
+          - grid-template-areas: '"i" "n" "l"'
           - grid-template-rows: min-content min-content 1fr
           card:
           - aspect-ratio: 1/1
@@ -1246,7 +715,7 @@ cards:
             brightness_pct: 100
         styles:
           grid:
-          - grid-template-areas: "\"i\" \"n\" \"l\""
+          - grid-template-areas: '"i" "n" "l"'
           - grid-template-rows: min-content min-content 1fr
           card:
           - aspect-ratio: 1/1
@@ -1288,7 +757,7 @@ cards:
       entity: light.hue_color_candle_chambre_eric
       name: Tête de Lit Eric
       icon: mdi:floor-lamp
-      icon_color:
+      icon_color: null
       layout: normal
       use_light_color: false
       show_brightness_control: true
@@ -1322,7 +791,7 @@ cards:
             brightness_pct: 25
         styles:
           grid:
-          - grid-template-areas: "\"i\" \"n\" \"l\""
+          - grid-template-areas: '"i" "n" "l"'
           - grid-template-rows: min-content min-content 1fr
           card:
           - aspect-ratio: 1/1
@@ -1375,7 +844,7 @@ cards:
             brightness_pct: 50
         styles:
           grid:
-          - grid-template-areas: "\"i\" \"n\" \"l\""
+          - grid-template-areas: '"i" "n" "l"'
           - grid-template-rows: min-content min-content 1fr
           card:
           - aspect-ratio: 1/1
@@ -1428,7 +897,7 @@ cards:
             brightness_pct: 75
         styles:
           grid:
-          - grid-template-areas: "\"i\" \"n\" \"l\""
+          - grid-template-areas: '"i" "n" "l"'
           - grid-template-rows: min-content min-content 1fr
           card:
           - aspect-ratio: 1/1
@@ -1481,7 +950,7 @@ cards:
             brightness_pct: 100
         styles:
           grid:
-          - grid-template-areas: "\"i\" \"n\" \"l\""
+          - grid-template-areas: '"i" "n" "l"'
           - grid-template-rows: min-content min-content 1fr
           card:
           - aspect-ratio: 1/1
@@ -1519,7 +988,7 @@ cards:
               ]]]
 - type: custom:bubble-card
   card_type: pop-up
-  hash: "#bureau"
+  hash: '#bureau'
   show_header: true
   force_icon: false
   show_state: false
@@ -1533,7 +1002,7 @@ cards:
   card_layout: normal
   hide_backdrop: false
   close_on_click: false
-  bg_opacity: "0"
+  bg_opacity: '0'
   sub_button:
     main: []
     bottom: []
@@ -1544,7 +1013,7 @@ cards:
       entity: light.bureau
       name: Lampes Bureau
       icon: hue:flourish-alt
-      icon_color:
+      icon_color: null
       layout: normal
       use_light_color: false
       show_brightness_control: true
@@ -1578,7 +1047,7 @@ cards:
             brightness_pct: 25
         styles:
           grid:
-          - grid-template-areas: "\"i\" \"n\" \"l\""
+          - grid-template-areas: '"i" "n" "l"'
           - grid-template-rows: min-content min-content 1fr
           card:
           - aspect-ratio: 1/1
@@ -1631,7 +1100,7 @@ cards:
             brightness_pct: 50
         styles:
           grid:
-          - grid-template-areas: "\"i\" \"n\" \"l\""
+          - grid-template-areas: '"i" "n" "l"'
           - grid-template-rows: min-content min-content 1fr
           card:
           - aspect-ratio: 1/1
@@ -1684,7 +1153,7 @@ cards:
             brightness_pct: 75
         styles:
           grid:
-          - grid-template-areas: "\"i\" \"n\" \"l\""
+          - grid-template-areas: '"i" "n" "l"'
           - grid-template-rows: min-content min-content 1fr
           card:
           - aspect-ratio: 1/1
@@ -1737,7 +1206,7 @@ cards:
             brightness_pct: 100
         styles:
           grid:
-          - grid-template-areas: "\"i\" \"n\" \"l\""
+          - grid-template-areas: '"i" "n" "l"'
           - grid-template-rows: min-content min-content 1fr
           card:
           - aspect-ratio: 1/1
@@ -1775,7 +1244,7 @@ cards:
               ]]]
 - type: custom:bubble-card
   card_type: pop-up
-  hash: "#ecranpc"
+  hash: '#ecranpc'
   show_header: true
   force_icon: false
   show_state: false
@@ -1789,7 +1258,7 @@ cards:
   card_layout: normal
   hide_backdrop: false
   close_on_click: false
-  bg_opacity: "0"
+  bg_opacity: '0'
   sub_button:
     main: []
     bottom: []
@@ -1800,7 +1269,7 @@ cards:
       entity: light.moniteur_pc
       name: Ecrans P.C.
       icon: mdi:television
-      icon_color:
+      icon_color: null
       layout: normal
       use_light_color: false
       show_brightness_control: true
@@ -1834,7 +1303,7 @@ cards:
             brightness_pct: 25
         styles:
           grid:
-          - grid-template-areas: "\"i\" \"n\" \"l\""
+          - grid-template-areas: '"i" "n" "l"'
           - grid-template-rows: min-content min-content 1fr
           card:
           - aspect-ratio: 1/1
@@ -1887,7 +1356,7 @@ cards:
             brightness_pct: 50
         styles:
           grid:
-          - grid-template-areas: "\"i\" \"n\" \"l\""
+          - grid-template-areas: '"i" "n" "l"'
           - grid-template-rows: min-content min-content 1fr
           card:
           - aspect-ratio: 1/1
@@ -1940,7 +1409,7 @@ cards:
             brightness_pct: 75
         styles:
           grid:
-          - grid-template-areas: "\"i\" \"n\" \"l\""
+          - grid-template-areas: '"i" "n" "l"'
           - grid-template-rows: min-content min-content 1fr
           card:
           - aspect-ratio: 1/1
@@ -1993,7 +1462,7 @@ cards:
             brightness_pct: 100
         styles:
           grid:
-          - grid-template-areas: "\"i\" \"n\" \"l\""
+          - grid-template-areas: '"i" "n" "l"'
           - grid-template-rows: min-content min-content 1fr
           card:
           - aspect-ratio: 1/1
@@ -2031,3 +1500,6 @@ cards:
               ]]]
 - type: custom:streamline-card
   template: nav_bar
+
+# annotations_log:
+# [2026-12-23] L3C1 droite : remise en place du cadre externe autour des 4 cadres internes (bordure 0.40, padding 6px, gap 6px)

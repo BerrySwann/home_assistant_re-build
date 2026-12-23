@@ -1,8 +1,8 @@
 <div align="center">
 
 [![Statut](https://img.shields.io/badge/Statut-Actif-0f9d58?style=flat-square)](.)&nbsp;
-[![Modifié](https://img.shields.io/badge/MàJ-2026--11--28-44739e?style=flat-square)](.)&nbsp;
-[![HA](https://img.shields.io/badge/HA-2026.11.3-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
+[![Modifié](https://img.shields.io/badge/MàJ-2026--12--23-44739e?style=flat-square)](.)&nbsp;
+[![HA](https://img.shields.io/badge/HA-2026.12.3-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
 [![IA Partner](https://img.shields.io/badge/IA_Partner-Claude_Sonnet_5.5-blueviolet?style=flat-square)](.)&nbsp;
 [![Source](https://img.shields.io/badge/Source-Interne-2196f3?style=flat-square)](.)&nbsp;
 [![Modifs](https://img.shields.io/badge/Modifs-Autorisees-0f9d58?style=flat-square)](.)&nbsp;
@@ -2317,3 +2317,4 @@ cards:
 ---
 *Liens : [[DEPENDANCES_GLOBALES]]  [[L3C1_Vignette_ECLAIRAGE]]  [[PAGE_ECLAIRAGE_GAUCHE]]*
 <!-- annotations_log: [2026-11-28] L3C1 : lot 2 verif fiches: chemin YAML cite mis au reel (L3C1_Page_ECLAIRAGE_droite.yaml) -->
+<!-- annotations_log: [2026-12-23] L3C1 droite : ajout cadre externe et 4 cadres internes (Bureau, Salle de Bain, Chambre, Tetes de Lit - style L3C2/L3C3/L4C1/L4C2, bordure 0.40, padding 6px, gap 6px) ; pop-ups bubble-card et nav_bar hors cadre -->

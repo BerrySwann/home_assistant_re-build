@@ -1,13 +1,6 @@
 id: '1788118118362'
 alias: 'A - [P0] Histo Linky quotidien + Ecart J-1'
-description: 'A 23h59, logue la conso Linky J-1 (day_1) dans linky_histo.txt. Si
-  day_1 = 0 (Enedis pas encore publie) : ecrit "(MANQUANT)" pour rattrapage par
-  auto 3. Si day_1 > 0 : calcule et logue aussi l''ecart Linky/Nodon dans ecart_histo.txt.
-  Prerequis : integrations File "log_linky_histo" et "log_ecart_histo" creees dans
-  l''UI HA (Parametres > Appareils > Ajouter integration > File). - log_linky_histo
-  -> /config/notifs/linky_histo.txt - log_ecart_histo -> /config/notifs/ecart_histo.txt
-
-  '
+description: 'A 23h59, logue la conso Linky J-1 (recherche par date YYYY-MM-DD dans dailyweek/daily) dans linky_histo.txt. Si J-1 absent ou 0 (Enedis pas encore publie) : ecrit "(MANQUANT)" pour rattrapage par auto D. Si > 0 : calcule et logue aussi l''ecart Linky/Nodon dans ecart_histo.txt.'
 triggers:
 - alias: 'HORAIRE : EXECUTION 23H59'
   trigger: time
@@ -15,14 +8,19 @@ triggers:
 conditions: []
 actions:
 - variables:
-    linky_j1: '{{ (state_attr(''sensor.linky_25481620821301_consumption'', ''yesterday'')
-      | float(0)) if state_attr(''sensor.linky_25481620821301_consumption'', ''yesterday'')
-      is not none else (state_attr(''sensor.linky_25481620821301_consumption'', ''day_1'')
-      | float(0)) }}'
-    nodon_j1: '{{ state_attr(''sensor.genelec_appart_quotidien_um'', ''last_period'')
-      | float(0) | round(2) }}
-
-      '
+    linky_j1: >-
+      {% set dw_raw = state_attr('sensor.linky_25481620821301_consumption', 'dailyweek') %}
+      {% set dw = dw_raw.split(',') if dw_raw is string else (dw_raw or []) %}
+      {% set vals = state_attr('sensor.linky_25481620821301_consumption', 'daily') or [] %}
+      {% set target_iso = (now() - timedelta(days=1)).strftime('%Y-%m-%d') %}
+      {% set ns = namespace(found=0) %}
+      {% for i in range([dw | length, vals | length] | min) %}
+        {% if (dw[i] | string).split('T')[0] == target_iso %}
+          {% set ns.found = vals[i] | float(0) %}
+        {% endif %}
+      {% endfor %}
+      {{ ns.found }}
+    nodon_j1: '{{ state_attr(''sensor.genelec_appart_quotidien_um'', ''last_period'') | float(0) | round(2) }}'
     date_j1: '{{ (now() - timedelta(days=1)).strftime(''%d/%m'') }}'
 - if:
   - condition: template
@@ -32,17 +30,13 @@ actions:
     target:
       entity_id: notify.log_linky_histo
     data:
-      message: '{{ date_j1 }} | Linky : {{ linky_j1 | round(2) }} kWh
-
-        '
+      message: '{{ date_j1 }} | Linky : {{ linky_j1 | round(2) }} kWh'
   else:
   - action: notify.send_message
     target:
       entity_id: notify.log_linky_histo
     data:
-      message: '{{ date_j1 }} | Linky : 0.00 kWh (MANQUANT)
-
-        '
+      message: '{{ date_j1 }} | Linky : 0.00 kWh (MANQUANT)'
 - if:
   - condition: template
     value_template: '{{ linky_j1 > 0 }}'
@@ -51,12 +45,8 @@ actions:
     target:
       entity_id: notify.log_ecart_histo
     data:
-      message: '{% set ecart = (linky_j1 - nodon_j1) | round(2) %} {% set pct =
-        ((ecart / linky_j1) * 100) | round(1) if linky_j1 > 0 else 0 %} {{ date_j1
-        }} | Linky: {{ linky_j1 | round(2) }} kWh | Nodon: {{ nodon_j1 }} kWh |
-        Ecart: {{ ecart }} ({{ pct }}%)
-
-        '
+      message: '{% set ecart = (linky_j1 - nodon_j1) | round(2) %} {% set pct = ((ecart / linky_j1) * 100) | round(1) if linky_j1 > 0 else 0 %} {{ date_j1 }} | Linky: {{ linky_j1 | round(2) }} kWh | Nodon: {{ nodon_j1 }} kWh | Ecart: {{ ecart }} ({{ pct }}%)'
 mode: single
 # annotations_log:
 # [2026-12-09] Compatibilite MyElectricalData V2 : lecture yesterday (fallback day_1) pour L2C1 Analyse de Precision
+# [2026-12-23] P0 : recherche de J-1 par date exacte dans dailyweek/daily (evite de repeter yesterday fige quand Enedis a du retard ; sinon 0 -> MANQUANT pour rattrapage)

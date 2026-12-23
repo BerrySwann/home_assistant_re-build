@@ -2269,14 +2269,10 @@
   max: 10
 - id: '1788118118362'
   alias: A - [P0] Histo Linky quotidien + Ecart J-1
-  description: 'A 23h59, logue la conso Linky J-1 (day_1) dans linky_histo.txt. Si
-    day_1 = 0 (Enedis pas encore publie) : ecrit "(MANQUANT)" pour rattrapage par
-    auto 3. Si day_1 > 0 : calcule et logue aussi l''ecart Linky/Nodon dans ecart_histo.txt.
-    Prerequis : integrations File "log_linky_histo" et "log_ecart_histo" creees dans
-    l''UI HA (Parametres > Appareils > Ajouter integration > File). - log_linky_histo
-    -> /config/notifs/linky_histo.txt - log_ecart_histo -> /config/notifs/ecart_histo.txt
-
-    '
+  description: 'A 23h59, logue la conso Linky J-1 (recherche par date YYYY-MM-DD dans
+    dailyweek/daily) dans linky_histo.txt. Si J-1 absent ou 0 (Enedis pas encore publie)
+    : ecrit "(MANQUANT)" pour rattrapage par auto D. Si > 0 : calcule et logue aussi
+    l''ecart Linky/Nodon dans ecart_histo.txt.'
   triggers:
   - alias: 'HORAIRE : EXECUTION 23H59'
     trigger: time
@@ -2284,10 +2280,14 @@
   conditions: []
   actions:
   - variables:
-      linky_j1: '{{ (state_attr(''sensor.linky_25481620821301_consumption'', ''yesterday'')
-        | float(0)) if state_attr(''sensor.linky_25481620821301_consumption'', ''yesterday'')
-        is not none else (state_attr(''sensor.linky_25481620821301_consumption'',
-        ''day_1'') | float(0)) }}'
+      linky_j1: "{% set dw_raw = state_attr('sensor.linky_25481620821301_consumption',
+        'dailyweek') %}\n{% set dw = dw_raw.split(',') if dw_raw is string else (dw_raw
+        or []) %}\n{% set vals = state_attr('sensor.linky_25481620821301_consumption',
+        'daily') or [] %}\n{% set target_iso = (now() - timedelta(days=1)).strftime('%Y-%m-%d')
+        %}\n{% set ns = namespace(found=0) %}\n{% for i in range([dw | length, vals
+        | length] | min) %}\n  {% if (dw[i] | string).split('T')[0] == target_iso
+        %}\n    {% set ns.found = vals[i] | float(0) %}\n  {% endif %}\n{% endfor
+        %}\n{{ ns.found }}"
       nodon_j1: '{{ state_attr(''sensor.genelec_appart_quotidien_um'', ''last_period'')
         | float(0) | round(2) }}
 
