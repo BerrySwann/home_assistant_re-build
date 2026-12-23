@@ -1,24 +1,72 @@
 type: grid
 cards:
-  - type: heading
-    icon: mdi:cellphone-nfc
-    heading_style: title
-    badges: []
-    tap_action:
-      action: navigate
-      navigation_path: /dashboard-tablette/0
-    layout_options:
-      grid_columns: full
-      grid_rows: 1
-    heading: Xiaomi POCO X7 Pro Mamour
-  - type: vertical-stack
+- type: custom:stack-in-card
+  mode: vertical
+  keep:
+    background: false
+    border_radius: true
+    box_shadow: false
+    margin: false
+  card_mod:
+    style: |
+      ha-card {
+        margin-top: 0px !important;
+        background: transparent !important;
+        border: 1px solid rgba(255, 255, 255, 0.40) !important;
+        border-radius: 16px !important;
+        padding: 6px !important;
+        box-shadow: none !important;
+        box-sizing: border-box !important;
+        max-width: 100% !important;
+        overflow: hidden !important;
+        --vertical-stack-card-margin: 0px;
+        --stack-card-margin: 0px;
+        --stack-card-gap: 6px;
+      }
+  cards:
+  - type: custom:stack-in-card
+    mode: vertical
+    keep:
+      background: false
+      border_radius: true
+      box_shadow: false
+      margin: false
+    card_mod:
+      style: |
+        ha-card {
+          margin-top: 0px !important;
+          background: transparent !important;
+          border: 1px solid rgba(255, 255, 255, 0.40) !important;
+          border-radius: 16px !important;
+          padding: 6px !important;
+          box-shadow: none !important;
+          box-sizing: border-box !important;
+          max-width: 100% !important;
+          overflow: hidden !important;
+          --vertical-stack-card-margin: 0px;
+          --stack-card-margin: 0px;
+          --stack-card-gap: 6px;
+        }
     cards:
+    - type: heading
+      icon: mdi:cellphone-nfc
+      heading_style: title
+      badges: []
+      tap_action:
+        action: navigate
+        navigation_path: /dashboard-tablette/0
+      layout_options:
+        grid_columns: full
+        grid_rows: 1
+      heading: Xiaomi POCO X7 Pro Mamour
+    - type: vertical-stack
+      cards:
       - type: custom:streamline-card
         template: portable
         variables:
           entity: sensor.mamour_battery_level
-  - type: entities
-    entities:
+    - type: entities
+      entities:
       - entity: sensor.mamour_battery_level
       - entity: sensor.mamour_battery_state
         name: Battery state
@@ -29,34 +77,58 @@ cards:
       - entity: sensor.mamour_battery_temperature
       - entity: sensor.mamour_network_type
       - entity: sensor.mamour_wi_fi_connection
-    state_color: true
-    show_header_toggle: true
+      state_color: true
+      show_header_toggle: true
+      card_mod:
+        style: |
+          ha-card {
+            background: none !important;
+            box-shadow: none !important;
+            border: none !important;
+          }
+  - type: custom:stack-in-card
+    mode: vertical
+    keep:
+      background: false
+      border_radius: true
+      box_shadow: false
+      margin: false
     card_mod:
       style: |
         ha-card {
-          background: none !important;
+          margin-top: 0px !important;
+          background: transparent !important;
+          border: 1px solid rgba(255, 255, 255, 0.40) !important;
+          border-radius: 16px !important;
+          padding: 6px !important;
           box-shadow: none !important;
-          border: none !important;
+          box-sizing: border-box !important;
+          max-width: 100% !important;
+          overflow: hidden !important;
+          --vertical-stack-card-margin: 0px;
+          --stack-card-margin: 0px;
+          --stack-card-gap: 6px;
         }
-  - type: heading
-    icon: mdi:cellphone-nfc
-    heading: Oneplus 10Pro NE2213 (M)
-    heading_style: title
-    badges: []
-    tap_action:
-      action: navigate
-      navigation_path: /dashboard-tablette/0
-    layout_options:
-      grid_columns: full
-      grid_rows: 1
-  - type: vertical-stack
     cards:
+    - type: heading
+      icon: mdi:cellphone-nfc
+      heading: Oneplus 10Pro NE2213 (M)
+      heading_style: title
+      badges: []
+      tap_action:
+        action: navigate
+        navigation_path: /dashboard-tablette/0
+      layout_options:
+        grid_columns: full
+        grid_rows: 1
+    - type: vertical-stack
+      cards:
       - type: custom:streamline-card
         template: portable
         variables:
           entity: sensor.ne2213_mamour_battery_level
-  - type: entities
-    entities:
+    - type: entities
+      entities:
       - entity: sensor.ne2213_mamour_battery_level
       - entity: sensor.ne2213_mamour_battery_state
         name: Battery state
@@ -69,34 +141,58 @@ cards:
       - entity: sensor.ne2213_mamour_battery_temperature
       - entity: sensor.ne2213_mamour_network_type
       - entity: sensor.ne2213_mamour_wi_fi_connection
-    state_color: true
-    show_header_toggle: true
+      state_color: true
+      show_header_toggle: true
+      card_mod:
+        style: |
+          ha-card {
+            background: none !important;
+            box-shadow: none !important;
+            border: none !important;
+          }
+  - type: custom:stack-in-card
+    mode: vertical
+    keep:
+      background: false
+      border_radius: true
+      box_shadow: false
+      margin: false
     card_mod:
       style: |
         ha-card {
-          background: none !important;
+          margin-top: 0px !important;
+          background: transparent !important;
+          border: 1px solid rgba(255, 255, 255, 0.40) !important;
+          border-radius: 16px !important;
+          padding: 6px !important;
           box-shadow: none !important;
-          border: none !important;
+          box-sizing: border-box !important;
+          max-width: 100% !important;
+          overflow: hidden !important;
+          --vertical-stack-card-margin: 0px;
+          --stack-card-margin: 0px;
+          --stack-card-gap: 6px;
         }
-  - type: heading
-    icon: mdi:cellphone-nfc
-    heading: Oneplus 7 GM1901
-    heading_style: title
-    badges: []
-    tap_action:
-      action: navigate
-      navigation_path: /dashboard-tablette/0
-    layout_options:
-      grid_columns: full
-      grid_rows: 1
-  - type: vertical-stack
     cards:
+    - type: heading
+      icon: mdi:cellphone-nfc
+      heading: Oneplus 7 GM1901
+      heading_style: title
+      badges: []
+      tap_action:
+        action: navigate
+        navigation_path: /dashboard-tablette/0
+      layout_options:
+        grid_columns: full
+        grid_rows: 1
+    - type: vertical-stack
+      cards:
       - type: custom:streamline-card
         template: portable
         variables:
           entity: sensor.gm1901_battery_level
-  - type: entities
-    entities:
+    - type: entities
+      entities:
       - entity: sensor.gm1901_battery_level
       - entity: sensor.gm1901_battery_state
         name: Battery state
@@ -107,12 +203,15 @@ cards:
       - entity: sensor.gm1901_battery_temperature
       - entity: sensor.gm1901_network_type
       - entity: sensor.gm1901_wi_fi_connection
-    state_color: true
-    show_header_toggle: true
-    card_mod:
-      style: |
-        ha-card {
-          background: none !important;
-          box-shadow: none !important;
-          border: none !important;
-        }
+      state_color: true
+      show_header_toggle: true
+      card_mod:
+        style: |
+          ha-card {
+            background: none !important;
+            box-shadow: none !important;
+            border: none !important;
+          }
+
+# annotations_log:
+# [2026-12-23] L5C2 droite : ajout cadre externe et 3 cadres internes (style L3C1-L5C1, bordure 0.40, padding 6px, gap 6px)

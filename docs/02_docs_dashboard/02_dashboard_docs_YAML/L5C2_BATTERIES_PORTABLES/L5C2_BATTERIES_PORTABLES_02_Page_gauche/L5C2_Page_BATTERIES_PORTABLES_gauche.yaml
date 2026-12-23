@@ -1,41 +1,89 @@
 type: grid
 cards:
-  - type: heading
-    icon: mdi:cellphone-nfc
-    heading_style: title
-    badges: []
-    tap_action:
-      action: navigate
-      navigation_path: /dashboard-tablette/0
-    layout_options:
-      grid_columns: full
-      grid_rows: 1
-    heading: Xiaomi POCO X7 Pro
-  - type: conditional
-    conditions:
+- type: custom:stack-in-card
+  mode: vertical
+  keep:
+    background: false
+    border_radius: true
+    box_shadow: false
+    margin: false
+  card_mod:
+    style: |
+      ha-card {
+        margin-top: 0px !important;
+        background: transparent !important;
+        border: 1px solid rgba(255, 255, 255, 0.40) !important;
+        border-radius: 16px !important;
+        padding: 6px !important;
+        box-shadow: none !important;
+        box-sizing: border-box !important;
+        max-width: 100% !important;
+        overflow: hidden !important;
+        --vertical-stack-card-margin: 0px;
+        --stack-card-margin: 0px;
+        --stack-card-gap: 6px;
+      }
+  cards:
+  - type: custom:stack-in-card
+    mode: vertical
+    keep:
+      background: false
+      border_radius: true
+      box_shadow: false
+      margin: false
+    card_mod:
+      style: |
+        ha-card {
+          margin-top: 0px !important;
+          background: transparent !important;
+          border: 1px solid rgba(255, 255, 255, 0.40) !important;
+          border-radius: 16px !important;
+          padding: 6px !important;
+          box-shadow: none !important;
+          box-sizing: border-box !important;
+          max-width: 100% !important;
+          overflow: hidden !important;
+          --vertical-stack-card-margin: 0px;
+          --stack-card-margin: 0px;
+          --stack-card-gap: 6px;
+        }
+    cards:
+    - type: heading
+      icon: mdi:cellphone-nfc
+      heading_style: title
+      badges: []
+      tap_action:
+        action: navigate
+        navigation_path: /dashboard-tablette/0
+      layout_options:
+        grid_columns: full
+        grid_rows: 1
+      heading: Xiaomi POCO X7 Pro Eric
+    - type: conditional
+      conditions:
       - entity: sensor.eric_battery_level
         state_not: unavailable
       - entity: sensor.eric_battery_level
         state_not: unknown
-    card:
-      type: vertical-stack
-      cards:
+      card:
+        type: vertical-stack
+        cards:
         - type: custom:streamline-card
           template: portable
           variables:
             entity: sensor.eric_battery_level
         - type: entities
           entities:
-            - entity: sensor.eric_battery_level
-            - entity: sensor.eric_battery_state
-              name: Battery state
-            - entity: sensor.eric_charger_type
-              name: Charger type
-              secondary_info: none
-            - entity: sensor.eric_battery_health
-            - entity: sensor.eric_battery_temperature
-            - entity: sensor.eric_network_type
-            - entity: sensor.eric_wi_fi_connection
+          - entity: sensor.eric_battery_level
+          - entity: sensor.eric_battery_state
+            name: Battery state
+          - entity: sensor.eric_charger_type
+            name: Charger type
+            secondary_info: none
+          - entity: sensor.eric_battery_health
+          - entity: sensor.eric_battery_temperature
+          - entity: sensor.eric_network_type
+          - entity: sensor.eric_wi_fi_connection
           state_color: true
           show_header_toggle: true
           card_mod:
@@ -45,44 +93,68 @@ cards:
                 box-shadow: none !important;
                 border: none !important;
               }
-  - type: heading
-    icon: mdi:cellphone-nfc
-    heading: Oneplus 10Pro NE2213 (E)
-    heading_style: title
-    badges: []
-    tap_action:
-      action: navigate
-      navigation_path: /dashboard-tablette/0
-    layout_options:
-      grid_columns: full
-      grid_rows: 1
-  - type: conditional
-    conditions:
+  - type: custom:stack-in-card
+    mode: vertical
+    keep:
+      background: false
+      border_radius: true
+      box_shadow: false
+      margin: false
+    card_mod:
+      style: |
+        ha-card {
+          margin-top: 0px !important;
+          background: transparent !important;
+          border: 1px solid rgba(255, 255, 255, 0.40) !important;
+          border-radius: 16px !important;
+          padding: 6px !important;
+          box-shadow: none !important;
+          box-sizing: border-box !important;
+          max-width: 100% !important;
+          overflow: hidden !important;
+          --vertical-stack-card-margin: 0px;
+          --stack-card-margin: 0px;
+          --stack-card-gap: 6px;
+        }
+    cards:
+    - type: heading
+      icon: mdi:cellphone-nfc
+      heading: Oneplus 10Pro NE2213 (E)
+      heading_style: title
+      badges: []
+      tap_action:
+        action: navigate
+        navigation_path: /dashboard-tablette/0
+      layout_options:
+        grid_columns: full
+        grid_rows: 1
+    - type: conditional
+      conditions:
       - entity: sensor.ne2213_eric_battery_level
         state_not: unavailable
       - entity: sensor.ne2213_eric_battery_level
         state_not: unknown
-    card:
-      type: vertical-stack
-      cards:
+      card:
+        type: vertical-stack
+        cards:
         - type: custom:streamline-card
           template: portable
           variables:
             entity: sensor.ne2213_eric_battery_level
         - type: entities
           entities:
-            - entity: sensor.ne2213_eric_battery_level
-            - entity: sensor.ne2213_eric_battery_state
-              name: Battery state
-            - entity: sensor.ne2213_eric_charger_type
-              name: Charger type
-              secondary_info: none
-            - entity: sensor.ne2213_eric_battery_health
-              name: Battery health
-              secondary_info: none
-            - entity: sensor.ne2213_eric_battery_temperature
-            - entity: sensor.ne2213_eric_network_type
-            - entity: sensor.ne2213_eric_wi_fi_connection
+          - entity: sensor.ne2213_eric_battery_level
+          - entity: sensor.ne2213_eric_battery_state
+            name: Battery state
+          - entity: sensor.ne2213_eric_charger_type
+            name: Charger type
+            secondary_info: none
+          - entity: sensor.ne2213_eric_battery_health
+            name: Battery health
+            secondary_info: none
+          - entity: sensor.ne2213_eric_battery_temperature
+          - entity: sensor.ne2213_eric_network_type
+          - entity: sensor.ne2213_eric_wi_fi_connection
           state_color: true
           show_header_toggle: true
           card_mod:
@@ -92,42 +164,66 @@ cards:
                 box-shadow: none !important;
                 border: none !important;
               }
-  - type: heading
-    icon: mdi:cellphone-nfc
-    heading: Samsung A8 SM-A530F
-    heading_style: title
-    badges: []
-    tap_action:
-      action: navigate
-      navigation_path: /dashboard-tablette/0
-    layout_options:
-      grid_columns: full
-      grid_rows: 1
-  - type: conditional
-    conditions:
+  - type: custom:stack-in-card
+    mode: vertical
+    keep:
+      background: false
+      border_radius: true
+      box_shadow: false
+      margin: false
+    card_mod:
+      style: |
+        ha-card {
+          margin-top: 0px !important;
+          background: transparent !important;
+          border: 1px solid rgba(255, 255, 255, 0.40) !important;
+          border-radius: 16px !important;
+          padding: 6px !important;
+          box-shadow: none !important;
+          box-sizing: border-box !important;
+          max-width: 100% !important;
+          overflow: hidden !important;
+          --vertical-stack-card-margin: 0px;
+          --stack-card-margin: 0px;
+          --stack-card-gap: 6px;
+        }
+    cards:
+    - type: heading
+      icon: mdi:cellphone-nfc
+      heading: Samsung A8 SM-A530F
+      heading_style: title
+      badges: []
+      tap_action:
+        action: navigate
+        navigation_path: /dashboard-tablette/0
+      layout_options:
+        grid_columns: full
+        grid_rows: 1
+    - type: conditional
+      conditions:
       - entity: sensor.sm_a530f_battery_level
         state_not: unavailable
       - entity: sensor.sm_a530f_battery_level
         state_not: unknown
-    card:
-      type: vertical-stack
-      cards:
+      card:
+        type: vertical-stack
+        cards:
         - type: custom:streamline-card
           template: portable
           variables:
             entity: sensor.sm_a530f_battery_level
         - type: entities
           entities:
-            - entity: sensor.sm_a530f_battery_level
-            - entity: sensor.sm_a530f_battery_state
-              name: Battery state
-            - entity: sensor.sm_a530f_charger_type
-              name: Charger type
-              secondary_info: none
-            - entity: sensor.sm_a530f_battery_health
-            - entity: sensor.sm_a530f_battery_temperature
-            - entity: sensor.sm_a530f_network_type
-            - entity: sensor.sm_a530f_wi_fi_connection
+          - entity: sensor.sm_a530f_battery_level
+          - entity: sensor.sm_a530f_battery_state
+            name: Battery state
+          - entity: sensor.sm_a530f_charger_type
+            name: Charger type
+            secondary_info: none
+          - entity: sensor.sm_a530f_battery_health
+          - entity: sensor.sm_a530f_battery_temperature
+          - entity: sensor.sm_a530f_network_type
+          - entity: sensor.sm_a530f_wi_fi_connection
           state_color: true
           show_header_toggle: true
           card_mod:
@@ -137,42 +233,66 @@ cards:
                 box-shadow: none !important;
                 border: none !important;
               }
-  - type: heading
-    icon: mdi:cellphone-nfc
-    heading: Tablette
-    heading_style: title
-    badges: []
-    tap_action:
-      action: navigate
-      navigation_path: /dashboard-tablette/0
-    layout_options:
-      grid_columns: full
-      grid_rows: 1
-  - type: conditional
-    conditions:
+  - type: custom:stack-in-card
+    mode: vertical
+    keep:
+      background: false
+      border_radius: true
+      box_shadow: false
+      margin: false
+    card_mod:
+      style: |
+        ha-card {
+          margin-top: 0px !important;
+          background: transparent !important;
+          border: 1px solid rgba(255, 255, 255, 0.40) !important;
+          border-radius: 16px !important;
+          padding: 6px !important;
+          box-shadow: none !important;
+          box-sizing: border-box !important;
+          max-width: 100% !important;
+          overflow: hidden !important;
+          --vertical-stack-card-margin: 0px;
+          --stack-card-margin: 0px;
+          --stack-card-gap: 6px;
+        }
+    cards:
+    - type: heading
+      icon: mdi:cellphone-nfc
+      heading: Tablette
+      heading_style: title
+      badges: []
+      tap_action:
+        action: navigate
+        navigation_path: /dashboard-tablette/0
+      layout_options:
+        grid_columns: full
+        grid_rows: 1
+    - type: conditional
+      conditions:
       - entity: sensor.tablette_battery_level
         state_not: unavailable
       - entity: sensor.tablette_battery_level
         state_not: unknown
-    card:
-      type: vertical-stack
-      cards:
+      card:
+        type: vertical-stack
+        cards:
         - type: custom:streamline-card
           template: portable
           variables:
             entity: sensor.tablette_battery_level
         - type: entities
           entities:
-            - entity: sensor.tablette_battery_level
-            - entity: sensor.tablette_battery_state
-              name: Battery state
-            - entity: sensor.tablette_charger_type
-              name: Charger type
-              secondary_info: none
-            - entity: sensor.tablette_battery_health
-            - entity: sensor.tablette_battery_temperature
-            - entity: sensor.tablette_network_type
-            - entity: sensor.tablette_wi_fi_connection
+          - entity: sensor.tablette_battery_level
+          - entity: sensor.tablette_battery_state
+            name: Battery state
+          - entity: sensor.tablette_charger_type
+            name: Charger type
+            secondary_info: none
+          - entity: sensor.tablette_battery_health
+          - entity: sensor.tablette_battery_temperature
+          - entity: sensor.tablette_network_type
+          - entity: sensor.tablette_wi_fi_connection
           state_color: true
           show_header_toggle: true
           card_mod:
@@ -182,3 +302,6 @@ cards:
                 box-shadow: none !important;
                 border: none !important;
               }
+
+# annotations_log:
+# [2026-12-23] L5C2 gauche : alignement heading Xiaomi POCO X7 Pro Eric sur prod HA + ajout cadre externe et 4 cadres internes (style L3C1-L5C1, bordure 0.40, padding 6px, gap 6px)

@@ -701,7 +701,7 @@ cards:
                 in_header: true
               opacity: 0
             card_mod:
-              style: "ha-card {\n  background: none !important;\n  box-shadow: none !important;\n  border: none !important;\n}\n"
+              style: "div#header__states {\n  gap: 2px 4px;\n}\ndiv#state__value {\n  font-size: 11px;\n}\ndiv#states__name {\n  font-size: 9px;\n}\nha-card {\n  background: none !important;\n  box-shadow: none !important;\n  border: none !important;\n  font-size: 10px;\n}\n"
         - type: custom:stack-in-card
           mode: vertical
           keep:
@@ -1836,13 +1836,13 @@ cards:
                 show_icon: true
                 show_name: true
                 show_state: true
-                state_display: "[[[\n  const v = parseFloat(entity.state);\n  if (isNaN(v)) return '-';\n  if (v >= 1000) {\n    return (v / 1000).toFixed(2).replace('.', ',') + '<span style=\"font-size:16px;opacity:0.7;margin-left:4px;\">MWh</span>';\n  }\n  return v.toFixed(2).replace('.', ',') + '<span style=\"font-size:16px;opacity:0.7;margin-left:4px;\">kWh</span>';\n]]]"
+                state_display: "[[[\n  const v = parseFloat(entity.state);\n  if (isNaN(v)) return '-';\n  if (v >= 1000) {\n    return (v / 1000).toFixed(2).replace('.', ',') + '<span style=\"font-size:13px;opacity:0.7;margin-left:4px;\">MWh</span>';\n  }\n  return v.toFixed(2).replace('.', ',') + '<span style=\"font-size:13px;opacity:0.7;margin-left:4px;\">kWh</span>';\n]]]"
                 styles:
                   card:
                   - background: none
                   - box-shadow: none
                   - border: none
-                  - padding: 16px
+                  - padding: 6px
                   - text-align: left
                   grid:
                   - grid-template-areas: '"n i" "s s"'
@@ -1862,7 +1862,7 @@ cards:
                   state:
                   - justify-self: start
                   - align-self: end
-                  - font-size: var(--ha-font-size-3xl, 28px)
+                  - font-size: 22px
                   - font-weight: '400'
                   - margin-top: 6px
                 tap_action:
@@ -1874,13 +1874,13 @@ cards:
                 show_icon: true
                 show_name: true
                 show_state: true
-                state_display: "[[[\n  const v = parseFloat(entity.state);\n  if (isNaN(v)) return '-';\n  if (v >= 1000) {\n    return (v / 1000).toFixed(2).replace('.', ',') + '<span style=\"font-size:16px;opacity:0.7;margin-left:4px;\">MWh</span>';\n  }\n  return v.toFixed(2).replace('.', ',') + '<span style=\"font-size:16px;opacity:0.7;margin-left:4px;\">kWh</span>';\n]]]"
+                state_display: "[[[\n  const v = parseFloat(entity.state);\n  if (isNaN(v)) return '-';\n  if (v >= 1000) {\n    return (v / 1000).toFixed(2).replace('.', ',') + '<span style=\"font-size:13px;opacity:0.7;margin-left:4px;\">MWh</span>';\n  }\n  return v.toFixed(2).replace('.', ',') + '<span style=\"font-size:13px;opacity:0.7;margin-left:4px;\">kWh</span>';\n]]]"
                 styles:
                   card:
                   - background: none
                   - box-shadow: none
                   - border: none
-                  - padding: 16px
+                  - padding: 6px
                   - text-align: left
                   grid:
                   - grid-template-areas: '"n i" "s s"'
@@ -1900,7 +1900,7 @@ cards:
                   state:
                   - justify-self: start
                   - align-self: end
-                  - font-size: var(--ha-font-size-3xl, 28px)
+                  - font-size: 22px
                   - font-weight: '400'
                   - margin-top: 6px
                 tap_action:
@@ -1912,13 +1912,13 @@ cards:
                 show_icon: true
                 show_name: true
                 show_state: true
-                state_display: "[[[\n  const v = parseFloat(entity.state);\n  if (isNaN(v)) return '-';\n  if (v >= 1000) {\n    return (v / 1000).toFixed(2).replace('.', ',') + '<span style=\"font-size:16px;opacity:0.7;margin-left:4px;\">MWh</span>';\n  }\n  return v.toFixed(2).replace('.', ',') + '<span style=\"font-size:16px;opacity:0.7;margin-left:4px;\">kWh</span>';\n]]]"
+                state_display: "[[[\n  const v = parseFloat(entity.state);\n  if (isNaN(v)) return '-';\n  if (v >= 1000) {\n    return (v / 1000).toFixed(2).replace('.', ',') + '<span style=\"font-size:13px;opacity:0.7;margin-left:4px;\">MWh</span>';\n  }\n  return v.toFixed(2).replace('.', ',') + '<span style=\"font-size:13px;opacity:0.7;margin-left:4px;\">kWh</span>';\n]]]"
                 styles:
                   card:
                   - background: none
                   - box-shadow: none
                   - border: none
-                  - padding: 16px
+                  - padding: 6px
                   - text-align: left
                   grid:
                   - grid-template-areas: '"n i" "s s"'
@@ -1938,7 +1938,7 @@ cards:
                   state:
                   - justify-self: start
                   - align-self: end
-                  - font-size: var(--ha-font-size-3xl, 28px)
+                  - font-size: 22px
                   - font-weight: '400'
                   - margin-top: 6px
                 tap_action:
@@ -2341,3 +2341,5 @@ column_span: 1
 # [2026-12-16] L2C1 : ajout separateur Facture (custom:bubble-card) et deplacement carte Facture apres le heading
 # [2026-12-16] L2C1 : remplacement des 14 separateurs text-divider-row par custom:bubble-card separator
 # [2026-12-20] L2C1 principale : encadres transparents (0.40), ratio horizontal, sous-cadres onglets J/H/M/A, police 22px, titres harmonises, legende en bas HEBDO, linky-facture-card
+# [2026-12-23] L2C1 (JOUR) : reduction police header Conso. reelle (24 Heures) (state__value 11px, states__name 9px, ha-card 10px, gap 2px 4px)
+# [2026-12-23] L2C1 (AN) : uniformisation police des 3 button-card Total/HP/HC kWh-MWh sur les 21 autres cartes entity (28->22px, unite 16->13px, padding 16->6px)

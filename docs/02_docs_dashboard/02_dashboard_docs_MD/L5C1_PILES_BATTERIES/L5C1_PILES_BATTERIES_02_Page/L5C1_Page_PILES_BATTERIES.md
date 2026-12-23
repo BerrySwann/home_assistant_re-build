@@ -1,8 +1,8 @@
 <div align="center">
 
 [![Statut](https://img.shields.io/badge/Statut-Actif-0f9d58?style=flat-square)](.)&nbsp;
-[![Modifié](https://img.shields.io/badge/MàJ-2026--12--18-44739e?style=flat-square)](.)&nbsp;
-[![HA](https://img.shields.io/badge/HA-2025.2-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
+[![Modifié](https://img.shields.io/badge/MàJ-2026--12--23-44739e?style=flat-square)](.)&nbsp;
+[![HA](https://img.shields.io/badge/HA-2026.12.3-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
 [![IA Partner](https://img.shields.io/badge/IA_Partner-Claude_Sonnet_5.5-blueviolet?style=flat-square)](.)&nbsp;
 [![Source](https://img.shields.io/badge/Source-Interne-2196f3?style=flat-square)](.)&nbsp;
 [![Modifs](https://img.shields.io/badge/Modifs-Autorisees-0f9d58?style=flat-square)](.)&nbsp;
@@ -264,3 +264,4 @@ Bug de battery-state-card 4.2.0 : la hauteur du groupe deplie est figee a (nombr
 [2026-10-24] Chemins corriges (ligne Path du tableau d'en-tete + 3 lignes de FICHIERS LIES : anciens noms de fichiers remplaces par les chemins reels sous docs/02_docs_dashboard), accord d'Eric 15:24 
 [2026-10-24] R83 / L5C1 : entity_id Hue d'entree renommes entee -> entree (Hue Smart button Entree 1 et 2), apres renommage dans HA, accord d'Eric 15:42
 [2026-12-18] L5C1 : ajout section 5 Thermostats NodOn (sensor.th_balcon_nord_battery) et passage Balcon Sud dans Thermostats SONOFF (4 -> 5 cartes) -->
+<!-- annotations_log: [2026-12-23] L5C1 : ajout cadre externe et 5 cadres internes (style L3C1/L3C2/L3C3/L4C1/L4C2, bordure 0.40, padding 6px, gap 6px) -->

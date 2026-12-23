@@ -1,7 +1,3 @@
-# Page L5C1 - Piles & Batteries
-# Navigation: /dashboard-tablette/battery-bp
-# Sauvegardé: 2026-10-24 - état live prod (4 cartes batterie + entêtes de section ; style .groupItems R80 sur les 4 cartes)
-
 type: grid
 columns: 1
 square: false
@@ -17,309 +13,448 @@ cards:
   layout_options:
     grid_columns: full
     grid_rows: 1
-- type: heading
-  icon: mdi:battery-high
-  heading_style: title
-  badges: []
-  layout_options:
-    grid_columns: full
-    grid_rows: 1
-  heading: Batteries des boutons-poussoirs HUE
-- type: custom:battery-state-card
-  secondary_info: '{last_changed}'
-  colors:
-    steps:
-    - '#ff0000'
-    - '#ffff00'
-    - '#00ff00'
-    gradient: true
-  filter:
-    exclude:
-    - name: entity_id
-      value: sensor.ne2213_*
-    - name: entity_id
-      value: sensor.gm1901_battery_level
-    - name: entity_id
-      value: sensor.sm_a530f_battery_level
-    - name: entity_id
-      value: sensor.tablette_battery_level
-  collapse:
-  - name: 'Boutons HUE (Total : {count} / Mini. : {min} %)'
-    secondary_info: 'Niveaux de batterie : {range} %'
-    icon: mdi:light-switch
-    icon_color: first
-    entities:
-    - sensor.hue_smart_button_entree_1_batterie
-    - sensor.hue_smart_button_entree_2_batterie
-    - sensor.hue_smart_button_eco_batterie
-    - sensor.hue_smart_button_table_batterie
-    - sensor.hue_smart_button_cuisine_batterie
-    - sensor.hue_smart_button_couloir_batterie
-    - sensor.hue_smart_button_bureau_batterie
-    - sensor.hue_smart_button_salle_de_bain_batterie
-    - sensor.hue_smart_button_chambre_batterie
-    - sensor.hue_smart_button_chambre_gege_batterie
-    - sensor.hue_smart_button_chambre_eric_batterie
-  sort:
-    by: state
-  bulk_rename:
-  - from: ' Batterie'
-  - from: ' Battery'
-  - from: ' level'
-  - from: ' (HUE)'
-  - from: Hue Smart
-  - from: button
-    to: Bouton
-  - from: Th
-    to: Thermostat
+- type: custom:stack-in-card
+  mode: vertical
+  keep:
+    background: false
+    border_radius: true
+    box_shadow: false
+    margin: false
   card_mod:
     style: |
       ha-card {
-        background: none !important;
+        margin-top: 0px !important;
+        background: transparent !important;
+        border: 1px solid rgba(255, 255, 255, 0.40) !important;
+        border-radius: 16px !important;
+        padding: 6px !important;
         box-shadow: none !important;
-        border: none !important;
+        box-sizing: border-box !important;
+        max-width: 100% !important;
+        overflow: hidden !important;
+        --vertical-stack-card-margin: 0px;
+        --stack-card-margin: 0px;
+        --stack-card-gap: 6px;
       }
-  style: '.groupItems { max-height: 2000px !important; }'
-- type: heading
-  icon: mdi:battery-high
-  heading_style: title
-  badges: []
-  layout_options:
-    grid_columns: full
-    grid_rows: 1
-  heading: Batteries — boutons & détecteurs IKEA
-- type: custom:battery-state-card
-  secondary_info: '{last_changed}'
-  colors:
-    steps:
-    - '#ff0000'
-    - '#ffff00'
-    - '#00ff00'
-    gradient: true
-  filter:
-    exclude:
-    - name: entity_id
-      value: sensor.ne2213_*
-    - name: entity_id
-      value: sensor.gm1901_battery_level
-    - name: entity_id
-      value: sensor.sm_a530f_battery_level
-    - name: entity_id
-      value: sensor.tablette_battery_level
-  collapse:
-  - name: 'Capteurs IKEA (Total : {count} / Mini. : {min} %)'
-    secondary_info: 'Niveaux de batterie : {range} %'
-    icon: mdi:hammer-screwdriver
-    icon_color: first
-    entities:
-    - sensor.inter_reserve_ikea_rodret_battery
-    - sensor.inter_bureau_rodret_battery
-    - sensor.inter_somrig_battery
-    - sensor.inter_salon_4_ikea_battery
-    - sensor.detecteur_de_fuite_ikea_battery
-    - sensor.detecteur_ikea_vallhorn_battery
-    - sensor.poussoir_pc_ikea_tradfri_battery
-    - sensor.poussoir_tv_ikea_tradfri_battery
-    - sensor.inter_soufflant_salle_de_bain_ikea_rodret_battery
-  sort:
-    by: state
-  bulk_rename:
-  - from: ' Batterie'
-  - from: ' Battery'
-  - from: ' level'
-  - from: ' (HUE)'
-  - from: Hue Smart
-  - from: button
-    to: Bouton
-  - from: Th
-    to: Thermostat
-  card_mod:
-    style: |
-      ha-card {
-        background: none !important;
-        box-shadow: none !important;
-        border: none !important;
-      }
-  style: '.groupItems { max-height: 2000px !important; }'
-- type: heading
-  icon: mdi:battery-high
-  heading_style: title
-  badges: []
-  layout_options:
-    grid_columns: full
-    grid_rows: 1
-  heading: Batteries — contacts de fenêtres SONOFF
-- type: custom:battery-state-card
-  secondary_info: '{last_changed}'
-  colors:
-    steps:
-    - '#ff0000'
-    - '#ffff00'
-    - '#00ff00'
-    gradient: true
-  filter:
-    exclude:
-    - name: entity_id
-      value: sensor.ne2213_*
-    - name: entity_id
-      value: sensor.gm1901_battery_level
-    - name: entity_id
-      value: sensor.sm_a530f_battery_level
-    - name: entity_id
-      value: sensor.tablette_battery_level
-  collapse:
-  - name: 'Contacts de fenêtres SONOFF (Total : {count} / Mini. : {min} %)'
-    secondary_info: 'Niveaux de batterie : {range} %'
-    icon: mdi:window-closed-variant
-    icon_color: first
-    entities:
-    - sensor.contact_fenetre_salon_sonoff_battery
-    - sensor.contact_fenetre_cuisine_sonoff_battery
-    - sensor.contact_fenetre_bureau_sonoff_battery
-    - sensor.contact_fenetre_chambre_sonoff_battery
-  sort:
-    by: state
-  bulk_rename:
-  - from: ' Batterie'
-  - from: ' Battery'
-  - from: ' level'
-  - from: ' (HUE)'
-  - from: Hue Smart
-  - from: button
-    to: Bouton
-  - from: Th
-    to: Thermostat
-  card_mod:
-    style: |
-      ha-card {
-        background: none !important;
-        box-shadow: none !important;
-        border: none !important;
-      }
-  style: '.groupItems { max-height: 2000px !important; }'
-- type: heading
-  icon: mdi:battery-high
-  heading_style: title
-  badges: []
-  layout_options:
-    grid_columns: full
-    grid_rows: 1
-  heading: Batteries — thermostats SONOFF
-- type: custom:battery-state-card
-  secondary_info: '{last_changed}'
-  colors:
-    steps:
-    - '#ff0000'
-    - '#ffff00'
-    - '#00ff00'
-    gradient: true
-  filter:
-    exclude:
-    - name: entity_id
-      value: sensor.ne2213_*
-    - name: entity_id
-      value: sensor.gm1901_battery_level
-    - name: entity_id
-      value: sensor.sm_a530f_battery_level
-    - name: entity_id
-      value: sensor.tablette_battery_level
-  collapse:
-  - name: 'Thermostats SONOFF (Total : {count} / Mini. : {min} %)'
-    secondary_info: 'Niveaux de batterie : {range} %'
-    icon: mdi:thermometer
-    icon_color: first
-    entities:
-    - sensor.th_balcon_sud_battery
-    - sensor.th_salon_battery
-    - sensor.th_cellier_battery
-    - sensor.th_cuisine_battery
-    - sensor.th_bureau_battery
-    - sensor.th_salle_de_bain_battery
-    - sensor.th_chambre_battery
-    - sensor.tongel_battery
-    - sensor.porte_congel_battery
-  sort:
-    by: state
-  bulk_rename:
-  - from: ' Batterie'
-  - from: ' Battery'
-  - from: ' level'
-  - from: ' (HUE)'
-  - from: Hue Smart
-  - from: button
-    to: Bouton
-  - from: Th
-    to: Thermostat
-  - from: Tongel
-    to: Thermostat Congél.
-  - from: Porte Congel
-    to: Porte Congél.
-  card_mod:
-    style: |
-      ha-card {
-        background: none !important;
-        box-shadow: none !important;
-        border: none !important;
-      }
-  style: '.groupItems { max-height: 2000px !important; }'
-- type: heading
-  icon: mdi:battery-high
-  heading_style: title
-  badges: []
-  layout_options:
-    grid_columns: full
-    grid_rows: 1
-  heading: Batteries — thermostats NodOn
-- type: custom:battery-state-card
-  secondary_info: '{last_changed}'
-  colors:
-    steps:
-    - '#ff0000'
-    - '#ffff00'
-    - '#00ff00'
-    gradient: true
-  filter:
-    exclude:
-    - name: entity_id
-      value: sensor.ne2213_*
-    - name: entity_id
-      value: sensor.gm1901_battery_level
-    - name: entity_id
-      value: sensor.sm_a530f_battery_level
-    - name: entity_id
-      value: sensor.tablette_battery_level
-  collapse:
-  - name: 'Thermostats NodOn (Total : {count} / Mini. : {min} %)'
-    secondary_info: 'Niveaux de batterie : {range} %'
-    icon: mdi:thermometer
-    icon_color: first
-    entities:
-    - sensor.th_balcon_nord_battery
-  sort:
-    by: state
-  bulk_rename:
-  - from: ' Batterie'
-  - from: ' Battery'
-  - from: ' level'
-  - from: ' (HUE)'
-  - from: Hue Smart
-  - from: button
-    to: Bouton
-  - from: Th
-    to: Thermostat
-  card_mod:
-    style: |
-      ha-card {
-        background: none !important;
-        box-shadow: none !important;
-        border: none !important;
-      }
-  style: '.groupItems { max-height: 2000px !important; }'
+  cards:
+  - type: custom:stack-in-card
+    mode: vertical
+    keep:
+      background: false
+      border_radius: true
+      box_shadow: false
+      margin: false
+    card_mod:
+      style: |
+        ha-card {
+          margin-top: 0px !important;
+          background: transparent !important;
+          border: 1px solid rgba(255, 255, 255, 0.40) !important;
+          border-radius: 16px !important;
+          padding: 6px !important;
+          box-shadow: none !important;
+          box-sizing: border-box !important;
+          max-width: 100% !important;
+          overflow: hidden !important;
+          --vertical-stack-card-margin: 0px;
+          --stack-card-margin: 0px;
+          --stack-card-gap: 6px;
+        }
+    cards:
+    - type: heading
+      icon: mdi:battery-high
+      heading_style: title
+      badges: []
+      layout_options:
+        grid_columns: full
+        grid_rows: 1
+      heading: Batteries des boutons-poussoirs HUE
+    - type: custom:battery-state-card
+      secondary_info: '{last_changed}'
+      colors:
+        steps:
+        - '#ff0000'
+        - '#ffff00'
+        - '#00ff00'
+        gradient: true
+      filter:
+        exclude:
+        - name: entity_id
+          value: sensor.ne2213_*
+        - name: entity_id
+          value: sensor.gm1901_battery_level
+        - name: entity_id
+          value: sensor.sm_a530f_battery_level
+        - name: entity_id
+          value: sensor.tablette_battery_level
+      collapse:
+      - name: 'Boutons HUE (Total : {count} / Mini. : {min} %)'
+        secondary_info: 'Niveaux de batterie : {range} %'
+        icon: mdi:light-switch
+        icon_color: first
+        entities:
+        - sensor.hue_smart_button_entree_1_batterie
+        - sensor.hue_smart_button_entree_2_batterie
+        - sensor.hue_smart_button_eco_batterie
+        - sensor.hue_smart_button_table_batterie
+        - sensor.hue_smart_button_cuisine_batterie
+        - sensor.hue_smart_button_couloir_batterie
+        - sensor.hue_smart_button_bureau_batterie
+        - sensor.hue_smart_button_salle_de_bain_batterie
+        - sensor.hue_smart_button_chambre_batterie
+        - sensor.hue_smart_button_chambre_gege_batterie
+        - sensor.hue_smart_button_chambre_eric_batterie
+      sort:
+        by: state
+      bulk_rename:
+      - from: ' Batterie'
+      - from: ' Battery'
+      - from: ' level'
+      - from: ' (HUE)'
+      - from: Hue Smart
+      - from: button
+        to: Bouton
+      - from: Th
+        to: Thermostat
+      card_mod:
+        style: |
+          ha-card {
+            background: none !important;
+            box-shadow: none !important;
+            border: none !important;
+          }
+      style: '.groupItems { max-height: 2000px !important; }'
+  - type: custom:stack-in-card
+    mode: vertical
+    keep:
+      background: false
+      border_radius: true
+      box_shadow: false
+      margin: false
+    card_mod:
+      style: |
+        ha-card {
+          margin-top: 0px !important;
+          background: transparent !important;
+          border: 1px solid rgba(255, 255, 255, 0.40) !important;
+          border-radius: 16px !important;
+          padding: 6px !important;
+          box-shadow: none !important;
+          box-sizing: border-box !important;
+          max-width: 100% !important;
+          overflow: hidden !important;
+          --vertical-stack-card-margin: 0px;
+          --stack-card-margin: 0px;
+          --stack-card-gap: 6px;
+        }
+    cards:
+    - type: heading
+      icon: mdi:battery-high
+      heading_style: title
+      badges: []
+      layout_options:
+        grid_columns: full
+        grid_rows: 1
+      heading: Batteries — boutons & détecteurs IKEA
+    - type: custom:battery-state-card
+      secondary_info: '{last_changed}'
+      colors:
+        steps:
+        - '#ff0000'
+        - '#ffff00'
+        - '#00ff00'
+        gradient: true
+      filter:
+        exclude:
+        - name: entity_id
+          value: sensor.ne2213_*
+        - name: entity_id
+          value: sensor.gm1901_battery_level
+        - name: entity_id
+          value: sensor.sm_a530f_battery_level
+        - name: entity_id
+          value: sensor.tablette_battery_level
+      collapse:
+      - name: 'Capteurs IKEA (Total : {count} / Mini. : {min} %)'
+        secondary_info: 'Niveaux de batterie : {range} %'
+        icon: mdi:hammer-screwdriver
+        icon_color: first
+        entities:
+        - sensor.inter_reserve_ikea_rodret_battery
+        - sensor.inter_bureau_rodret_battery
+        - sensor.inter_somrig_battery
+        - sensor.inter_salon_4_ikea_battery
+        - sensor.detecteur_de_fuite_ikea_battery
+        - sensor.detecteur_ikea_vallhorn_battery
+        - sensor.poussoir_pc_ikea_tradfri_battery
+        - sensor.poussoir_tv_ikea_tradfri_battery
+        - sensor.inter_soufflant_salle_de_bain_ikea_rodret_battery
+      sort:
+        by: state
+      bulk_rename:
+      - from: ' Batterie'
+      - from: ' Battery'
+      - from: ' level'
+      - from: ' (HUE)'
+      - from: Hue Smart
+      - from: button
+        to: Bouton
+      - from: Th
+        to: Thermostat
+      card_mod:
+        style: |
+          ha-card {
+            background: none !important;
+            box-shadow: none !important;
+            border: none !important;
+          }
+      style: '.groupItems { max-height: 2000px !important; }'
+  - type: custom:stack-in-card
+    mode: vertical
+    keep:
+      background: false
+      border_radius: true
+      box_shadow: false
+      margin: false
+    card_mod:
+      style: |
+        ha-card {
+          margin-top: 0px !important;
+          background: transparent !important;
+          border: 1px solid rgba(255, 255, 255, 0.40) !important;
+          border-radius: 16px !important;
+          padding: 6px !important;
+          box-shadow: none !important;
+          box-sizing: border-box !important;
+          max-width: 100% !important;
+          overflow: hidden !important;
+          --vertical-stack-card-margin: 0px;
+          --stack-card-margin: 0px;
+          --stack-card-gap: 6px;
+        }
+    cards:
+    - type: heading
+      icon: mdi:battery-high
+      heading_style: title
+      badges: []
+      layout_options:
+        grid_columns: full
+        grid_rows: 1
+      heading: Batteries — contacts de fenêtres SONOFF
+    - type: custom:battery-state-card
+      secondary_info: '{last_changed}'
+      colors:
+        steps:
+        - '#ff0000'
+        - '#ffff00'
+        - '#00ff00'
+        gradient: true
+      filter:
+        exclude:
+        - name: entity_id
+          value: sensor.ne2213_*
+        - name: entity_id
+          value: sensor.gm1901_battery_level
+        - name: entity_id
+          value: sensor.sm_a530f_battery_level
+        - name: entity_id
+          value: sensor.tablette_battery_level
+      collapse:
+      - name: 'Contacts de fenêtres SONOFF (Total : {count} / Mini. : {min} %)'
+        secondary_info: 'Niveaux de batterie : {range} %'
+        icon: mdi:window-closed-variant
+        icon_color: first
+        entities:
+        - sensor.contact_fenetre_salon_sonoff_battery
+        - sensor.contact_fenetre_cuisine_sonoff_battery
+        - sensor.contact_fenetre_bureau_sonoff_battery
+        - sensor.contact_fenetre_chambre_sonoff_battery
+      sort:
+        by: state
+      bulk_rename:
+      - from: ' Batterie'
+      - from: ' Battery'
+      - from: ' level'
+      - from: ' (HUE)'
+      - from: Hue Smart
+      - from: button
+        to: Bouton
+      - from: Th
+        to: Thermostat
+      card_mod:
+        style: |
+          ha-card {
+            background: none !important;
+            box-shadow: none !important;
+            border: none !important;
+          }
+      style: '.groupItems { max-height: 2000px !important; }'
+  - type: custom:stack-in-card
+    mode: vertical
+    keep:
+      background: false
+      border_radius: true
+      box_shadow: false
+      margin: false
+    card_mod:
+      style: |
+        ha-card {
+          margin-top: 0px !important;
+          background: transparent !important;
+          border: 1px solid rgba(255, 255, 255, 0.40) !important;
+          border-radius: 16px !important;
+          padding: 6px !important;
+          box-shadow: none !important;
+          box-sizing: border-box !important;
+          max-width: 100% !important;
+          overflow: hidden !important;
+          --vertical-stack-card-margin: 0px;
+          --stack-card-margin: 0px;
+          --stack-card-gap: 6px;
+        }
+    cards:
+    - type: heading
+      icon: mdi:battery-high
+      heading_style: title
+      badges: []
+      layout_options:
+        grid_columns: full
+        grid_rows: 1
+      heading: Batteries — thermostats SONOFF
+    - type: custom:battery-state-card
+      secondary_info: '{last_changed}'
+      colors:
+        steps:
+        - '#ff0000'
+        - '#ffff00'
+        - '#00ff00'
+        gradient: true
+      filter:
+        exclude:
+        - name: entity_id
+          value: sensor.ne2213_*
+        - name: entity_id
+          value: sensor.gm1901_battery_level
+        - name: entity_id
+          value: sensor.sm_a530f_battery_level
+        - name: entity_id
+          value: sensor.tablette_battery_level
+      collapse:
+      - name: 'Thermostats SONOFF (Total : {count} / Mini. : {min} %)'
+        secondary_info: 'Niveaux de batterie : {range} %'
+        icon: mdi:thermometer
+        icon_color: first
+        entities:
+        - sensor.th_balcon_sud_battery
+        - sensor.th_salon_battery
+        - sensor.th_cellier_battery
+        - sensor.th_cuisine_battery
+        - sensor.th_bureau_battery
+        - sensor.th_salle_de_bain_battery
+        - sensor.th_chambre_battery
+        - sensor.tongel_battery
+        - sensor.porte_congel_battery
+      sort:
+        by: state
+      bulk_rename:
+      - from: ' Batterie'
+      - from: ' Battery'
+      - from: ' level'
+      - from: ' (HUE)'
+      - from: Hue Smart
+      - from: button
+        to: Bouton
+      - from: Th
+        to: Thermostat
+      - from: Tongel
+        to: Thermostat Congél.
+      - from: Porte Congel
+        to: Porte Congél.
+      card_mod:
+        style: |
+          ha-card {
+            background: none !important;
+            box-shadow: none !important;
+            border: none !important;
+          }
+      style: '.groupItems { max-height: 2000px !important; }'
+  - type: custom:stack-in-card
+    mode: vertical
+    keep:
+      background: false
+      border_radius: true
+      box_shadow: false
+      margin: false
+    card_mod:
+      style: |
+        ha-card {
+          margin-top: 0px !important;
+          background: transparent !important;
+          border: 1px solid rgba(255, 255, 255, 0.40) !important;
+          border-radius: 16px !important;
+          padding: 6px !important;
+          box-shadow: none !important;
+          box-sizing: border-box !important;
+          max-width: 100% !important;
+          overflow: hidden !important;
+          --vertical-stack-card-margin: 0px;
+          --stack-card-margin: 0px;
+          --stack-card-gap: 6px;
+        }
+    cards:
+    - type: heading
+      icon: mdi:battery-high
+      heading_style: title
+      badges: []
+      layout_options:
+        grid_columns: full
+        grid_rows: 1
+      heading: Batteries — thermostats NodOn
+    - type: custom:battery-state-card
+      secondary_info: '{last_changed}'
+      colors:
+        steps:
+        - '#ff0000'
+        - '#ffff00'
+        - '#00ff00'
+        gradient: true
+      filter:
+        exclude:
+        - name: entity_id
+          value: sensor.ne2213_*
+        - name: entity_id
+          value: sensor.gm1901_battery_level
+        - name: entity_id
+          value: sensor.sm_a530f_battery_level
+        - name: entity_id
+          value: sensor.tablette_battery_level
+      collapse:
+      - name: 'Thermostats NodOn (Total : {count} / Mini. : {min} %)'
+        secondary_info: 'Niveaux de batterie : {range} %'
+        icon: mdi:thermometer
+        icon_color: first
+        entities:
+        - sensor.th_balcon_nord_battery
+      sort:
+        by: state
+      bulk_rename:
+      - from: ' Batterie'
+      - from: ' Battery'
+      - from: ' level'
+      - from: ' (HUE)'
+      - from: Hue Smart
+      - from: button
+        to: Bouton
+      - from: Th
+        to: Thermostat
+      card_mod:
+        style: |
+          ha-card {
+            background: none !important;
+            box-shadow: none !important;
+            border: none !important;
+          }
+      style: '.groupItems { max-height: 2000px !important; }'
 
 # annotations_log:
-# [2026-10-24] R80 : ajout de style: ".groupItems { max-height: 2000px !important; }" sur les 4 cartes battery-state-card (HUE, IKEA, SONOFF fenetres, SONOFF thermostats) - corrige la troncature du groupe deplie
-# NOTE : cause = battery-state-card 4.2.0 pose sur .groupItems un max-height inline de (nombre de batteries) x 50 px ; les lignes avec secondary_info font environ 52 px, la derniere est coupee
-# NOTE : etat replie intact (regle .toggler:not(.expanded) + div plus specifique). Etat prod : config_hash dashboard-tablette b7f83c05. Retour arriere : supprimer la cle style des 4 cartes (hash d'origine 52b872df)
-# [2026-10-24] Synchro prod -> local de la section BATTERY (BP) : ce fichier reprend l'etat reel de la prod (entites et titres de la prod, ex. IKEA : sensor.inter_soufflant_salle_de_bain_ikea_rodret_battery). Etat precedent : sauvegarde du 2026-09-24 (bak 2026_10_24_14h31m05s puis bak ci-dessous)
-# [2026-10-24] R83 / L5C1 : entity_id Hue d'entree renommes entee -> entree (Hue Smart button Entree 1 et 2), apres renommage dans HA, accord d'Eric 15:42 ; nouvel etat prod : config_hash dashboard-tablette 30c333f5 (ancien b7f83c05)
-# [2026-12-18] L5C1 : th_balcon_nord_battery deplace vers nouvelle carte Thermostats NodOn ; th_balcon_sud_battery ajoute a Thermostats SONOFF
+# [2026-12-23] L5C1 : ajout cadre externe et 5 cadres internes (HUE, IKEA, Contacts SONOFF, Thermostats SONOFF, Thermostats NodOn - style L3C1/L3C2/L3C3/L4C1/L4C2, bordure 0.40, padding 6px, gap 6px)

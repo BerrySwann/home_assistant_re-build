@@ -1,8 +1,8 @@
 <div align="center">
 
 [![Statut](https://img.shields.io/badge/Statut-Actif-0f9d58?style=flat-square)](.)&nbsp;
-[![Modifié](https://img.shields.io/badge/MàJ-2026--12--17-44739e?style=flat-square)](.)&nbsp;
-[![HA](https://img.shields.io/badge/HA-2026.12.2-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
+[![Modifié](https://img.shields.io/badge/MàJ-2026--12--23-44739e?style=flat-square)](.)&nbsp;
+[![HA](https://img.shields.io/badge/HA-2026.12.3-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
 [![IA Partner](https://img.shields.io/badge/IA_Partner-Claude_Sonnet_5.5-blueviolet?style=flat-square)](.)&nbsp;
 [![Source](https://img.shields.io/badge/Source-Interne-2196f3?style=flat-square)](.)&nbsp;
 [![Modifs](https://img.shields.io/badge/Modifs-Autorisees-0f9d58?style=flat-square)](.)&nbsp;
@@ -297,3 +297,4 @@ Source : `TREE_CORRIGE/templates/Air_Quality/A_01_AIR_QUALITY.yaml` - `device_cl
 [2026-11-22] 4 cartes mushroom (PM2.5 et tCOV, Bureau et Chambre) ajoutees au dossier L6C1 : voir les lignes Carte du tableau des fichiers lies. -->
 <!-- annotations_log: [2026-11-28] L6C1 : lot 2 verif fiches: chemin YAML cite mis au reel (L6C1_Page_AIR_QUALITE.yaml) -->
 <!-- annotations_log: [2026-12-17] L6C1 : mise a jour doc suite au retrait des 6 ring-tile et 6 boutons Graph., tap_action navigate sur les 6 mushroom-entity-card, icones natives et --icon-symbol-size 32px -->
+<!-- annotations_log: [2026-12-23] L6C1 : alignement prod HA + ajout cadre externe et 3 cadres internes (SALON, BUREAU, CHAMBRE - bordure 0.40, padding 6px, gap 6px) ; 6 pop-ups hors cadre -->
