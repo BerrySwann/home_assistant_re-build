@@ -19,3 +19,31 @@
 20:48:02.575 | DEBUT      | export_5B          | 
 20:48:02.875 | FIN        | export_5B          | ATTENTION export present a la racine H: : Dashboard_2026_12_16.yaml
 20:48:02.932 | DEBUT      | push_docs          | 
+20:48:24.429 | FIN        | push_docs          | OK Check_qualite_docs, Copie_reference, Push_5C exec, Check_XX_presents termines
+20:48:40.084 | DEBUT      | tree               | 
+20:48:40.143 | FIN        | tree               | ATTENTION update-arbo non modifie (comptages en cours de session, pas de changement structurel)
+20:48:40.202 | DEBUT      | controles_6B       | 
+20:48:41.019 | FIN        | controles_6B       | OK check_sous_context_ia execute
+20:48:41.077 | DEBUT      | controles_6C       | 
+20:48:41.456 | FIN        | controles_6C       | OK check_global_index execute
+20:48:41.512 | DEBUT      | controles_6D       | 
+20:48:44.543 | FIN        | controles_6D       | OK Verif_emplacements execute
+20:48:44.600 | DEBUT      | controles_6E       | 
+20:48:44.740 | FIN        | controles_6E       | OK Verif_integrations_file execute
+20:48:44.796 | DEBUT      | controles_6F       | 
+20:48:45.367 | FIN        | controles_6F       | OK gen_moc + Check_badges_fiches executes
+20:48:45.422 | DEBUT      | controles_6G       | 
+20:48:45.606 | FIN        | controles_6G       | OK Check_DEPENDANCES execute
+20:48:45.663 | DEBUT      | controles_6H       | 
+20:48:57.577 | FIN        | controles_6H       | OK Check_prod_fonctionnelle execute
+20:48:57.633 | DEBUT      | verif_headers      | 
+20:48:57.801 | FIN        | verif_headers      | OK Verif_headers_yaml execute
+20:49:15.665 | DEBUT      | notification       | 
+20:49:32.425 | FIN        | notification       | OK envoyee a 20:49:32
+20:49:42.490 | DEBUT      | lumieres           | 
+20:50:12.880 | FIN        | lumieres           | OK Hue Sync coupe (API pont) + 3 Hue Play off confirme
+20:50:12.939 | DEBUT      | automation_on      | 
+20:50:12.994 | FIN        | automation_on      | OK etat on confirme
+20:50:13.050 | DEBUT      | arret_pc           | 
+20:50:13.107 | FIN        | arret_pc           | OK arret programme
+20:50:13.163 | SEQ_FIN    | SEQUENCE           | fin de sequence

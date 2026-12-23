@@ -1,0 +1,53 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="generator" content="histo_html.py"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Journal de bord 2026-12-23</title><style>body{font-family:system-ui,Arial,sans-serif;margin:0 auto;padding:20px 16px;max-width:1000px;background:#12181b;color:#e4eaed;font-size:15px;line-height:1.55}
+h1{margin:0 0 4px}h2{margin:34px 0 6px;border-bottom:1px solid #2c383d;padding-bottom:4px}h3{margin:18px 0 4px}h4{margin:16px 0 4px;color:#4fb8c9}
+p{margin:6px 0}.mut,.src{color:#93a3ab;font-size:.85rem}a{color:#4fb8c9}hr{border:0;border-top:1px solid #2c383d;margin:14px 0}
+pre{background:#1a2226;border:1px solid #2c383d;border-radius:4px;padding:10px 12px;white-space:pre-wrap;word-break:break-word;font:13px/1.5 ui-monospace,Consolas,monospace;margin:6px 0}
+code{background:#1a2226;border:1px solid #2c383d;border-radius:3px;padding:0 4px;font:13px ui-monospace,Consolas,monospace}
+ul{margin:4px 0 4px 20px;padding:0}li{margin:2px 0}nav{margin:10px 0}nav a{margin-right:12px}
+table{border-collapse:collapse;width:100%;background:#1a2226;border:1px solid #2c383d}th,td{padding:6px 8px;border-bottom:1px solid #2c383d;text-align:left}th{color:#93a3ab;font-weight:500;font-size:.8rem}</style></head><body>
+<h1>Journal de bord du 2026-12-23</h1><p class="mut">1 session(s)</p>
+<nav><a href="index.html">Liste des jours</a> <a href="#s1">Session S1</a></nav>
+<section id="s1"><h2>Session S1</h2><p class="src">Source : histo_2026-12-23_s1.md</p>
+<h3>Journal HA ReBuild - <strong>2026-12-23</strong> (Session <strong>S1</strong>)</h3>
+<ul>
+<li><strong>Session</strong> : 2026-12-22 soir -&gt; 2026-12-23 00h30</li>
+<li><strong>Branche active</strong> : <code>docs/</code></li>
+</ul>
+<h4>Fichiers valides</h4>
+<ul>
+<li><code>docs/02_docs_dashboard/02_dashboard_docs_YAML/L0C0_PAGE_Home/Card_calcul_consignes_clim.yaml</code> - <code>streamline_templates.calcule_temp_cible</code> (confort defaut 20 C, heures 6h00 &lt;-&gt; 21h00, texte eco) <strong>[v]</strong></li>
+<li><code>docs/02_docs_dashboard/02_dashboard_docs_YAML/L1C2_TEMPERATURES/L1C2_TEMPERATURES_02_Page/L1C2_Page_TEMPERATURES.yaml</code> et <code>.md</code> - <code>button-card</code> Congelateur deplacee sous le graphe dans le cadre CONGELATEUR <strong>[v]</strong></li>
+<li><code>docs/02_docs_dashboard/02_dashboard_docs_YAML/L2C2_ENERGIE_CLIM/L2C2_ENERGIE_CLIM_02_Page/L2C2_Page_ENERGIE_CLIM.yaml</code> et <code>.md</code> - suppression des 5 <code>sub_button</code> programmation (<code>mdi:calendar-clock</code>) <strong>[v]</strong></li>
+<li><code>docs/02_docs_dashboard/02_dashboard_docs_YAML/L2C3_ENERGIE_ECLAIRAGE/L2C3_ENERGIE_ECLAIRAGE_02_Page/L2C3_Page_ENERGIE_ECLAIRAGE.yaml</code> et <code>.md</code> - alignement prod (<code>binary_sensor.moniteur_pc</code>), cadres 5 pieces, traits blancs, totaux <code>Q/H/M/A</code> + icone Bureau <code>mdi:desktop-tower-monitor</code>, police uniforme onglet <code>MOIS</code> (7.5px/10px), onglet <code>30 JOURS</code> (<code>Moy. 1er du mois</code> en <code>func: last</code>, <code>Conso. par jours</code> sur <code>*_quotidien_um_kwh_tpl</code> + <code>func: max</code>) <strong>[v]</strong></li>
+<li><code>docs/01_docs_config_system/01_config_system_SH_PY_YAML/templates/P3_eclairage/P3_TPL/P3_TPL_AMHQ_2_ZONE.yaml</code> et <code>P3_TPL_AMHQ_3_TOTAL.yaml</code> - ajout <code>availability:</code> (stricte sauf <code>chambre_4</code> et <code>total_unit</code> a <code>&gt; 0</code>) <strong>[v]</strong></li>
+<li><code>docs/02_docs_dashboard/02_dashboard_docs_YAML/L3C3_STORES/L3C3_STORES_02_Page/L3C3_Page_STORES.yaml</code> et <code>.md</code> - alignement prod (7 boutons preset Salon/Bureau), cadres externes/internes, ecart vertical (<code>margin-top: 0px</code>, <code>--stack-card-gap: 6px</code>) <strong>[v]</strong></li>
+<li><code>docs/02_docs_dashboard/02_dashboard_docs_YAML/L4C1_MINI_PC/L4C1_MINI_PC_02_Page/L4C1_Page_MINI_PC.yaml</code> et <code>.md</code> - cadre externe + 6 cadres internes + 2 sous-cadres <code>Cadre 1</code>, recul <code>IP Int.</code> (<code>-22px</code>) et <code>IP Ext.</code> (<code>-22px</code>), <code>Uptime</code> (<code>-100px</code>) <strong>[v]</strong></li>
+<li><code>docs/02_docs_dashboard/02_dashboard_docs_YAML/L4C2_PROXMOX/L4C2_PROXMOX_02_Page/L4C2_Page_PROXMOX.yaml</code> et <code>.md</code> - alignement prod (6 labels HTML), cadres 6 blocs, echelle Y auto, <code>tooltip: true</code>, <code>float_precision: 2</code>, <code>color_threshold</code> (0-50 vert, 50-85 orange, 85-100 rouge), header <code>CPU (1h)</code> seul <strong>[v]</strong></li>
+<li><code>docs/02_docs_dashboard/02_dashboard_docs_YAML/L4C3_MAJ_HA/L4C3_MAJ_HA_02_Page_gauche/L4C3_Page_MAJ_HA_gauche.yaml</code> et <code>.md</code> - alignement prod (<code>reserve</code>), cadres 4 blocs <strong>[v]</strong></li>
+<li><code>docs/02_docs_dashboard/02_dashboard_docs_YAML/L4C3_MAJ_HA/L4C3_MAJ_HA_03_Page_droite/L4C3_Page_MAJ_HA_droite.yaml</code> et <code>.md</code> - alignement prod (<code>maj</code>), 3 colonnes (<code>H.A. SERVER</code>, <code>H.A. UPDATE</code>, <code>H.A. ADD-ON</code>), cadres + bordures harmonisees, <code>visibility</code> template sur markdown <code>Restart required</code>, logo Proxmox local <code>/local/proxmox.png</code> (<code>H:\www\proxmox.png</code>, MD5 <code>b4881aeb</code>) <strong>[v]</strong></li>
+<li>Proxmox <code>pve</code> (<code>10.32.154.240</code>) : CT <code>202</code> (<code>myelectricaldata</code>) <code>rootfs</code> agrandi <code>4G -&gt; 6G</code> (94.4% -&gt; 62.5%), <code>apt-get full-upgrade</code> (noyau <code>7.0.14-36-pve</code>, <code>libpve-access-control 9.2.6</code>, <code>sudo</code>, <code>spiceterm</code>, <code>vncterm</code>), reboot propre confirme (<code>NO_REBOOT_FLAG</code>, VM <code>100</code> et 4 CT <code>running</code>) <strong>[v]</strong></li>
+<li>Home Assistant (<code>core-2026.12.3</code>) : sauvegarde <code>faacd461</code> (361 451 520 o, DB + 8 apps), MAJ <code>meteofrance_weather_card v2.0.5</code>, <code>mushroom v5.5.0</code>, <code>apexcharts-card v3.3.0-dev.3</code>, <code>Matter Server 9.4.0</code>, <code>Core 2026.12.3</code> (<code>0</code> MAJ restante sur <code>127</code> entites) <strong>[v]</strong></li>
+</ul>
+<h4>En cours</h4>
+<ul>
+<li>(aucun)</li>
+</ul>
+<h4>Erreurs resolues</h4>
+<ul>
+<li><code>L2C3</code> <code>30 JOURS</code> (<code>Moy. 1er du mois</code>) : <code>func: diff</code> herite de <code>all_series_config</code> -&gt; <code>group_by: { func: last, duration: 24h }</code> sur <code>series[1]</code> <strong>[resolu]</strong></li>
+<li><code>L2C3</code> <code>30 JOURS</code> (<code>Conso. par jours</code>) : pics negatifs le 1er du mois (<code>-1292 W</code> Chambre) dus au reset mensuel -&gt; bascule sur <code>*_quotidien_um_kwh_tpl</code> + <code>group_by: { func: max, duration: 24h }</code> <strong>[resolu]</strong></li>
+<li><code>L2C3</code> pic <code>3448 W</code> du <code>2026-12-20</code> (<code>sensor.eclairage_bureau_5_mensuel_um_kwh_tpl</code>) : ajout <code>availability:</code> dans <code>P3_TPL_AMHQ_2_ZONE.yaml</code> et <code>3_TOTAL.yaml</code> <strong>[resolu]</strong></li>
+<li><code>L4C3</code> logo casse <code>update.bureau_pve_software_update</code> (<code>brands.home-assistant.io/proxmoxve/icon.png</code> en 403) : logo local <code>/local/proxmox.png</code> <strong>[resolu]</strong></li>
+<li><code>L3C3</code> double ecart vertical entre cadres internes : <code>margin-top: 0px !important</code> + <code>--stack-card-gap: 6px</code> <strong>[resolu]</strong></li>
+</ul>
+<h4>Taches backlog (TODO.html)</h4>
+<ul>
+<li>(aucune nouvelle entree)</li>
+</ul>
+<h4>Prochaine action</h4>
+<ul>
+<li>Vider le cache frontend (<code>Ctrl+Shift+R</code> sur PC et app Companion) apres <code>Mushroom v5.5.0</code>, puis verifier visuellement <code>L1C2</code>, <code>L2C2</code>, <code>L2C3</code>, <code>L3C3</code>, <code>L4C1</code>, <code>L4C2</code>, <code>L4C3</code> et l'arrivee des stats <code>30 JOURS</code> quotidiennes.</li>
+</ul>
+<p><em>Fin du journal</em></p>
+</section>
+</body></html>

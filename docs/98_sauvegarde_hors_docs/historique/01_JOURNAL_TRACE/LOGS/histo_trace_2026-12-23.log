@@ -1,0 +1,19 @@
+00:31:20.304 | SEQ_DEBUT  | SEQUENCE           | histo-final
+00:31:20.362 | NOTE       | regles             | CLAUDE.md introuvable (saute), skills histo-final/histo et 3 refs lus
+00:31:20.420 | NOTE       | menage             | definitif : oui (histo-final)
+00:31:20.474 | NOTE       | tokens             | debut : inconnu (compteur non visible)
+00:31:20.530 | DEBUT      | automation_off     | coupure automation.nouvelle_automatisation
+00:31:28.118 | FIN        | automation_off     | OK automation.nouvelle_automatisation=off verifie
+00:31:28.176 | DEBUT      | journal            | ecriture histo_2026-12-23_s1.md
+00:31:45.504 | FIN        | journal            | OK histo_2026-12-23_s1.md (4620 o)
+00:31:45.558 | DEBUT      | sync_index         | generateurs index globaux + Recap_index
+00:31:49.286 | FIN        | sync_index         | OK generateurs + Recap_index executes
+00:32:08.493 | DEBUT      | fusionne           | creation JOURNAL_FUSIONNE_2026-07-15_2026-12-23.md
+00:32:39.904 | FIN        | fusionne           | OK JOURNAL_FUSIONNE_2026-07-15_2026-12-23.md (366866 o)
+00:32:39.956 | DEBUT      | obsidian           | copie vers D:\Cerveau-Obsidian\14 Boulot\Journal\
+00:32:40.781 | FIN        | obsidian           | OK MD5 controles sur les 2 fichiers
+00:32:40.833 | DEBUT      | pages_html         | histo_html.py
+00:32:43.889 | FIN        | pages_html         | OK pages HTML OK, 2 originaux a la corbeille
+00:32:55.344 | DEBUT      | menage             | menage definitif docs (.bak horodates -> .bak_DATE, cap 3)
+00:33:44.224 | FIN        | menage             | OK renamed=23 trashed=51 skipped=0
+00:33:44.276 | DEBUT      | push_docs          | Check_qualite_docs + Copie_reference + Push_5C exec + Check_XX_presents

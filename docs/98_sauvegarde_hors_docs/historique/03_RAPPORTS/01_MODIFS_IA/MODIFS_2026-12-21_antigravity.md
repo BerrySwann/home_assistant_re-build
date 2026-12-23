@@ -39,3 +39,4 @@
 - [2026-12-21] L1C2_Page_TEMPERATURES.yaml / .md : ajout sub_button cliquable sur les 9 separateurs bubble-card pour ouvrir les popups (push H:\docs\ + dashboard-tablette)
 - [2026-12-21] L2C2_Page_ENERGIE_CLIM.yaml / .md : ajout sub_button programmation sur les 5 separateurs piece (push H:\docs\ + dashboard-tablette)
 - [2026-12-21] L2C2_Page_ENERGIE_CLIM.yaml / .md : suppression margin -22px sur les 5 cartes heading (badges decales vers le bas) (push H:\docs\ + dashboard-tablette)
+- ACTION | PC | arret programme (histo-final)
