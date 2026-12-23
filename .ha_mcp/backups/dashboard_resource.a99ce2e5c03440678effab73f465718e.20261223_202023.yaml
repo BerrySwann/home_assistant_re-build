@@ -1,0 +1,10 @@
+# ha_mcp_backup
+schema_version: 1
+domain: dashboard_resource
+entity_id: a99ce2e5c03440678effab73f465718e
+captured: '2026-12-23T20:20:23.723177+00:00'
+tool: ha_config_set_dashboard_resource
+config:
+  id: a99ce2e5c03440678effab73f465718e
+  url: /local/community/uv-index-card/uv-index-card.js?v=607398282121
+  type: module

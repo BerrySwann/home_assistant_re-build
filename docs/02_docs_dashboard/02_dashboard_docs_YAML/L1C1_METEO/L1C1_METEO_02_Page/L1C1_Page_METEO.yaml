@@ -440,7 +440,7 @@ sections:
             cards:
             - type: custom:bubble-card
               card_type: separator
-              name: UV
+              name: U.V.
               icon: mdi:sunglasses
               rows: 1
               styles: ".bubble-separator {\n  margin-top: 0 !important;\n  padding-top: 0 !important;\n}\n.bubble-line {\n  background: var(--primary-text-color);\n  opacity: 1;\n}\n"
@@ -449,7 +449,7 @@ sections:
               name: ''
               icon: mdi:weather-sunny
               card_mod:
-                style: "ha-card {\n  font-size: 15px;\n  border: none !important;\n  text-align: center;\n  background: none !important;\n  border: none !important;\n}\nha-card > div > div:nth-child(1) > svg {\n  width: 80%;\n  margin-top: 6px;\n  border: none !important;\n}\n"
+                style: "ha-card {\n  border: none !important;\n  text-align: center;\n  background: none !important;\n}\nha-card > div {\n  display: flex;\n  align-items: center !important;\n}\nha-card > div > div:nth-child(1) > svg {\n  width: 80%;\n  margin-top: 6px;\n  border: none !important;\n}\nha-card > div > div:last-child {\n  width: auto !important;\n  margin: 0 auto !important;\n  padding: 10px 18px !important;\n  {% set uv = states('sensor.vence_uv') | float(0) %}\n  {% if uv < 3 %}\n  background: rgba(0, 128, 0, 0.20) !important;\n  border: 1px solid rgba(0, 128, 0, 0.75) !important;\n  {% elif uv < 6 %}\n  background: rgba(255, 255, 0, 0.20) !important;\n  border: 1px solid rgba(255, 255, 0, 0.75) !important;\n  {% elif uv < 8 %}\n  background: rgba(255, 165, 0, 0.20) !important;\n  border: 1px solid rgba(255, 165, 0, 0.75) !important;\n  {% elif uv < 11 %}\n  background: rgba(255, 0, 0, 0.20) !important;\n  border: 1px solid rgba(255, 0, 0, 0.75) !important;\n  {% else %}\n  background: rgba(138, 43, 226, 0.20) !important;\n  border: 1px solid rgba(138, 43, 226, 0.75) !important;\n  {% endif %}\n  border-radius: 12px !important;\n  display: flex !important;\n  flex-direction: column !important;\n  justify-content: center !important;\n  align-items: center !important;\n  text-align: center !important;\n  transform: translateX(-12%) !important;\n}\nha-card > div > div:last-child p {\n  font-size: 24px !important;\n  line-height: 1.4 !important;\n  margin: 4px 0 !important;\n}\nha-card > div > div:last-child p span {\n  font-size: 20px !important;\n}\n"
       - attributes:
           label: Pluie
           icon: mdi:weather-rainy
@@ -480,7 +480,7 @@ sections:
               name: ''
               icon: mdi:weather-rainy
               card_mod:
-                style: "ha-card {\n  margin-top: 4px;\n  font-size: 15px;\n  border: none !important;\n  text-align: center;\n  background: none !important;\n  border: none !important;\n}\n"
+                style: "ha-card {\n  margin-top: 4px;\n  border: none !important;\n  text-align: center;\n  background: none !important;\n}\nha-card > div {\n  display: flex;\n  align-items: center !important;\n}\nha-card > div > div:first-child {\n  width: 50% !important;\n  padding-left: 0 !important;\n  box-sizing: border-box !important;\n  display: flex !important;\n  justify-content: center !important;\n}\nha-card > div > div:first-child #banner {\n  width: 100% !important;\n  text-align: center !important;\n}\nha-card > div > div:first-child svg {\n  transform: translateX(16%) !important;\n}\nha-card > div > div:last-child {\n  width: 50% !important;\n  display: flex !important;\n  flex-direction: column !important;\n  justify-content: center !important;\n  align-items: center !important;\n  text-align: center !important;\n}\nha-card > div > div:last-child p {\n  font-size: 24px !important;\n  line-height: 1.4 !important;\n  margin: 0 !important;\n  border: 1px solid rgba(255, 255, 255, 0.40) !important;\n  border-radius: 12px !important;\n  padding: 10px 18px !important;\n  transform: translateX(-12%) !important;\n}\nha-card > div > div:last-child p span {\n  font-size: 0 !important;\n}\nha-card > div > div:last-child p span::after {\n  content: \"Cumul du jour\";\n  font-size: 20px !important;\n  font-weight: bold;\n}\n"
           - type: custom:stack-in-card
             mode: vertical
             keep:
@@ -1932,3 +1932,13 @@ cards: []
 # [2026-12-20] L1C1 : ajout margin-top 8px sur Direction et distance dans #foudre pour decoller du button-card vert
 # [2026-12-20] L1C1 : passage margin-top a 14px sur Direction et distance dans #foudre
 # [2026-12-23] L1C1 duree du jour : masquage barre d'outils ApexCharts (toolbar.show: false)
+# [2026-12-23] L1C1 : rain-gauge-card Total/0 mm centre et agrandi (24px / label 20px)
+# [2026-12-23] L1C1 : separateur UV -> U.V. + uv-index-card centre et agrandi (24px / label 20px)
+# [2026-12-23] L1C1 : cadre ajoute autour de Total / 0 mm (rain-gauge-card, rgba 0.40, radius 12px, padding 10px 18px)
+# [2026-12-23] L1C1 : centrage goutte rain-gauge-card (padding-left 0, translateX(16%) pour compenser viewBox 200x200 decale a gauche)
+# [2026-12-23] L1C1 : libelle Total -> Cumul du jour sur rain-gauge-card via card_mod (survit aux MAJ Marketplace)
+# [2026-12-23] L1C1 : decalage gauche du cadre Cumul du jour (translateX(-12%)) pour equilibrer marges gauche/milieu/droite
+# [2026-12-23] L1C1 : cadre ajoute autour de U.V. Index / U.V. Risk (uv-index-card, rgba 0.40, radius 12px, padding 10px 18px, width auto margin auto)
+# [2026-12-23] L1C1 : decalage gauche du cadre U.V. Index / Risk (translateX(-12%)) pour equilibrer marges
+# [2026-12-23] L1C1 : background + contour dynamiques sur cadre U.V. (uv-index-card) selon seuils/couleurs pyramide (green/yellow/orange/red/blueviolet)
+# [2026-12-23] L1C1 : echappement guillemets \"Cumul du jour\" dans style YAML (detecte par Check_qualite_docs.py)

@@ -631,6 +631,7 @@ cards:
                 height: 400px
               legend:
                 show: true
+                position: bottom
             span:
               start: day
             now:
@@ -2343,3 +2344,4 @@ column_span: 1
 # [2026-12-20] L2C1 principale : encadres transparents (0.40), ratio horizontal, sous-cadres onglets J/H/M/A, police 22px, titres harmonises, legende en bas HEBDO, linky-facture-card
 # [2026-12-23] L2C1 (JOUR) : reduction police header Conso. reelle (24 Heures) (state__value 11px, states__name 9px, ha-card 10px, gap 2px 4px)
 # [2026-12-23] L2C1 (AN) : uniformisation police des 3 button-card Total/HP/HC kWh-MWh sur les 21 autres cartes entity (28->22px, unite 16->13px, padding 16->6px)
+# [2026-12-23] L2C1 : legende Conso. reelle ( 24 Heures ) deplacee en bas (position: bottom)

@@ -17,3 +17,45 @@
 00:32:55.344 | DEBUT      | menage             | menage definitif docs (.bak horodates -> .bak_DATE, cap 3)
 00:33:44.224 | FIN        | menage             | OK renamed=23 trashed=51 skipped=0
 00:33:44.276 | DEBUT      | push_docs          | Check_qualite_docs + Copie_reference + Push_5C exec + Check_XX_presents
+00:34:14.931 | FIN        | push_docs          | OK Check_qualite_docs + Copie_reference + Push_5C exec + Check_XX_presents executes
+00:34:24.544 | DEBUT      | controles_6B       | check_sous_context_ia
+00:34:25.340 | FIN        | controles_6B       | OK check_sous_context_ia execute
+00:34:25.394 | DEBUT      | controles_6C       | check_global_index
+00:34:25.785 | FIN        | controles_6C       | OK check_global_index execute
+00:34:25.840 | DEBUT      | controles_6D       | Verif_emplacements
+00:34:28.515 | FIN        | controles_6D       | OK Verif_emplacements execute
+00:34:28.570 | DEBUT      | controles_6F       | Check_badges_fiches
+00:34:28.854 | FIN        | controles_6F       | OK Check_badges_fiches execute
+00:34:28.908 | DEBUT      | controles_6G       | Check_DEPENDANCES
+00:34:29.084 | FIN        | controles_6G       | OK Check_DEPENDANCES execute
+00:34:29.138 | DEBUT      | controles_6H       | Check_prod_fonctionnelle
+00:34:41.285 | FIN        | controles_6H       | OK Check_prod_fonctionnelle execute
+00:34:41.340 | DEBUT      | verif_headers      | Verif_headers_yaml --erreurs
+00:34:41.503 | FIN        | verif_headers      | OK Verif_headers_yaml execute
+00:34:53.736 | DEBUT      | notification       | notify.mobile_app_eric
+00:34:53.792 | FIN        | notification       | OK envoyee (arret 00:40)
+00:34:53.847 | DEBUT      | lumieres           | arret Hue Sync + 3 Hue Play
+00:35:33.565 | FIN        | lumieres           | OK Hue Sync coupe (API pont) + 3 Hue Play off confirme
+00:35:33.627 | DEBUT      | automation_on      | remise on automation.nouvelle_automatisation
+00:35:33.683 | FIN        | automation_on      | OK automation.nouvelle_automatisation=on verifie
+00:35:33.839 | FIN        | arret_pc           | OK arret programme
+00:35:33.896 | SEQ_FIN    | SEQUENCE           | fin de sequence
+21:47:09.560 | SEQ_DEBUT  | SEQUENCE           | histo-final
+21:47:09.611 | NOTE       | regles             | CLAUDE.md non trouve a Claude md SAVE/CLAUDE.md ; skill histo-final, histo et 3 refs lus
+21:47:09.663 | NOTE       | menage             | definitif : oui (histo-final)
+21:47:09.715 | NOTE       | tokens             | debut : inconnu (compteur non visible)
+21:47:09.767 | DEBUT      | automation_off     | coupure automation.nouvelle_automatisation
+21:47:28.163 | FIN        | automation_off     | OK state=off verifie
+21:47:28.216 | DEBUT      | journal            | ecriture journal 2026-12-23
+21:48:03.561 | FIN        | journal            | OK histo_2026-12-23_s2.md (4918 o)
+21:48:03.614 | DEBUT      | sync_index         | generateurs + Recap_index
+21:48:30.573 | FIN        | sync_index         | OK 5 generateurs rc=0 casses=0, DEPENDANCES 2026-12-23, GLOBAL_INDEX_REPO 0ae92361 egal
+21:48:30.627 | DEBUT      | fusionne           | ajout SESSION 2026-12-23 S2
+21:48:52.043 | FIN        | fusionne           | OK S2 ajoutee, fences=794, size=369324
+21:48:52.094 | DEBUT      | obsidian           | copie vers D:\Cerveau-Obsidian\14 Boulot\Journal\
+21:48:52.880 | FIN        | obsidian           | OK S2=2fb92a5d FUS=756983e0
+21:48:52.932 | DEBUT      | pages_html         | histo_html.py
+21:48:54.056 | FIN        | pages_html         | OK rc=0
+21:49:16.728 | DEBUT      | menage             | menage definitif docs (.bak du 2026-12-23)
+21:49:19.428 | FIN        | menage             | OK ren=25 corbeille=70 skipped=8
+21:49:28.736 | DEBUT      | push_docs          | Check_qualite_docs + Copie_reference + Push_5C + Check_XX_presents

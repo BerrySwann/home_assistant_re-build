@@ -5,8 +5,8 @@ pre{background:#1a2226;border:1px solid #2c383d;border-radius:4px;padding:10px 1
 code{background:#1a2226;border:1px solid #2c383d;border-radius:3px;padding:0 4px;font:13px ui-monospace,Consolas,monospace}
 ul{margin:4px 0 4px 20px;padding:0}li{margin:2px 0}nav{margin:10px 0}nav a{margin-right:12px}
 table{border-collapse:collapse;width:100%;background:#1a2226;border:1px solid #2c383d}th,td{padding:6px 8px;border-bottom:1px solid #2c383d;text-align:left}th{color:#93a3ab;font-weight:500;font-size:.8rem}</style></head><body>
-<h1>Journal de bord du 2026-12-23</h1><p class="mut">1 session(s)</p>
-<nav><a href="index.html">Liste des jours</a> <a href="#s1">Session S1</a></nav>
+<h1>Journal de bord du 2026-12-23</h1><p class="mut">2 session(s)</p>
+<nav><a href="index.html">Liste des jours</a> <a href="#s1">Session S1</a><a href="#s2">Session S2</a></nav>
 <section id="s1"><h2>Session S1</h2><p class="src">Source : histo_2026-12-23_s1.md</p>
 <h3>Journal HA ReBuild - <strong>2026-12-23</strong> (Session <strong>S1</strong>)</h3>
 <ul>
@@ -47,6 +47,52 @@ table{border-collapse:collapse;width:100%;background:#1a2226;border:1px solid #2
 <h4>Prochaine action</h4>
 <ul>
 <li>Vider le cache frontend (<code>Ctrl+Shift+R</code> sur PC et app Companion) apres <code>Mushroom v5.5.0</code>, puis verifier visuellement <code>L1C2</code>, <code>L2C2</code>, <code>L2C3</code>, <code>L3C3</code>, <code>L4C1</code>, <code>L4C2</code>, <code>L4C3</code> et l'arrivee des stats <code>30 JOURS</code> quotidiennes.</li>
+</ul>
+<p><em>Fin du journal</em></p>
+</section>
+<section id="s2"><h2>Session S2</h2><p class="src">Source : histo_2026-12-23_s2.md</p>
+<h3>Journal HA ReBuild - <strong>2026-12-23</strong> (Session <strong>S2</strong>)</h3>
+<ul>
+<li><strong>Session</strong> : 19h34 - 21h47 (env. 2h13)</li>
+<li><strong>Branche active</strong> : <code>docs/</code></li>
+</ul>
+<h4>Fichiers valides</h4>
+<ul>
+<li><code>docs/02_docs_dashboard/02_dashboard_docs_YAML/L3C2_PRISES/L3C2_PRISES_02_Page/L3C2_Page_PRISES.yaml</code> (+ <code>.md</code>) - alignement prod, cadre externe + 6 cadres internes, style vert ON/OFF (<code>rgba(76, 175, 80, 0.05)</code> / <code>0.75</code>) <strong>[v]</strong></li>
+<li><code>docs/02_docs_dashboard/02_dashboard_docs_YAML/L3C1_ECLAIRAGE/L3C1_ECLAIRAGE_02_Page_gauche/L3C1_Page_ECLAIRAGE_gauche.yaml</code> (+ <code>.md</code>) - cadre externe + 4 cadres internes, bordure orange ON <code>rgba(255, 160, 0, 0.75)</code>, fond <code>0.05 !important</code> <strong>[v]</strong></li>
+<li><code>docs/02_docs_dashboard/02_dashboard_docs_YAML/L3C1_ECLAIRAGE/L3C1_ECLAIRAGE_03_Page_droite/L3C1_Page_ECLAIRAGE_droite.yaml</code> (+ <code>.md</code>) - cadre externe + 4 cadres internes (pop-ups et <code>nav_bar</code> hors cadre), bordure orange ON <code>0.75</code>, fond <code>0.05 !important</code> sur 5 cartes principales <strong>[v]</strong></li>
+<li><code>docs/03_docs_automations/03_docs_automations_YAML/P0_Energie/Histo_linky_quotidien/Histo_linky_quotidien.yaml</code> - <code>automation.p0_histo_linky_quotidien_ecart_j_1</code> recherche J-1 par date exacte dans <code>dailyweek</code>/<code>daily</code> <strong>[v]</strong></li>
+<li><code>docs/02_docs_dashboard/02_dashboard_docs_YAML/L4C3_MAJ_HA/L4C3_MAJ_HA_03_Page_droite/L4C3_Page_MAJ_HA_droite.yaml</code> - suppression shortcut Marketplace, <code>grid 1fr auto 0.02fr</code> + <code>white-space: nowrap</code> <strong>[v]</strong></li>
+<li><code>docs/02_docs_dashboard/02_dashboard_docs_YAML/L5C1_PILES_BATTERIES/L5C1_PILES_BATTERIES_02_Page/L5C1_Page_PILES_BATTERIES.yaml</code> (+ <code>.md</code>) - cadre externe + 5 cadres internes <strong>[v]</strong></li>
+<li><code>docs/02_docs_dashboard/02_dashboard_docs_YAML/L5C2_BATTERIES_PORTABLES/L5C2_BATTERIES_PORTABLES_02_Page_gauche/L5C2_Page_BATTERIES_PORTABLES_gauche.yaml</code> (+ <code>.md</code>) - alignement prod + cadre externe et 4 cadres internes <strong>[v]</strong></li>
+<li><code>docs/02_docs_dashboard/02_dashboard_docs_YAML/L5C2_BATTERIES_PORTABLES/L5C2_BATTERIES_PORTABLES_03_Page_droite/L5C2_Page_BATTERIES_PORTABLES_droite.yaml</code> (+ <code>.md</code>) - cadre externe + 3 cadres internes <strong>[v]</strong></li>
+<li><code>docs/02_docs_dashboard/02_dashboard_docs_YAML/L6C1_AIR_QUALITE/L6C1_AIR_QUALITE_02_Page/L6C1_Page_AIR_QUALITE.yaml</code> (+ <code>.md</code>) - alignement prod + cadre externe et 3 cadres internes (pop-ups hors cadre) <strong>[v]</strong></li>
+<li><code>docs/02_docs_dashboard/02_dashboard_docs_YAML/L6C2_POLLUTION_POLLEN/L6C2_POLLUTION_POLLEN_02_Page/L6C2_Page_POLLUTION_POLLEN.yaml</code> (+ <code>.md</code>) - cadre externe + 2 cadres internes <strong>[v]</strong></li>
+<li><code>docs/02_docs_dashboard/02_dashboard_docs_YAML/L2C2_ENERGIE_CLIM/L2C2_ENERGIE_CLIM_02_Page/L2C2_Page_ENERGIE_CLIM.yaml</code> - chips DUT 12px <code>nowrap</code>, donuts <code>S.-Serv. SdB</code>, suppression <code>(C)</code>/<code>(R)</code> (12 labels), police donuts <code>9/9.5/12px</code> <strong>[v]</strong></li>
+<li><code>docs/02_docs_dashboard/02_dashboard_docs_YAML/L2C1_ENERGIE_GENERALE/L2C1_ENERGIE_GENERALE_03_Page_principale/L2C1_Page_ENERGIE_GENERALE_principale.yaml</code> - header <code>Conso. reelle ( 24 Heures )</code> (<code>11/9/10px</code>, gap <code>2px 4px</code>), <code>legend.position: bottom</code>, 3 <code>button-card</code> onglet AN uniformises (<code>22px</code>/<code>13px</code>/<code>6px</code>) <strong>[v]</strong></li>
+<li><code>docs/02_docs_dashboard/02_dashboard_docs_YAML/L4C1_MINI_PC/L4C1_MINI_PC_02_Page/L4C1_Page_MINI_PC.yaml</code> - <code>apex_config.chart.toolbar.show: false</code> sur 4/4 cartes ApexCharts <strong>[v]</strong></li>
+<li><code>docs/02_docs_dashboard/02_dashboard_docs_YAML/L1C1_METEO/L1C1_METEO_02_Page/L1C1_Page_METEO.yaml</code> - <code>rain-gauge-card</code> (<code>Total</code> -&gt; <code>Cumul du jour</code>, cadre, <code>24/20px</code>, centrage goutte <code>translateX(16%)</code>, decalage cadre <code>-12%</code>) et <code>uv-index-card</code> (separateur <code>U.V.</code>, cadre, decalage <code>-12%</code>, fond + bordure dynamiques selon seuils pyramide) <strong>[v]</strong></li>
+<li><code>H:\www\community\uv-index-card\uv-index-card.js</code> (+ <code>.gz</code> et ressource Lovelace <code>?v=20261223-1</code>) - patch <code>UV Index</code> -&gt; <code>U.V. Index</code> (7 occ.) et <code>UV Risk</code> -&gt; <code>U.V. Risk</code> (2 occ.) <strong>[v]</strong></li>
+<li><code>H:\notifs\linky_histo.txt</code> et <code>H:\notifs\ecart_histo.txt</code> - rattrapage 19/12 (<code>18.71</code>), 20/12 (<code>17.7</code>), 21/12 (<code>15.45</code>) <strong>[v]</strong></li>
+</ul>
+<h4>En cours</h4>
+<ul>
+<li>(aucun - session terminee proprement)</li>
+</ul>
+<h4>Erreurs resolues</h4>
+<ul>
+<li><code>Histo_linky_quotidien.yaml</code> : lisait <code>yesterday</code> sans verifier la date (ecart fictif 13.1 % lors du gel MyElectricalData) -&gt; recherche par date exacte <code>target_iso</code>, ecart reel 0.6 % <strong>[resolu]</strong></li>
+<li><code>L3C1</code> : <code>custom:stack-in-card</code> annulait le fond des cartes enfants sans <code>!important</code> -&gt; ajout <code>!important</code> sur les 10 cartes principales <strong>[resolu]</strong></li>
+<li><code>L1C1</code> : goutte <code>rain-gauge-card</code> decalee a gauche (<code>viewBox="0 0 200 200"</code> centre sur <code>x=68.2</code> + <code>padding-left: 30px</code>) -&gt; <code>padding-left: 0</code>, <code>box-sizing: border-box</code>, <code>svg translateX(16%)</code> <strong>[resolu]</strong></li>
+</ul>
+<h4>Taches backlog (TODO.html)</h4>
+<ul>
+<li>Optionnel : harmoniser <code>legend.position: bottom</code> sur <code>Conso. reelle ( Mois par jour )</code> (ligne 1585) et <code>( Annee par mois )</code> (ligne 2099) dans <code>L2C1_Page_ENERGIE_GENERALE_principale.yaml</code></li>
+<li>Note : une future MAJ Marketplace de <code>uv-index-card</code> ecrasera le patch JS <code>U.V. Index</code> / <code>U.V. Risk</code></li>
+</ul>
+<h4>Prochaine action</h4>
+<ul>
+<li>Reprise normale ; verifier le rendu final de <code>L1C1</code> (<code>rain-gauge-card</code>, <code>uv-index-card</code>) et <code>L2C1</code> (<code>legend.position: bottom</code>)</li>
 </ul>
 <p><em>Fin du journal</em></p>
 </section>

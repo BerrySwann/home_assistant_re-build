@@ -13,7 +13,7 @@
 
 </div>
 
-> Fichier GENERE le 2026-12-23 00:31 par gen_global_index_ia.py - ne pas editer a la main (relancer le script ou /histo).
+> Fichier GENERE le 2026-12-23 21:50 par gen_global_index_ia.py - ne pas editer a la main (relancer le script ou /histo).
 > 19 fichiers de contenu, 54 sauvegardes (.bak), 0 sans description.
 
 > 🚨🚨🚨 **GYROPHARE ROUGE - DANS HOME ASSISTANT TOUT EST A PLAT** 🚨🚨🚨
