@@ -113,3 +113,4 @@
 20/12 | Linky: 17.7 kWh | Nodon: 17.66 kWh | Ecart: 0.04 (0.2%) (RATTRAPÉ)
 21/12 | Linky: 15.45 kWh | Nodon: 15.37 kWh | Ecart: 0.08 (0.5%) (RATTRAPÉ)
 22/12 | Linky: 13.28 kWh | Nodon: 13.25 kWh | Ecart: 0.03 (0.2%)
+23/12 | Linky: 19.66 kWh | Nodon: 19.56 kWh | Ecart: 0.1 (0.5%)
