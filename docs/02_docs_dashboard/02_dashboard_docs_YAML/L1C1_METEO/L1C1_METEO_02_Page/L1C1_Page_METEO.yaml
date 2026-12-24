@@ -1167,10 +1167,6 @@ sections:
                   apex_config:
                     tickAmount: 4
                 all_series_config:
-                  group_by:
-                    func: diff
-                    duration: 24h
-                    start_with_last: true
                   show:
                     legend_value: true
                     extremas: true
@@ -1180,6 +1176,10 @@ sections:
                   name: Nb éclairs ce mois
                   color: gainsboro
                   type: column
+                  statistics:
+                    type: change
+                    period: day
+                    align: middle
                   color_threshold:
                   - value: 0
                     color: green
@@ -1942,3 +1942,4 @@ cards: []
 # [2026-12-23] L1C1 : decalage gauche du cadre U.V. Index / Risk (translateX(-12%)) pour equilibrer marges
 # [2026-12-23] L1C1 : background + contour dynamiques sur cadre U.V. (uv-index-card) selon seuils/couleurs pyramide (green/yellow/orange/red/blueviolet)
 # [2026-12-23] L1C1 : echappement guillemets \"Cumul du jour\" dans style YAML (detecte par Check_qualite_docs.py)
+# [2026-12-24] L1C1 : passage graphique eclairs 730h (sensor.eclair_mensuel) en mode statistics (type: change, period: day, align: middle)

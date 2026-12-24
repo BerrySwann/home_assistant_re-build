@@ -1,8 +1,8 @@
 <div align="center">
 
 [![Statut](https://img.shields.io/badge/Statut-Actif-0f9d58?style=flat-square)](.)&nbsp;
-[![Modifié](https://img.shields.io/badge/MàJ-2026--05--10-44739e?style=flat-square)](.)&nbsp;
-[![HA](https://img.shields.io/badge/HA-2025.2-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
+[![Modifié](https://img.shields.io/badge/MàJ-2026--12--24-44739e?style=flat-square)](.)&nbsp;
+[![HA](https://img.shields.io/badge/HA-2026.12.3-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
 [![IA Partner](https://img.shields.io/badge/IA_Partner-Claude_Sonnet_5.5-blueviolet?style=flat-square)](.)&nbsp;
 [![Source](https://img.shields.io/badge/Source-Interne-2196f3?style=flat-square)](.)&nbsp;
 [![Modifs](https://img.shields.io/badge/Modifs-Autorisees-0f9d58?style=flat-square)](.)&nbsp;
@@ -77,9 +77,9 @@ Documentation des 6 fichiers YAML à la racine de `/config/` qui ne sont pas des
 | Paramètre | Valeur |
 |-----------|--------|
 | `db_url` | `!secret mariadb_url` |
-| `purge_keep_days` | 7 |
-| Domaines exclus | `update`, `persistent_notification`, `sun`, `input_text` |
-| Globs exclus | `sensor.127_0_0_1*`, `*linkquality`, `*last_seen`, `sensor.date*`, `sensor.time*` |
+| `purge_keep_days` | 15 |
+| Domaines exclus | `update`, `persistent_notification`, `sun`, `input_text`, `button`, `select`, `number`, `camera` |
+| Globs exclus | `sensor.127_0_0_1*`, `*linkquality`, `*last_seen`, `sensor.date*`, `sensor.time*`, cascades energie/UM/avg_watts hors graphes (21 globs), `sensor.*_voltage`, `sensor.*_cout_*`, `sensor.diag_max_*`, `sensor.diag_total_identifie_*`, `sensor.*_sensor_protocol` (`*_current`, `mobile_app`, CPU/RAM/Proxmox conserves) |
 
 ### Dépendances
 
@@ -262,6 +262,13 @@ configuration.yaml
 
 
 
-<!-- obsidian-wikilinks -->
+<!-- obsidian-wikilinks [2026-12-24] configuration.md : purge_keep_days 20 -> 15
+-->
 ---
 *Liens : [[DEPENDANCES_GLOBALES]]  [[WORKFLOW_REBUILD]]*
+
+<!-- annotations_log:
+[2026-12-24] configuration.md : purge_keep_days 7 -> 20, badges MaJ 2026-12-24 et HA 2026.12.3
+[2026-12-24] configuration.md : purge_keep_days 20 -> 15
+[2026-12-24] configuration.md : documentation des excludes recorder (4 domaines + 26 entity_globs, 0 impact graphes/current/mobile_app/CPU)
+-->

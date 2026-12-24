@@ -1,8 +1,8 @@
 <div align="center">
 
 [![Statut](https://img.shields.io/badge/Statut-Actif-0f9d58?style=flat-square)](.)&nbsp;
-[![Modifié](https://img.shields.io/badge/MàJ-2026--12--20-44739e?style=flat-square)](.)&nbsp;
-[![HA](https://img.shields.io/badge/HA-2026.12.2-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
+[![Modifié](https://img.shields.io/badge/MàJ-2026--12--24-44739e?style=flat-square)](.)&nbsp;
+[![HA](https://img.shields.io/badge/HA-2026.12.3-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
 [![IA Partner](https://img.shields.io/badge/IA_Partner-Claude_Sonnet_5.5-blueviolet?style=flat-square)](.)&nbsp;
 [![Source](https://img.shields.io/badge/Source-Interne-2196f3?style=flat-square)](.)&nbsp;
 [![Modifs](https://img.shields.io/badge/Modifs-Autorisees-0f9d58?style=flat-square)](.)&nbsp;
@@ -26,6 +26,12 @@
 
 # ⚡ PAGE ÉNERGIE HOME - DOCUMENTATION COMPLÈTE
 
+> **[2026-12-24] Graphiques mensuel/annuel en mode `statistics` (LTS) + legendes en bas** :
+> - `Conso. reelle ( Mois par jour )` (`31d`) : colonnes `sensor.genelec_appart_quotidien_um` (`statistics: change / day / middle`) et `sensor.general_electric_appart_energy` (`statistics: state / day / middle`). Affiche les 31 jours complets independamment de `recorder.purge_keep_days: 15`.
+> - `Conso. reelle ( Annee par mois )` (`1year`) : colonnes `sensor.genelec_appart_mensuel_um` et `sensor.general_electric_appart_energy` (`statistics: state / month / middle`). Affiche tous les mois enregistres depuis mai 2026.
+> - `P0_03_AVG_genelec_appart.yaml` : `state_class: measurement` ajoute sur les 4 capteurs `genelec_appart_avg_watts_*` pour alimenter les LTS ; les courbes rouges restent temporairement en historique brut (`group_by: last`) tant que les LTS se remplissent.
+> - `legend.position: bottom` harmonise sur les 4 graphiques `Conso. reelle` (24h, 7j, Mois, Annee) ; police header 24h reduite (`11/9/10px`) ; 3 `button-card` onglet AN uniformises (`22px`/`13px`/`6px`).
+>
 > **[2026-12-16] Carte Facture ajoutee** : `custom:linky-facture-card` en bas de page (`contract: hchp`, `cycle_start: '10-01'`, `jour` et `annee` sur `genelec`, `mois` sur `myelectricaldata`, prix sur `tarifelecinfo`).
 >
 > **[2026-12-20] Patch HACS `linky-energie-cards.js` (a reappliquer apres MAJ HACS)** : dans `www/community/linky-energie-cards/linky-energie-cards.js` (`.en-hero-n`), remplacer `` ` · abonnement <b> `` par `` `<br>Abonnement <b> `` et `` ` · <b>${fmt(avg, 4)} `` par `` `<br><b>${fmt(avg, 4)} `` pour passer `Abonnement` et `moyenne kWh` a la ligne sans point median, puis regenerer `linky-energie-cards.js.gz` (sinon HA sert l'ancien `.gz`).
@@ -564,9 +570,9 @@ span:
 
 | Série | Entité | Type | Axe | Rôle |
 |-------|--------|------|-----|------|
-| Conso. ce jour | `sensor.genelec_appart_avg_watts_quotidien` | column | `daily` | Barres kWh (`func: max, duration: 24h`) |
-| Moy. glissante mois | `sensor.general_electric_appart_energy` | line | `daily` | `func: avg, duration: 730h` |
-| Moy. depuis minuit | `sensor.genelec_appart_avg_watts_quotidien` | line | `moyenne` | Axe secondaire |
+| Conso. ce jour | `sensor.genelec_appart_quotidien_um` | column | `daily` | Barres kWh via LTS (`statistics: change / day / middle`) |
+| Moy. glissante mois | `sensor.general_electric_appart_energy` | line | `minuit` | LTS `state / day` + `func: avg, duration: 730h` |
+| Moy. depuis minuit | `sensor.genelec_appart_avg_watts_quotidien` | line | `minuit` | Axe secondaire (`group_by: last 24h`, `state_class: measurement` active le 2026-12-24) |
 | Moy. 1er du mois | `sensor.genelec_appart_avg_watts_mensuel` | - | `daily` | En-tête uniquement (`in_chart: false`) |
 
 **5. Synthèse Usages Mensuels + Donut**
@@ -828,3 +834,5 @@ Normal si aucune consommation HC aujourd'hui (hors plage horaire HC). Vérifier 
 <!-- annotations_log: [2026-12-16] L2C1 : carte Facture annee repassee sur genelec_appart_hphc_annuel_um_* -->
 <!-- annotations_log: [2026-12-20] L2C1 : note patch HACS linky-energie-cards.js (.en-hero-n retours a la ligne <br>) a reappliquer apres MAJ -->
 <!-- annotations_log: [2026-12-20] L2C1 : encadres transparents (0.40), ratio horizontal, sous-cadres onglets J/H/M/A, police 22px, titres harmonises, legende en bas HEBDO -->
+
+<!-- annotations_log: [2026-12-24] L2C1 : documentation mode statistics LTS (31d + 1year), state_class measurement P0_03_AVG, legend.position bottom (4 graphes), police header 24h et uniformisation onglet AN -->

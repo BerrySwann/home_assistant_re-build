@@ -1,8 +1,8 @@
 <div align="center">
 
 [![Statut](https://img.shields.io/badge/Statut-Actif-0f9d58?style=flat-square)](.)&nbsp;
-[![Modifié](https://img.shields.io/badge/MàJ-2026--12--22-44739e?style=flat-square)](.)&nbsp;
-[![HA](https://img.shields.io/badge/HA-2026.11.3-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
+[![Modifié](https://img.shields.io/badge/MàJ-2026--12--24-44739e?style=flat-square)](.)&nbsp;
+[![HA](https://img.shields.io/badge/HA-2026.12.3-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
 [![IA Partner](https://img.shields.io/badge/IA_Partner-Claude_Sonnet_5.5-blueviolet?style=flat-square)](.)&nbsp;
 [![Source](https://img.shields.io/badge/Source-Interne-2196f3?style=flat-square)](.)&nbsp;
 [![Modifs](https://img.shields.io/badge/Modifs-Autorisees-0f9d58?style=flat-square)](.)&nbsp;
@@ -43,7 +43,7 @@ Page de détail de la consommation éclairage par pièce. Accessible depuis la v
 
 - **JOUR** - donut ApexCharts avec diff 24h par ampoule (consommation du jour en cours)
 - **MOIS** - donut ApexCharts avec somme mensuelle par ampoule
-- **30 JOURS** - graphique colonnes (diff quotidien sur 730h) + ligne moyenne mensuelle
+- **30 JOURS** - graphique colonnes via statistiques long terme HA sur 730h (`sensor.eclairage_*_quotidien_um_kwh_tpl` en `statistics: state / day / middle`, independant de `recorder.purge_keep_days: 15` ; `state` utilise au lieu de `change` car `state_class: total`, ce qui evite les valeurs negatives) + ligne moyenne mensuelle (`group_by: last 24h`)
 
 Un badge subtitle sous chaque tabbed-card affiche les 4 périodes Q/H/M/A de la zone.
 
@@ -1490,6 +1490,7 @@ column_span: 3
 | Chambre | `sensor.eclairage_chambre_4_avg_watts_mensuel` |
 
 > Source : `templates/P3_eclairage/P3_AVG/P3_AVG_AMHQ_2_ZONE.yaml`
+> **[2026-12-24]** `state_class: measurement` ajoute sur les 36 capteurs `avg_watts` pour alimenter les statistiques long terme HA. Les 5 courbes rouges restent temporairement en historique brut (`group_by: last 24h`) en attendant que les LTS se remplissent.
 
 ---
 
@@ -1526,4 +1527,5 @@ column_span: 3
 <!-- annotations_log: [2026-12-22] L2C3 : icone Q/H/M/A de BUREAU mdi:sofa -> mdi:desktop-tower-monitor [2026-12-22] L2C3 : police uniforme reduite sur onglet MOIS des 5 pieces (7.5px / 10px, gap 2px 4px) pour eviter le retour a la ligne
 [2026-12-22] L2C3 : correction serie Moy. 1er du mois onglet 30 JOURS (group_by func last 24h sur les 5 pieces)
 [2026-12-22] L2C3 : serie Conso. par jours onglet 30 JOURS passee sur *_quotidien_um_kwh_tpl + group_by func max 24h (5 pieces, supprime pics negatifs du 1er du mois)
+[2026-12-24] L2C3 : documentation passage des 5 graphes 30 JOURS en statistics LTS (state/day/middle) et state_class measurement dans P3_AVG_AMHQ_2_ZONE.yaml, badges MaJ 2026-12-24 / HA 2026.12.3
 -->

@@ -187,7 +187,7 @@ timer: !include_dir_merge_named timers/
 # --- recorder ---
 recorder:
   db_url: !secret mariadb_url
-  purge_keep_days: 35
+  purge_keep_days: 15
   auto_purge: true
   auto_repack: true
   exclude:
@@ -196,6 +196,10 @@ recorder:
       - persistent_notification
       - sun
       - input_text
+      - button
+      - select
+      - number
+      - camera
     event_types:
       - call_service
     entity_globs:
@@ -204,6 +208,34 @@ recorder:
       - sensor.*last_seen
       - sensor.date*
       - sensor.time*
+      # Cascade energie et avg_watts hors graphes (0/237 entites de graphes/stats touchees)
+      - sensor.hue_*_um
+      - sensor.hue_*_energy
+      - sensor.hue_*_hebdomadaire_um_kwh_tpl
+      - sensor.hue_*_annuel_um_kwh_tpl
+      - sensor.prise_*_energy
+      - sensor.prise_*_hebdomadaire_um
+      - sensor.prise_*_annuel_um
+      - sensor.clim_*_energy
+      - sensor.clim_*_hebdomadaire_um
+      - sensor.clim_*_annuel_um
+      - sensor.eclairage_total_unit_*
+      - sensor.hue_*_avg_watts_*
+      - sensor.*_avg_watts_hebdomadaire
+      - sensor.eclairage_*_avg_watts_quotidien
+      - sensor.eclairage_*_avg_watts_annuel
+      - sensor.clim_salon_avg_watts_*
+      - sensor.clim_bureau_avg_watts_*
+      - sensor.clim_chambre_avg_watts_*
+      - sensor.radiateur_*_avg_watts_*
+      - sensor.soufflant_*_avg_watts_*
+      - sensor.seche_serviette_*_avg_watts_*
+      # Mesures tension, couts, max dynamiques et protocole Meross (current, mobile_app, CPU/RAM conserves)
+      - sensor.*_voltage
+      - sensor.*_cout_*
+      - sensor.diag_max_*
+      - sensor.diag_total_identifie_*
+      - sensor.*_sensor_protocol
 
 # ╭──────────────────────────────────────────────────────────────────────────╮
 # │ CLIMATISATION SMARTIR                                                    │
@@ -287,3 +319,8 @@ climate:
 #        pin: 14                                                               # "[modif] supprimé"
 
 # [2026-12-06] R89.3 : mise en conformite des 5 rubriques header
+
+# annotations_log:
+# [2026-12-24] recorder: purge_keep_days 35 -> 20 (auto_purge: true, auto_repack: true natifs HA ; remplacement automation db_purge_mariadb_repack)
+# [2026-12-24] recorder: purge_keep_days 20 -> 15 (demande d Eric)
+# [2026-12-24] recorder: ajout excludes verifies (4 domaines + 26 entity_globs, 659 entites / ~46.5% ecritures/min coupees, 0 graphe/current/mobile_app/CPU touche)

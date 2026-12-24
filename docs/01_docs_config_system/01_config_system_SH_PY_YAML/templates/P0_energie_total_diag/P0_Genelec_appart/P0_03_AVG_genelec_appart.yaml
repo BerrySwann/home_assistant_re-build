@@ -36,6 +36,7 @@
     unique_id: genelec_appart_avg_watts_quotidien
     unit_of_measurement: "W"
     device_class: power
+    state_class: measurement
     state: >
       {% set conso = states('sensor.genelec_appart_quotidien_um') | float(0) %}
       {% set cs = now().replace(hour=0,minute=0,second=0,microsecond=0) %}
@@ -48,6 +49,7 @@
     unique_id: genelec_appart_avg_watts_hebdomadaire
     unit_of_measurement: "W"
     device_class: power
+    state_class: measurement
     state: >
       {% set conso = states('sensor.genelec_appart_hebdomadaire_um') | float(0) %}
       {% set cs = (now().replace(hour=0,minute=0,second=0,microsecond=0) - timedelta(days=now().weekday())) %}
@@ -60,6 +62,7 @@
     unique_id: genelec_appart_avg_watts_mensuel
     unit_of_measurement: "W"
     device_class: power
+    state_class: measurement
     state: >
       {% set conso = states('sensor.genelec_appart_mensuel_um') | float(0) %}
       {% set cs = now().replace(day=1,hour=0,minute=0,second=0,microsecond=0) %}
@@ -72,6 +75,7 @@
     unique_id: genelec_appart_avg_watts_annuel
     unit_of_measurement: "W"
     device_class: power
+    state_class: measurement
     state: >
       {% set conso = states('sensor.genelec_appart_annuel_um') | float(0) %}
       {% set cs = now().replace(month=1,day=1,hour=0,minute=0,second=0,microsecond=0) %}
@@ -85,3 +89,6 @@
 # - [modif] Header CALCUL/PIÈGES : refs mises à jour → Nodon SEM-4-1-00 / General Electric Appart
 # - [L35,43,52,62] sensor.genelec_appart_*_um → sensor.genelec_appart_*_um
 #   (alignement sur les nouvelles clés yaml de 01_UM_AMHQ_cost.yaml)
+
+# annotations_log:
+# [2026-12-24] P0 : ajout state_class: measurement sur 4 sensors avg_watts (activation statistiques long terme HA)

@@ -40,6 +40,7 @@
       unique_id: eclairage_entree_1_avg_watts_quotidien
       unit_of_measurement: "W"
       device_class: power
+      state_class: measurement
       state: >
         {% set cs = now().replace(hour=0,minute=0,second=0,microsecond=0) %}
         {% set lr = [state_attr('sensor.hue_white_lamp_entree_quotidien_um', 'last_reset')] | select('ne', none) | map('as_datetime') | select('gt', cs) | list %}
@@ -52,6 +53,7 @@
       unique_id: eclairage_entree_1_avg_watts_hebdomadaire
       unit_of_measurement: "W"
       device_class: power
+      state_class: measurement
       state: >
         {% set h = now().hour + (now().minute / 60) %}
         {% set cs = (now().replace(hour=0,minute=0,second=0,microsecond=0) - timedelta(days=now().weekday())) %}
@@ -65,6 +67,7 @@
       unique_id: eclairage_entree_1_avg_watts_mensuel
       unit_of_measurement: "W"
       device_class: power
+      state_class: measurement
       state: >
         {% set h = now().hour + (now().minute / 60) %}
         {% set cs = now().replace(day=1,hour=0,minute=0,second=0,microsecond=0) %}
@@ -78,6 +81,7 @@
       unique_id: eclairage_entree_1_avg_watts_annuel
       unit_of_measurement: "W"
       device_class: power
+      state_class: measurement
       state: >
         {% set h = now().hour + (now().minute / 60) %}
         {% set cs = now().replace(month=1,day=1,hour=0,minute=0,second=0,microsecond=0) %}
@@ -94,6 +98,7 @@
       unique_id: eclairage_salon_5_avg_watts_quotidien
       unit_of_measurement: "W"
       device_class: power
+      state_class: measurement
       state: >
         {% set cs = now().replace(hour=0,minute=0,second=0,microsecond=0) %}
         {% set lr = [state_attr('sensor.hue_ambiance_lamp_salon_1_quotidien_um', 'last_reset'), state_attr('sensor.hue_ambiance_lamp_salon_2_quotidien_um', 'last_reset'), state_attr('sensor.hue_ambiance_lamp_salon_3_quotidien_um', 'last_reset'), state_attr('sensor.hue_color_candle_salon_1_quotidien_um', 'last_reset'), state_attr('sensor.hue_white_lamp_table_quotidien_um', 'last_reset')] | select('ne', none) | map('as_datetime') | select('gt', cs) | list %}
@@ -111,6 +116,7 @@
       unique_id: eclairage_salon_5_avg_watts_hebdomadaire
       unit_of_measurement: "W"
       device_class: power
+      state_class: measurement
       state: >
         {% set h = now().hour + (now().minute / 60) %}
         {% set cs = (now().replace(hour=0,minute=0,second=0,microsecond=0) - timedelta(days=now().weekday())) %}
@@ -129,6 +135,7 @@
       unique_id: eclairage_salon_5_avg_watts_mensuel
       unit_of_measurement: "W"
       device_class: power
+      state_class: measurement
       state: >
         {% set h = now().hour + (now().minute / 60) %}
         {% set cs = now().replace(day=1,hour=0,minute=0,second=0,microsecond=0) %}
@@ -147,6 +154,7 @@
       unique_id: eclairage_salon_5_avg_watts_annuel
       unit_of_measurement: "W"
       device_class: power
+      state_class: measurement
       state: >
         {% set h = now().hour + (now().minute / 60) %}
         {% set cs = now().replace(month=1,day=1,hour=0,minute=0,second=0,microsecond=0) %}
@@ -168,6 +176,7 @@
       unique_id: eclairage_cuisine_1_avg_watts_quotidien
       unit_of_measurement: "W"
       device_class: power
+      state_class: measurement
       state: >
         {% set cs = now().replace(hour=0,minute=0,second=0,microsecond=0) %}
         {% set lr = [state_attr('sensor.hue_white_lamp_cuisine_quotidien_um', 'last_reset')] | select('ne', none) | map('as_datetime') | select('gt', cs) | list %}
@@ -180,6 +189,7 @@
       unique_id: eclairage_cuisine_1_avg_watts_hebdomadaire
       unit_of_measurement: "W"
       device_class: power
+      state_class: measurement
       state: >
         {% set h = now().hour + (now().minute / 60) %}
         {% set cs = (now().replace(hour=0,minute=0,second=0,microsecond=0) - timedelta(days=now().weekday())) %}
@@ -193,6 +203,7 @@
       unique_id: eclairage_cuisine_1_avg_watts_mensuel
       unit_of_measurement: "W"
       device_class: power
+      state_class: measurement
       state: >
         {% set h = now().hour + (now().minute / 60) %}
         {% set cs = now().replace(day=1,hour=0,minute=0,second=0,microsecond=0) %}
@@ -206,6 +217,7 @@
       unique_id: eclairage_cuisine_1_avg_watts_annuel
       unit_of_measurement: "W"
       device_class: power
+      state_class: measurement
       state: >
         {% set h = now().hour + (now().minute / 60) %}
         {% set cs = now().replace(month=1,day=1,hour=0,minute=0,second=0,microsecond=0) %}
@@ -222,6 +234,7 @@
       unique_id: eclairage_couloir_1_avg_watts_quotidien
       unit_of_measurement: "W"
       device_class: power
+      state_class: measurement
       state: >
         {% set cs = now().replace(hour=0,minute=0,second=0,microsecond=0) %}
         {% set lr = [state_attr('sensor.hue_white_lamp_couloir_quotidien_um', 'last_reset')] | select('ne', none) | map('as_datetime') | select('gt', cs) | list %}
@@ -234,6 +247,7 @@
       unique_id: eclairage_couloir_1_avg_watts_hebdomadaire
       unit_of_measurement: "W"
       device_class: power
+      state_class: measurement
       state: >
         {% set h = now().hour + (now().minute / 60) %}
         {% set cs = (now().replace(hour=0,minute=0,second=0,microsecond=0) - timedelta(days=now().weekday())) %}
@@ -247,6 +261,7 @@
       unique_id: eclairage_couloir_1_avg_watts_mensuel
       unit_of_measurement: "W"
       device_class: power
+      state_class: measurement
       state: >
         {% set h = now().hour + (now().minute / 60) %}
         {% set cs = now().replace(day=1,hour=0,minute=0,second=0,microsecond=0) %}
@@ -260,6 +275,7 @@
       unique_id: eclairage_couloir_1_avg_watts_annuel
       unit_of_measurement: "W"
       device_class: power
+      state_class: measurement
       state: >
         {% set h = now().hour + (now().minute / 60) %}
         {% set cs = now().replace(month=1,day=1,hour=0,minute=0,second=0,microsecond=0) %}
@@ -276,6 +292,7 @@
       unique_id: eclairage_bureau_5_avg_watts_quotidien
       unit_of_measurement: "W"
       device_class: power
+      state_class: measurement
       state: >
         {% set cs = now().replace(hour=0,minute=0,second=0,microsecond=0) %}
         {% set lr = [state_attr('sensor.hue_play_1_pc_bureau_quotidien_um', 'last_reset'), state_attr('sensor.hue_play_2_pc_bureau_quotidien_um', 'last_reset'), state_attr('sensor.hue_play_3_pc_bureau_quotidien_um', 'last_reset'), state_attr('sensor.hue_white_lamp_bureau_1_quotidien_um', 'last_reset'), state_attr('sensor.hue_white_lamp_bureau_2_quotidien_um', 'last_reset')] | select('ne', none) | map('as_datetime') | select('gt', cs) | list %}
@@ -293,6 +310,7 @@
       unique_id: eclairage_bureau_5_avg_watts_hebdomadaire
       unit_of_measurement: "W"
       device_class: power
+      state_class: measurement
       state: >
         {% set h = now().hour + (now().minute / 60) %}
         {% set cs = (now().replace(hour=0,minute=0,second=0,microsecond=0) - timedelta(days=now().weekday())) %}
@@ -311,6 +329,7 @@
       unique_id: eclairage_bureau_5_avg_watts_mensuel
       unit_of_measurement: "W"
       device_class: power
+      state_class: measurement
       state: >
         {% set h = now().hour + (now().minute / 60) %}
         {% set cs = now().replace(day=1,hour=0,minute=0,second=0,microsecond=0) %}
@@ -329,6 +348,7 @@
       unique_id: eclairage_bureau_5_avg_watts_annuel
       unit_of_measurement: "W"
       device_class: power
+      state_class: measurement
       state: >
         {% set h = now().hour + (now().minute / 60) %}
         {% set cs = now().replace(month=1,day=1,hour=0,minute=0,second=0,microsecond=0) %}
@@ -350,6 +370,7 @@
       unique_id: eclairage_sdb_2_avg_watts_quotidien
       unit_of_measurement: "W"
       device_class: power
+      state_class: measurement
       state: >
         {% set cs = now().replace(hour=0,minute=0,second=0,microsecond=0) %}
         {% set lr = [state_attr('sensor.hue_white_lamp_salle_de_bain_quotidien_um', 'last_reset'), state_attr('sensor.relais_lumiere_sdb_sonoff_quotidien_um', 'last_reset')] | select('ne', none) | map('as_datetime') | select('gt', cs) | list %}
@@ -364,6 +385,7 @@
       unique_id: eclairage_sdb_2_avg_watts_hebdomadaire
       unit_of_measurement: "W"
       device_class: power
+      state_class: measurement
       state: >
         {% set h = now().hour + (now().minute / 60) %}
         {% set cs = (now().replace(hour=0,minute=0,second=0,microsecond=0) - timedelta(days=now().weekday())) %}
@@ -379,6 +401,7 @@
       unique_id: eclairage_sdb_2_avg_watts_mensuel
       unit_of_measurement: "W"
       device_class: power
+      state_class: measurement
       state: >
         {% set h = now().hour + (now().minute / 60) %}
         {% set cs = now().replace(day=1,hour=0,minute=0,second=0,microsecond=0) %}
@@ -394,6 +417,7 @@
       unique_id: eclairage_sdb_2_avg_watts_annuel
       unit_of_measurement: "W"
       device_class: power
+      state_class: measurement
       state: >
         {% set h = now().hour + (now().minute / 60) %}
         {% set cs = now().replace(month=1,day=1,hour=0,minute=0,second=0,microsecond=0) %}
@@ -412,6 +436,7 @@
       unique_id: eclairage_chambre_4_avg_watts_quotidien
       unit_of_measurement: "W"
       device_class: power
+      state_class: measurement
       state: >
         {% set cs = now().replace(hour=0,minute=0,second=0,microsecond=0) %}
         {% set lr = [state_attr('sensor.hue_color_candle_chambre_eric_quotidien_um', 'last_reset'), state_attr('sensor.hue_color_candle_chambre_gege_quotidien_um', 'last_reset'), state_attr('sensor.hue_white_lamp_chambre_1_quotidien_um', 'last_reset'), state_attr('sensor.hue_white_lamp_chambre_2_quotidien_um', 'last_reset')] | select('ne', none) | map('as_datetime') | select('gt', cs) | list %}
@@ -428,6 +453,7 @@
       unique_id: eclairage_chambre_4_avg_watts_hebdomadaire
       unit_of_measurement: "W"
       device_class: power
+      state_class: measurement
       state: >
         {% set h = now().hour + (now().minute / 60) %}
         {% set cs = (now().replace(hour=0,minute=0,second=0,microsecond=0) - timedelta(days=now().weekday())) %}
@@ -445,6 +471,7 @@
       unique_id: eclairage_chambre_4_avg_watts_mensuel
       unit_of_measurement: "W"
       device_class: power
+      state_class: measurement
       state: >
         {% set h = now().hour + (now().minute / 60) %}
         {% set cs = now().replace(day=1,hour=0,minute=0,second=0,microsecond=0) %}
@@ -462,6 +489,7 @@
       unique_id: eclairage_chambre_4_avg_watts_annuel
       unit_of_measurement: "W"
       device_class: power
+      state_class: measurement
       state: >
         {% set h = now().hour + (now().minute / 60) %}
         {% set cs = now().replace(month=1,day=1,hour=0,minute=0,second=0,microsecond=0) %}
@@ -482,6 +510,7 @@
       unique_id: eclairage_appart_3_avg_watts_quotidien
       unit_of_measurement: "W"
       device_class: power
+      state_class: measurement
       state: >
         {% set cs = now().replace(hour=0,minute=0,second=0,microsecond=0) %}
         {% set lr = [state_attr('sensor.hue_white_lamp_couloir_quotidien_um', 'last_reset'), state_attr('sensor.hue_white_lamp_cuisine_quotidien_um', 'last_reset'), state_attr('sensor.hue_white_lamp_entree_quotidien_um', 'last_reset')] | select('ne', none) | map('as_datetime') | select('gt', cs) | list %}
@@ -497,6 +526,7 @@
       unique_id: eclairage_appart_3_avg_watts_hebdomadaire
       unit_of_measurement: "W"
       device_class: power
+      state_class: measurement
       state: >
         {% set h = now().hour + (now().minute / 60) %}
         {% set cs = (now().replace(hour=0,minute=0,second=0,microsecond=0) - timedelta(days=now().weekday())) %}
@@ -513,6 +543,7 @@
       unique_id: eclairage_appart_3_avg_watts_mensuel
       unit_of_measurement: "W"
       device_class: power
+      state_class: measurement
       state: >
         {% set h = now().hour + (now().minute / 60) %}
         {% set cs = now().replace(day=1,hour=0,minute=0,second=0,microsecond=0) %}
@@ -529,6 +560,7 @@
       unique_id: eclairage_appart_3_avg_watts_annuel
       unit_of_measurement: "W"
       device_class: power
+      state_class: measurement
       state: >
         {% set h = now().hour + (now().minute / 60) %}
         {% set cs = now().replace(month=1,day=1,hour=0,minute=0,second=0,microsecond=0) %}
@@ -548,6 +580,7 @@
       unique_id: eclairage_appart_2_avg_watts_quotidien
       unit_of_measurement: "W"
       device_class: power
+      state_class: measurement
       state: >
         {% set cs = now().replace(hour=0,minute=0,second=0,microsecond=0) %}
         {% set lr = [state_attr('sensor.hue_white_lamp_couloir_quotidien_um', 'last_reset'), state_attr('sensor.hue_white_lamp_entree_quotidien_um', 'last_reset')] | select('ne', none) | map('as_datetime') | select('gt', cs) | list %}
@@ -562,6 +595,7 @@
       unique_id: eclairage_appart_2_avg_watts_hebdomadaire
       unit_of_measurement: "W"
       device_class: power
+      state_class: measurement
       state: >
         {% set h = now().hour + (now().minute / 60) %}
         {% set cs = (now().replace(hour=0,minute=0,second=0,microsecond=0) - timedelta(days=now().weekday())) %}
@@ -577,6 +611,7 @@
       unique_id: eclairage_appart_2_avg_watts_mensuel
       unit_of_measurement: "W"
       device_class: power
+      state_class: measurement
       state: >
         {% set h = now().hour + (now().minute / 60) %}
         {% set cs = now().replace(day=1,hour=0,minute=0,second=0,microsecond=0) %}
@@ -592,6 +627,7 @@
       unique_id: eclairage_appart_2_avg_watts_annuel
       unit_of_measurement: "W"
       device_class: power
+      state_class: measurement
       state: >
         {% set h = now().hour + (now().minute / 60) %}
         {% set cs = now().replace(month=1,day=1,hour=0,minute=0,second=0,microsecond=0) %}
@@ -610,3 +646,6 @@
 # - [Zone 4x] CHAMBRE : somme de 4 UM unité.
 # - [Transversales] APPART_3 (E+Cu+Co), APPART_2 (E+Co) : somme des UM unité correspondants.
 # - [unique_id] Inchangés — aucune rupture dashboard.
+
+# annotations_log:
+# [2026-12-24] P3 : ajout state_class: measurement sur 36 sensors avg_watts (activation statistiques long terme HA)

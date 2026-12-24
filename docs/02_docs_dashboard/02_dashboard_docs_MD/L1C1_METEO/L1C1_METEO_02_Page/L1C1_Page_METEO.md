@@ -1,8 +1,8 @@
 <div align="center">
 
 [![Statut](https://img.shields.io/badge/Statut-Actif-0f9d58?style=flat-square)](.)&nbsp;
-[![Modifié](https://img.shields.io/badge/MàJ-2026--12--20-44739e?style=flat-square)](.)&nbsp;
-[![HA](https://img.shields.io/badge/HA-2026.12.2-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
+[![Modifié](https://img.shields.io/badge/MàJ-2026--12--24-44739e?style=flat-square)](.)&nbsp;
+[![HA](https://img.shields.io/badge/HA-2026.12.3-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
 [![IA Partner](https://img.shields.io/badge/IA_Partner-Claude_Sonnet_5.5-blueviolet?style=flat-square)](.)&nbsp;
 [![Source](https://img.shields.io/badge/Source-Interne-2196f3?style=flat-square)](.)&nbsp;
 [![Modifs](https://img.shields.io/badge/Modifs-Autorisees-0f9d58?style=flat-square)](.)&nbsp;
@@ -491,9 +491,14 @@ Couleurs automatiques selon l'indice UV :
 - 8-10 : Rouge (très élevé)
 - 11+ : Violet (extrême)
 
+### UV Index Card - Mise en page et patch JS (2026-12-23)
+- Separateur renomme `U.V.`, texte agrandi (`24px`/`20px`), encadre centre (`width: auto`, `translateX(-12%)`) avec fond (`0.20`) et bordure (`0.75`) dynamiques en `card_mod` selon les seuils pyramide (`<3` vert, `3-5` jaune, `6-7` orange, `8-10` rouge, `>=11` violet).
+- **Patch JS a reappliquer apres MAJ Marketplace** : `H:\www\community\uv-index-card\uv-index-card.js` (`UV Index` -> `U.V. Index` x7, `UV Risk` -> `U.V. Risk` x2), `.gz` regenere et ressource Lovelace bumpee `?v=20261223-1`.
+
 ### Rain Gauge Card
 - `max_level: 60` → Échelle max 60mm
 - `fill_drop_colour: "#44739E"` → Bleu HA standard
+- **Mise en page (2026-12-23)** : libelle `Total` remplace par `Cumul du jour` via `card_mod` (`::after`, survit aux MAJ Marketplace), texte `24px`/`20px` dans un cadre (`rgba 0.40`, `translateX(-12%)`), goutte recentree (`padding-left: 0`, `svg translateX(16%)` pour compenser le viewBox 200x200 decale a gauche).
 
 ### Graphique pluie 24h
 
@@ -645,6 +650,9 @@ background: |
 | Année | `sensor.eclair_annuel` [utility_meter/meteo/M_03] | 150 000 | 0-22000 | 88001+ |
 
 Gradient de couleurs (7 paliers) : `Green → Gold → Orange → Dark Orange → Red → Dark Red → Purple`
+
+### Graphiques ApexCharts Foudre - Mode statistics LTS (2026-12-24)
+- Le graphique 30 jours (`730h`, `sensor.eclair_mensuel`) lit les statistiques long terme HA (`statistics: {type: change, period: day, align: middle}`), comme le graphique annuel (`sensor.eclair_annuel`, `change`/`month`/`middle`). Il conserve ainsi le mois complet meme avec `recorder.purge_keep_days: 15`.
 
 ---
 
@@ -1265,3 +1273,5 @@ duree = 2 × acos(cos_h) × (180/π) / 15   [en heures]
 <!-- annotations_log: [2026-12-20] L1C1 : ajout onglet HEBDO (sensor.eclair_hebdomadaire) et placement Graphiques sous Compteur dans #foudre -->
 <!-- annotations_log: [2026-12-20] L1C1 : Direction et distance place en premier dans #foudre -->
 <!-- annotations_log: [2026-12-20] L1C1 : suppression heading vide, deballage button-card et card_mod Cartes orages dans #foudre -->
+
+<!-- annotations_log: [2026-12-24] L1C1 : documentation U.V. (patch JS + cadre dynamique), Pluie (Cumul du jour + centrage goutte) et passage graphe foudre 730h en statistics LTS (change/day/middle) -->

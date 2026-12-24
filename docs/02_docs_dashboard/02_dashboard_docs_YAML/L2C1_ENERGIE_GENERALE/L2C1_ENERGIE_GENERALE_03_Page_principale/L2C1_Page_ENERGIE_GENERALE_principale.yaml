@@ -1609,9 +1609,6 @@ cards:
               decimals: 0
               opposite: true
             all_series_config:
-              group_by:
-                func: last
-                duration: 24h
               show:
                 legend_value: false
                 extremas: true
@@ -1622,9 +1619,10 @@ cards:
               color: rgb(68,115,158)
               type: column
               unit: kWh
-              group_by:
-                func: max
-                duration: 1d
+              statistics:
+                type: change
+                period: day
+                align: middle
             - entity: sensor.general_electric_appart_energy
               yaxis_id: minuit
               type: line
@@ -1633,6 +1631,10 @@ cards:
               name: Moy. glissante (Mois)
               extend_to: now
               fill_raw: last
+              statistics:
+                type: state
+                period: day
+                align: middle
               group_by:
                 func: avg
                 duration: 730h
@@ -1645,6 +1647,9 @@ cards:
               extend_to: now
               fill_raw: last
               unit: Wh
+              group_by:
+                func: last
+                duration: 24h
             - entity: sensor.genelec_appart_avg_watts_mensuel
               name: Moy. 1er du Mois
               unit: Wh
@@ -2089,9 +2094,6 @@ cards:
             styles: ".bubble-line {\n  background: var(--primary-text-color);\n  opacity: 1;\n}"
             type: custom:bubble-card
           - all_series_config:
-              group_by:
-                duration: 1month
-                func: last
               show:
                 extremas: true
                 legend_value: false
@@ -2113,9 +2115,10 @@ cards:
             series:
             - color: rgb(68,115,158)
               entity: sensor.genelec_appart_mensuel_um
-              group_by:
-                duration: 1month
-                func: max
+              statistics:
+                type: state
+                period: month
+                align: middle
               name: Conso. ce mois
               type: column
               unit: kWh
@@ -2124,6 +2127,10 @@ cards:
               entity: sensor.general_electric_appart_energy
               extend_to: now
               fill_raw: last
+              statistics:
+                type: state
+                period: month
+                align: middle
               group_by:
                 duration: 8760h
                 func: avg
@@ -2135,6 +2142,9 @@ cards:
               entity: sensor.genelec_appart_avg_watts_mensuel
               extend_to: now
               fill_raw: last
+              group_by:
+                duration: 1month
+                func: last
               name: Moy. du mois
               stroke_width: 1.5
               type: line
@@ -2348,3 +2358,4 @@ column_span: 1
 # [2026-12-23] L2C1 (AN) : uniformisation police des 3 button-card Total/HP/HC kWh-MWh sur les 21 autres cartes entity (28->22px, unite 16->13px, padding 16->6px)
 # [2026-12-23] L2C1 : legende Conso. reelle ( 24 Heures ) deplacee en bas (position: bottom)
 # [2026-12-24] L2C1 : legende Conso. reelle ( Mois par jour ) et ( Annee par mois ) deplacees en bas (position: bottom)
+# [2026-12-24] L2C1 : passage Conso. reelle ( Mois par jour ) (31d) et ( Annee par mois ) (1year) en mode statistics LTS
