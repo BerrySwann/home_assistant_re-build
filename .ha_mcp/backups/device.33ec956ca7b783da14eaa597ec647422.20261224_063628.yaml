@@ -1,0 +1,38 @@
+# ha_mcp_backup
+schema_version: 1
+domain: device
+entity_id: 33ec956ca7b783da14eaa597ec647422
+captured: '2026-12-24T06:36:28.137667+00:00'
+tool: ha_set_device
+config:
+  area_id: null
+  configuration_url: null
+  config_entries:
+  - 01M5CA44NT5N65TFFA4Y742JK7
+  config_entries_subentries:
+    01M5CA44NT5N65TFFA4Y742JK7:
+    - null
+  config_entry_id: 01M5CA44NT5N65TFFA4Y742JK7
+  config_subentry_id: null
+  connections: []
+  created_at: 1797450617.875326
+  disabled_by: null
+  entry_type: null
+  hw_version: null
+  id: 33ec956ca7b783da14eaa597ec647422
+  identifiers:
+  - - mqtt
+    - zigbee2mqtt_0xf4b3b1fffe5a0461
+  labels: []
+  manufacturer: NodOn
+  model: Temperature & humidity sensor
+  model_id: STPH-4-1-00
+  modified_at: 1797615784.106646
+  name_by_user: null
+  name: Th Balcon Nord
+  next_name_part: null
+  parent_device_id: null
+  primary_config_entry: 01M5CA44NT5N65TFFA4Y742JK7
+  serial_number: null
+  sw_version: V4.3.0
+  via_device_id: 1522a543d355e753f1ce692d4c8e5f9d

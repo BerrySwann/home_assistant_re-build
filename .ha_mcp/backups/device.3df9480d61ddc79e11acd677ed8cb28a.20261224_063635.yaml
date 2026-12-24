@@ -1,0 +1,38 @@
+# ha_mcp_backup
+schema_version: 1
+domain: device
+entity_id: 3df9480d61ddc79e11acd677ed8cb28a
+captured: '2026-12-24T06:36:35.112396+00:00'
+tool: ha_set_device
+config:
+  area_id: balcon_nord
+  configuration_url: null
+  config_entries:
+  - 01M5CA44NT5N65TFFA4Y742JK7
+  config_entries_subentries:
+    01M5CA44NT5N65TFFA4Y742JK7:
+    - null
+  config_entry_id: 01M5CA44NT5N65TFFA4Y742JK7
+  config_subentry_id: null
+  connections: []
+  created_at: 1771772325.413036
+  disabled_by: null
+  entry_type: null
+  hw_version: '0'
+  id: 3df9480d61ddc79e11acd677ed8cb28a
+  identifiers:
+  - - mqtt
+    - zigbee2mqtt_0x28dba7fffe1b9e55
+  labels: []
+  manufacturer: SONOFF
+  model: Temperature and humidity sensor with screen
+  model_id: SNZB-02D
+  modified_at: 1797617297.727093
+  name_by_user: null
+  name: Th Balcon Sud
+  next_name_part: area
+  parent_device_id: null
+  primary_config_entry: 01M5CA44NT5N65TFFA4Y742JK7
+  serial_number: null
+  sw_version: 2.3.0
+  via_device_id: 1522a543d355e753f1ce692d4c8e5f9d
