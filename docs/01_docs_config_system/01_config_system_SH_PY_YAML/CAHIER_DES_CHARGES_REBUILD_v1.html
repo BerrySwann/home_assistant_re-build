@@ -534,11 +534,14 @@ Auteur : Hermes. A valider par Eric avant toute intégration dans docs/.</p>
 </code></pre>
 <p>Regle d adaptation : si le titre ne tient pas dans la largeur standard, on elargit la boite. Le haut, le titre et le bas doivent toujours garder la meme largeur. La largeur n est donc pas une limite, c est un cadre par defaut.</p>
 <h3 id="84-documentation">8.4 Documentation</h3>
+<p>Chaque element de Home Assistant est sauvegarde et documente separement (un morceau = un YAML unitaire + une fiche <code>.md</code> associee), pour permettre une restauration ou une comprehension ciblee sans toucher au reste :</p>
 <ul>
-<li>Une fiche par vignette et par module.</li>
-<li>Une carte de dependances maintenue par generateur.</li>
-<li>Un journal date des modifications.</li>
-<li>Un backlog vivant des taches.</li>
+<li><strong>Config systeme</strong> (<code>docs/01_docs_config_system/</code>) : fichiers racine et sous-dossiers modulaires (<code>configuration.yaml</code>, <code>sensors/</code>, <code>templates/</code>, <code>utility_meter/</code>, <code>command_line/</code>, <code>shell_command/</code>, <code>groups/</code>, <code>sql.yaml</code>), chacun double de sa fiche <code>.md</code>.</li>
+<li><strong>Dashboard</strong> (<code>docs/02_docs_dashboard/</code>) : chaque vignette et chaque page est decoupee en YAML unitaire (<code>02_dashboard_docs_YAML</code>) avec sa fiche <code>.md</code> (<code>02_dashboard_docs_MD</code>), plus un export complet (<code>Dashboard_COMPLET</code>, 1 seul fichier le plus recent en prod).</li>
+<li><strong>Automations</strong> (<code>docs/03_docs_automations/</code>) : chaque automation possede son YAML unitaire et sa fiche <code>.md</code>, en plus des sauvegardes completes horodatees de <code>automations.yaml</code> dans <code>Automations_yaml_original/</code>.</li>
+<li><strong>Scripts</strong> (<code>docs/04_docs_scripts/</code>) : chaque script (YAML, <code>.sh</code>, <code>.py</code>) possede son fichier unitaire et sa fiche <code>.md</code>, en plus des sauvegardes completes horodatees de <code>scripts.yaml</code> dans <code>04_docs_script_ORIGINAL/</code>.</li>
+<li><strong>Badges et tracabilite</strong> : chaque fiche <code>.md</code> porte ses 8 badges shields.io (dont <code>Modifs: Autorisees / INTERDITES</code>, lu avant toute intervention) et un bloc <code>annotations_log:</code> date en bas du fichier.</li>
+<li><strong>Referentiels generes</strong> : carte des dependances maintenue par generateur, journal date des modifications (<code>MODIFS</code>) et suivi vivant des taches (<code>TODO.html</code>).</li>
 </ul>
 <h3 id="85-conventions-specifiques">8.5 Conventions specifiques</h3>
 <ul>
@@ -679,4 +682,5 @@ Auteur : Hermes. A valider par Eric avant toute intégration dans docs/.</p>
 <!-- annotations_log:
 [2026-12-24] v1.1 : alignement sections 6.4 (allowlist_external_dirs, Nabu Casa/ip_ban), 6.5 (recorder MariaDB 15 j, excludes, LTS statistics:, max_exceeded: silent) et 8.5 (regle locale du 2026-11-28 pour automations et scripts)
 [2026-12-24] v1.1 : section 10 (Agents IA et competences outillees) — ajout revue periodique des skills, regles et prompts selon l'evolution des IA et de HA
+[2026-12-24] v1.1 : section 8.4 (Documentation) — detail de la sauvegarde et documentation unitaire de chaque morceau (config systeme, dashboard, automations, scripts, sauvegardes originales, badges, annotations_log)
 -->
