@@ -149,7 +149,7 @@
 <main>
 <header class="doc-head">
   <div class="kicker">ReBuild - Home Assistant</div>
-  <div class="meta">Document de conception - version 1.0 - genere le 2026-11-22 19:02</div>
+  <div class="meta">Document de conception - version 1.1 - mis a jour le 2026-12-24 (base generee le 2026-11-22 19:02)</div>
 </header>
 <h1 id="cahier-des-charges-rebuild">Cahier des charges - ReBuild</h1>
 <div class="toc"><span class="toctitle">Sommaire</span><ul>
@@ -349,13 +349,18 @@ Auteur : Hermes. A valider par Eric avant toute intégration dans docs/.</p>
 <h3 id="64-securite">6.4 Securite</h3>
 <ul>
 <li>Aucun secret en clair dans les fichiers du projet.</li>
-<li>Acces distants maitrises (Tailscale, tunnel chiffre).</li>
+<li>Acces distants maitrises (Tailscale, tunnel chiffre, Home Assistant Cloud / Nabu Casa avec <code>use_x_forwarded_for: true</code> et <code>ip_ban_enabled: true</code>, seuil 3 essais).</li>
+<li>Restriction <code>allowlist_external_dirs</code> aux seuls sous-dossiers requis par les integrations File et <code>local_file</code> (<code>/config/notifs</code>, <code>/config/.logs</code>, <code>/config/www/weather</code>), jamais tout <code>/config</code>.</li>
 <li>Mots de passe et jetons hors du code.</li>
 </ul>
 <h3 id="65-performance">6.5 Performance</h3>
 <ul>
 <li>Le tableau de bord doit s'afficher sans attente perceptible.</li>
 <li>Les calculs couteux sont evites ou mutualises.</li>
+<li>Recorder MariaDB calibre pour preserver le SSD : <code>purge_keep_days: 15</code>, <code>auto_purge: true</code>, <code>auto_repack: true</code> natifs HA (pas de <code>repack</code> nocturne manuel agressif ; l'automation manuelle <code>db_purge_mariadb_repack</code> reste en <code>off</code>).</li>
+<li>Exclusions recorder ciblees (4 domaines et 26 <code>entity_globs</code>, 659 entites actives / -46.5 % d'ecritures 60 s) en conservant <code>sensor.*_current</code>, <code>mobile_app</code> et les capteurs CPU/RAM/Proxmox.</li>
+<li>Graphiques ApexCharts longs (&gt; 15 jours) adosses aux Long-Term Statistics (<code>statistics:</code>) et <code>state_class: measurement</code> sur les capteurs <code>*_avg_watts_*</code>.</li>
+<li>Hygiene des logs : <code>max_exceeded: silent</code> sur les automations et scripts <code>mode: single</code> sujets aux declenchements simultanes (suppression des warnings <code>Already running</code>).</li>
 </ul>
 <h3 id="66-sauvegarde-versioning-et-retour-arriere">6.6 Sauvegarde, versioning et retour arriere</h3>
 <p>Le systeme devra assurer une sauvegarde systematique de tout fichier versionnable avant modification, avec une retention maitrisee pour ne pas saturer le disque.</p>
@@ -547,7 +552,7 @@ Auteur : Hermes. A valider par Eric avant toute intégration dans docs/.</p>
 <li>Badges shields.io : une date dans un badge devra utiliser un double tiret, sinon le badge ne s'affiche pas.</li>
 <li>Les trois copies du contexte general devront rester identiques octet pour octet, controlees par MD5.</li>
 <li>L'historique ne devra jamais etre reecrit : journaux et archives restent figes, meme lors d'un grand nettoyage.</li>
-<li>Les automations et les scripts ne devront jamais etre edites directement dans leur fichier live : la modification devra passer par l'interface Home Assistant.</li>
+<li>Les automations et les scripts ne devront jamais etre edites directement dans leur fichier live (<code>automations.yaml</code>, <code>scripts.yaml</code>) : copie locale horodatee du fichier complet + <code>.bak</code> local de l'element + modification locale + push en prod par API HA ou interface HA (regle du 2026-11-28).</li>
 </ul>
 <h3 id="86-pieges-techniques-a-eviter">8.6 Pieges techniques a eviter</h3>
 <ul>
@@ -665,8 +670,11 @@ Auteur : Hermes. A valider par Eric avant toute intégration dans docs/.</p>
 </ul>
 <p>DONE</p>
 <footer>
-  Cahier des charges ReBuild. Document genere depuis le markdown de travail.
+  Cahier des charges ReBuild. Document mis a jour en v1.1 le 2026-12-24 (base generee depuis le markdown de travail).
 </footer>
 </main>
 </body>
 </html>
+<!-- annotations_log:
+[2026-12-24] v1.1 : alignement sections 6.4 (allowlist_external_dirs, Nabu Casa/ip_ban), 6.5 (recorder MariaDB 15 j, excludes, LTS statistics:, max_exceeded: silent) et 8.5 (regle locale du 2026-11-28 pour automations et scripts)
+-->

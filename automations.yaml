@@ -182,8 +182,8 @@
   mode: single
 - id: '1773253598751'
   alias: DB Purge MariaDB + Repack
-  description: Ménage nocturne pour réduire la taille de la base de données (20 jours
-    de rétention + Repack)
+  description: Ménage nocturne pour réduire la taille de la base de données (15 jours
+    de rétention + apply_filter + Repack)
   triggers:
   - trigger: time
     at: 00:30:00
@@ -191,7 +191,8 @@
   actions:
   - action: recorder.purge
     data:
-      keep_days: 20
+      keep_days: 15
+      apply_filter: true
       repack: true
   mode: single
 - id: '1773253636237'
@@ -397,6 +398,7 @@
       data:
         hvac_mode: '{{ mode_saison }}'
   mode: single
+  max_exceeded: silent
 - id: '1774803407558'
   alias: Z - 2026/02/01 - SALLE DE BAIN - GESTION INTELLIGENTE SOUFFLANT
   description: 'Cycle complet : Démarrage, Régulation, et Auto-off 60 min avec refroidissement'
@@ -869,7 +871,7 @@
     trigger: state
   conditions:
   - condition: template
-    value_template: '{{ states(''sensor.maison_lightning_counter'') | int > 0 }}'
+    value_template: '{{ states(''sensor.maison_lightning_counter'') | int(0) > 0 }}'
   actions:
   - target:
       entity_id: input_datetime.dernier_eclair
@@ -1051,6 +1053,7 @@
       message: 'Le mode a changé pour: {{ states(''sensor.mode_ete_hiver_etat'') |
         upper }}'
   mode: single
+  max_exceeded: silent
 - id: '1775243818145'
   alias: (I) Synchro & Notif Clim si Prise Coupée
   description: 'Met à jour l''état du thermostat et notifie proprement si la prise
@@ -1359,6 +1362,7 @@
         target:
           entity_id: cover.store_bureau
   mode: single
+  max_exceeded: silent
 - id: '1775244989013'
   alias: Gestion Optimisée du Store Salon
   description: 'Priorité Sommeil et Anti-Reflet. Groupe 1 (personne) : fermeture immédiate,
@@ -1460,6 +1464,7 @@
         target:
           entity_id: cover.store_salon
   mode: single
+  max_exceeded: silent
 - id: '1775245530054'
   alias: ECO. PRISES DYNAMIQUE -> By-Présence/Groupe
   description: 'Pilotage des prises selon le groupe de présence (G1 à G4). La liste

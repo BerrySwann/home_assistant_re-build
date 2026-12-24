@@ -72,6 +72,10 @@ Documentation des 6 fichiers YAML à la racine de `/config/` qui ne sont pas des
 
 > `device_code: 1117` (Bureau + Chambre) / `device_code: 1082` (Salon) - codes SmartIR pour le modèle de clim.
 
+### Home Assistant core (`allowlist_external_dirs`)
+
+Acces limite aux 3 sous-dossiers reellement utilises par les integrations File et `local_file` (au lieu de tout `/config`) : `/config/notifs`, `/config/.logs` et `/config/www/weather`.
+
 ### Recorder MariaDB
 
 | Paramètre | Valeur |
@@ -271,4 +275,5 @@ configuration.yaml
 [2026-12-24] configuration.md : purge_keep_days 7 -> 20, badges MaJ 2026-12-24 et HA 2026.12.3
 [2026-12-24] configuration.md : purge_keep_days 20 -> 15
 [2026-12-24] configuration.md : documentation des excludes recorder (4 domaines + 26 entity_globs, 0 impact graphes/current/mobile_app/CPU)
+[2026-12-24] configuration.md : allowlist_external_dirs restreint a /config/notifs, /config/.logs et /config/www/weather
 -->

@@ -30,6 +30,7 @@ sdb_soufflant_arreter:
   alias: "SDB - Soufflant : ARRET (resistances, ventilateur 1 min 30, prise)"
   description: "[EXECUTANT] Coupure resistances, refroidissement 1 min 30, coupure prise."
   mode: single
+  max_exceeded: silent
   sequence:
     - alias: "REFUS si le verrou de demarrage est actif"
       condition: state
@@ -64,3 +65,6 @@ sdb_soufflant_arreter:
         entity_id: climate.soufflant_salle_de_bain
       data:
         hvac_mode: 'off'
+
+# annotations_log:
+# [2026-12-24] ajout max_exceeded: silent (hygiene logs, suppression warning Already running)

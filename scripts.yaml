@@ -703,6 +703,7 @@ sdb_soufflant_demarrer:
     - action: switch.turn_off
       target:
         entity_id: switch.inter_soufflant_salle_de_bain
+  max_exceeded: silent
 sdb_soufflant_arreter:
   alias: 'SDB - Soufflant : ARRET (resistances, ventilateur 1 min 30, prise)'
   description: '[EXECUTANT] Coupure resistances, refroidissement 1 min 30, coupure
@@ -742,3 +743,4 @@ sdb_soufflant_arreter:
       entity_id: climate.soufflant_salle_de_bain
     data:
       hvac_mode: 'off'
+  max_exceeded: silent

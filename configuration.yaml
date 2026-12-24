@@ -9,7 +9,7 @@
 # powercalc (puissance virtuelle des lampes/relai SONOFF).
 #
 # ## 🧮 CALCUL & SOURCES :
-# - homeassistant : allowlist_external_dirs → /config (requis pour File integration)
+# - homeassistant : allowlist_external_dirs -> /config/notifs, /config/.logs, /config/www/weather (File / local_file)
 # - sensor       : !include_dir_merge_list sensors/        (liste de capteurs)
 # - template     : !include_dir_merge_list templates/      (templates Jinja2)
 # - utility_meter: !include_dir_merge_named utility_meter/ (compteurs nommés)
@@ -52,7 +52,9 @@
 # --- homeassistant ---
 homeassistant:
   allowlist_external_dirs:
-    - "/config"          # Requis pour l'intégration File (notify → fichier)
+    - "/config/notifs"      # Integration File (7 notify: diag_conso_elec, ecart_liky_vs_nodon, *_histo, Track_Clim)
+    - "/config/.logs"       # Integration File (notify: zone_eric.txt)
+    - "/config/www/weather" # Integration local_file (MF_alerte_today, MF_alerte_tomorrow)
 
 # ╭──────────────────────────────────────────────────────────────────────────╮
 # │ LOGGER — FILTRES BRUIT CONNU                                             │
@@ -324,3 +326,4 @@ climate:
 # [2026-12-24] recorder: purge_keep_days 35 -> 20 (auto_purge: true, auto_repack: true natifs HA ; remplacement automation db_purge_mariadb_repack)
 # [2026-12-24] recorder: purge_keep_days 20 -> 15 (demande d Eric)
 # [2026-12-24] recorder: ajout excludes verifies (4 domaines + 26 entity_globs, 659 entites / ~46.5% ecritures/min coupees, 0 graphe/current/mobile_app/CPU touche)
+# [2026-12-24] homeassistant: restriction allowlist_external_dirs a /config/notifs, /config/.logs et /config/www/weather (au lieu de /config)

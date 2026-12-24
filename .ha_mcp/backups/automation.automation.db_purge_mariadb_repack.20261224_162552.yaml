@@ -1,0 +1,21 @@
+# ha_mcp_backup
+schema_version: 1
+domain: automation
+entity_id: automation.db_purge_mariadb_repack
+captured: '2026-12-24T16:25:52.320261+00:00'
+tool: ha_config_set_automation
+config:
+  id: '1773253598751'
+  alias: DB Purge MariaDB + Repack
+  description: "M\xE9nage nocturne pour r\xE9duire la taille de la base de donn\xE9\
+    es (20 jours de r\xE9tention + Repack)"
+  triggers:
+  - trigger: time
+    at: 00:30:00
+  conditions: []
+  actions:
+  - action: recorder.purge
+    data:
+      keep_days: 20
+      repack: true
+  mode: single

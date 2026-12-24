@@ -3,7 +3,7 @@
 <div align="center">
 
 [![Statut](https://img.shields.io/badge/Statut-Actif-0f9d58?style=flat-square)](.)&nbsp;
-[![MàJ](https://img.shields.io/badge/MàJ-2026--10--30-44739e?style=flat-square)](.)&nbsp;
+[![MàJ](https://img.shields.io/badge/MàJ-2026--12--24-44739e?style=flat-square)](.)&nbsp;
 [![HA](https://img.shields.io/badge/HA-2026.10.4-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
 [![IA Partner](https://img.shields.io/badge/IA_Partner-Claude_Sonnet_5.5-blueviolet?style=flat-square)](.)&nbsp;
 [![Source](https://img.shields.io/badge/Source-Interne-2196f3?style=flat-square)](.)&nbsp;
@@ -61,3 +61,13 @@ Sécurité absolue : aucun mouvement si fenêtre ouverte.
 | `binary_sensor.contact_fenetre_bureau_sonoff_contact` | Sécurité fenêtre |
 | `cover.store_bureau` | Volet motorisé bureau |
 | `sun.sun` | Lever/coucher soleil |
+
+## Mode d'execution et logs (`max_exceeded: silent`)
+
+Cette fiche documente un objet en `mode: single` avec `max_exceeded: silent`.
+Si un nouveau declenchement arrive alors qu'une execution est deja en cours, Home Assistant l'ignore sans ecrire de warning `Already running` dans les logs.
+Le comportement fonctionnel ne change pas : cela evite simplement de polluer le journal et de masquer de vraies erreurs.
+
+<!-- annotations_log:
+[2026-12-24] ajout explication max_exceeded: silent (mode: single, suppression warning Already running)
+-->

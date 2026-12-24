@@ -1,0 +1,68 @@
+# ha_mcp_backup
+schema_version: 1
+domain: automation
+entity_id: automation.gestion_optimisee_du_store_bureau
+captured: '2026-12-24T16:52:32.295488+00:00'
+tool: ha_config_set_automation
+config:
+  id: '1775244953345'
+  alias: "Gestion Optimis\xE9e du Store Bureau"
+  description: "Priorit\xE9 Sommeil et Anti-Reflet. S\xE9curit\xE9 : Bloque tout mouvement\
+    \ si la fen\xEAtre est ouverte."
+  triggers:
+  - id: reveil
+    trigger: time
+    at: 07:00:00
+  - trigger: state
+    entity_id: sensor.th_balcon_nord_temperature
+  - trigger: sun
+    event: sunset
+  - id: fenetre
+    trigger: state
+    entity_id: binary_sensor.contact_fenetre_bureau_sonoff_contact
+    to: 'off'
+  conditions:
+  - alias: "S\xC9CURIT\xC9 : La fen\xEAtre doit \xEAtre FERM\xC9E pour bouger le store"
+    condition: state
+    entity_id: binary_sensor.contact_fenetre_bureau_sonoff_contact
+    state: 'off'
+  actions:
+  - choose:
+    - alias: "SC\xC9NARIO A : Ouverture Travail (Printemps/Automne)"
+      conditions:
+      - condition: time
+        after: 07:00:00
+      - condition: sun
+        before: sunset
+      - condition: numeric_state
+        entity_id: sensor.th_balcon_nord_temperature
+        above: 18
+        below: 25
+      - condition: numeric_state
+        entity_id: cover.store_bureau
+        attribute: current_position
+        below: 1
+      sequence:
+      - action: cover.open_cover
+        target:
+          entity_id: cover.store_bureau
+    - alias: "SC\xC9NARIO B : Fermeture Chaleur (\xC9t\xE9)"
+      conditions:
+      - condition: numeric_state
+        entity_id: sensor.th_balcon_nord_temperature
+        above: 25
+      - condition: sun
+        before: sunset
+      sequence:
+      - action: cover.close_cover
+        target:
+          entity_id: cover.store_bureau
+    - alias: "SC\xC9NARIO C : Fermeture Nuit"
+      conditions:
+      - condition: sun
+        after: sunset
+      sequence:
+      - action: cover.close_cover
+        target:
+          entity_id: cover.store_bureau
+  mode: single

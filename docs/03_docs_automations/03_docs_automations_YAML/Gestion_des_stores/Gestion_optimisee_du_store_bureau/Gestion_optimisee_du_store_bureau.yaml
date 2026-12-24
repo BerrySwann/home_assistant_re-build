@@ -59,3 +59,7 @@ actions:
       target:
         entity_id: cover.store_bureau
 mode: single
+max_exceeded: silent
+
+# annotations_log:
+# [2026-12-24] ajout max_exceeded: silent (hygiene logs, suppression warning Already running)

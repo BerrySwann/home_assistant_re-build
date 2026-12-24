@@ -7,7 +7,7 @@ triggers:
   trigger: state
 conditions:
 - condition: template
-  value_template: '{{ states(''sensor.maison_lightning_counter'') | int > 0 }}'
+  value_template: '{{ states(''sensor.maison_lightning_counter'') | int(0) > 0 }}'
 actions:
 - target:
     entity_id: input_datetime.dernier_eclair
@@ -15,3 +15,6 @@ actions:
     datetime: '{{ now().isoformat() }}'
   action: input_datetime.set_datetime
 mode: single
+
+# annotations_log:
+# [2026-12-24] Meteo : ajout defaut | int(0) sur sensor.maison_lightning_counter (evite ValueError quand unavailable)

@@ -1,0 +1,24 @@
+# ha_mcp_backup
+schema_version: 1
+domain: automation
+entity_id: automation.mettre_a_jour_le_temps_du_dernier_impact_de_foudre
+captured: '2026-12-24T16:13:38.885558+00:00'
+tool: ha_config_set_automation
+config:
+  id: '1775243312985'
+  alias: "Mettre \xE0 jour le temps du dernier impact de foudre"
+  description: "Met \xE0 jour le temps du dernier impact de foudre lorsque le capteur\
+    \ change."
+  triggers:
+  - entity_id: sensor.maison_lightning_counter
+    trigger: state
+  conditions:
+  - condition: template
+    value_template: '{{ states(''sensor.maison_lightning_counter'') | int > 0 }}'
+  actions:
+  - target:
+      entity_id: input_datetime.dernier_eclair
+    data:
+      datetime: '{{ now().isoformat() }}'
+    action: input_datetime.set_datetime
+  mode: single

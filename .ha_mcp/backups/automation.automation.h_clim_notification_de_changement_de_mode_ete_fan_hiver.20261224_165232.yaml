@@ -1,0 +1,23 @@
+# ha_mcp_backup
+schema_version: 1
+domain: automation
+entity_id: automation.h_clim_notification_de_changement_de_mode_ete_fan_hiver
+captured: '2026-12-24T16:52:32.701102+00:00'
+tool: ha_config_set_automation
+config:
+  id: '1775243761515'
+  alias: "(G) (CLIM) Notification de changement de mode \xC9t\xE9/Fan/Hiver"
+  description: "Notification lorsque le mode change entre \xC9t\xE9, Ventilateur ou\
+    \ Hiver (cool / fan_only / heat)\n"
+  triggers:
+  - trigger: state
+    entity_id: sensor.mode_ete_hiver
+  conditions: []
+  actions:
+  - delay: 00:00:03
+  - action: notify.mobile_app_eric
+    data:
+      title: CHANGEMENT DE MODE
+      message: "Le mode a chang\xE9 pour: {{ states('sensor.mode_ete_hiver_etat')\
+        \ | upper }}"
+  mode: single

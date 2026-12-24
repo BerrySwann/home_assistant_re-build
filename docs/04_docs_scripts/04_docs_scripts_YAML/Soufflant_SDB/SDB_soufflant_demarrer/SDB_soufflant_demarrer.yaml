@@ -40,6 +40,7 @@ sdb_soufflant_demarrer:
   alias: "SDB - Soufflant : DEMARRAGE (2000 W, verrou 30 s)"
   description: '[EXECUTANT] Prise ON, mise en route IR, 2 impulsions 1000 W, verrou 30 s.'
   mode: single
+  max_exceeded: silent
   sequence:
     - alias: "SECURITE : refus de demarrer en mode cool (ete). Remplace le garde-fou 25 degres, qui bloquait en hiver."
       condition: not
@@ -124,3 +125,6 @@ sdb_soufflant_demarrer:
         - action: switch.turn_off
           target:
             entity_id: switch.inter_soufflant_salle_de_bain
+
+# annotations_log:
+# [2026-12-24] ajout max_exceeded: silent (hygiene logs, suppression warning Already running)

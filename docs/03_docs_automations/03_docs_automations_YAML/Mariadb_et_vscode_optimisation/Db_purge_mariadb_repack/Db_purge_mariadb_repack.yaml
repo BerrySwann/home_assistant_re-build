@@ -1,7 +1,7 @@
 id: '1773253598751'
 alias: DB Purge MariaDB + Repack
-description: Ménage nocturne pour réduire la taille de la base de données (20 jours
-  de rétention + Repack)
+description: Ménage nocturne pour réduire la taille de la base de données (15 jours
+  de rétention + apply_filter + Repack)
 triggers:
 - trigger: time
   at: 00:30:00
@@ -9,6 +9,10 @@ conditions: []
 actions:
 - action: recorder.purge
   data:
-    keep_days: 20
+    keep_days: 15
+    apply_filter: true
     repack: true
 mode: single
+
+# annotations_log:
+# [2026-12-24] SYSTEM : keep_days 20 -> 15 + apply_filter: true (automation laissee off pour declenchement manuel via bouton MariaDB / GitHub)
