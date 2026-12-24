@@ -132,11 +132,13 @@
       state: >
         {% set vs = states('sensor.all_standby_power') | float(0) %}
         {% set tl = states('sensor.prise_tete_de_lit_chambre_power') | float(0) %}
+        {% set tlb = states('sensor.prise_tete_de_lit_bureau_power') | float(0) %}
         {% set ch = states('sensor.prise_salon_chargeur_nous_power') | float(0) %}
         {% set hr = states('sensor.prise_horloge_ikea_power') | float(0) %}
-        {{ (vs + tl + ch + hr) | round(1) }}
+        {{ (vs + tl + tlb + ch + hr) | round(1) }}
 
 # annotations_log:
 # [L17] eclairage_total_group_puissance → eclairage_total_group_puissance_tpl (header CALCUL)
 # [L29] eclairage_total_group_puissance → eclairage_total_group_puissance_tpl (header IMPORTANT)
 # [L122] sensor.eclairage_total_group_puissance → sensor.eclairage_total_group_puissance_tpl
+# [2026-12-24] P0/L2C1 : ajout sensor.prise_tete_de_lit_bureau_power dans total_poste_autre_puissance

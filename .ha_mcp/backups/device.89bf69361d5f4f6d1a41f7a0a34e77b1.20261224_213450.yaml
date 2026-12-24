@@ -1,0 +1,38 @@
+# ha_mcp_backup
+schema_version: 1
+domain: device
+entity_id: 89bf69361d5f4f6d1a41f7a0a34e77b1
+captured: '2026-12-24T21:34:50.655873+00:00'
+tool: ha_set_device
+config:
+  area_id: cuisine
+  configuration_url: null
+  config_entries:
+  - 01M5CA44NT5N65TFFA4Y742JK7
+  config_entries_subentries:
+    01M5CA44NT5N65TFFA4Y742JK7:
+    - null
+  config_entry_id: 01M5CA44NT5N65TFFA4Y742JK7
+  config_subentry_id: null
+  connections: []
+  created_at: 1771772325.797795
+  disabled_by: null
+  entry_type: null
+  hw_version: '1'
+  id: 89bf69361d5f4f6d1a41f7a0a34e77b1
+  identifiers:
+  - - mqtt
+    - zigbee2mqtt_0xa4c1388b6f4ffaf5
+  labels: []
+  manufacturer: Nous
+  model: Smart plug (with power monitoring)
+  model_id: A1Z
+  modified_at: 1798146553.352926
+  name_by_user: null
+  name: prise tete de lit bureau
+  next_name_part: area
+  parent_device_id: null
+  primary_config_entry: 01M5CA44NT5N65TFFA4Y742JK7
+  serial_number: null
+  sw_version: 3.0.0
+  via_device_id: 1522a543d355e753f1ce692d4c8e5f9d

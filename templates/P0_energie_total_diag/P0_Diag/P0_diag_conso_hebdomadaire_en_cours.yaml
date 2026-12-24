@@ -145,9 +145,10 @@
     state: >
       {% set vs = states('sensor.all_standby_hebdomadaire_um') | float(0) %}
       {% set tl = states('sensor.prise_tete_de_lit_chambre_hebdomadaire_um') | float(0) %}
+      {% set tlb = states('sensor.prise_tete_de_lit_bureau_hebdomadaire_um') | float(0) %}
       {% set ch = states('sensor.prise_salon_chargeur_nous_hebdomadaire_um') | float(0) %}
       {% set hr = states('sensor.prise_horloge_ikea_hebdomadaire_um') | float(0) %}
-      {{ (vs + tl + ch + hr) | round(3) }}
+      {{ (vs + tl + tlb + ch + hr) | round(3) }}
 
   # ╭──────────────────────────────────────────────────────────────────────╮
   # │    MAX DYNAMIQUE (axe Y des barres + 2 kWh buffer)                   │
@@ -196,3 +197,4 @@
 # [Header IMPORTANT] measurement → total + ajout note Pôle 6 TPL
 # [Tous pôles] boîtes ASCII secondaires ╭─╮ ajoutées (alignement avec quotidien)
 # [Pôle 6] eclairage_total_group_hebdomadaire_um → eclairage_total_unit_hebdomadaire_kwh_tpl (P3_TPL_AMHQ_3_TOTAL)
+# [2026-12-24] P0/L2C1 : ajout sensor.prise_tete_de_lit_bureau_hebdomadaire_um dans diag_poste_autre_hebdomadaire

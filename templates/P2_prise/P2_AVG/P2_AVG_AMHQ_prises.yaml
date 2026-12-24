@@ -15,7 +15,7 @@
 #
 # | MATÉRIEL       | CAPTEUR BRUT (source)                              | CE FICHIER (unique_id)                             | AVAL                               |
 # |:---------------|:---------------------------------------------------|:---------------------------------------------------|:-----------------------------------|
-# | [calculé]      | sensor.prise_*_{periode}_um (P2_UM_AMHQ_prises, 17 appareils) | {box_internet\|horloge\|pc_gege\|chargeurs_salon\|tv_salon\|four_mo\|petit_dej\|lave_linge\|lave_vaisselle\|airfryer\|plaques_cuisson\|frigo\|congelateur\|pc_bureau\|fer_repasser\|tetes_lit\|tv_chambre}_avg_watts_{periode} | L3C2 Commandes Éco / L2C1 |
+# | [calculé]      | sensor.prise_*_{periode}_um (P2_UM_AMHQ_prises, 18 appareils) | {box_internet\|horloge\|pc_gege\|chargeurs_salon\|tv_salon\|four_mo\|petit_dej\|lave_linge\|lave_vaisselle\|airfryer\|plaques_cuisson\|frigo\|congelateur\|pc_bureau\|fer_repasser\|tete_de_lit_bureau\|tetes_lit\|tv_chambre}_avg_watts_{periode} | L3C2 Commandes Éco / L2C1 |
 #
 # ## ⚠️ IMPORTANT (PIÈGES) :
 # - La division par zéro est évitée par la condition (if h > 0.1 else 0).
@@ -758,6 +758,54 @@
       {% set ha = (now() - (([cs] + lr) | max)).total_seconds() / 3600 %}
       {{ ((conso * 1000) / ha if ha > 0.1 else 0) | round(1) }}
 
+  # --- tete_de_lit_bureau_avg_watts_quotidien ---
+  - name: "Tete de Lit Bureau Avg Watts Quotidien"
+    unique_id: tete_de_lit_bureau_avg_watts_quotidien
+    unit_of_measurement: "W"
+    device_class: power
+    state: >
+      {% set conso = states('sensor.prise_tete_de_lit_bureau_quotidien_um') | float(0) %}
+      {% set cs = now().replace(hour=0,minute=0,second=0,microsecond=0) %}
+      {% set lr = [state_attr('sensor.prise_tete_de_lit_bureau_quotidien_um', 'last_reset')] | select('ne', none) | map('as_datetime') | select('gt', cs) | list %}
+      {% set h = (now() - (([cs] + lr) | max)).total_seconds() / 3600 %}
+      {{ ((conso * 1000) / h if h > 0.1 else 0) | round(1) }}
+
+  # --- tete_de_lit_bureau_avg_watts_hebdomadaire ---
+  - name: "Tete de Lit Bureau Avg Watts Hebdomadaire"
+    unique_id: tete_de_lit_bureau_avg_watts_hebdomadaire
+    unit_of_measurement: "W"
+    device_class: power
+    state: >
+      {% set conso = states('sensor.prise_tete_de_lit_bureau_hebdomadaire_um') | float(0) %}
+      {% set cs = (now().replace(hour=0,minute=0,second=0,microsecond=0) - timedelta(days=now().weekday())) %}
+      {% set lr = [state_attr('sensor.prise_tete_de_lit_bureau_hebdomadaire_um', 'last_reset')] | select('ne', none) | map('as_datetime') | select('gt', cs) | list %}
+      {% set hh = (now() - (([cs] + lr) | max)).total_seconds() / 3600 %}
+      {{ ((conso * 1000) / hh if hh > 0.1 else 0) | round(1) }}
+
+  # --- tete_de_lit_bureau_avg_watts_mensuel ---
+  - name: "Tete de Lit Bureau Avg Watts Mensuel"
+    unique_id: tete_de_lit_bureau_avg_watts_mensuel
+    unit_of_measurement: "W"
+    device_class: power
+    state: >
+      {% set conso = states('sensor.prise_tete_de_lit_bureau_mensuel_um') | float(0) %}
+      {% set cs = now().replace(day=1,hour=0,minute=0,second=0,microsecond=0) %}
+      {% set lr = [state_attr('sensor.prise_tete_de_lit_bureau_mensuel_um', 'last_reset')] | select('ne', none) | map('as_datetime') | select('gt', cs) | list %}
+      {% set hm = (now() - (([cs] + lr) | max)).total_seconds() / 3600 %}
+      {{ ((conso * 1000) / hm if hm > 0.1 else 0) | round(1) }}
+
+  # --- tete_de_lit_bureau_avg_watts_annuel ---
+  - name: "Tete de Lit Bureau Avg Watts Annuel"
+    unique_id: tete_de_lit_bureau_avg_watts_annuel
+    unit_of_measurement: "W"
+    device_class: power
+    state: >
+      {% set conso = states('sensor.prise_tete_de_lit_bureau_annuel_um') | float(0) %}
+      {% set cs = now().replace(month=1,day=1,hour=0,minute=0,second=0,microsecond=0) %}
+      {% set lr = [state_attr('sensor.prise_tete_de_lit_bureau_annuel_um', 'last_reset')] | select('ne', none) | map('as_datetime') | select('gt', cs) | list %}
+      {% set ha = (now() - (([cs] + lr) | max)).total_seconds() / 3600 %}
+      {{ ((conso * 1000) / ha if ha > 0.1 else 0) | round(1) }}
+
   # ┌───────────────────────────────────┐
   # │ 9. CHAMBRE                        │
   # └───────────────────────────────────┘
@@ -861,3 +909,4 @@
 # - [L1-18] Ajout de l'en-tête documentaire (Boîte ASCII, calcul, pièges et lien avec la vignette L3C2).
 # - [Global] Indentation ajustée pour que tous les blocs "name:" soient correctement imbriqués sous la balise "sensor:".
 # - [L2] Titre box mis à jour : convention PÔLE N. TEMPLATE ... style.
+# [2026-12-24] P2/L2C1 : ajout des 4 templates tete_de_lit_bureau_avg_watts_{quotidien,hebdomadaire,mensuel,annuel} sous 7. BUREAU (17 -> 18 prises)
