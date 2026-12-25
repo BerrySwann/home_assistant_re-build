@@ -78,9 +78,21 @@ elements:
     ignore_line_breaks: true
     picture_elements_mode: true
     content: |-
-      {% if is_state('sensor.alerte_meteo', 'Jaune') or
-            is_state('sensor.alerte_meteo', 'Orange') or
-            is_state('sensor.alerte_meteo', 'Rouge') %}
+      {% set autres = [
+        state_attr('sensor.alerte_meteo', 'Vent violent'),
+        state_attr('sensor.alerte_meteo', 'Inondation'),
+        state_attr('sensor.alerte_meteo', 'Orages'),
+        state_attr('sensor.alerte_meteo', 'Pluie-inondation'),
+        state_attr('sensor.alerte_meteo', 'Neige-verglas'),
+        state_attr('sensor.alerte_meteo', 'Grand-froid'),
+        state_attr('sensor.alerte_meteo', 'Canicule'),
+        state_attr('sensor.alerte_meteo', 'Vagues-submersion')
+      ] %}
+      {% if 'Rouge' in autres %}{% set niveau = 'Rouge' %}
+      {% elif 'Orange' in autres %}{% set niveau = 'Orange' %}
+      {% elif 'Jaune' in autres %}{% set niveau = 'Jaune' %}
+      {% else %}{% set niveau = 'Vert' %}{% endif %}
+      {% if niveau in ['Jaune', 'Orange', 'Rouge'] %}
       <style>
         @keyframes alerte-pulse {
           0%,100% { opacity:1; }
@@ -92,18 +104,18 @@ elements:
         transform:translateX(-50%);
         font-size:14px;font-weight:bold;letter-spacing:4px;
         font-variant:small-caps;
-        color:{% if is_state('sensor.alerte_meteo','Jaune') %}rgba(255,185,0,1)
-              {% elif is_state('sensor.alerte_meteo','Orange') %}rgb(255,105,49)
+        color:{% if niveau == 'Jaune' %}rgba(255,185,0,1)
+              {% elif niveau == 'Orange' %}rgb(255,105,49)
               {% else %}rgba(150,10,10,1){% endif %};
         text-shadow:
           0 0 3px rgba(0,0,0,0.9),
           0 0 6px rgba(0,0,0,0.9),
           0 0 10px rgba(0,0,0,0.7);
         white-space:nowrap;pointer-events:none;
-        {% if is_state('sensor.alerte_meteo','Rouge') %}animation:alerte-pulse 0.9s ease-in-out infinite;{% endif %}
+        {% if niveau == 'Rouge' %}animation:alerte-pulse 0.9s ease-in-out infinite;{% endif %}
       ">
-        {% if is_state('sensor.alerte_meteo','Jaune') %}⚠️ Vigilance Jaune ⚠️
-        {% elif is_state('sensor.alerte_meteo','Orange') %}⚠️ Vigilance Orange ⚠️
+        {% if niveau == 'Jaune' %}⚠️ Vigilance Jaune ⚠️
+        {% elif niveau == 'Orange' %}⚠️ Vigilance Orange ⚠️
         {% else %}⚠️ Vigilance Rouge ⚠️
         {% endif %}
       </div>
@@ -164,3 +176,4 @@ card_mod:
 # [2026-12-24] L0C0 : couche moon retiree de custom:meteo-card et remplacee par SVG dynamique /local/images/meteocons/moon-*.svg selon sensor.moon_phase (affiche quand sun.sun below_horizon)
 # [2026-12-25] L0C0 : remplacement des SVG /local/images/meteocons/moon-*.svg par les PNG /local/images/moon_phases/<phase>.png
 # [2026-12-25] L0C0 : correction proportions lune PNG (height:56px;width:auto;object-fit:contain au lieu de 56x56 force)
+# [2026-12-25] L0C0 : bandeau Vigilance calcule sur les 8 risques hors Avalanches (ne s'affiche plus si seule l'alerte Avalanches est active)
