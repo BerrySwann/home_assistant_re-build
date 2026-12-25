@@ -10,8 +10,31 @@ elements:
       - sky
       - background
       - sun
-      - moon
       - foreground
+    style:
+      top: 50%
+      left: 50%
+      width: 100%
+      height: 100%
+  - type: custom:html-template-card
+    title: ""
+    ignore_line_breaks: true
+    picture_elements_mode: true
+    content: |-
+      {% if is_state('sun.sun', 'below_horizon') %}
+      {% set valid_phases = [
+        'new_moon', 'waxing_crescent', 'first_quarter', 'waxing_gibbous',
+        'full_moon', 'waning_gibbous', 'last_quarter', 'waning_crescent'
+      ] %}
+      {% set phase = states('sensor.moon_phase') %}
+      {% set moon_png = (phase if phase in valid_phases else 'full_moon') ~ '.png' %}
+      <img src="/local/images/moon_phases/{{ moon_png }}" alt="{{ phase }}" style="
+        position:absolute;top:14%;right:8%;
+        height:56px;width:auto;object-fit:contain;
+        opacity:0.95;pointer-events:none;
+        filter:drop-shadow(0 0 8px rgba(220,230,255,0.45));
+      " />
+      {% endif %}
     style:
       top: 50%
       left: 50%
@@ -136,3 +159,8 @@ card_mod:
       overflow: hidden;
       border-radius: var(--ha-card-border-radius, 12px);
     }
+
+# annotations_log:
+# [2026-12-24] L0C0 : couche moon retiree de custom:meteo-card et remplacee par SVG dynamique /local/images/meteocons/moon-*.svg selon sensor.moon_phase (affiche quand sun.sun below_horizon)
+# [2026-12-25] L0C0 : remplacement des SVG /local/images/meteocons/moon-*.svg par les PNG /local/images/moon_phases/<phase>.png
+# [2026-12-25] L0C0 : correction proportions lune PNG (height:56px;width:auto;object-fit:contain au lieu de 56x56 force)
