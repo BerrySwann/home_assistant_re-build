@@ -115,3 +115,4 @@
 22/12 | Linky: 13.28 kWh | Nodon: 13.25 kWh | Ecart: 0.03 (0.2%)
 23/12 | Linky: 19.66 kWh | Nodon: 19.56 kWh | Ecart: 0.1 (0.5%)
 24/12 | Linky: 18.02 kWh | Nodon: 17.71 kWh | Ecart: 0.31 (1.7%)
+25/12 | Linky: 17.74 kWh | Nodon: 17.73 kWh | Ecart: 0.01 (0.1%)
