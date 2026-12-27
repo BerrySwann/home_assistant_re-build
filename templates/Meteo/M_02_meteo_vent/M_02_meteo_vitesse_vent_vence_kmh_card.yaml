@@ -4,15 +4,15 @@
 #
 # ## DESCRIPTION :
 # 1 sensor : vitesse du vent en km/h.
-# Conversion m/s -> km/h (valeur brute Meteo France x 3.6).
+# Lit wind_speed_unit de weather.vence : multiplie par 3.6 uniquement si m/s.
 #
 # ## CALCUL & SOURCES :
-# SOURCE     : weather.vence | attribut wind_speed (m/s)
+# SOURCE     : weather.vence | attributs wind_speed et wind_speed_unit
 # unique_id  : vitesse_vent_vence_kmh
 # entity_id  : sensor.vitesse_vent_vence_kmh
 #
 # ## CHAINE DE DEPENDANCES :
-# weather.vence (wind_speed m/s) -> vitesse_vent_vence_kmh -> windrose-card L1C1
+# weather.vence (wind_speed) -> vitesse_vent_vence_kmh -> windrose-card L1C1
 #
 # ## IMPORTANT (PIEGES) :
 # - windrose-card attend la vitesse en km/h dans ce sensor.
@@ -33,8 +33,10 @@
       unique_id: vitesse_vent_vence_kmh
       state: >
         {% set wind = state_attr('weather.vence', 'wind_speed') %}
+        {% set unit = state_attr('weather.vence', 'wind_speed_unit') %}
         {% if wind is not none %}
-          {{ (wind | float(0) * 3.6) | round(1) }}
+          {% set val = wind | float(0) %}
+          {{ (val * 3.6 if unit == 'm/s' else val) | round(1) }}
         {% else %}
           0
         {% endif %}
@@ -43,3 +45,4 @@
 
 # annotations_log:
 # [2026-12-06] R89.3 : mise en conformite des 5 rubriques header
+# [2026-12-27] L1C1 Meteo : correction double conversion km/h (*3.6 uniquement si wind_speed_unit == 'm/s' ; weather.vence fournit deja des km/h)
