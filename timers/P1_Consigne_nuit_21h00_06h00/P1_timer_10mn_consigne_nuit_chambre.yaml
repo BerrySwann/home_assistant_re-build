@@ -40,7 +40,7 @@
 # --- clim_consigne_nuit_chambre_10mn ---
 clim_consigne_nuit_chambre_10mn:
   name: "Clim chambre consigne nuit 10 mn"
-  duration: "00:10:00"
+  duration: "00:30:00"
   restore: true
   icon: mdi:timer-sand
 
