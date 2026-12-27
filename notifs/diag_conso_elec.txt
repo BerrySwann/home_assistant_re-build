@@ -27257,3 +27257,7 @@ Home Assistant notifications (Log started: 2025-12-20T19:43:03.751958+00:00)
 [2] en [WIFI] | 27/12 05:30 | Hyg:0.0 | Cuis:0.01 | Froid:0.18 | Chauff:1.0 | Avg 4:181.9 | Multi:0.54 | Lum:0.03 | Autres:0.13 | Ti:20.5°C | Ext:10.63°C | DUT S/R/B/C:0.0/0.0/1.7/2.5
 [2] en [WIFI] | 27/12 05:45 | Hyg:0.0 | Cuis:0.01 | Froid:0.18 | Chauff:1.04 | Avg 4:180.8 | Multi:0.54 | Lum:0.03 | Autres:0.13 | Ti:20.5°C | Ext:10.63°C | DUT S/R/B/C:0.0/0.0/1.8/2.7
 [2] en [WIFI] | 27/12 06:00 | Hyg:0.0 | Cuis:0.01 | Froid:0.19 | Chauff:1.08 | Avg 4:180.0 | Multi:0.54 | Lum:0.03 | Autres:0.13 | Ti:20.5°C | Ext:10.63°C | DUT S/R/B/C:0.0/0.0/1.9/2.7
+[2] en [WIFI] | 27/12 06:15 | Hyg:0.0 | Cuis:0.01 | Froid:0.2 | Chauff:1.24 | Avg 4:198.4 | Multi:0.54 | Lum:0.04 | Autres:0.13 | Ti:20.6°C | Ext:10.7°C | DUT S/R/B/C:0.2/0.0/1.9/2.9
+[2] en [WIFI] | 27/12 06:30 | Hyg:0.0 | Cuis:0.02 | Froid:0.2 | Chauff:1.34 | Avg 4:206.1 | Multi:0.54 | Lum:0.04 | Autres:0.14 | Ti:20.7°C | Ext:10.7°C | DUT S/R/B/C:0.4/0.0/1.9/3.0
+[2] en [WIFI] | 27/12 06:45 | Hyg:0.0 | Cuis:0.02 | Froid:0.23 | Chauff:1.48 | Avg 4:219.2 | Multi:0.54 | Lum:0.04 | Autres:0.14 | Ti:20.7°C | Ext:10.7°C | DUT S/R/B/C:0.6/0.0/2.0/3.1
+[2] en [WIFI] | 27/12 07:00 | Hyg:0.0 | Cuis:0.02 | Froid:0.23 | Chauff:1.62 | Avg 4:231.5 | Multi:0.54 | Lum:0.04 | Autres:0.14 | Ti:20.7°C | Ext:10.7°C | DUT S/R/B/C:0.8/0.0/2.1/3.2
