@@ -1,0 +1,38 @@
+# ha_mcp_backup
+schema_version: 1
+domain: automation
+entity_id: automation.i_sdb_seche_serviettes_rattrapage_au_demarrage_de_ha_timer_10_min
+captured: '2026-12-29T18:40:51.862768+00:00'
+tool: ha_config_set_automation
+config:
+  id: '1791402001955'
+  alias: H - SDB - SECHE-SERVIETTES - RATTRAPAGE AU DEMARRAGE DE HA (timer 10 min)
+  description: 'Au demarrage de Home Assistant : si la prise du seche-serviettes est
+    en marche et qu''aucun des deux timers n''est actif (2 h non restaure ou fini
+    pendant l''arret), lance timer.seche_serviettes_sdb_10mn. L''automation G coupe
+    la prise a la fin du timer, ou annule ce timer et lance le 2 h si la puissance
+    depasse 50 W. Decision Eric 2026-10-07.'
+  triggers:
+  - alias: Home Assistant demarre
+    event: start
+    trigger: homeassistant
+  conditions: []
+  actions:
+  - alias: Laisser aux timers le temps d'etre restaures
+    delay: 00:00:30
+  - alias: 'Prise en marche sans timer actif : lancer le rattrapage 10 min'
+    if:
+    - condition: state
+      entity_id: switch.prise_seche_serviette_salle_de_bain_nous
+      state: 'on'
+    - condition: state
+      entity_id: timer.seche_serviettes_sdb_2h
+      state: idle
+    - condition: state
+      entity_id: timer.seche_serviettes_sdb_10mn
+      state: idle
+    then:
+    - action: timer.start
+      target:
+        entity_id: timer.seche_serviettes_sdb_10mn
+  mode: single

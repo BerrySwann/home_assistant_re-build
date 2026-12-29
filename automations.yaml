@@ -586,38 +586,6 @@
           option: 0W
   mode: queued
   max: 3
-- id: '1766776781417'
-  alias: F - Minuterie Sèche Serviettes Salle de Bain (Timer Absolu 2h)
-  description: Timer de 2h après détection de chauffe. Sécurité anti-redémarrage incluse.
-  triggers:
-  - alias: 'START : DÉTECTION PUISSANCE > 50W'
-    trigger: numeric_state
-    entity_id: sensor.prise_seche_serviette_salle_de_bain_nous_power
-    above: 50
-  conditions: []
-  actions:
-  - alias: 'CHRONO : DÉCOMPTE DE 2 HEURES'
-    delay: 02:00:00
-  - alias: 'VERIF : EST-IL TOUJOURS ALLUMÉ ?'
-    condition: state
-    entity_id: switch.prise_seche_serviette_salle_de_bain_nous
-    state: 'on'
-  - alias: 'ACTION : COUPURE DE SÉCURITÉ'
-    action: switch.turn_off
-    target:
-      entity_id: switch.prise_seche_serviette_salle_de_bain_nous
-  - alias: 'NOTIF : ARRÊT AUTO'
-    action: notify.mobile_app_eric
-    data:
-      title: Sèche-Serv. OFF
-      message: 2h écoulees. Arret automatique.
-  - alias: 'RESET : ATTENTE 1 MIN'
-    delay: 00:01:00
-  - alias: 'ACTION : RÉARMEMENT (VEILLE)'
-    action: switch.turn_on
-    target:
-      entity_id: switch.prise_seche_serviette_salle_de_bain_nous
-  mode: single
 - id: '1767373340706'
   alias: (A - 0) 2026-01-11 AUTOMATISATION CLIM JOUR (06H00 <-> 21H00)
   description: Pilotage clims jour - délègue au script P1_MASTER_gestion_clim
@@ -2568,6 +2536,7 @@
     entity_id: switch.inter_soufflant_salle_de_bain
     to: 'on'
     id: marche
+    from: 'off'
   - alias: Interrupteur SDB sur OFF
     trigger: state
     entity_id: switch.inter_soufflant_salle_de_bain
@@ -2722,13 +2691,13 @@
         entity_id: timer.soufflant_sdb_10mn
   mode: single
 - id: '1791401998919'
-  alias: G - SDB - SECHE-SERVIETTES - DECOMPTE 2 H (timer)
+  alias: F - SDB - SECHE-SERVIETTES - DECOMPTE 2 H (timer)
   description: 'Securite de duree du seche-serviettes de la salle de bain : timer.seche_serviettes_sdb_2h
-    est lance quand la puissance de la prise depasse 50 W (comme l''automation F),
-    annule quand la prise passe sur arret, et a la fin d''un timer (2 h, ou 10 min
-    de rattrapage) coupe la prise, notifie, attend 1 min puis remet la prise en marche
-    (veille). Le timer survit a un redemarrage de HA (restore). Decision Eric 2026-10-07.
-    L''automation F reste active en doublon jusqu''a decision d''Eric.'
+    est lance quand la puissance de la prise depasse 50 W (timer persistant), annule
+    quand la prise passe sur arret, et a la fin d''un timer (2 h, ou 10 min de rattrapage)
+    coupe la prise, notifie, attend 1 min puis remet la prise en marche (veille).
+    Le timer survit a un redemarrage de HA (restore). Decision Eric 2026-10-07. Remplace
+    l''ancienne automation F (delay 2 h), supprimee le 2026-12-29.'
   triggers:
   - above: 50
     alias: 'Chauffe detectee : puissance superieure a 50 W'
@@ -2798,10 +2767,10 @@
   max: 5
   mode: queued
 - id: '1791402001955'
-  alias: H - SDB - SECHE-SERVIETTES - RATTRAPAGE AU DEMARRAGE DE HA (timer 10 min)
+  alias: G - SDB - SECHE-SERVIETTES - RATTRAPAGE AU DEMARRAGE DE HA (timer 10 min)
   description: 'Au demarrage de Home Assistant : si la prise du seche-serviettes est
     en marche et qu''aucun des deux timers n''est actif (2 h non restaure ou fini
-    pendant l''arret), lance timer.seche_serviettes_sdb_10mn. L''automation G coupe
+    pendant l''arret), lance timer.seche_serviettes_sdb_10mn. L''automation F coupe
     la prise a la fin du timer, ou annule ce timer et lance le 2 h si la puissance
     depasse 50 W. Decision Eric 2026-10-07.'
   triggers:

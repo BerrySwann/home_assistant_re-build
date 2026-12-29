@@ -1,0 +1,40 @@
+# ha_mcp_backup
+schema_version: 1
+domain: automation
+entity_id: automation.e_minuterie_seche_serviettes_salle_de_bain_timer_absolu_2h
+captured: '2026-12-29T18:40:50.540049+00:00'
+tool: ha_config_remove_automation
+config:
+  id: '1766776781417'
+  alias: "F - Minuterie S\xE8che Serviettes Salle de Bain (Timer Absolu 2h)"
+  description: "Timer de 2h apr\xE8s d\xE9tection de chauffe. S\xE9curit\xE9 anti-red\xE9\
+    marrage incluse."
+  triggers:
+  - alias: "START : D\xC9TECTION PUISSANCE > 50W"
+    trigger: numeric_state
+    entity_id: sensor.prise_seche_serviette_salle_de_bain_nous_power
+    above: 50
+  conditions: []
+  actions:
+  - alias: "CHRONO : D\xC9COMPTE DE 2 HEURES"
+    delay: 02:00:00
+  - alias: "VERIF : EST-IL TOUJOURS ALLUM\xC9 ?"
+    condition: state
+    entity_id: switch.prise_seche_serviette_salle_de_bain_nous
+    state: 'on'
+  - alias: "ACTION : COUPURE DE S\xC9CURIT\xC9"
+    action: switch.turn_off
+    target:
+      entity_id: switch.prise_seche_serviette_salle_de_bain_nous
+  - alias: "NOTIF : ARR\xCAT AUTO"
+    action: notify.mobile_app_eric
+    data:
+      title: "S\xE8che-Serv. OFF"
+      message: "2h \xE9coulees. Arret automatique."
+  - alias: 'RESET : ATTENTE 1 MIN'
+    delay: 00:01:00
+  - alias: "ACTION : R\xC9ARMEMENT (VEILLE)"
+    action: switch.turn_on
+    target:
+      entity_id: switch.prise_seche_serviette_salle_de_bain_nous
+  mode: single
