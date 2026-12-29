@@ -1,0 +1,65 @@
+# ha_mcp_backup
+schema_version: 1
+domain: automation
+entity_id: automation.d_salle_de_bain_watchdog_securite_radiateur
+captured: '2026-12-29T19:19:19.356754+00:00'
+tool: ha_config_set_automation
+config:
+  id: '1775331166275'
+  alias: "C - SALLE DE BAIN : WATCHDOG S\xC9CURIT\xC9 SOUFFLANT"
+  description: "Reset physique si T > 25\xB0C, uniquement si la prise est aliment\xE9\
+    e"
+  triggers:
+  - alias: "TRIGGER : CHANGEMENT TEMP\xC9RATURE SDB"
+    trigger: state
+    entity_id: sensor.th_salle_de_bain_temperature
+  conditions:
+  - alias: "CONDITION : V\xC9RIFICATION ALIMENTATION PRISE"
+    condition: state
+    entity_id: switch.prise_soufflant_salle_de_bain_nous
+    state: 'on'
+  - alias: "CONDITION : V\xC9RIFICATION \xC9TAT INTERNE"
+    condition: state
+    entity_id: input_boolean.inter_soufflant_salle_de_bain
+    state: 'on'
+  - alias: "CONDITION : TEMP\xC9RATURE > 25\xB0C"
+    condition: numeric_state
+    entity_id: sensor.th_salle_de_bain_temperature
+    above: 25
+  - alias: "CONDITION : D\xC9RIVE THERMIQUE RAPIDE (+0.4\xB0C)"
+    condition: template
+    value_template: '{{ trigger.from_state is not none and trigger.from_state.state
+      is defined and (states(''sensor.th_salle_de_bain_temperature'') | float) >=
+      (trigger.from_state.state | float + 0.4) }}'
+  actions:
+  - alias: 'ACTION : ATTENTE STABILISATION (1 MIN)'
+    delay:
+      hours: 0
+      minutes: 1
+      seconds: 0
+      milliseconds: 0
+  - alias: 'ACTION : ENVOI COMMANDE IR RESET'
+    action: remote.send_command
+    target:
+      entity_id: remote.soufflant_sdb
+    data:
+      command: on_off
+      device: radiateur_sdb
+      num_repeats: 1
+  - alias: "ETAT : PASSAGE DU BOOLEAN SUR OFF (S\xC9CURIT\xC9)"
+    action: input_boolean.turn_off
+    target:
+      entity_id: input_boolean.inter_soufflant_salle_de_bain
+  - alias: "ACTION : ATTENTE AVANT COUPURE (1 MIN) S\xC9CURIT\xC9"
+    delay: 00:01:00
+  - alias: "MAT\xC9RIEL : COUPURE PHYSIQUE DE LA PRISE"
+    action: switch.turn_off
+    target:
+      entity_id: switch.prise_soufflant_salle_de_bain_nous
+  - alias: "NOTIFIER : ALERTE MOBILE D\xC9RIVE THERMIQUE"
+    action: notify.mobile_app_eric
+    data:
+      title: "\u26A0\uFE0F Watchdog SDB"
+      message: "D\xE9rive thermique d\xE9tect\xE9e \xE0 {{ states('sensor.th_salle_de_bain_temperature')\
+        \ }}\xB0C. Reset IR lanc\xE9."
+  mode: single

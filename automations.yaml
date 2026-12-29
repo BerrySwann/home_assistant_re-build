@@ -1649,11 +1649,11 @@
     condition: numeric_state
     entity_id: sensor.th_salle_de_bain_temperature
     above: 25
-  - alias: 'CONDITION : DÉRIVE THERMIQUE RAPIDE (+0.4°C)'
+  - alias: 'CONDITION : DÉRIVE THERMIQUE RAPIDE (+1.5°C)'
     condition: template
     value_template: '{{ trigger.from_state is not none and trigger.from_state.state
       is defined and (states(''sensor.th_salle_de_bain_temperature'') | float) >=
-      (trigger.from_state.state | float + 0.4) }}'
+      (trigger.from_state.state | float + 1.5) }}'
   actions:
   - alias: 'ACTION : ATTENTE STABILISATION (1 MIN)'
     delay:
@@ -2895,7 +2895,7 @@
   - trigger: event
     event_type: timer.finished
     event_data:
-      entity_id: timer.clim_consigne_nuit_salon_10mn
+      entity_id: timer.clim_consigne_nuit_salon
     id: fin_timer
   conditions: []
   actions:
@@ -2922,7 +2922,7 @@
           value: -1
       - action: timer.start
         target:
-          entity_id: timer.clim_consigne_nuit_salon_10mn
+          entity_id: timer.clim_consigne_nuit_salon
     - conditions:
       - condition: trigger
         id: fin_timer
@@ -2939,7 +2939,7 @@
         then:
         - action: timer.start
           target:
-            entity_id: timer.clim_consigne_nuit_salon_10mn
+            entity_id: timer.clim_consigne_nuit_salon
         else:
         - action: input_number.set_value
           target:
@@ -2959,7 +2959,7 @@
   - trigger: event
     event_type: timer.finished
     event_data:
-      entity_id: timer.clim_consigne_nuit_bureau_10mn
+      entity_id: timer.clim_consigne_nuit_bureau
     id: fin_timer
   conditions: []
   actions:
@@ -2986,7 +2986,7 @@
           value: -1
       - action: timer.start
         target:
-          entity_id: timer.clim_consigne_nuit_bureau_10mn
+          entity_id: timer.clim_consigne_nuit_bureau
     - conditions:
       - condition: trigger
         id: fin_timer
@@ -3003,7 +3003,7 @@
         then:
         - action: timer.start
           target:
-            entity_id: timer.clim_consigne_nuit_bureau_10mn
+            entity_id: timer.clim_consigne_nuit_bureau
         else:
         - action: input_number.set_value
           target:
@@ -3023,7 +3023,7 @@
   - trigger: event
     event_type: timer.finished
     event_data:
-      entity_id: timer.clim_consigne_nuit_chambre_10mn
+      entity_id: timer.clim_consigne_nuit_chambre
     id: fin_timer
   conditions: []
   actions:
@@ -3050,7 +3050,7 @@
           value: -1
       - action: timer.start
         target:
-          entity_id: timer.clim_consigne_nuit_chambre_10mn
+          entity_id: timer.clim_consigne_nuit_chambre
     - conditions:
       - condition: trigger
         id: fin_timer
@@ -3067,7 +3067,7 @@
         then:
         - action: timer.start
           target:
-            entity_id: timer.clim_consigne_nuit_chambre_10mn
+            entity_id: timer.clim_consigne_nuit_chambre
         else:
         - action: input_number.set_value
           target:
@@ -3089,7 +3089,7 @@
   - trigger: event
     event_type: timer.finished
     event_data:
-      entity_id: timer.clim_consigne_jour_salon_10mn
+      entity_id: timer.clim_consigne_jour_salon
     id: fin_timer
   conditions: []
   actions:
@@ -3114,16 +3114,31 @@
           value: -1
       - action: timer.start
         target:
-          entity_id: timer.clim_consigne_jour_salon_10mn
+          entity_id: timer.clim_consigne_jour_salon
     - conditions:
       - condition: trigger
         id: fin_timer
       sequence:
-      - action: input_number.set_value
-        target:
-          entity_id: input_number.clim_consigne_jour_salon
-        data:
-          value: 0
+      - if:
+        - condition: time
+          after: 06:00:00
+          before: '21:00:00'
+        - condition: template
+          value_template: '{{ states(''sensor.th_salon_temperature'') | float(0) |
+            round(1, ''floor'') > (states(''sensor.temperature_corrige_salon'') |
+            float(0)) + (states(''sensor.offset_salon'') | float(0.3)) }}'
+        - condition: template
+          value_template: '{{ not is_state(''sensor.groupe'', ''groupe_1'') }}'
+        then:
+        - action: timer.start
+          target:
+            entity_id: timer.clim_consigne_jour_salon
+        else:
+        - action: input_number.set_value
+          target:
+            entity_id: input_number.clim_consigne_jour_salon
+          data:
+            value: 0
   mode: single
 - id: '1794417183992'
   alias: (N) (CLIM) Consigne jour anti-derive Bureau
@@ -3139,7 +3154,7 @@
   - trigger: event
     event_type: timer.finished
     event_data:
-      entity_id: timer.clim_consigne_jour_bureau_10mn
+      entity_id: timer.clim_consigne_jour_bureau
     id: fin_timer
   conditions: []
   actions:
@@ -3164,16 +3179,31 @@
           value: -1
       - action: timer.start
         target:
-          entity_id: timer.clim_consigne_jour_bureau_10mn
+          entity_id: timer.clim_consigne_jour_bureau
     - conditions:
       - condition: trigger
         id: fin_timer
       sequence:
-      - action: input_number.set_value
-        target:
-          entity_id: input_number.clim_consigne_jour_bureau
-        data:
-          value: 0
+      - if:
+        - condition: time
+          after: 06:00:00
+          before: '21:00:00'
+        - condition: template
+          value_template: '{{ states(''sensor.th_bureau_temperature'') | float(0)
+            | round(1, ''floor'') > (states(''sensor.temperature_corrige_bureau'')
+            | float(0)) + (states(''sensor.offset_bureau'') | float(0.3)) }}'
+        - condition: template
+          value_template: '{{ not is_state(''sensor.groupe'', ''groupe_1'') }}'
+        then:
+        - action: timer.start
+          target:
+            entity_id: timer.clim_consigne_jour_bureau
+        else:
+        - action: input_number.set_value
+          target:
+            entity_id: input_number.clim_consigne_jour_bureau
+          data:
+            value: 0
   mode: single
 - id: '1794417183993'
   alias: (O) (CLIM) Consigne jour anti-derive Chambre
@@ -3189,7 +3219,7 @@
   - trigger: event
     event_type: timer.finished
     event_data:
-      entity_id: timer.clim_consigne_jour_chambre_10mn
+      entity_id: timer.clim_consigne_jour_chambre
     id: fin_timer
   conditions: []
   actions:
@@ -3214,16 +3244,31 @@
           value: -1
       - action: timer.start
         target:
-          entity_id: timer.clim_consigne_jour_chambre_10mn
+          entity_id: timer.clim_consigne_jour_chambre
     - conditions:
       - condition: trigger
         id: fin_timer
       sequence:
-      - action: input_number.set_value
-        target:
-          entity_id: input_number.clim_consigne_jour_chambre
-        data:
-          value: 0
+      - if:
+        - condition: time
+          after: 06:00:00
+          before: '21:00:00'
+        - condition: template
+          value_template: '{{ states(''sensor.th_chambre_temperature'') | float(0)
+            | round(1, ''floor'') > (states(''sensor.temperature_corrige_chambre'')
+            | float(0)) + (states(''sensor.offset_chambre'') | float(0.3)) }}'
+        - condition: template
+          value_template: '{{ not is_state(''sensor.groupe'', ''groupe_1'') }}'
+        then:
+        - action: timer.start
+          target:
+            entity_id: timer.clim_consigne_jour_chambre
+        else:
+        - action: input_number.set_value
+          target:
+            entity_id: input_number.clim_consigne_jour_chambre
+          data:
+            value: 0
   mode: single
 - id: '1795272726443'
   alias: (P) (CLIM) Track_Clim journal des consignes

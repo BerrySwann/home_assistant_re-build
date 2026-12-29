@@ -1,5 +1,5 @@
 # ╭──────────────────────────────────────────────────────────────────────────╮
-# │ POLE 1. TIMER : CONSIGNE NUIT CHAMBRE (10 MIN), PALIER 18 -> 19          │
+# │ POLE 1. TIMER : CONSIGNE NUIT CHAMBRE (ANTI-DERIVE), PALIER 18 -> 19          │
 # ╰──────────────────────────────────────────────────────────────────────────╯
 #
 # ## DESCRIPTION :
@@ -16,14 +16,14 @@
 # dix minutes laisserait la consigne bloquee a 18 jusqu au lendemain.
 #
 # ## CALCUL & SOURCES :
-# Duree : 00:10:00, valeur de depart a ajuster apres quelques jours d analyse
+# Duree : 00:30:00, valeur de depart a ajuster apres quelques jours d analyse
 # des puissances (sensor.clim_chambre_nous_power) et des temperatures.
 #
 # ## CHAINE DE DEPENDANCES :
 #
 # | MATERIEL        | CAPTEUR BRUT (source)                          | CE FICHIER (unique_id)              | AVAL                                |
 # |:----------------|:-----------------------------------------------|:------------------------------------|:------------------------------------|
-# | clim chambre | sensor.th_chambre_temperature | clim_consigne_nuit_chambre_10mn | automation de descente et de remontee |
+# | clim chambre | sensor.th_chambre_temperature | clim_consigne_nuit_chambre | automation de descente et de remontee |
 #
 # ## IMPORTANT (PIEGES) :
 # - Domaine timer charge par configuration.yaml : timer: !include_dir_merge_named timers/.
@@ -37,12 +37,13 @@
 # ## TABLEAU DE BORD (VIGNETTES PRINCIPALES) :
 # - Aucune vignette : helper technique.
 
-# --- clim_consigne_nuit_chambre_10mn ---
-clim_consigne_nuit_chambre_10mn:
-  name: "Clim chambre consigne nuit 10 mn"
+# --- clim_consigne_nuit_chambre ---
+clim_consigne_nuit_chambre:
+  name: "Clim chambre consigne nuit"
   duration: "00:30:00"
   restore: true
   icon: mdi:timer-sand
 
 # annotations_log:
 # [2026-12-06] R89.3 : alignement boite ASCII (largeur 78)
+# [2026-12-29] Renomme sans duree (P1_timer_consigne_nuit_chambre.yaml / clim_consigne_nuit_chambre), duration alignee 00:30:00.

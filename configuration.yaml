@@ -226,12 +226,12 @@ recorder:
       - sensor.*_avg_watts_hebdomadaire
       - sensor.eclairage_*_avg_watts_quotidien
       - sensor.eclairage_*_avg_watts_annuel
-      - sensor.clim_salon_avg_watts_*
-      - sensor.clim_bureau_avg_watts_*
-      - sensor.clim_chambre_avg_watts_*
-      - sensor.radiateur_*_avg_watts_*
-      - sensor.soufflant_*_avg_watts_*
-      - sensor.seche_serviette_*_avg_watts_*
+      - sensor.clim_salon_avg_watts_annuel
+      - sensor.clim_bureau_avg_watts_annuel
+      - sensor.clim_chambre_avg_watts_annuel
+      - sensor.radiateur_*_avg_watts_annuel
+      - sensor.soufflant_*_avg_watts_annuel
+      - sensor.seche_serviette_*_avg_watts_annuel
       # Mesures tension, couts, max dynamiques et protocole Meross (current, mobile_app, CPU/RAM conserves)
       - sensor.*_voltage
       - sensor.*_cout_*
@@ -326,4 +326,6 @@ climate:
 # [2026-12-24] recorder: purge_keep_days 35 -> 20 (auto_purge: true, auto_repack: true natifs HA ; remplacement automation db_purge_mariadb_repack)
 # [2026-12-24] recorder: purge_keep_days 20 -> 15 (demande d Eric)
 # [2026-12-24] recorder: ajout excludes verifies (4 domaines + 26 entity_globs, 659 entites / ~46.5% ecritures/min coupees, 0 graphe/current/mobile_app/CPU touche)
+# [2026-12-29] recorder: 6 globs *_avg_watts_* (clims/radiateur/soufflant/seche_serviette) remplaces par _mensuel/_annuel pour reenregistrer *_avg_watts_quotidien (N/A W sur 6 cartes apexcharts).
+# [2026-12-29] recorder: retrait des 6 excludes *_avg_watts_mensuel (utilises par Moy. 1er du mois dans les onglets MENSUEL).
 # [2026-12-24] homeassistant: restriction allowlist_external_dirs a /config/notifs, /config/.logs et /config/www/weather (au lieu de /config)

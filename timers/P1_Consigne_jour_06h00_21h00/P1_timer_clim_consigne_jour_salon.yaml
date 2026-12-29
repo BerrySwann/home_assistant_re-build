@@ -1,15 +1,15 @@
 # ╭──────────────────────────────────────────────────────────────────────────╮
-# │ TIMER : CONSIGNE JOUR ANTI-DERIVE, Chambre                               │
+# │ TIMER : CONSIGNE JOUR ANTI-DERIVE, Salon                                 │
 # ╰──────────────────────────────────────────────────────────────────────────╯
 #
 # ## DESCRIPTION :
-# Timer de 10 min ramenant clim_consigne_jour_chambre de -1 a 0.
+# Timer anti-derive ramenant clim_consigne_jour_salon de -1 a 0.
 #
 # ## CALCUL & SOURCES :
-# duration 00:10:00, restore: true.
+# duration 00:30:00, restore: true.
 #
 # ## CHAINE DE DEPENDANCES :
-# automation clim jour chambre -> timer.clim_consigne_jour_chambre_10mn -> remise a 0.
+# automation clim jour salon -> timer.clim_consigne_jour_salon -> remise a 0.
 #
 # ## IMPORTANT (PIEGES) :
 # - Include en merge_named : la cle est l identifiant, une liste ne monterait pas.
@@ -17,13 +17,15 @@
 # ## TABLEAU DE BORD (VIGNETTES PRINCIPALES) :
 # - Aucune vignette (helper technique).
 #
-# --- clim_consigne_jour_chambre_10mn ---
-clim_consigne_jour_chambre_10mn:
-  name: "Clim chambre consigne jour 10 mn"
-  duration: "00:10:00"
+# --- clim_consigne_jour_salon ---
+clim_consigne_jour_salon:
+  name: "Clim salon consigne jour"
+  duration: "00:30:00"
   restore: true
   icon: mdi:timer-sand
 
 # annotations_log:
-# [2026-12-06] R89.3 : boite arrondie et slug clim_consigne_jour_chambre_10mn
+# [2026-12-06] R89.3 : boite arrondie et slug clim_consigne_jour_salon
 # [2026-12-06] R89.3 : mise en conformite des 5 rubriques header
+# [2026-12-29] duration passee de 00:10:00 a 00:30:00 (identifiant _10mn conserve comme nuit) sur demande d'Eric.
+# [2026-12-29] Renomme sans duree (P1_timer_clim_consigne_jour_salon.yaml / clim_consigne_jour_salon), duration 00:30:00.
