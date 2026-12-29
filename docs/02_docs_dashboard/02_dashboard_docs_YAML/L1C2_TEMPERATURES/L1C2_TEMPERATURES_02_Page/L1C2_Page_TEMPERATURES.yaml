@@ -585,7 +585,7 @@ sections:
           label: Now
         header:
           show: true
-          title: ' '
+          title: "Conso. max. par tranche d'heure"
           show_states: true
           colorize_states: true
         yaxis:
@@ -4370,3 +4370,4 @@ cards: []
 # [2026-12-21] L1C2 : ajout sub_button cliquable sur les 9 separateurs bubble-card pour ouvrir les popups (#salon, #bureau, etc.)
 # [2026-12-22] L1C2 : deplacement button-card Congelateur dans le cadre CONGELATEUR (encadre interne au-dessus du graphique)
 # [2026-12-22] L1C2 : button-card Congelateur placee sous le graphique dans le cadre CONGELATEUR
+# [2026-12-24] L1C2 : titre ApexCharts Consommation "Conso. max. par tranche d'heure" (barres group_by max 1h)

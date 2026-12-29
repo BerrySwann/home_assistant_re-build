@@ -11,7 +11,7 @@ triggers:
 - trigger: event
   event_type: timer.finished
   event_data:
-    entity_id: timer.clim_consigne_jour_salon_10mn
+    entity_id: timer.clim_consigne_jour_salon
   id: fin_timer
 conditions: []
 actions:
@@ -35,17 +35,33 @@ actions:
         value: -1
     - action: timer.start
       target:
-        entity_id: timer.clim_consigne_jour_salon_10mn
+        entity_id: timer.clim_consigne_jour_salon
   - conditions:
     - condition: trigger
       id: fin_timer
     sequence:
-    - action: input_number.set_value
-      target:
-        entity_id: input_number.clim_consigne_jour_salon
-      data:
-        value: 0
+    - if:
+      - condition: time
+        after: 06:00:00
+        before: '21:00:00'
+      - condition: template
+        value_template: '{{ states(''sensor.th_salon_temperature'') | float(0) | round(1, ''floor'') > (states(''sensor.temperature_corrige_salon'')
+          | float(0)) + (states(''sensor.offset_salon'') | float(0.3)) }}'
+      - condition: template
+        value_template: '{{ not is_state(''sensor.groupe'', ''groupe_1'') }}'
+      then:
+      - action: timer.start
+        target:
+          entity_id: timer.clim_consigne_jour_salon
+      else:
+      - action: input_number.set_value
+        target:
+          entity_id: input_number.clim_consigne_jour_salon
+        data:
+          value: 0
 mode: single
 
 # annotations_log:
 # [2026-12-08] P1_01_Clim_chauffage : bascule jour/nuit passee de 07h30 a 06h00 (06h00 <-> 21h00)
+# [2026-12-29] P1_01_Clim_chauffage : fin_timer maintient -1 et relance timer (30 mn) tant que th_salon > temperature_corrige_salon + offset_salon (06h00-21h00, hors groupe_1)
+# [2026-12-29] Reference timer renommee sans _10mn (duration 00:30:00).

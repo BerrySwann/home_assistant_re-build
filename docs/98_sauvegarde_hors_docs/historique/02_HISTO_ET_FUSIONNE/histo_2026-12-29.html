@@ -1,0 +1,63 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="generator" content="histo_html.py"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Journal de bord 2026-12-29</title><style>body{font-family:system-ui,Arial,sans-serif;margin:0 auto;padding:20px 16px;max-width:1000px;background:#12181b;color:#e4eaed;font-size:15px;line-height:1.55}
+h1{margin:0 0 4px}h2{margin:34px 0 6px;border-bottom:1px solid #2c383d;padding-bottom:4px}h3{margin:18px 0 4px}h4{margin:16px 0 4px;color:#4fb8c9}
+p{margin:6px 0}.mut,.src{color:#93a3ab;font-size:.85rem}a{color:#4fb8c9}hr{border:0;border-top:1px solid #2c383d;margin:14px 0}
+pre{background:#1a2226;border:1px solid #2c383d;border-radius:4px;padding:10px 12px;white-space:pre-wrap;word-break:break-word;font:13px/1.5 ui-monospace,Consolas,monospace;margin:6px 0}
+code{background:#1a2226;border:1px solid #2c383d;border-radius:3px;padding:0 4px;font:13px ui-monospace,Consolas,monospace}
+ul{margin:4px 0 4px 20px;padding:0}li{margin:2px 0}nav{margin:10px 0}nav a{margin-right:12px}
+table{border-collapse:collapse;width:100%;background:#1a2226;border:1px solid #2c383d}th,td{padding:6px 8px;border-bottom:1px solid #2c383d;text-align:left}th{color:#93a3ab;font-weight:500;font-size:.8rem}</style></head><body>
+<h1>Journal de bord du 2026-12-29</h1><p class="mut">1 session(s)</p>
+<nav><a href="index.html">Liste des jours</a> <a href="#s1">Session S1</a></nav>
+<section id="s1"><h2>Session S1</h2><p class="src">Source : histo_2026-12-29_s1.md</p>
+<h3>Journal HA ReBuild - <strong>2026-12-29</strong> (Session <strong>S1</strong>)</h3>
+<ul>
+<li><strong>Session</strong> : journee / soiree complete (<strong>2026-12-29</strong>, cloture <code>/histo-final</code> a 21:43)</li>
+<li><strong>Branche active</strong> : <code>docs/</code></li>
+</ul>
+<h4>Fichiers valides</h4>
+<ul>
+<li><code>docs/01_docs_config_system/01_config_system_SH_PY_YAML/templates/P0_energie_total_diag/P0_Linky/P0_MyElectricalData.yaml</code> - retrait des 84 fallbacks V1 morts <code>day_1..7_HP/HC</code> (7 warnings Spook supprimes) <strong>[v]</strong></li>
+<li><code>docs/03_docs_automations/03_docs_automations_YAML/P1_03_Chauffage_salle_de_bain/B_soufflant_SDB_routage/B_soufflant_SDB_routage.yaml</code> - ajout <code>from: 'off'</code> sur trigger <code>marche</code> (<code>R145</code>) <strong>[v]</strong></li>
+<li><code>docs/03_docs_automations/03_docs_automations_YAML/P1_03_Chauffage_salle_de_bain/C_salle_de_bain_watchdog_securite_soufflant/C_salle_de_bain_watchdog_securite_soufflant.yaml</code> - reactivee (<code>on</code>), seuil derive <code>+0.4 C</code> -&gt; <code>+1.5 C</code> (<code>R145</code>) <strong>[v]</strong></li>
+<li><code>docs/03_docs_automations/03_docs_automations_MD/P1_03_Chauffage_salle_de_bain/C_salle_de_bain_watchdog_securite_soufflant/C_salle_de_bain_watchdog_securite_soufflant.md</code> - explication des 4 conditions et justification <code>+1.5 C</code> (sauts <code>+1.0 C</code> en chauffe le <strong>2026-12-28</strong>) <strong>[v]</strong></li>
+<li><code>docs/03_docs_automations/03_docs_automations_YAML/P1_03_Chauffage_salle_de_bain/</code> - <code>D</code> et <code>E</code> reactivees, ancien doublon <code>F</code> (<code>delay 2h</code>) supprime et archive dans <code>TEMPO/F_seche_serviettes_suppression_2026-12-29/</code>, decalage <code>G-&gt;F</code> et <code>H-&gt;G</code> (HA, YAML et fiches MD) <strong>[v]</strong></li>
+<li><code>docs/01_docs_config_system/01_config_system_SH_PY_YAML/templates/P1_clim_chauffage/P1_01_MASTER/P1_01_clim_logique_system_autom/P1_01_clim_logique_system_autom.yaml</code> - <code>correction_script_salon</code> <code>3-&gt;2</code>, retrait <code>+ 1</code> dans <code>temperature_corrige_salon</code>, <code>max_chaud_hiver</code> <code>22-&gt;21</code>, <code>correction_temperature_bureau</code> et <code>chambre</code> <code>1-&gt;2</code> (<code>salon</code> reste <code>1</code>) <strong>[v]</strong></li>
+<li><code>docs/01_docs_config_system/01_config_system_SH_PY_YAML/timers/P1_Consigne_jour_06h00_21h00/</code> et <code>P1_Consigne_nuit_21h00_06h00/</code> - 6 timers passes/alignes a <code>00:30:00</code> et renommes sans duree (<code>timer.clim_consigne_jour_*</code>, <code>timer.clim_consigne_nuit_*</code>), anciens archives dans <code>TEMPO/timers_clim_rename_2026-12-29/</code> <strong>[v]</strong></li>
+<li><code>docs/03_docs_automations/03_docs_automations_YAML/P1_01_Clim_chauffage/</code> - <code>M</code>/<code>N</code>/<code>O</code> <code>fin_timer</code> maintient <code>-1</code> et relance timer <code>30 mn</code> tant que <code>th &gt; cible + offset</code> (<code>06:00-21:00</code>, hors <code>groupe_1</code>) ; references timers renommees sans <code>_10mn</code> sur <code>J</code>/<code>K</code>/<code>L</code>/<code>M</code>/<code>N</code>/<code>O</code> (YAML, MD, API HA) <strong>[v]</strong></li>
+<li><code>docs/01_docs_config_system/01_config_system_SH_PY_YAML/configuration.yaml</code> - <code>recorder.exclude.entity_globs</code> : 6 globs chauffage <code><em>_avg_watts_</em></code> remplaces par <code>_annuel</code> seul pour reenregistrer <code>*_avg_watts_quotidien</code> et <code>*_avg_watts_mensuel</code> (<code>L2C1</code>) <strong>[v]</strong></li>
+<li><code>docs/01_docs_config_system/01_config_system_SH_PY_YAML/templates/P1_clim_chauffage/P1_AVG/P1_AVG_AMHQ_TOTAL.yaml</code>, <code>P1_AVG_AMHQ_UNITE.yaml</code>, <code>P2_prise/P2_AVG/P2_AVG_AMHQ_prises.yaml</code>, <code>P2_AVG_AMHQ_veilles.yaml</code>, <code>P3_eclairage/P3_AVG/P3_AVG_AMHQ_3_TOTAL.yaml</code> - <code>state_class: measurement</code> ajoute sur 54 capteurs <code>*_avg_watts_quotidien</code>/<code>_mensuel</code> (<code>76</code> couverts hors ampoules individuelles) <strong>[v]</strong></li>
+<li><code>dashboard-tablette</code> (API HA + <code>Dashboard_2026_03_16.yaml</code>) - couleurs d'onglets des 6 <code>tabbed-card</code> chauffage alignees sur leur <code>energy_color</code> ; courbes <code>Moy. du mois</code> (<code>Conso. réelle Année par mois</code>) et <code>Moy. depuis minuit</code> (<code>Conso. réelle Mois par jour</code>) passees en <code>statistics</code> depuis <code>genelec_appart_mensuel_um</code> / <code>quotidien_um</code> avec en-tetes exacts conserves <strong>[v]</strong></li>
+<li><code>TODO/TODO.html</code> (et miroir <code>docs/98_sauvegarde_hors_docs/TODO/TODO.html</code>) - <code>R145</code> mis a jour <strong>[v]</strong></li>
+</ul>
+<h4>Infra et mises a jour (<strong>2026-12-29</strong>)</h4>
+<ul>
+<li>HA Core <code>2026.12.4</code>, <code>Spook v6.2.0</code> (<code>ghosts_found: 0</code>), <code>HA-MCP v10.0.1</code>, <code>browser_mod v3.6.1</code>, <code>apexcharts-card v3.3.0-dev.6</code>, <code>Meteoalarm Card v2.10.1</code> <strong>[v]</strong></li>
+<li>Proxmox <code>pve</code> : kernel <code>7.0.14-37-pve</code>, reboot propre, VMs/CTs running, <code>0</code> maj apt <strong>[v]</strong></li>
+<li>CT <code>202</code> : <code>myelectricaldata-v2</code> <code>2.28.3 -&gt; 2.70.0</code> (backup tar.gz <code>5.9M</code>, <code>healthy</code>) <strong>[v]</strong></li>
+<li>Cloudflared : token restaure dans <code>/etc/cloudflared/token</code> (<code>chmod 600</code>), 8 lignes <code>eyJ</code> purgees de <code>/root/.bash_history</code>, <code>https://erodi-ha.com</code> HTTP <code>200</code> <strong>[v]</strong></li>
+</ul>
+<h4>En cours</h4>
+<ul>
+<li>Verification demain matin des temperatures et puissances clim de la nuit (<code>bureau</code> <code>cons=16</code>, <code>chambre</code> <code>cons=17</code>, <code>salon</code> <code>cons=19</code> a 20:51) <strong>[a tester]</strong></li>
+<li>Bascule future de <code>Moy. 1er du mois</code> dans <code>conso_mensuelle_appareil</code>, <code>conso_mensuelle_clim</code> et cartes <code>30 JOURS</code> eclairage vers <code>statistics: {type: mean, period: day, align: middle}</code> apres remplissage des stats long terme (demarrage <strong>2026-12-29</strong> 22:00) <strong>[a faire]</strong></li>
+<li>Risque double commande IR <code>on_off</code> entre watchdog <code>C</code> et <code>B -&gt; script.sdb_soufflant_arreter</code> (<code>R145 [2]</code>) <strong>[a surveiller]</strong></li>
+</ul>
+<h4>Erreurs resolues</h4>
+<ul>
+<li><code>Error 1033</code> Cloudflare Tunnel : <code>/etc/cloudflared/token</code> absent -&gt; restaure + purge historique bash <strong>[resolu]</strong></li>
+<li>7 warnings Spook <code>linky_jour_1..7</code> : 84 fallbacks V1 morts retires de <code>P0_MyElectricalData.yaml</code> <strong>[resolu]</strong></li>
+<li><code>N/A W</code> sur <code>Moy. depuis minuit</code> et <code>Moy. 1er du mois</code> des 6 chauffages : exclusions recorder <code>*_avg_watts_quotidien</code>/<code>_mensuel</code> retirees + 2 redemarrages HA <strong>[resolu]</strong></li>
+<li>Coupure <code>&lt; 1 min</code> soufflant SDB (<strong>2026-12-27</strong>) : salve MQTT <code>off</code> du bouton Rodret 1,28 s apres <code>on</code> ; <code>B</code> protege par <code>from: 'off'</code> <strong>[resolu]</strong></li>
+<li>Anti-derive jour <code>M</code>/<code>N</code>/<code>O</code> remise a <code>0</code> au bout de 10 min malgre depassement : alignee sur <code>J</code>/<code>K</code>/<code>L</code> avec timers <code>00:30:00</code> <strong>[resolu]</strong></li>
+</ul>
+<h4>Taches backlog (TODO.html)</h4>
+<ul>
+<li><code>R145</code> mis a jour (reste : arret si switch deja off, double IR C/script, T coupure fin saison, menage docs <code>R86b.6</code>, tests reels <code>[3]</code>/<code>[5]</code>).</li>
+</ul>
+<h4>Prochaine action</h4>
+<ul>
+<li>Verifier demain matin l'historique nuit des 3 clims (puissances W + temperatures) apres les nouveaux reglages (<code>correction_temperature</code> bureau/chambre <code>2</code>, salon <code>1</code>).</li>
+<li>Apres accumulation de stats long terme <code>*_avg_watts_mensuel</code>, basculer <code>Moy. 1er du mois</code> des modeles <code>conso_mensuelle_appareil</code>/<code>conso_mensuelle_clim</code> sur <code>statistics</code>.</li>
+</ul>
+<p><em>Fin du journal</em></p>
+</section>
+</body></html>

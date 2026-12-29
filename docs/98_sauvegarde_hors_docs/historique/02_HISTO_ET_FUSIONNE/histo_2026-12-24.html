@@ -1,0 +1,52 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="generator" content="histo_html.py"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Journal de bord 2026-12-24</title><style>body{font-family:system-ui,Arial,sans-serif;margin:0 auto;padding:20px 16px;max-width:1000px;background:#12181b;color:#e4eaed;font-size:15px;line-height:1.55}
+h1{margin:0 0 4px}h2{margin:34px 0 6px;border-bottom:1px solid #2c383d;padding-bottom:4px}h3{margin:18px 0 4px}h4{margin:16px 0 4px;color:#4fb8c9}
+p{margin:6px 0}.mut,.src{color:#93a3ab;font-size:.85rem}a{color:#4fb8c9}hr{border:0;border-top:1px solid #2c383d;margin:14px 0}
+pre{background:#1a2226;border:1px solid #2c383d;border-radius:4px;padding:10px 12px;white-space:pre-wrap;word-break:break-word;font:13px/1.5 ui-monospace,Consolas,monospace;margin:6px 0}
+code{background:#1a2226;border:1px solid #2c383d;border-radius:3px;padding:0 4px;font:13px ui-monospace,Consolas,monospace}
+ul{margin:4px 0 4px 20px;padding:0}li{margin:2px 0}nav{margin:10px 0}nav a{margin-right:12px}
+table{border-collapse:collapse;width:100%;background:#1a2226;border:1px solid #2c383d}th,td{padding:6px 8px;border-bottom:1px solid #2c383d;text-align:left}th{color:#93a3ab;font-weight:500;font-size:.8rem}</style></head><body>
+<h1>Journal de bord du 2026-12-24</h1><p class="mut">1 session(s)</p>
+<nav><a href="index.html">Liste des jours</a> <a href="#s1">Session S1</a></nav>
+<section id="s1"><h2>Session S1</h2><p class="src">Source : histo_2026-12-24_s1.md</p>
+<h3>Journal HA ReBuild - <strong>2026-12-24</strong> (Session <strong>S1</strong>)</h3>
+<ul>
+<li><strong>Session</strong> : 20:23 -&gt; 23:18 (L2C1 temps reel, ajout prise tete de lit bureau, seuils regex auto-entities)</li>
+<li><strong>Branche active</strong> : <code>docs/</code></li>
+</ul>
+<h4>Fichiers valides</h4>
+<ul>
+<li><code>docs/02_docs_dashboard/02_dashboard_docs_YAML/L2C1_ENERGIE_GENERALE/L2C1_ENERGIE_GENERALE_02_Page_temps_reel/L2C1_Page_ENERGIE_GENERALE_temps_reel.yaml</code> - L2C1 temps reel : remplacement <code>&lt; 0.1</code> / <code>&lt; 0.5</code> / <code>&lt; 1</code> par regex dans les 7 <code>custom:auto-entities</code>, ajout <code>sensor.prise_tete_de_lit_bureau_power</code> (barre <code>Autres</code> <code>&lt; 0.5</code>, donut, courbe 24h, onglet <code>7. Bureau</code>, couleur <code>rgb(255, 183, 51)</code>), seuils <code>&lt; 0.5</code> pour TV Salon et <code>&lt; 0.1</code> pour Horloge <strong>[v]</strong></li>
+<li><code>docs/02_docs_dashboard/02_dashboard_docs_YAML/L2C1_ENERGIE_GENERALE/L2C1_ENERGIE_GENERALE_04_Page_mensuel/L2C1_Page_ENERGIE_GENERALE_mensuel.yaml</code> - L2C1 mensuel : ajout <code>sensor.prise_tete_de_lit_bureau_mensuel_um</code> (donut + carte <code>Bureau</code>, couleur <code>rgb(255, 183, 51)</code>) <strong>[v]</strong></li>
+<li><code>docs/01_docs_config_system/01_config_system_SH_PY_YAML/utility_meter/P2_prise/P2_UM_AMHQ_prises.yaml</code> - 4 UM <code>prise_tete_de_lit_bureau_{annuel,mensuel,hebdomadaire,quotidien}_um</code> sous <code>7. BUREAU</code> (17 -&gt; 18 prises), pousse sur <code>H:</code> <strong>[v]</strong></li>
+<li><code>docs/01_docs_config_system/01_config_system_SH_PY_YAML/templates/P2_prise/P2_AVG/P2_AVG_AMHQ_prises.yaml</code> - 4 AVG <code>tete_de_lit_bureau_avg_watts_{quotidien,hebdomadaire,mensuel,annuel}</code> sous <code>7. BUREAU</code>, pousse sur <code>H:</code>, <code>template.reload</code> OK (<code>0.0</code>) <strong>[v]</strong></li>
+<li><code>docs/01_docs_config_system/01_config_system_SH_PY_YAML/templates/P0_energie_total_diag/P0_Total_pour_les_7_postes/P0_total_pour_les_7_postes.yaml</code> - ajout <code>sensor.prise_tete_de_lit_bureau_power</code> dans <code>total_poste_autre_puissance</code>, pousse sur <code>H:</code> <strong>[v]</strong></li>
+<li><code>docs/01_docs_config_system/01_config_system_SH_PY_YAML/templates/P0_energie_total_diag/P0_Diag/P0_diag_conso_{jour,hebdomadaire,mois,annee}_en_cours.yaml</code> - ajout <code>prise_tete_de_lit_bureau_*_um</code> dans les 4 <code>diag_poste_autre_*</code>, pousses sur <code>H:</code> <strong>[v]</strong></li>
+<li><code>dashboard-tablette</code> (storage) - vues <code>energie-temps-reel</code> et <code>energie-mensuel</code> poussees (<code>config_hash</code> final <code>de28fecaa8d8dacc</code>, <code>post_write_verified: true</code>) <strong>[v]</strong></li>
+<li>Appareil HA <code>prise tete de lit bureau</code> (<code>89bf69361d5f4f6d1a41f7a0a34e77b1</code>, Nous A1Z) - zone deplacee de <code>Cuisine</code> vers <code>Bureau</code> <strong>[v]</strong></li>
+</ul>
+<h4>En cours</h4>
+<ul>
+<li>Redemarrage Home Assistant (<code>ha_restart</code>) necessaire pour charger les 4 nouveaux <code>utility_meter</code> <code>sensor.prise_tete_de_lit_bureau_*_um</code> (pas de service <code>utility_meter.reload</code> dans HA) - <strong>[a faire]</strong></li>
+<li>Prise <code>prise_bureau_fer_a_repasser_nous</code> : <code>power</code> et <code>current</code> <code>unavailable</code> <strong>[constat]</strong></li>
+<li>Prise <code>prise_mini_pc_ikea_power</code> (13.7 W) absente de L2C1 temps reel <strong>[constat]</strong></li>
+<li><code>max</code> atypiques dans L2C1 temps reel : <code>prise_tv_salon_ikea_power</code> (<code>38.9</code> W), <code>radiateur_elec_cuisine_power</code> (<code>10882</code> W) <strong>[constat]</strong></li>
+<li>Bloc <code>Lumiere</code> L2C1 temps reel : <code>exclude</code> contient <code>last_updated: 1m ago</code> <strong>[constat]</strong></li>
+</ul>
+<h4>Erreurs resolues</h4>
+<ul>
+<li><code>L2C1_Page_ENERGIE_GENERALE_temps_reel.yaml</code> : barres <code>1 254 W</code> (TV Salon), <code>0,7 W</code> (TV Salon) et <code>0,3 W</code> (Horloge) masquees par <code>auto-entities.js</code> (<code>parseFloat</code> sur format FR espace/virgule -&gt; <code>1</code> ou <code>0</code>) -&gt; remplacement par regex <code>'/^0([.,]0+)?( W)?$/'</code>, <code>'/^0([.,][0-4][0-9]*)?( W)?$/'</code> et <code>'/^0([.,][0-9]+)?( W)?$/'</code> <strong>[resolu]</strong></li>
+<li><code>L2C1_Page_ENERGIE_GENERALE_temps_reel.yaml</code> : <code>limit_value: true</code> ajoute puis retire (tronquait la valeur affichee au <code>max</code> dans <code>bar-card.js</code>) <strong>[resolu]</strong></li>
+</ul>
+<h4>Taches backlog (TODO.html)</h4>
+<ul>
+<li>Redemarrer HA pour activer les 4 UM <code>prise_tete_de_lit_bureau_*_um</code> et lever l'alerte <code>Entity not available</code> dans les cartes <code>apexcharts-card</code> L2C1.</li>
+<li>Mettre a jour <code>COULEURS_PRISES_PAR_PIECE.md</code> et les fiches <code>.md</code> L2C1 si souhaite.</li>
+<li>Verifier la prise <code>prise_bureau_fer_a_repasser_nous</code> (<code>unavailable</code>).</li>
+</ul>
+<h4>Prochaine action</h4>
+<ul>
+<li>Redemarrer Home Assistant et verifier que les 4 <code>sensor.prise_tete_de_lit_bureau_*_um</code> sont actifs et que l'horloge (<code>0.3 W</code>) / TV Salon (<code>0.7 W</code>) s'affichent dans L2C1 temps reel.</li>
+</ul>
+<p><em>Fin du journal</em></p>
+</section>
+</body></html>

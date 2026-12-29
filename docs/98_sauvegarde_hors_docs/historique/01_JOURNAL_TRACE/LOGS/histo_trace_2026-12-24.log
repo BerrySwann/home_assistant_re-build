@@ -1,0 +1,48 @@
+23:13:08.525 | SEQ_DEBUT  | SEQUENCE           | histo-final
+23:13:08.617 | NOTE       | regles             | CLAUDE.md (regles systeme), histo-final, histo et 3 refs lus
+23:13:08.709 | NOTE       | menage             | definitif : oui (histo-final)
+23:13:08.804 | NOTE       | tokens             | debut : inconnu (compteur non visible)
+23:18:24.538 | FIN        | automation_off     | OK automation.nouvelle_automatisation passee off et relue
+23:18:24.591 | DEBUT      | journal            | 
+23:18:24.645 | FIN        | journal            | OK histo_2026-12-24_s1.md (3983 o)
+23:18:24.697 | DEBUT      | sync_index         | 
+23:18:24.770 | FIN        | sync_index         | ATTENTION DEPENDANCES_GLOBALES maj ; generateurs H: sautes (H: non monte dans sandbox)
+23:18:24.824 | DEBUT      | fusionne           | 
+23:18:24.887 | FIN        | fusionne           | OK JOURNAL_FUSIONNE_2026-07-15_2026-12-24.md fences=796
+23:18:24.938 | DEBUT      | obsidian           | 
+23:18:25.230 | FIN        | obsidian           | OK histo_2026-12-24_s1.md=identique; JOURNAL_FUSIONNE_2026-07-15_2026-12-24.md=identique
+23:18:25.282 | DEBUT      | pages_html         | 
+23:18:26.419 | FIN        | pages_html         | OK rc=0
+23:18:26.473 | DEBUT      | menage             | 
+23:18:26.525 | FIN        | menage             | ATTENTION menage definitif reporte (sandbox sans acces Shell/corbeille)
+23:18:26.578 | DEBUT      | export_5B          | 
+23:18:26.629 | FIN        | export_5B          | ATTENTION H: non monte dans sandbox - saute
+23:18:26.682 | DEBUT      | push_docs          | 
+23:18:26.733 | FIN        | push_docs          | ATTENTION H: non monte dans sandbox - saute (7 YAML config + dashboard deja pousses)
+23:18:26.787 | DEBUT      | tree               | 
+23:18:26.839 | FIN        | tree               | ATTENTION H: non monte dans sandbox - IA_ARBO_DETAIL non regenere
+23:18:26.891 | DEBUT      | controles_6B       | 
+23:18:26.944 | FIN        | controles_6B       | ATTENTION H: non monte - saute
+23:18:26.996 | DEBUT      | controles_6C       | 
+23:18:27.047 | FIN        | controles_6C       | ATTENTION H: non monte - saute
+23:18:27.100 | DEBUT      | controles_6D       | 
+23:18:27.151 | FIN        | controles_6D       | ATTENTION H: non monte - saute
+23:18:27.204 | DEBUT      | controles_6E       | 
+23:18:27.256 | FIN        | controles_6E       | ATTENTION H: non monte - saute
+23:18:27.308 | DEBUT      | controles_6F       | 
+23:18:27.365 | FIN        | controles_6F       | ATTENTION non lance (fin de journee rapide)
+23:18:27.417 | DEBUT      | controles_6G       | 
+23:18:27.469 | FIN        | controles_6G       | ATTENTION H: non monte - saute
+23:18:27.521 | DEBUT      | controles_6H       | 
+23:18:27.573 | FIN        | controles_6H       | ATTENTION H: non monte - saute
+23:18:27.624 | DEBUT      | rapport            | 
+23:18:27.677 | FIN        | rapport            | OK rapport prepare
+23:18:54.003 | DEBUT      | notification       | 
+23:18:54.067 | FIN        | notification       | OK HA notify.mobile_app_eric envoyee
+23:18:54.122 | DEBUT      | lumieres           | 
+23:18:54.177 | FIN        | lumieres           | OK Hue Sync coupe (API pont) + 3 Hue Play off confirmes
+23:18:54.231 | DEBUT      | automation_on      | 
+23:18:54.286 | FIN        | automation_on      | OK automation.nouvelle_automatisation remise on
+23:18:54.342 | NOTE       | tokens             | fin : inconnu (compteur non visible)
+23:18:54.397 | FIN        | arret_pc           | OK arret programme (300 s)
+23:18:54.455 | SEQ_FIN    | SEQUENCE           | fin de sequence

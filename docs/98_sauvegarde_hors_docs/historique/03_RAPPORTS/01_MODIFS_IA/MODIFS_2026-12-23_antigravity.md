@@ -201,3 +201,5 @@
 - 21:31:42 | L1C1 | `L1C1_Page_METEO.yaml` : decalage gauche du cadre `U.V. Index` / `U.V. Risk` (`translateX(-12%)`) sur `uv-index-card`. bak `L1C1_Page_METEO.bak_2026_12_23_21h31m42s.yaml`, md5 `7529890e` -> `fcdb9934`, push H: OK.
 - 21:33:43 | L1C1 | `L1C1_Page_METEO.yaml` : fond + bordure dynamiques sur cadre `U.V. Index` / `U.V. Risk` (`uv-index-card`) selon seuils pyramide (`<3` green, `3-5` yellow, `6-7` orange, `8-10` red, `>=11` blueviolet ; bg `0.20`, border `0.75`). bak `L1C1_Page_METEO.bak_2026_12_23_21h33m43s.yaml`, md5 `fcdb9934` -> `9c036c17`, push H: OK.
 - 21:42:16 | L2C1 | `L2C1_Page_ENERGIE_GENERALE_principale.yaml` : `legend.position: bottom` ajoute sur `Conso. reelle ( 24 Heures )`. bak `L2C1_Page_ENERGIE_GENERALE_principale.bak_2026_12_23_21h42m16s.yaml`, md5 `de91772e` -> `2215be9d`, push H: OK.
+- 21:50:15 | L1C1 | `L1C1_Page_METEO.yaml` : echappement guillemets `\"Cumul du jour\"` dans chaine YAML (ParserError detecte par `Check_qualite_docs.py`). bak `L1C1_Page_METEO.bak_2026_12_23_21h50m15s.yaml`, md5 `9c036c17` -> `fd04645b`, push H: OK, YAML parse OK.
+ACTION | PC | arret programme (histo-final)

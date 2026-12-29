@@ -144,9 +144,10 @@
     state: >
       {% set vs = states('sensor.all_standby_annuel_um') | float(0) %}
       {% set tl = states('sensor.prise_tete_de_lit_chambre_annuel_um') | float(0) %}
+      {% set tlb = states('sensor.prise_tete_de_lit_bureau_annuel_um') | float(0) %}
       {% set ch = states('sensor.prise_salon_chargeur_nous_annuel_um') | float(0) %}
       {% set hr = states('sensor.prise_horloge_ikea_annuel_um') | float(0) %}
-      {{ (vs + tl + ch + hr) | round(3) }}
+      {{ (vs + tl + tlb + ch + hr) | round(3) }}
 
   # ╭──────────────────────────────────────────────────────────────────────╮
   # │    MAX DYNAMIQUE (axe Y des barres + 50 kWh buffer)                  │
@@ -191,3 +192,4 @@
 
 # annotations_log:
 # [2026-12-15] L2C1 : creation des 9 capteurs templates annuels (7 poles + max dynamique + total identifie) pour onglet ANNUEL
+# [2026-12-24] P0/L2C1 : ajout sensor.prise_tete_de_lit_bureau_annuel_um dans diag_poste_autre_annuel

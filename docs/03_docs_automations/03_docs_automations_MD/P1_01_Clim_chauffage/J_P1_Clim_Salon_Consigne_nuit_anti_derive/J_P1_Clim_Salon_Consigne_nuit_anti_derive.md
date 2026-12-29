@@ -26,7 +26,7 @@ cette automation fait taire la clim pendant 10 minutes quand la piece depasse vr
 
 Quand `sensor.th_salon_temperature` arrondi au plancher depasse `sensor.temperature_consigne_nuit_salon` plus
 `sensor.offset_salon` pendant la plage 21h a 6h00, elle met la consigne a 18 et
-demarre `timer.clim_consigne_nuit_salon_10mn`. A la fin du timer, elle remet 19.
+demarre `timer.clim_consigne_nuit_salon`. A la fin du timer, elle remet 19.
 Elle est inactive quand `sensor.groupe` vaut `groupe_1` (absence), comme M, N et O (condition ajoutée le 2026-11-22).
 
 ---
@@ -36,7 +36,7 @@ Elle est inactive quand `sensor.groupe` vaut `groupe_1` (absence), comme M, N et
 | Type | Entité | Événement |
 |:---|:---|:---|
 | `state` | `sensor.th_salon_temperature` | tout changement de température |
-| `event` | `timer.finished` sur `timer.clim_consigne_nuit_salon_10mn` | fin du décompte |
+| `event` | `timer.finished` sur `timer.clim_consigne_nuit_salon` | fin du décompte |
 
 ---
 
@@ -58,7 +58,7 @@ Si le déclencheur est `fin_timer` : elle remet `0` dans l'`input_number`, la ci
 | Écrit | `input_number.clim_consigne_nuit_salon` (-1 puis 0) |
 | Lit | `sensor.offset_salon` |
 | Lit | `sensor.groupe` (condition : différent de `groupe_1`) |
-| Écrit | `timer.clim_consigne_nuit_salon_10mn` |
+| Écrit | `timer.clim_consigne_nuit_salon` |
 | Aval | script `p1_master_gestion_clim`, qui envoie cette consigne à `climate.clim_salon_rm4_mini` |
 
 ---
@@ -78,3 +78,5 @@ Si le déclencheur est `fin_timer` : elle remet `0` dans l'`input_number`, la ci
 [2026-11-17] offset_nuit_salon remplace par offset_salon (rename du 06h30, bande morte 0,3) ; correction_temperature_salon valeur 1 ; fiche realignee sur la prod. -->
 <!-- annotations_log: [2026-11-28] J_P1_Clim_Salon_Consigne_nuit_anti_deriv : lot 3 verif fiches: condition 'pas groupe_1' (ajoutee au YAML le 2026-11-22) documentee -->
 <!-- annotations_log: [2026-12-08] P1_01_Clim_chauffage : bascule jour/nuit passee de 07h30 a 06h00 (06h00 <-> 21h00) -->
+
+<!-- [2026-12-29] References timers renommees sans _10mn (duration 00:30:00). -->

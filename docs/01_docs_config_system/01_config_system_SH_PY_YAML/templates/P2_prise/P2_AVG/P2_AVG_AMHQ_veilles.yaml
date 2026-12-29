@@ -37,6 +37,7 @@
     unique_id: all_standby_avg_watts_quotidien
     unit_of_measurement: "W"
     device_class: power
+    state_class: measurement
     state: >
       {% set conso = states('sensor.all_standby_quotidien_um') | float(0) %}
       {% set cs = now().replace(hour=0,minute=0,second=0,microsecond=0) %}
@@ -61,6 +62,7 @@
     unique_id: all_standby_avg_watts_mensuel
     unit_of_measurement: "W"
     device_class: power
+    state_class: measurement
     state: >
       {% set conso = states('sensor.all_standby_mensuel_um') | float(0) %}
       {% set cs = now().replace(day=1,hour=0,minute=0,second=0,microsecond=0) %}
@@ -84,3 +86,5 @@
 # - [Création] Fichier créé avec en-tête de documentation conforme CLAUDE.md.
 # - [L34] Source UM veilles : all_standby_[cycle]_um (sans préfixe prise_).
 # - [L2] Titre box mis à jour : convention PÔLE N. TEMPLATE ... style.
+
+# [2026-12-29] Ajout state_class: measurement sur 2 capteur(s) *_avg_watts_quotidien/_mensuel (statistiques long terme > 15 j, L2C1).

@@ -872,7 +872,7 @@ cards:
               label: Now
             header:
               show: true
-              title: ' '
+              title: "Conso. max. par tranche d'heure"
               show_states: true
               colorize_states: true
             yaxis:
@@ -4571,3 +4571,4 @@ cards:
 # [2026-12-23] L2C2 : retour police des 2 donuts a +2px depuis l'origine (8px, 8.5px, 11px)
 # [2026-12-23] L2C2 : suppression des (C) et (R) sur les 6 series des 2 donuts (12 labels)
 # [2026-12-23] L2C2 : police des 2 donuts augmentee de +1px (9px, 9.5px, 12px)
+# [2026-12-24] L2C2 : titre ApexCharts Consommation "Conso. max. par tranche d'heure" (barres group_by max 1h)

@@ -90,6 +90,9 @@ cards:
     - entity: sensor.prise_bureau_fer_a_repasser_nous_mensuel_um
       name: FàR (+)
       color: rgb(255, 183, 51)
+    - entity: sensor.prise_tete_de_lit_bureau_mensuel_um
+      name: Tête L. Bur. (+)
+      color: rgb(255, 183, 51)
     - entity: sensor.prise_tete_de_lit_chambre_mensuel_um
       name: Têtes L. (+)
       color: rgb(75, 130, 85)
@@ -447,6 +450,24 @@ cards:
         color: rgb(255, 183, 51)
         avg_monthly_entity: sensor.fer_repasser_avg_watts_mensuel
         conso_monthly_kwh_entity: sensor.prise_bureau_fer_a_repasser_nous_mensuel_um
+  - type: custom:stack-in-card
+    mode: vertical
+    keep:
+      background: false
+      border_radius: true
+      box_shadow: false
+      margin: false
+    card_mod:
+      style: "ha-card {\n  background: transparent !important;\n  border: 1px solid rgba(255, 255, 255, 0.40) !important;\n  border-radius: 16px !important;\n  padding: 6px !important;\n  box-shadow: none !important;\n  --vertical-stack-card-margin: 6px;\n  --stack-card-margin: 6px;\n}\n"
+    cards:
+    - type: custom:streamline-card
+      template: conso_mensuelle_appareil
+      variables:
+        title: Tête de Lit Bureau
+        energy_entity: sensor.prise_tete_de_lit_bureau_mensuel_um
+        color: rgb(255, 183, 51)
+        avg_monthly_entity: sensor.tete_de_lit_bureau_avg_watts_mensuel
+        conso_monthly_kwh_entity: sensor.prise_tete_de_lit_bureau_mensuel_um
 - type: custom:stack-in-card
   mode: vertical
   keep:
@@ -542,3 +563,4 @@ cards:
 
 # annotations_log:
 # [2026-12-20] L2C1 mensuel : encadres par piece (donut + 6 pieces), separateurs bubble-card, sous-cadre individuel (0.40) par Apex
+# [2026-12-24] L2C1 mensuel : ajout sensor.prise_tete_de_lit_bureau_mensuel_um (donut + carte Bureau, couleur rgb(255, 183, 51))

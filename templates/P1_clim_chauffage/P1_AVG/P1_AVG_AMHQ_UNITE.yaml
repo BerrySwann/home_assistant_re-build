@@ -41,6 +41,7 @@
       unique_id: clim_salon_avg_watts_quotidien
       unit_of_measurement: "W"
       device_class: power
+      state_class: measurement
       state: >
         {% set conso = states('sensor.clim_salon_quotidien_um') | float(0) %}
         {% set cs = now().replace(hour=0,minute=0,second=0,microsecond=0) %}
@@ -53,6 +54,7 @@
       unique_id: clim_salon_avg_watts_mensuel
       unit_of_measurement: "W"
       device_class: power
+      state_class: measurement
       state: >
         {% set conso = states('sensor.clim_salon_mensuel_um') | float(0) %}
         {% set cs = now().replace(day=1,hour=0,minute=0,second=0,microsecond=0) %}
@@ -94,6 +96,7 @@
       unique_id: radiateur_elec_cuisine_avg_watts_quotidien
       unit_of_measurement: "W"
       device_class: power
+      state_class: measurement
       state: >
         {% set conso = states('sensor.radiateur_elec_cuisine_quotidien_um') | float(0) %}
         {% set cs = now().replace(hour=0,minute=0,second=0,microsecond=0) %}
@@ -106,6 +109,7 @@
       unique_id: radiateur_elec_cuisine_avg_watts_mensuel
       unit_of_measurement: "W"
       device_class: power
+      state_class: measurement
       state: >
         {% set conso = states('sensor.radiateur_elec_cuisine_mensuel_um') | float(0) %}
         {% set cs = now().replace(day=1,hour=0,minute=0,second=0,microsecond=0) %}
@@ -147,6 +151,7 @@
       unique_id: clim_bureau_avg_watts_quotidien
       unit_of_measurement: "W"
       device_class: power
+      state_class: measurement
       state: >
         {% set conso = states('sensor.clim_bureau_quotidien_um') | float(0) %}
         {% set cs = now().replace(hour=0,minute=0,second=0,microsecond=0) %}
@@ -159,6 +164,7 @@
       unique_id: clim_bureau_avg_watts_mensuel
       unit_of_measurement: "W"
       device_class: power
+      state_class: measurement
       state: >
         {% set conso = states('sensor.clim_bureau_mensuel_um') | float(0) %}
         {% set cs = now().replace(day=1,hour=0,minute=0,second=0,microsecond=0) %}
@@ -200,6 +206,7 @@
       unique_id: soufflant_sdb_avg_watts_quotidien
       unit_of_measurement: "W"
       device_class: power
+      state_class: measurement
       state: >
         {% set conso = states('sensor.soufflant_sdb_quotidien_um') | float(0) %}
         {% set cs = now().replace(hour=0,minute=0,second=0,microsecond=0) %}
@@ -212,6 +219,7 @@
       unique_id: soufflant_sdb_avg_watts_mensuel
       unit_of_measurement: "W"
       device_class: power
+      state_class: measurement
       state: >
         {% set conso = states('sensor.soufflant_sdb_mensuel_um') | float(0) %}
         {% set cs = now().replace(day=1,hour=0,minute=0,second=0,microsecond=0) %}
@@ -249,6 +257,7 @@
       unique_id: seche_serviette_sdb_avg_watts_quotidien
       unit_of_measurement: "W"
       device_class: power
+      state_class: measurement
       state: >
         {% set conso = states('sensor.seche_serviette_sdb_quotidien_um') | float(0) %}
         {% set cs = now().replace(hour=0,minute=0,second=0,microsecond=0) %}
@@ -261,6 +270,7 @@
       unique_id: seche_serviette_sdb_avg_watts_mensuel
       unit_of_measurement: "W"
       device_class: power
+      state_class: measurement
       state: >
         {% set conso = states('sensor.seche_serviette_sdb_mensuel_um') | float(0) %}
         {% set cs = now().replace(day=1,hour=0,minute=0,second=0,microsecond=0) %}
@@ -302,6 +312,7 @@
       unique_id: clim_chambre_avg_watts_quotidien
       unit_of_measurement: "W"
       device_class: power
+      state_class: measurement
       state: >
         {% set conso = states('sensor.clim_chambre_quotidien_um') | float(0) %}
         {% set cs = now().replace(hour=0,minute=0,second=0,microsecond=0) %}
@@ -314,6 +325,7 @@
       unique_id: clim_chambre_avg_watts_mensuel
       unit_of_measurement: "W"
       device_class: power
+      state_class: measurement
       state: >
         {% set conso = states('sensor.clim_chambre_mensuel_um') | float(0) %}
         {% set cs = now().replace(day=1,hour=0,minute=0,second=0,microsecond=0) %}
@@ -345,3 +357,7 @@
         {% set lr = [state_attr('sensor.clim_chambre_annuel_um', 'last_reset')] | select('ne', none) | map('as_datetime') | select('gt', cs) | list %}
         {% set h = (now() - (([cs] + lr) | max)).total_seconds() / 3600 %}
         {{ ((conso * 1000) / h if h > 0.1 else 0) | round(1) }}
+
+
+# annotations_log:
+# [2026-12-29] Ajout state_class: measurement sur 12 capteur(s) *_avg_watts_quotidien/_mensuel (statistiques long terme > 15 j, L2C1).

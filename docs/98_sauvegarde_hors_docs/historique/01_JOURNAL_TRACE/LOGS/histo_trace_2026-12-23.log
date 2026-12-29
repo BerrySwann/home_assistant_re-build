@@ -59,3 +59,30 @@
 21:49:16.728 | DEBUT      | menage             | menage definitif docs (.bak du 2026-12-23)
 21:49:19.428 | FIN        | menage             | OK ren=25 corbeille=70 skipped=8
 21:49:28.736 | DEBUT      | push_docs          | Check_qualite_docs + Copie_reference + Push_5C + Check_XX_presents
+21:49:50.599 | FIN        | push_docs          | ATTENTION ok_all=False
+21:50:25.063 | DEBUT      | controles_6B       | check_sous_context_ia.py
+21:50:25.683 | FIN        | controles_6B       | OK controle sous_context_ia: dossiers=17 baks=45 ecarts=0 casses=0
+21:50:25.734 | DEBUT      | controles_6C       | check_global_index.py
+21:50:26.101 | FIN        | controles_6C       | OK controle global_index: index=8 liens=1057 casses=0 ecarts=0
+21:50:26.152 | DEBUT      | controles_6D       | Verif_emplacements.py
+21:50:29.572 | FIN        | controles_6D       | OK RESULTAT : 117 fichiers suivis - ABSENT 1 - SYNC 116 - presents ailleurs qu en local 0 - structure non conforme 0
+21:50:29.623 | DEBUT      | controles_6E       | Verif_integrations_file.py
+21:50:29.757 | FIN        | controles_6E       | OK Rapport : C:\Users\Berry Swann\Documents\ReBuild\historique\03_RAPPORTS\06_MD5\05_VERIF_INTEGRATIONS_FILE\verif_integrations_file_2026-12-23
+21:50:29.808 | DEBUT      | controles_6F       | Check_badges_fiches.py
+21:50:30.031 | FIN        | controles_6F       | OK controle badges: fiches=284 conformes=284 a_corriger=0 a_decider=0 corrigees=0
+21:50:30.083 | DEBUT      | controles_6G       | Check_DEPENDANCES.py
+21:50:30.253 | FIN        | controles_6G       | ATTENTION == RESULTAT : ecarts=2 | A TRAITER (voir ci-dessus)
+21:50:30.306 | DEBUT      | controles_6H       | Check_prod_fonctionnelle.py
+21:50:42.307 | FIN        | controles_6H       | ATTENTION rapport : C:\Users\Berry Swann\Documents\ReBuild\historique\03_RAPPORTS\06_MD5\06_PROD_FONCTIONNELLE\prod_fonctionnelle_2026-12-23.txt
+21:50:42.362 | DEBUT      | verif_headers      | Verif_headers_yaml.py
+21:50:42.519 | FIN        | verif_headers      | OK controle verif_headers: fichiers=106 erreurs=0 avis=334
+21:51:03.470 | NOTE       | tokens             | fin : inconnu (compteur non visible)
+21:51:03.522 | DEBUT      | notification       | notify.mobile_app_eric
+21:51:22.111 | FIN        | notification       | OK notify.mobile_app_eric envoyee (21:56)
+21:51:32.310 | DEBUT      | lumieres           | arret Hue Sync (API pont) + 3 Hue Play off
+21:52:18.835 | FIN        | lumieres           | OK Hue Sync coupe (API pont) + 3 Hue Play off confirme
+21:52:18.888 | DEBUT      | automation_on      | remise on automation.nouvelle_automatisation
+21:52:18.940 | FIN        | automation_on      | OK state=on verifie
+21:52:18.993 | DEBUT      | arret_pc           | shutdown /s /t 300
+21:52:19.045 | FIN        | arret_pc           | OK arret programme
+21:52:19.096 | SEQ_FIN    | SEQUENCE           | fin de sequence

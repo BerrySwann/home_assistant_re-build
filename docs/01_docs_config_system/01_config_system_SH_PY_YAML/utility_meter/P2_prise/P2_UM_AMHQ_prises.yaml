@@ -4,21 +4,21 @@
 #
 # ## 📝 DESCRIPTION :
 # Compteurs Utility Meter découpant la consommation de chaque prise connectée
-# (17 prises sur 5 pièces) en 4 cycles temporels : Annuel, Mensuel,
+# (18 prises sur 5 pièces) en 4 cycles temporels : Annuel, Mensuel,
 # Hebdomadaire, Quotidien (AMHQ). Ces UM sont les sources primaires pour les
 # templates AVG P2 et pour les diagnostics de conso par pôle.
 #
 # ## 🧮 CALCUL & SOURCES :
 # - Sources : sensor.prise_[appareil]_energy (P2_kWh_prises.yaml)
 # - Exception : sensor.four_et_plaque_de_cuisson_energy (sans prise_)
-# - Couvre : 1.ENTRÉE (×2), 4.SALON (×3), 5.CUISINE (×8), 7.BUREAU (×2), 9.CHAMBRE (×2)
+# - Couvre : 1.ENTRÉE (×2), 4.SALON (×3), 5.CUISINE (×8), 7.BUREAU (×3), 9.CHAMBRE (×2)
 #
 #
 # ## 🔗 CHAÎNE DE DÉPENDANCES :
 #
 # | MATÉRIEL       | CAPTEUR BRUT (source)                              | CE FICHIER (unique_id)                             | AVAL                               |
 # |:---------------|:---------------------------------------------------|:---------------------------------------------------|:-----------------------------------|
-# | NOUS/IKEA (Z2M) | sensor.*_energy (prises — direct firmware, 17 appareils)          | prise_{appareil}_{marque}_{quotidien\|hebdomadaire\|mensuel\|annuel}_um | P2_AVG_AMHQ_prises.yaml → L3C2     |
+# | NOUS/IKEA (Z2M) | sensor.*_energy (prises — direct firmware, 18 appareils)          | prise_{appareil}_{marque}_{quotidien\|hebdomadaire\|mensuel\|annuel}_um | P2_AVG_AMHQ_prises.yaml → L3C2     |
 #
 # ## ⚠️ IMPORTANT (PIÈGES) :
 # - Les cycles se réinitialisent automatiquement (minuit/lundi/1er du mois/1er janvier).
@@ -464,6 +464,34 @@ prise_bureau_fer_a_repasser_nous_quotidien_um:
   unique_id: prise_bureau_fer_a_repasser_nous_quotidien_um
   cycle: daily
 
+# --- prise_tete_de_lit_bureau_annuel_um ---
+prise_tete_de_lit_bureau_annuel_um:
+  source: sensor.prise_tete_de_lit_bureau_energy
+  name: "Prise Tete de Lit Bureau Annuel UM"
+  unique_id: prise_tete_de_lit_bureau_annuel_um
+  cycle: yearly
+
+# --- prise_tete_de_lit_bureau_mensuel_um ---
+prise_tete_de_lit_bureau_mensuel_um:
+  source: sensor.prise_tete_de_lit_bureau_energy
+  name: "Prise Tete de Lit Bureau Mensuel UM"
+  unique_id: prise_tete_de_lit_bureau_mensuel_um
+  cycle: monthly
+
+# --- prise_tete_de_lit_bureau_hebdomadaire_um ---
+prise_tete_de_lit_bureau_hebdomadaire_um:
+  source: sensor.prise_tete_de_lit_bureau_energy
+  name: "Prise Tete de Lit Bureau Hebdomadaire UM"
+  unique_id: prise_tete_de_lit_bureau_hebdomadaire_um
+  cycle: weekly
+
+# --- prise_tete_de_lit_bureau_quotidien_um ---
+prise_tete_de_lit_bureau_quotidien_um:
+  source: sensor.prise_tete_de_lit_bureau_energy
+  name: "Prise Tete de Lit Bureau Quotidien UM"
+  unique_id: prise_tete_de_lit_bureau_quotidien_um
+  cycle: daily
+
 # ┌─────────────────────────────────┐
 # │ 9. CHAMBRE                      │
 # └─────────────────────────────────┘
@@ -592,3 +620,4 @@ prise_tv_chambre_nous_quotidien_um:
 # - [slug] INS avant L498: # --- prise_tv_chambre_nous_mensuel_um ---
 # - [slug] INS avant L505: # --- prise_tv_chambre_nous_hebdomadaire_um ---
 # - [slug] INS avant L512: # --- prise_tv_chambre_nous_quotidien_um ---
+# [2026-12-24] P2/L2C1 : ajout des 4 UM prise_tete_de_lit_bureau_{annuel,mensuel,hebdomadaire,quotidien}_um sous 7. BUREAU (17 -> 18 prises)

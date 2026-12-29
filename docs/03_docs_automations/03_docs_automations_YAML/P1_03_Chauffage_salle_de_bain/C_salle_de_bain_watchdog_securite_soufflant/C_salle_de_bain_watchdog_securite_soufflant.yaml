@@ -18,11 +18,11 @@ conditions:
   condition: numeric_state
   entity_id: sensor.th_salle_de_bain_temperature
   above: 25
-- alias: 'CONDITION : DÉRIVE THERMIQUE RAPIDE (+0.4°C)'
+- alias: 'CONDITION : DÉRIVE THERMIQUE RAPIDE (+1.5°C)'
   condition: template
   value_template: '{{ trigger.from_state is not none and trigger.from_state.state
     is defined and (states(''sensor.th_salle_de_bain_temperature'') | float) >=
-    (trigger.from_state.state | float + 0.4) }}'
+    (trigger.from_state.state | float + 1.5) }}'
 actions:
 - alias: 'ACTION : ATTENTE STABILISATION (1 MIN)'
   delay:
@@ -55,3 +55,6 @@ actions:
     message: Dérive thermique détectée à {{ states('sensor.th_salle_de_bain_temperature')
       }}°C. Reset IR lancé.
 mode: single
+
+# annotations_log:
+# [2026-12-29] Seuil derive thermique passe de +0.4 C a +1.5 C (P1_03, R145) pour eviter coupure sur pas +1.0 C en chauffe.

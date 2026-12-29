@@ -2,7 +2,7 @@
 <div align="center">
 
 [![Statut](https://img.shields.io/badge/Statut-Actif-0f9d58?style=flat-square)](.)&nbsp;
-[![Modifie](https://img.shields.io/badge/MàJ-2026--12--23-44739e?style=flat-square)](.)&nbsp;
+[![Modifie](https://img.shields.io/badge/MàJ-2026--12--24-44739e?style=flat-square)](.)&nbsp;
 [![HA](https://img.shields.io/badge/HA-2026.12.1-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
 [![IA Partner](https://img.shields.io/badge/IA_Partner-Claude_Sonnet_5.5-blueviolet?style=flat-square)](.)&nbsp;
 [![Source](https://img.shields.io/badge/Source-Interne-2196f3?style=flat-square)](.)&nbsp;
@@ -12,6 +12,7 @@
 
 </div>
 
+*Derniere mise a jour : 2026-12-24 23h18 (L2C1 temps reel : regex exclude dans les 7 auto-entities pour bug locale FR virgule/espace, seuils < 0.5 TV Salon et Tete de Lit Bureau, < 0.1 Horloge ; ajout prise_tete_de_lit_bureau dans P2_UM/P2_AVG, P0_total_pour_les_7_postes, P0_diag_conso Q/H/M/A, L2C1 temps reel et mensuel, couleur rgb(255, 183, 51)).*
 *Derniere mise a jour : 2026-12-23 21h47 (L1C1, L2C1, L2C2, L3C1, L3C2, L4C1, L4C3, L5C1, L5C2, L6C1, L6C2 : cadres, polices, toolbar, legende 24h, uv-index-card.js U.V., rain-gauge-card Cumul du jour ; P0 Histo_linky_quotidien.yaml : recherche J-1 par date exacte).*
 *Derniere mise a jour : 2026-12-17 19h02 (Db_purge_mariadb_repack.yaml/.md alignes sur 20 jours ; P1_Master_gestion_clim_Lisible.yaml aligne sur H:\scripts.yaml ; L6C1_Page_AIR_QUALITE.md mis a jour ; timers/ reorg P1_Consigne_jour_06h00_21h00, P1_Consigne_nuit_21h00_06h00, sous-dossiers 10mn/60mn/2h SDB ; GLOBAL_INDEX_REPO.md et 00_IA corriges).*
 *Derniere mise a jour : 2026-12-16 23h02 (L2C1_Page_ENERGIE_GENERALE_principale.yaml/.md : carte Facture custom:linky-facture-card + 15 separateurs custom:bubble-card ; 7 vues/YAML : 37 separateurs text-divider-row -> custom:bubble-card ; L6C1_Page_AIR_QUALITE.yaml : tap_action navigate pop-ups, suppression ring-tiles et boutons Graph., --icon-symbol-size 32px ; Page_Home.yaml : jauge MARIADB max 4000 -> 6500/8000 MiB suite resize CT 201 +8G ; MAJ HA/HACS et Proxmox/CT).*

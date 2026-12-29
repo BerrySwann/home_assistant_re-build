@@ -41,6 +41,7 @@
     - name: "Clim. Rad. Total Avg Watts Quotidien"
       unique_id: clim_rad_total_avg_watts_quotidien
       device_class: power
+      state_class: measurement
       unit_of_measurement: "W"
       state: >
         {{ (states('sensor.clim_salon_avg_watts_quotidien') | float(0) +
@@ -58,6 +59,7 @@
     - name: "Clim. Rad. Total Avg Watts Mensuel"
       unique_id: clim_rad_total_avg_watts_mensuel
       device_class: power
+      state_class: measurement
       unit_of_measurement: "W"
       state: >
         {{ (states('sensor.clim_salon_avg_watts_mensuel') | float(0) +
@@ -106,3 +108,5 @@
 # +hebdomadaire : clim_rad_total_avg_watts_hebdomadaire (sources P1_avg.yaml)
 # +annuel       : clim_rad_total_avg_watts_annuel (sources P1_avg.yaml)
 # Total : 4 sensors (1 par période AMHQ)
+
+# [2026-12-29] Ajout state_class: measurement sur 2 capteur(s) *_avg_watts_quotidien/_mensuel (statistiques long terme > 15 j, L2C1).

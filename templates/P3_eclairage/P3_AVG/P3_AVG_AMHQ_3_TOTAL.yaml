@@ -37,6 +37,7 @@
       unique_id: eclairage_total_unit_avg_watts_quotidien
       unit_of_measurement: "W"
       device_class: power
+      state_class: measurement
       state: >
         {% set cs = now().replace(hour=0,minute=0,second=0,microsecond=0) %}
         {% set lr = [state_attr('sensor.hue_ambiance_lamp_salon_1_quotidien_um', 'last_reset'), state_attr('sensor.hue_ambiance_lamp_salon_2_quotidien_um', 'last_reset'), state_attr('sensor.hue_ambiance_lamp_salon_3_quotidien_um', 'last_reset'), state_attr('sensor.hue_color_candle_chambre_eric_quotidien_um', 'last_reset'), state_attr('sensor.hue_color_candle_chambre_gege_quotidien_um', 'last_reset'), state_attr('sensor.hue_color_candle_salon_1_quotidien_um', 'last_reset'), state_attr('sensor.hue_play_1_pc_bureau_quotidien_um', 'last_reset'), state_attr('sensor.hue_play_2_pc_bureau_quotidien_um', 'last_reset'), state_attr('sensor.hue_play_3_pc_bureau_quotidien_um', 'last_reset'), state_attr('sensor.hue_white_lamp_bureau_1_quotidien_um', 'last_reset'), state_attr('sensor.hue_white_lamp_bureau_2_quotidien_um', 'last_reset'), state_attr('sensor.hue_white_lamp_chambre_1_quotidien_um', 'last_reset'), state_attr('sensor.hue_white_lamp_chambre_2_quotidien_um', 'last_reset'), state_attr('sensor.hue_white_lamp_couloir_quotidien_um', 'last_reset'), state_attr('sensor.hue_white_lamp_cuisine_quotidien_um', 'last_reset'), state_attr('sensor.hue_white_lamp_entree_quotidien_um', 'last_reset'), state_attr('sensor.hue_white_lamp_salle_de_bain_quotidien_um', 'last_reset'), state_attr('sensor.hue_white_lamp_table_quotidien_um', 'last_reset'), state_attr('sensor.relais_lumiere_sdb_sonoff_quotidien_um', 'last_reset')] | select('ne', none) | map('as_datetime') | select('gt', cs) | list %}
@@ -100,6 +101,7 @@
       unique_id: eclairage_total_unit_avg_watts_mensuel
       unit_of_measurement: "W"
       device_class: power
+      state_class: measurement
       state: >
         {% set h = now().hour + (now().minute / 60) %}
         {% set cs = now().replace(day=1,hour=0,minute=0,second=0,microsecond=0) %}
@@ -165,3 +167,5 @@
 # - [Refonte] Somme directe des 19 UM unité (P3_UM_AMHQ_1_UNITE) par cycle AMHQ.
 # - [unique_id] eclairage_total_unit_avg_watts_* conservés — aucune rupture dashboard.
 # - [Supprimés] eclairage_total_group_avg_watts_* (source GROUP inexistante).
+
+# [2026-12-29] Ajout state_class: measurement sur 2 capteur(s) *_avg_watts_quotidien/_mensuel (statistiques long terme > 15 j, L2C1).

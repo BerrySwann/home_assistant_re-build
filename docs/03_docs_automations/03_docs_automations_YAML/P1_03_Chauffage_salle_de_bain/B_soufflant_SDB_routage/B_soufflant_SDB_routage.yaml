@@ -7,6 +7,7 @@ triggers:
 - alias: Interrupteur SDB sur ON
   trigger: state
   entity_id: switch.inter_soufflant_salle_de_bain
+  from: 'off'
   to: 'on'
   id: marche
 - alias: Interrupteur SDB sur OFF
@@ -32,3 +33,6 @@ actions:
       target:
         entity_id: script.sdb_soufflant_arreter
 mode: single
+
+# annotations_log:
+# [2026-12-29] P1_03_Chauffage_salle_de_bain : ajout from: 'off' sur trigger marche (evite relance au redemarrage HA, cf. TODO R145 [3])

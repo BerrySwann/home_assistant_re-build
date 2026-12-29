@@ -1,7 +1,8 @@
 - id: '1794417184983'
   alias: (K) (CLIM) Consigne nuit anti-derive Bureau
-  description: Passe la consigne de nuit de bureau a 18 pendant 10 minutes quand la
-    temperature depasse la consigne plus son offset, puis la ramene a 19.
+  description: Passe la consigne de nuit de bureau a -1 (18 C) quand la temperature
+    depasse la consigne plus son offset, et la maintient tant que derive_nuit_bureau
+    est on (entre 21h00 et 06h00, hors groupe_1) avant de la ramener a 0.
   triggers:
   - trigger: state
     entity_id: sensor.th_bureau_temperature
@@ -9,7 +10,7 @@
   - trigger: event
     event_type: timer.finished
     event_data:
-      entity_id: timer.clim_consigne_nuit_bureau_10mn
+      entity_id: timer.clim_consigne_nuit_bureau
     id: fin_timer
   conditions: []
   actions:
@@ -36,18 +37,34 @@
           value: -1
       - action: timer.start
         target:
-          entity_id: timer.clim_consigne_nuit_bureau_10mn
+          entity_id: timer.clim_consigne_nuit_bureau
     - conditions:
       - condition: trigger
         id: fin_timer
       sequence:
-      - action: input_number.set_value
-        target:
-          entity_id: input_number.clim_consigne_nuit_bureau
-        data:
-          value: 0
+      - if:
+        - condition: time
+          after: '21:00:00'
+          before: 06:00:00
+        - condition: state
+          entity_id: sensor.derive_nuit_bureau
+          state: 'on'
+        - condition: template
+          value_template: '{{ not is_state(''sensor.groupe'', ''groupe_1'') }}'
+        then:
+        - action: timer.start
+          target:
+            entity_id: timer.clim_consigne_nuit_bureau
+        else:
+        - action: input_number.set_value
+          target:
+            entity_id: input_number.clim_consigne_nuit_bureau
+          data:
+            value: 0
   mode: single
 
 # annotations_log:
 # [2026-11-22] condition template not groupe_1 ajoutee dans conditions[0] du premier choose : anti-derive inactive en groupe_1, comme M, N et O ; prod mise a jour par API le meme jour
 # [2026-12-08] P1_01_Clim_chauffage : bascule jour/nuit passee de 07h30 a 06h00 (06h00 <-> 21h00)
+# [2026-12-27] P1_01_Clim_chauffage : fin_timer maintient -1 et relance 10mn tant que sensor.derive_nuit_bureau est on (21h00-06h00, hors groupe_1)
+# [2026-12-29] Reference timer renommee sans _10mn (duration 00:30:00).

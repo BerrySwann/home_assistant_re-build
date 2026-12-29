@@ -106,7 +106,7 @@ cards:
               max: 537
           exclude:
           - options: {}
-            state: <= 1
+            state: '/^0([.,][0-9]+)?( W)?$/'
         sort:
           method: state
           reverse: true
@@ -178,8 +178,13 @@ cards:
               icon: mdi:television-classic
               max: 195
           exclude:
-          - options: {}
-            state: <= 1
+          - and:
+            - entity_id: sensor.prise_tv_salon_ikea_power
+            - state: '/^0([.,][0-4][0-9]*)?( W)?$/'
+          - and:
+            - not:
+                entity_id: sensor.prise_tv_salon_ikea_power
+            - state: '/^0([.,][0-9]+)?( W)?$/'
         sort:
           method: state
           reverse: true
@@ -248,7 +253,7 @@ cards:
               max: 2765
           exclude:
           - options: {}
-            state: <= 1
+            state: '/^0([.,][0-9]+)?( W)?$/'
         sort:
           method: state
           reverse: true
@@ -309,7 +314,7 @@ cards:
               max: 299
           exclude:
           - options: {}
-            state: <= 1
+            state: '/^0([.,][0-9]+)?( W)?$/'
         sort:
           method: state
           reverse: true
@@ -373,7 +378,7 @@ cards:
               icon: mdi:iron
               max: 2020
           exclude:
-          - state: <= 1
+          - state: '/^0([.,][0-9]+)?( W)?$/'
         sort:
           method: state
           reverse: true
@@ -427,7 +432,7 @@ cards:
           - options: {}
             last_updated: 1m ago
           - options: {}
-            state: <= 1
+            state: '/^0([.,][0-9]+)?( W)?$/'
           - options: {}
             state: unavailable
           include:
@@ -561,8 +566,23 @@ cards:
             options:
               icon: mdi:clock-digital
               max: 15.2
+          - entity_id: sensor.prise_tete_de_lit_bureau_power
+            options:
+              icon: mdi:bed-empty
+              max: 59.6
           exclude:
-          - state: <= 1
+          - and:
+            - entity_id: sensor.prise_tete_de_lit_bureau_power
+            - state: '/^0([.,][0-4][0-9]*)?( W)?$/'
+          - and:
+            - entity_id: sensor.prise_horloge_ikea_power
+            - state: '/^0([.,]0+)?( W)?$/'
+          - and:
+            - not:
+                or:
+                - entity_id: sensor.prise_tete_de_lit_bureau_power
+                - entity_id: sensor.prise_horloge_ikea_power
+            - state: '/^0([.,][0-9]+)?( W)?$/'
         sort:
           method: state
           reverse: true
@@ -672,6 +692,11 @@ cards:
       transform: return x * 1000;
       unit: Wh
       name: FàR (+)
+      color: rgb(255, 183, 51)
+    - entity: sensor.prise_tete_de_lit_bureau_quotidien_um
+      transform: return x * 1000;
+      unit: Wh
+      name: Tête L. Bur. (+)
       color: rgb(255, 183, 51)
     - entity: sensor.prise_tete_de_lit_chambre_quotidien_um
       transform: return x * 1000;
@@ -830,6 +855,13 @@ cards:
       fill_raw: last
     - entity: sensor.prise_bureau_fer_a_repasser_nous_power
       name: FàR (+)
+      color: rgb(255, 183, 51)
+      yaxis_id: Watts
+      unit: W
+      stroke_width: 2
+      fill_raw: last
+    - entity: sensor.prise_tete_de_lit_bureau_power
+      name: Tête L. Bur. (+)
       color: rgb(255, 183, 51)
       yaxis_id: Watts
       unit: W
@@ -1191,6 +1223,25 @@ cards:
             - current_entity: sensor.prise_bureau_fer_a_repasser_nous_current
             - avg_daily_entity: sensor.fer_repasser_avg_watts_quotidien
             - conso_daily_kwh_entity: sensor.prise_bureau_fer_a_repasser_nous_quotidien_um
+        - type: custom:stack-in-card
+          mode: vertical
+          keep:
+            background: false
+            border_radius: true
+            box_shadow: false
+            margin: false
+          card_mod:
+            style: "ha-card {\n  background: transparent !important;\n  border: 1px solid rgba(255, 255, 255, 0.40) !important;\n  border-radius: 16px !important;\n  padding: 6px !important;\n  margin-bottom: 0px !important;\n  box-shadow: none !important;\n}\n"
+          cards:
+          - type: custom:streamline-card
+            template: conso_temps_reel_appareil
+            variables:
+            - card_title: Tête de Lit Bureau
+            - energy_entity: sensor.prise_tete_de_lit_bureau_power
+            - energy_color: rgb(255, 183, 51)
+            - current_entity: sensor.prise_tete_de_lit_bureau_current
+            - avg_daily_entity: sensor.tete_de_lit_bureau_avg_watts_quotidien
+            - conso_daily_kwh_entity: sensor.prise_tete_de_lit_bureau_quotidien_um
     - attributes:
         label: 9. Chambre
         icon: mdi:bed
@@ -1266,3 +1317,9 @@ column_span: 1
 
 # annotations_log:
 # [2026-12-20] L2C1 temps reel : encadres transparents (0.40) et sous-cadres individuels par Apex dans les 6 onglets
+# [2026-12-24] L2C1 temps reel : ajout limit_value: true sur les 7 custom:bar-card (evite barre cassee/disparue quand valeur > max, ex. TV Salon 1254 W vs max 38.9 W)
+# [2026-12-24] L2C1 temps reel : retrait limit_value: true (tronquait la valeur affichee au max) et exclude state '< 1' au lieu de '<= 1' (bug auto-entities parseFloat sur format FR '1 254 W' -> 1, excluait 1000-1999 W)
+# [2026-12-24] L2C1 temps reel : seuil exclude de sensor.prise_tv_salon_ikea_power passe a '< 0.5' (les autres prises Multimedia restent a '< 1')
+# [2026-12-24] L2C1 temps reel : ajout sensor.prise_tete_de_lit_bureau (barre Autres seuil < 0.5, donut, courbe 24h et onglet 7. Bureau, couleur rgb(255, 183, 51))
+# [2026-12-24] L2C1 temps reel : seuil exclude de sensor.prise_horloge_ikea_power passe a '< 0.1' dans Autres (tete_de_lit_bureau a '< 0.5', autres a '< 1')
+# [2026-12-24] L2C1 temps reel : remplacement < 0.1 / < 0.5 / < 1 par regex dans les 7 auto-entities (bug parseFloat FR sur virgule '0,3 W' / '0,7 W' -> 0 et espace '1 254 W' -> 1)

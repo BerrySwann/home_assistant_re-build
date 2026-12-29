@@ -1,0 +1,31 @@
+# ╭──────────────────────────────────────────────────────────────────────────╮
+# │ TIMER : CONSIGNE JOUR ANTI-DERIVE, Bureau                                │
+# ╰──────────────────────────────────────────────────────────────────────────╯
+#
+# ## DESCRIPTION :
+# Timer anti-derive ramenant clim_consigne_jour_bureau de -1 a 0.
+#
+# ## CALCUL & SOURCES :
+# duration 00:30:00, restore: true.
+#
+# ## CHAINE DE DEPENDANCES :
+# automation clim jour bureau -> timer.clim_consigne_jour_bureau -> remise a 0.
+#
+# ## IMPORTANT (PIEGES) :
+# - Include en merge_named : la cle est l identifiant, une liste ne monterait pas.
+#
+# ## TABLEAU DE BORD (VIGNETTES PRINCIPALES) :
+# - Aucune vignette (helper technique).
+#
+# --- clim_consigne_jour_bureau ---
+clim_consigne_jour_bureau:
+  name: "Clim bureau consigne jour"
+  duration: "00:30:00"
+  restore: true
+  icon: mdi:timer-sand
+
+# annotations_log:
+# [2026-12-06] R89.3 : boite arrondie et slug clim_consigne_jour_bureau
+# [2026-12-06] R89.3 : mise en conformite des 5 rubriques header
+# [2026-12-29] duration passee de 00:10:00 a 00:30:00 (identifiant _10mn conserve comme nuit) sur demande d'Eric.
+# [2026-12-29] Renomme sans duree (P1_timer_clim_consigne_jour_bureau.yaml / clim_consigne_jour_bureau), duration 00:30:00.

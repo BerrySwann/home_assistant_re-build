@@ -1,0 +1,21 @@
+21:43:01.138 | SEQ_DEBUT  | SEQUENCE           | histo-final
+21:43:01.201 | NOTE       | regles             | CLAUDE.md absent en local (regles lues via antigravity.md), skill histo-final/histo et 3 refs lus
+21:43:01.255 | NOTE       | tokens             | debut : inconnu (compteur non visible)
+21:43:01.312 | NOTE       | menage             | definitif : oui (histo-final)
+21:43:01.367 | DEBUT      | automation_off     | 
+21:43:07.443 | FIN        | automation_off     | OK
+21:43:07.499 | DEBUT      | journal            | 
+21:43:28.522 | FIN        | journal            | OK histo_2026-12-29_s1.md (5963 o)
+21:43:28.576 | DEBUT      | sync_index         | 
+21:43:39.707 | FIN        | sync_index         | OK 4 generateurs + Recap_index OK (0 lien casse)
+21:43:39.770 | DEBUT      | fusionne           | 
+21:44:03.430 | FIN        | fusionne           | OK OK lines_base=5928 lines_new=5979 fences=802 banners=1 bytes=374640
+21:44:03.485 | DEBUT      | obsidian           | 
+21:44:04.260 | FIN        | obsidian           | OK histo_2026-12-29_s1.md + JOURNAL_FUSIONNE_2026-07-15_2026-12-29.md MD5 OK
+21:44:04.314 | DEBUT      | pages_html         | 
+21:44:05.608 | FIN        | pages_html         | OK pages generees, 2 originaux corbeille
+21:44:25.711 | DEBUT      | menage             | 
+21:45:33.301 | FIN        | menage             | OK MENAGE_OK renamed=68 recycled=66 collisions=3 errors=0 plan=C:\Users\Berry Swann\Documents\ReBuild\historique\03_RAPPORTS\02_MENAGE_BAK\menage_dry_run_2026-12-29.txt
+21:45:33.356 | DEBUT      | export_5B          | 
+21:45:33.463 | FIN        | export_5B          | OK verifie racine H:
+21:45:41.640 | DEBUT      | push_docs          | 

@@ -27,7 +27,7 @@ fait taire pendant 10 minutes quand la piece depasse vraiment sa cible de jour.
 
 Quand `sensor.th_chambre_temperature` arrondi au plancher depasse `sensor.temperature_corrige_chambre` plus
 `sensor.offset_chambre`, entre 6h00 et 21h et hors `groupe_1`, elle ecrit `-1` dans
-`input_number.clim_consigne_jour_chambre` et demarre `timer.clim_consigne_jour_chambre_10mn`. A la fin du
+`input_number.clim_consigne_jour_chambre` et demarre `timer.clim_consigne_jour_chambre`. A la fin du
 timer, elle remet `0`.
 
 ---
@@ -37,7 +37,7 @@ timer, elle remet `0`.
 | Type | Entité | Événement |
 |:---|:---|:---|
 | `state` | `sensor.th_chambre_temperature` | tout changement de température |
-| `event` | `timer.finished` sur `timer.clim_consigne_jour_chambre_10mn` | fin du décompte |
+| `event` | `timer.finished` sur `timer.clim_consigne_jour_chambre` | fin du décompte |
 
 ---
 
@@ -60,7 +60,7 @@ Si le déclencheur est `fin_timer` : elle remet `0`, la cible repasse à sa vale
 | Lit | `sensor.offset_chambre` |
 | Lit | `sensor.groupe` |
 | Écrit | `input_number.clim_consigne_jour_chambre` (-1 puis 0) |
-| Écrit | `timer.clim_consigne_jour_chambre_10mn` |
+| Écrit | `timer.clim_consigne_jour_chambre` |
 | Aval | script `p1_master_gestion_clim`, qui envoie `temperature_corrige_chambre` à `climate.clim_chambre_rm4_mini` |
 
 ---
@@ -82,3 +82,5 @@ Si le déclencheur est `fin_timer` : elle remet `0`, la cible repasse à sa vale
 <!-- annotations_log:
 [2026-11-17] offset_nuit_chambre remplace par offset_chambre (rename du 06h30) ; etat de l automation passe de unavailable a on (releve HA). -->
 <!-- annotations_log: [2026-12-08] P1_01_Clim_chauffage : bascule jour/nuit passee de 07h30 a 06h00 (06h00 <-> 21h00) -->
+
+<!-- [2026-12-29] References timers renommees sans _10mn (duration 00:30:00). -->

@@ -145,9 +145,10 @@
     state: >
       {% set vs = states('sensor.all_standby_quotidien_um') | float(0) %}
       {% set tl = states('sensor.prise_tete_de_lit_chambre_quotidien_um') | float(0) %}
+      {% set tlb = states('sensor.prise_tete_de_lit_bureau_quotidien_um') | float(0) %}
       {% set ch = states('sensor.prise_salon_chargeur_nous_quotidien_um') | float(0) %}
       {% set hr = states('sensor.prise_horloge_ikea_quotidien_um') | float(0) %}
-      {{ (vs + tl + ch + hr) | round(3) }}
+      {{ (vs + tl + tlb + ch + hr) | round(3) }}
 
   # ╭──────────────────────────────────────────────────────────────────────╮
   # │    MAX DYNAMIQUE (axe Y des barres + 0.5 kWh buffer)                 │
@@ -196,3 +197,4 @@
 # [L77-82] P1 UM Pôle 4 Chauffage : _quotidien_um → _quotidien_um (×6)
 # [Pôle 6] eclairage_total_group_quotidien_um → eclairage_total_unit_quotidien_kwh_tpl (source P3_TPL_AMHQ_3_TOTAL)
 # [2026-12-06] R89.3 : alignement commentaire slug sur unique_id
+# [2026-12-24] P0/L2C1 : ajout sensor.prise_tete_de_lit_bureau_quotidien_um dans diag_poste_autre_quotidien
