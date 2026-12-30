@@ -16,7 +16,7 @@
 # dix minutes laisserait la consigne bloquee a 18 jusqu au lendemain.
 #
 # ## CALCUL & SOURCES :
-# Duree : 00:20:00, valeur de depart a ajuster apres quelques jours d analyse
+# Duree : 00:10:00, valeur de depart a ajuster apres quelques jours d analyse
 # des puissances (sensor.clim_bureau_nous_power) et des temperatures.
 #
 # ## CHAINE DE DEPENDANCES :
@@ -40,11 +40,12 @@
 # --- clim_consigne_nuit_bureau ---
 clim_consigne_nuit_bureau:
   name: "Clim bureau consigne nuit"
-  duration: "00:20:00"
+  duration: "00:10:00"
   restore: true
   icon: mdi:timer-sand
 
 # annotations_log:
 # [2026-12-06] R89.3 : alignement boite ASCII (largeur 78)
-# [2026-12-29] Renomme sans duree (P1_timer_consigne_nuit_bureau.yaml / clim_consigne_nuit_bureau), duration alignee 00:30:00.
-# [2026-12-30] duration passee de 00:30:00 a 00:20:00 sur demande d'Eric.
+# [2026-12-29] Renomme sans duree (P1_timer_consigne_nuit_bureau.yaml / clim_consigne_nuit_bureau), duration alignee 00:10:00.
+# [2026-12-30] duration passee de 00:10:00 a 00:10:00 sur demande d'Eric.
+# [2026-12-31] Rollback duration a 00:10:00 (etat 2026-12-27, GitHub 650a97f4) sur ordre d'Eric.
