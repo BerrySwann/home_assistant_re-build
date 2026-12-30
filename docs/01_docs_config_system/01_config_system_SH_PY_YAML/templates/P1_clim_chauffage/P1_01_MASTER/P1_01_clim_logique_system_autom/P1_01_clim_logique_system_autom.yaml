@@ -185,7 +185,7 @@
     - name: "Offset Salon"
       unique_id: offset_salon
       unit_of_measurement: "°C"
-      state: "0.3"
+      state: "0.5"
       device_class: temperature
       icon: "mdi:tune-vertical"
 
@@ -701,3 +701,4 @@
 # [2026-12-29] correction_script_salon passe de 3 a 2 (P1_01_MASTER) sur demande d'Eric.
 # [2026-12-29] temperature_corrige_salon : retrait du + 1 ; max_chaud_hiver passe de 22 a 21 (et replis float(21) salon/bureau/chambre) sur demande d'Eric.
 # [2026-12-29] correction_temperature_bureau et correction_temperature_chambre passes de 1 a 2 (salon reste 1) sur demande d'Eric.
+# [2026-12-30] offset_salon aligne sur la prod (0.3 -> 0.5, P1_01_MASTER) sur ordre d'Eric.

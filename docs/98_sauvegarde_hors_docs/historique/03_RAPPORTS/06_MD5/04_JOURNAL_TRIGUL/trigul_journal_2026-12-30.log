@@ -1,0 +1,130 @@
+22:16:38.069 | INFO      | LANCEUR        | DEBUT du trigul, python 3.14.7, journal C:\Users\Berry Swann\Documents\ReBuild\historique\03_RAPPORTS\06_MD5\04_JOURNAL_TRIGUL\trigul_journal_2026-12-30.log
+22:16:38.074 | INFO      | LANCEUR        | H: accessible : True
+22:16:38.076 | INFO      | A_arbres       | DEBUT C:\Users\Berry Swann\Documents\ReBuild\docs\04_docs_scripts\04_docs_scripts_SH\hermes_audit_md5_trigul_3md\hermes_audit_trigul_arbres.py
+22:16:52.933 | INFO      | A_arbres       | FIN code de retour 0 en 14.9 s, 3 lignes de sortie
+22:16:52.935 | SORTIE    | A_arbres       | RESULTAT : 1490 chemins ; SYNC 1084 ; a traiter 22 ; ecarts attendus 384 ; erreurs du script 0
+22:16:52.937 | SORTIE    | A_arbres       | rapport : C:\Users\Berry Swann\Documents\ReBuild\historique\03_RAPPORTS\06_MD5\00_VERIF_FINAL_TRIGUL_ARBRES\trigul_arbres_2026-12-30.txt
+22:16:52.938 | SORTIE    | A_arbres       | rapport html : C:\Users\Berry Swann\Documents\ReBuild\historique\03_RAPPORTS\06_MD5\00_VERIF_FINAL_TRIGUL_ARBRES\trigul_arbres_2026-12-30.html
+22:16:52.939 | INFO      | A_arbres       | rapport ecrit 70804 octets : C:\Users\Berry Swann\Documents\ReBuild\historique\03_RAPPORTS\06_MD5\00_VERIF_FINAL_TRIGUL_ARBRES\trigul_arbres_2026-12-30.txt
+22:16:52.946 | INFO      | A_arbres       | rapport ecrit 402429 octets : C:\Users\Berry Swann\Documents\ReBuild\historique\03_RAPPORTS\06_MD5\00_VERIF_FINAL_TRIGUL_ARBRES\trigul_arbres_2026-12-30.html
+22:16:52.947 | OK        | A_arbres       | verdict de l etape
+22:16:52.949 | INFO      | B1_profond     | DEBUT C:\Users\Berry Swann\Documents\ReBuild\docs\04_docs_scripts\04_docs_scripts_SH\hermes_audit_md5_trigul_3md\hermes_audit_md5_trigul_unitaire.py
+22:16:53.971 | INFO      | B1_profond     | FIN code de retour 0 en 1.0 s, 26 lignes de sortie
+22:16:53.973 | SORTIE    | B1_profond     | DIFFERENT                | 1788118118362  | prod=E8C9BFC8 local=0089CFDE | P0_Energie\Histo_linky_quotidien\Histo_linky_quotidien.yaml | A - [P0] Histo Linky quotidien + Ecart J-1
+22:16:53.974 | SORTIE    | B1_profond     | DIFFERENT                | 1791401998919  | prod=E19494F3 local=8F7583CE | P1_03_Chauffage_salle_de_bain\F_SDB_seche_serviettes_decompte_2h_timer\F_SDB_seche_serviettes_decompte_2h_timer.yaml | F - SD
+22:16:53.976 | SORTIE    | B1_profond     | 
+22:16:53.977 | SORTIE    | B1_profond     | [SCRIPTS] statut | nom | prod | local | fichier local
+22:16:53.979 | SORTIE    | B1_profond     | rapport : C:\Users\Berry Swann\Documents\ReBuild\historique\03_RAPPORTS\06_MD5\01_TRIGUL_PROFOND\trigul_profond_2026-12-30.txt 744D6011
+22:16:53.980 | INFO      | B1_profond     | rapport ecrit 18232 octets : C:\Users\Berry Swann\Documents\ReBuild\historique\03_RAPPORTS\06_MD5\01_TRIGUL_PROFOND\trigul_profond_2026-12-30.txt
+22:16:53.982 | OK        | B1_profond     | verdict de l etape
+22:16:53.983 | INFO      | C_emplacements | DEBUT C:\Users\Berry Swann\Documents\ReBuild\docs\04_docs_scripts\04_docs_scripts_SH\Verif_emplacements\Verif_emplacements.py
+22:16:55.977 | INFO      | C_emplacements | FIN code de retour 0 en 2.0 s, 4 lignes de sortie
+22:16:55.978 | SORTIE    | C_emplacements | rapport : C:\Users\Berry Swann\Documents\ReBuild\historique\03_RAPPORTS\06_MD5\03_VERIF_EMPLACEMENTS\verif_emplacements_2026-12-30.txt
+22:16:55.980 | SORTIE    | C_emplacements | GitHub : commit 87c914ae du 2026-12-30T21:16:27Z (HAOS MANUEL-backup: 2026-12-30 22:16:27 CET (HA 2026.12.4))
+22:16:55.981 | SORTIE    | C_emplacements | ANOMALIES : x 20
+22:16:55.982 | SORTIE    | C_emplacements | RESULTAT : 117 fichiers suivis - PROD 8 - SYNC 109 - presents ailleurs qu en local 12 - structure non conforme 0
+22:16:55.983 | INFO      | C_emplacements | rapport ecrit 21144 octets : C:\Users\Berry Swann\Documents\ReBuild\historique\03_RAPPORTS\06_MD5\03_VERIF_EMPLACEMENTS\verif_emplacements_2026-12-30.txt
+22:16:55.990 | OK        | C_emplacements | verdict de l etape
+22:16:55.991 | INFO      | D_prod_fonctionnelle | DEBUT C:\Users\Berry Swann\Documents\ReBuild\docs\04_docs_scripts\04_docs_scripts_SH\Check_prod_fonctionnelle\Check_prod_fonctionnelle.py
+22:17:09.590 | INFO      | D_prod_fonctionnelle | FIN code de retour 1 en 13.6 s, 197 lignes de sortie
+22:17:09.591 | SORTIE    | D_prod_fonctionnelle | IMAGES du dashboard : OK - 18 attendues, 18 presentes
+22:17:09.592 | SORTIE    | D_prod_fonctionnelle | DERIVE : aucun element inconnu a la racine de H:
+22:17:09.594 | SORTIE    | D_prod_fonctionnelle | RESULTAT : palier1=ECART palier2=OK images=OK derive=0
+22:17:09.595 | SORTIE    | D_prod_fonctionnelle | qualite prod : 1329 fichier(s) texte, octets de controle=0, YAML invalide=0, BOM=30 -> OK
+22:17:09.596 | SORTIE    | D_prod_fonctionnelle | rapport : C:\Users\Berry Swann\Documents\ReBuild\historique\03_RAPPORTS\06_MD5\06_PROD_FONCTIONNELLE\prod_fonctionnelle_2026-12-30.txt
+22:17:09.598 | ECHEC     | D_prod_fonctionnelle | code de retour 1 (0 attendu)
+22:17:09.599 | INFO      | D_prod_fonctionnelle | rapport ecrit 18475 octets : C:\Users\Berry Swann\Documents\ReBuild\historique\03_RAPPORTS\06_MD5\06_PROD_FONCTIONNELLE\prod_fonctionnelle_2026-12-30.txt
+22:17:09.606 | ATTENTION | D_prod_fonctionnelle | la sortie contient "ECART" : resultat partiel
+22:17:09.607 | ECHEC     | D_prod_fonctionnelle | verdict de l etape
+22:17:09.609 | OK        | SYNTHESE       | A_arbres
+22:17:09.610 | OK        | SYNTHESE       | B1_profond
+22:17:09.611 | OK        | SYNTHESE       | C_emplacements
+22:17:09.613 | ECHEC     | SYNTHESE       | D_prod_fonctionnelle
+22:17:09.614 | INFO      | LANCEUR        | FIN DU LANCEUR - code 1
+22:17:22.577 | NOTE      | B2_categories_ha | 15 categories automation, 0 script ; ecrit categories_ha_2026-12-30.txt
+22:18:28.683 | INFO      | LANCEUR        | DEBUT du trigul, python 3.14.7, journal C:\Users\Berry Swann\Documents\ReBuild\historique\03_RAPPORTS\06_MD5\04_JOURNAL_TRIGUL\trigul_journal_2026-12-30.log
+22:18:28.686 | INFO      | LANCEUR        | H: accessible : True
+22:18:28.687 | INFO      | A_arbres       | DEBUT C:\Users\Berry Swann\Documents\ReBuild\docs\04_docs_scripts\04_docs_scripts_SH\hermes_audit_md5_trigul_3md\hermes_audit_trigul_arbres.py
+22:18:39.081 | INFO      | A_arbres       | FIN code de retour 0 en 10.4 s, 3 lignes de sortie
+22:18:39.082 | SORTIE    | A_arbres       | RESULTAT : 1490 chemins ; SYNC 1084 ; a traiter 22 ; ecarts attendus 384 ; erreurs du script 0
+22:18:39.084 | SORTIE    | A_arbres       | rapport : C:\Users\Berry Swann\Documents\ReBuild\historique\03_RAPPORTS\06_MD5\00_VERIF_FINAL_TRIGUL_ARBRES\trigul_arbres_2026-12-30.txt
+22:18:39.085 | SORTIE    | A_arbres       | rapport html : C:\Users\Berry Swann\Documents\ReBuild\historique\03_RAPPORTS\06_MD5\00_VERIF_FINAL_TRIGUL_ARBRES\trigul_arbres_2026-12-30.html
+22:18:39.087 | INFO      | A_arbres       | rapport ecrit 70804 octets : C:\Users\Berry Swann\Documents\ReBuild\historique\03_RAPPORTS\06_MD5\00_VERIF_FINAL_TRIGUL_ARBRES\trigul_arbres_2026-12-30.txt
+22:18:39.095 | INFO      | A_arbres       | rapport ecrit 402429 octets : C:\Users\Berry Swann\Documents\ReBuild\historique\03_RAPPORTS\06_MD5\00_VERIF_FINAL_TRIGUL_ARBRES\trigul_arbres_2026-12-30.html
+22:18:39.096 | OK        | A_arbres       | verdict de l etape
+22:18:39.097 | INFO      | B1_profond     | DEBUT C:\Users\Berry Swann\Documents\ReBuild\docs\04_docs_scripts\04_docs_scripts_SH\hermes_audit_md5_trigul_3md\hermes_audit_md5_trigul_unitaire.py
+22:18:39.862 | INFO      | B1_profond     | FIN code de retour 0 en 0.8 s, 26 lignes de sortie
+22:18:39.864 | SORTIE    | B1_profond     | DIFFERENT                | 1788118118362  | prod=E8C9BFC8 local=0089CFDE | P0_Energie\Histo_linky_quotidien\Histo_linky_quotidien.yaml | A - [P0] Histo Linky quotidien + Ecart J-1
+22:18:39.865 | SORTIE    | B1_profond     | DIFFERENT                | 1791401998919  | prod=E19494F3 local=8F7583CE | P1_03_Chauffage_salle_de_bain\F_SDB_seche_serviettes_decompte_2h_timer\F_SDB_seche_serviettes_decompte_2h_timer.yaml | F - SD
+22:18:39.866 | SORTIE    | B1_profond     | 
+22:18:39.868 | SORTIE    | B1_profond     | [SCRIPTS] statut | nom | prod | local | fichier local
+22:18:39.869 | SORTIE    | B1_profond     | rapport : C:\Users\Berry Swann\Documents\ReBuild\historique\03_RAPPORTS\06_MD5\01_TRIGUL_PROFOND\trigul_profond_2026-12-30.txt 58BA8E35
+22:18:39.870 | INFO      | B1_profond     | rapport ecrit 18232 octets : C:\Users\Berry Swann\Documents\ReBuild\historique\03_RAPPORTS\06_MD5\01_TRIGUL_PROFOND\trigul_profond_2026-12-30.txt
+22:18:39.872 | OK        | B1_profond     | verdict de l etape
+22:18:39.873 | INFO      | C_emplacements | DEBUT C:\Users\Berry Swann\Documents\ReBuild\docs\04_docs_scripts\04_docs_scripts_SH\Verif_emplacements\Verif_emplacements.py
+22:18:42.481 | INFO      | C_emplacements | FIN code de retour 0 en 2.6 s, 4 lignes de sortie
+22:18:42.483 | SORTIE    | C_emplacements | rapport : C:\Users\Berry Swann\Documents\ReBuild\historique\03_RAPPORTS\06_MD5\03_VERIF_EMPLACEMENTS\verif_emplacements_2026-12-30.txt
+22:18:42.484 | SORTIE    | C_emplacements | GitHub : commit 87c914ae du 2026-12-30T21:16:27Z (HAOS MANUEL-backup: 2026-12-30 22:16:27 CET (HA 2026.12.4))
+22:18:42.485 | SORTIE    | C_emplacements | ANOMALIES : x 20
+22:18:42.487 | SORTIE    | C_emplacements | RESULTAT : 117 fichiers suivis - PROD 8 - SYNC 109 - presents ailleurs qu en local 12 - structure non conforme 0
+22:18:42.488 | INFO      | C_emplacements | rapport ecrit 21144 octets : C:\Users\Berry Swann\Documents\ReBuild\historique\03_RAPPORTS\06_MD5\03_VERIF_EMPLACEMENTS\verif_emplacements_2026-12-30.txt
+22:18:42.495 | OK        | C_emplacements | verdict de l etape
+22:18:42.496 | INFO      | D_prod_fonctionnelle | DEBUT C:\Users\Berry Swann\Documents\ReBuild\docs\04_docs_scripts\04_docs_scripts_SH\Check_prod_fonctionnelle\Check_prod_fonctionnelle.py
+22:18:54.874 | INFO      | D_prod_fonctionnelle | FIN code de retour 1 en 12.4 s, 197 lignes de sortie
+22:18:54.876 | SORTIE    | D_prod_fonctionnelle | IMAGES du dashboard : OK - 18 attendues, 18 presentes
+22:18:54.877 | SORTIE    | D_prod_fonctionnelle | DERIVE : aucun element inconnu a la racine de H:
+22:18:54.878 | SORTIE    | D_prod_fonctionnelle | RESULTAT : palier1=ECART palier2=OK images=OK derive=0
+22:18:54.880 | SORTIE    | D_prod_fonctionnelle | qualite prod : 1329 fichier(s) texte, octets de controle=0, YAML invalide=0, BOM=30 -> OK
+22:18:54.881 | SORTIE    | D_prod_fonctionnelle | rapport : C:\Users\Berry Swann\Documents\ReBuild\historique\03_RAPPORTS\06_MD5\06_PROD_FONCTIONNELLE\prod_fonctionnelle_2026-12-30.txt
+22:18:54.882 | ECHEC     | D_prod_fonctionnelle | code de retour 1 (0 attendu)
+22:18:54.883 | INFO      | D_prod_fonctionnelle | rapport ecrit 18475 octets : C:\Users\Berry Swann\Documents\ReBuild\historique\03_RAPPORTS\06_MD5\06_PROD_FONCTIONNELLE\prod_fonctionnelle_2026-12-30.txt
+22:18:54.890 | ATTENTION | D_prod_fonctionnelle | la sortie contient "ECART" : resultat partiel
+22:18:54.892 | ECHEC     | D_prod_fonctionnelle | verdict de l etape
+22:18:54.893 | OK        | SYNTHESE       | A_arbres
+22:18:54.894 | OK        | SYNTHESE       | B1_profond
+22:18:54.895 | OK        | SYNTHESE       | C_emplacements
+22:18:54.897 | ECHEC     | SYNTHESE       | D_prod_fonctionnelle
+22:18:54.898 | INFO      | LANCEUR        | FIN DU LANCEUR - code 1
+22:23:50.732 | INFO      | LANCEUR        | DEBUT du trigul, python 3.14.7, journal C:\Users\Berry Swann\Documents\ReBuild\historique\03_RAPPORTS\06_MD5\04_JOURNAL_TRIGUL\trigul_journal_2026-12-30.log
+22:23:50.735 | INFO      | LANCEUR        | H: accessible : True
+22:23:50.736 | INFO      | A_arbres       | DEBUT C:\Users\Berry Swann\Documents\ReBuild\docs\04_docs_scripts\04_docs_scripts_SH\hermes_audit_md5_trigul_3md\hermes_audit_trigul_arbres.py
+22:24:01.281 | INFO      | A_arbres       | FIN code de retour 0 en 10.5 s, 3 lignes de sortie
+22:24:01.283 | SORTIE    | A_arbres       | RESULTAT : 1490 chemins ; SYNC 1082 ; a traiter 24 ; ecarts attendus 384 ; erreurs du script 0
+22:24:01.284 | SORTIE    | A_arbres       | rapport : C:\Users\Berry Swann\Documents\ReBuild\historique\03_RAPPORTS\06_MD5\00_VERIF_FINAL_TRIGUL_ARBRES\trigul_arbres_2026-12-30.txt
+22:24:01.285 | SORTIE    | A_arbres       | rapport html : C:\Users\Berry Swann\Documents\ReBuild\historique\03_RAPPORTS\06_MD5\00_VERIF_FINAL_TRIGUL_ARBRES\trigul_arbres_2026-12-30.html
+22:24:01.287 | INFO      | A_arbres       | rapport ecrit 71248 octets : C:\Users\Berry Swann\Documents\ReBuild\historique\03_RAPPORTS\06_MD5\00_VERIF_FINAL_TRIGUL_ARBRES\trigul_arbres_2026-12-30.txt
+22:24:01.294 | INFO      | A_arbres       | rapport ecrit 403267 octets : C:\Users\Berry Swann\Documents\ReBuild\historique\03_RAPPORTS\06_MD5\00_VERIF_FINAL_TRIGUL_ARBRES\trigul_arbres_2026-12-30.html
+22:24:01.295 | OK        | A_arbres       | verdict de l etape
+22:24:01.296 | INFO      | B1_profond     | DEBUT C:\Users\Berry Swann\Documents\ReBuild\docs\04_docs_scripts\04_docs_scripts_SH\hermes_audit_md5_trigul_3md\hermes_audit_md5_trigul_unitaire.py
+22:24:02.041 | INFO      | B1_profond     | FIN code de retour 0 en 0.7 s, 24 lignes de sortie
+22:24:02.043 | SORTIE    | B1_profond     | 
+22:24:02.044 | SORTIE    | B1_profond     | [AUTOMATIONS] statut | id | prod | local | fichier local | alias
+22:24:02.045 | SORTIE    | B1_profond     | 
+22:24:02.047 | SORTIE    | B1_profond     | [SCRIPTS] statut | nom | prod | local | fichier local
+22:24:02.048 | SORTIE    | B1_profond     | rapport : C:\Users\Berry Swann\Documents\ReBuild\historique\03_RAPPORTS\06_MD5\01_TRIGUL_PROFOND\trigul_profond_2026-12-30.txt 24BBE5EE
+22:24:02.049 | INFO      | B1_profond     | rapport ecrit 18232 octets : C:\Users\Berry Swann\Documents\ReBuild\historique\03_RAPPORTS\06_MD5\01_TRIGUL_PROFOND\trigul_profond_2026-12-30.txt
+22:24:02.051 | OK        | B1_profond     | verdict de l etape
+22:24:02.052 | INFO      | C_emplacements | DEBUT C:\Users\Berry Swann\Documents\ReBuild\docs\04_docs_scripts\04_docs_scripts_SH\Verif_emplacements\Verif_emplacements.py
+22:24:03.983 | INFO      | C_emplacements | FIN code de retour 0 en 1.9 s, 4 lignes de sortie
+22:24:03.984 | SORTIE    | C_emplacements | rapport : C:\Users\Berry Swann\Documents\ReBuild\historique\03_RAPPORTS\06_MD5\03_VERIF_EMPLACEMENTS\verif_emplacements_2026-12-30.txt
+22:24:03.986 | SORTIE    | C_emplacements | GitHub : commit 87c914ae du 2026-12-30T21:16:27Z (HAOS MANUEL-backup: 2026-12-30 22:16:27 CET (HA 2026.12.4))
+22:24:03.987 | SORTIE    | C_emplacements | ANOMALIES : x 21
+22:24:03.988 | SORTIE    | C_emplacements | RESULTAT : 117 fichiers suivis - GITHUB 1 - PROD 8 - SYNC 108 - presents ailleurs qu en local 12 - structure non conforme 0
+22:24:03.990 | INFO      | C_emplacements | rapport ecrit 21158 octets : C:\Users\Berry Swann\Documents\ReBuild\historique\03_RAPPORTS\06_MD5\03_VERIF_EMPLACEMENTS\verif_emplacements_2026-12-30.txt
+22:24:03.996 | OK        | C_emplacements | verdict de l etape
+22:24:03.998 | INFO      | D_prod_fonctionnelle | DEBUT C:\Users\Berry Swann\Documents\ReBuild\docs\04_docs_scripts\04_docs_scripts_SH\Check_prod_fonctionnelle\Check_prod_fonctionnelle.py
+22:24:16.162 | INFO      | D_prod_fonctionnelle | FIN code de retour 1 en 12.2 s, 197 lignes de sortie
+22:24:16.163 | SORTIE    | D_prod_fonctionnelle | IMAGES du dashboard : OK - 18 attendues, 18 presentes
+22:24:16.164 | SORTIE    | D_prod_fonctionnelle | DERIVE : aucun element inconnu a la racine de H:
+22:24:16.166 | SORTIE    | D_prod_fonctionnelle | RESULTAT : palier1=ECART palier2=OK images=OK derive=0
+22:24:16.167 | SORTIE    | D_prod_fonctionnelle | qualite prod : 1329 fichier(s) texte, octets de controle=0, YAML invalide=0, BOM=30 -> OK
+22:24:16.168 | SORTIE    | D_prod_fonctionnelle | rapport : C:\Users\Berry Swann\Documents\ReBuild\historique\03_RAPPORTS\06_MD5\06_PROD_FONCTIONNELLE\prod_fonctionnelle_2026-12-30.txt
+22:24:16.169 | ECHEC     | D_prod_fonctionnelle | code de retour 1 (0 attendu)
+22:24:16.171 | INFO      | D_prod_fonctionnelle | rapport ecrit 18460 octets : C:\Users\Berry Swann\Documents\ReBuild\historique\03_RAPPORTS\06_MD5\06_PROD_FONCTIONNELLE\prod_fonctionnelle_2026-12-30.txt
+22:24:16.177 | ATTENTION | D_prod_fonctionnelle | la sortie contient "ECART" : resultat partiel
+22:24:16.178 | ECHEC     | D_prod_fonctionnelle | verdict de l etape
+22:24:16.179 | OK        | SYNTHESE       | A_arbres
+22:24:16.180 | OK        | SYNTHESE       | B1_profond
+22:24:16.182 | OK        | SYNTHESE       | C_emplacements
+22:24:16.183 | ECHEC     | SYNTHESE       | D_prod_fonctionnelle
+22:24:16.184 | INFO      | LANCEUR        | FIN DU LANCEUR - code 1

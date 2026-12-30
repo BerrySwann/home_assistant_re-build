@@ -15,7 +15,7 @@
 
 - id: '1791401998919'
   alias: F - SDB - SECHE-SERVIETTES - DECOMPTE 2 H (timer)
-  description: 'Securite de duree du seche-serviettes de la salle de bain : timer.seche_serviettes_sdb_2h est lance quand la puissance de la prise depasse 50 W (timer persistant), annule quand la prise passe sur arret, et a la fin d''un timer (2 h, ou 10 min de rattrapage) coupe la prise, notifie, attend 1 min puis remet la prise en marche (veille). Le timer survit a un redemarrage de HA (restore). Decision Eric 2026-10-07.'
+  description: 'Securite de duree du seche-serviettes de la salle de bain : timer.seche_serviettes_sdb_2h est lance quand la puissance de la prise depasse 50 W (timer persistant), annule quand la prise passe sur arret, et a la fin d''un timer (2 h, ou 10 min de rattrapage) coupe la prise, notifie, attend 1 min puis remet la prise en marche (veille). Le timer survit a un redemarrage de HA (restore). Decision Eric 2026-10-07. Remplace l''ancienne automation F (delay 2 h), supprimee le 2026-12-29.'
   triggers:
   - above: 50
     alias: 'Chauffe detectee : puissance superieure a 50 W'
@@ -87,3 +87,4 @@
 
 # annotations_log:
 # [2026-12-29] P1_03_Chauffage_salle_de_bain : renommee G -> F apres suppression de l'ancien doublon F (delay 2 h)
+# [2026-12-30] P1_03_Chauffage_salle_de_bain : description alignee sur la prod (ajout "Remplace l'ancienne automation F (delay 2 h), supprimee le 2026-12-29.")

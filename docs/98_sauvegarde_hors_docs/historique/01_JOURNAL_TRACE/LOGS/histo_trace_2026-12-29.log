@@ -19,3 +19,20 @@
 21:45:33.356 | DEBUT      | export_5B          | 
 21:45:33.463 | FIN        | export_5B          | OK verifie racine H:
 21:45:41.640 | DEBUT      | push_docs          | 
+21:46:17.972 | FIN        | push_docs          | OK Push_5C exec OK
+21:46:18.029 | DEBUT      | controles_6G       | 
+21:46:18.243 | FIN        | controles_6G       | OK execute
+21:46:18.297 | DEBUT      | controles_6H       | 
+21:46:31.440 | FIN        | controles_6H       | OK execute
+21:46:31.496 | DEBUT      | verif_headers      | 
+21:46:31.658 | FIN        | verif_headers      | OK execute
+21:46:31.714 | DEBUT      | controles_6F       | 
+21:46:31.949 | FIN        | controles_6F       | OK execute
+21:46:44.396 | DEBUT      | notification       | 
+21:46:44.453 | FIN        | notification       | OK notify.mobile_app_eric envoyee
+21:46:44.509 | DEBUT      | lumieres           | 
+21:47:03.937 | FIN        | lumieres           | OK Hue Sync coupe API pont + 3 Hue Play off confirme
+21:47:03.998 | DEBUT      | automation_on      | 
+21:47:04.053 | FIN        | automation_on      | OK automation.nouvelle_automatisation on confirme
+21:47:04.106 | FIN        | arret_pc           | OK arret programme (300 s)
+21:47:04.162 | SEQ_FIN    | SEQUENCE           | fin de sequence

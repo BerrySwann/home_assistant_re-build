@@ -2254,17 +2254,15 @@
   actions:
   - variables:
       linky_j1: "{% set dw_raw = state_attr('sensor.linky_25481620821301_consumption',
-        'dailyweek') %}\n{% set dw = dw_raw.split(',') if dw_raw is string else (dw_raw
-        or []) %}\n{% set vals = state_attr('sensor.linky_25481620821301_consumption',
-        'daily') or [] %}\n{% set target_iso = (now() - timedelta(days=1)).strftime('%Y-%m-%d')
-        %}\n{% set ns = namespace(found=0) %}\n{% for i in range([dw | length, vals
+        'dailyweek') %} {% set dw = dw_raw.split(',') if dw_raw is string else (dw_raw
+        or []) %} {% set vals = state_attr('sensor.linky_25481620821301_consumption',
+        'daily') or [] %} {% set target_iso = (now() - timedelta(days=1)).strftime('%Y-%m-%d')
+        %} {% set ns = namespace(found=0) %} {% for i in range([dw | length, vals
         | length] | min) %}\n  {% if (dw[i] | string).split('T')[0] == target_iso
         %}\n    {% set ns.found = vals[i] | float(0) %}\n  {% endif %}\n{% endfor
-        %}\n{{ ns.found }}"
+        %} {{ ns.found }}"
       nodon_j1: '{{ state_attr(''sensor.genelec_appart_quotidien_um'', ''last_period'')
-        | float(0) | round(2) }}
-
-        '
+        | float(0) | round(2) }}'
       date_j1: '{{ (now() - timedelta(days=1)).strftime(''%d/%m'') }}'
   - if:
     - condition: template
@@ -2274,17 +2272,13 @@
       target:
         entity_id: notify.log_linky_histo
       data:
-        message: '{{ date_j1 }} | Linky : {{ linky_j1 | round(2) }} kWh
-
-          '
+        message: '{{ date_j1 }} | Linky : {{ linky_j1 | round(2) }} kWh'
     else:
     - action: notify.send_message
       target:
         entity_id: notify.log_linky_histo
       data:
-        message: '{{ date_j1 }} | Linky : 0.00 kWh (MANQUANT)
-
-          '
+        message: '{{ date_j1 }} | Linky : 0.00 kWh (MANQUANT)'
   - if:
     - condition: template
       value_template: '{{ linky_j1 > 0 }}'
@@ -2296,9 +2290,7 @@
         message: '{% set ecart = (linky_j1 - nodon_j1) | round(2) %} {% set pct =
           ((ecart / linky_j1) * 100) | round(1) if linky_j1 > 0 else 0 %} {{ date_j1
           }} | Linky: {{ linky_j1 | round(2) }} kWh | Nodon: {{ nodon_j1 }} kWh |
-          Ecart: {{ ecart }} ({{ pct }}%)
-
-          '
+          Ecart: {{ ecart }} ({{ pct }}%)'
   mode: single
 - id: '1788118227600'
   alias: B - [P0] Histo Nodon quotidien

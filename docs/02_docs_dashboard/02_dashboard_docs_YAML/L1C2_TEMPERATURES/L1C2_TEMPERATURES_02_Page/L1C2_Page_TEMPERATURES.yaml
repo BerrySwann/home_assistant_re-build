@@ -800,7 +800,7 @@ sections:
               card_mod:
                 style: "ha-card {\n  background: none !important;\n  box-shadow: none\
                   \ !important;\n  border: none !important;\n  padding-bottom: 4px\
-                  \ !important;\n}\n#graph-wrapper, #chart, .apexcharts-canvas {\n\
+                  \ !important;\n  --apexcharts-card-header-state-font-size: 1.7em;\n}\n#graph-wrapper, #chart, .apexcharts-canvas {\n\
                   \  display: none !important;\n  height: 0 !important;\n}\n"
       - attributes:
           label: Humidité
@@ -898,7 +898,7 @@ sections:
               card_mod:
                 style: "ha-card {\n  background: none !important;\n  box-shadow: none\
                   \ !important;\n  border: none !important;\n  padding-bottom: 4px\
-                  \ !important;\n}\n#graph-wrapper, #chart, .apexcharts-canvas {\n\
+                  \ !important;\n  --apexcharts-card-header-state-font-size: 1.7em;\n}\n#graph-wrapper, #chart, .apexcharts-canvas {\n\
                   \  display: none !important;\n  height: 0 !important;\n}\n"
   - type: custom:stack-in-card
     mode: vertical

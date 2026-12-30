@@ -40,7 +40,7 @@
 # --- clim_consigne_nuit_salon ---
 clim_consigne_nuit_salon:
   name: "Clim salon consigne nuit"
-  duration: "00:20:00"
+  duration: "00:10:00"
   restore: true
   icon: mdi:timer-sand
 

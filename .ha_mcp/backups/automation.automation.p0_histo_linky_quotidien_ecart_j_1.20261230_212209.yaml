@@ -1,0 +1,67 @@
+# ha_mcp_backup
+schema_version: 1
+domain: automation
+entity_id: automation.p0_histo_linky_quotidien_ecart_j_1
+captured: '2026-12-30T21:22:09.766890+00:00'
+tool: ha_config_set_automation
+config:
+  id: '1788118118362'
+  alias: A - [P0] Histo Linky quotidien + Ecart J-1
+  description: 'A 23h59, logue la conso Linky J-1 (recherche par date YYYY-MM-DD dans
+    dailyweek/daily) dans linky_histo.txt. Si J-1 absent ou 0 (Enedis pas encore publie)
+    : ecrit "(MANQUANT)" pour rattrapage par auto D. Si > 0 : calcule et logue aussi
+    l''ecart Linky/Nodon dans ecart_histo.txt.'
+  triggers:
+  - alias: 'HORAIRE : EXECUTION 23H59'
+    trigger: time
+    at: '23:59:00'
+  conditions: []
+  actions:
+  - variables:
+      linky_j1: "{% set dw_raw = state_attr('sensor.linky_25481620821301_consumption',\
+        \ 'dailyweek') %}\n{% set dw = dw_raw.split(',') if dw_raw is string else\
+        \ (dw_raw or []) %}\n{% set vals = state_attr('sensor.linky_25481620821301_consumption',\
+        \ 'daily') or [] %}\n{% set target_iso = (now() - timedelta(days=1)).strftime('%Y-%m-%d')\
+        \ %}\n{% set ns = namespace(found=0) %}\n{% for i in range([dw | length, vals\
+        \ | length] | min) %}\n  {% if (dw[i] | string).split('T')[0] == target_iso\
+        \ %}\n    {% set ns.found = vals[i] | float(0) %}\n  {% endif %}\n{% endfor\
+        \ %}\n{{ ns.found }}"
+      nodon_j1: '{{ state_attr(''sensor.genelec_appart_quotidien_um'', ''last_period'')
+        | float(0) | round(2) }}
+
+        '
+      date_j1: '{{ (now() - timedelta(days=1)).strftime(''%d/%m'') }}'
+  - if:
+    - condition: template
+      value_template: '{{ linky_j1 > 0 }}'
+    then:
+    - action: notify.send_message
+      target:
+        entity_id: notify.log_linky_histo
+      data:
+        message: '{{ date_j1 }} | Linky : {{ linky_j1 | round(2) }} kWh
+
+          '
+    else:
+    - action: notify.send_message
+      target:
+        entity_id: notify.log_linky_histo
+      data:
+        message: '{{ date_j1 }} | Linky : 0.00 kWh (MANQUANT)
+
+          '
+  - if:
+    - condition: template
+      value_template: '{{ linky_j1 > 0 }}'
+    then:
+    - action: notify.send_message
+      target:
+        entity_id: notify.log_ecart_histo
+      data:
+        message: '{% set ecart = (linky_j1 - nodon_j1) | round(2) %} {% set pct =
+          ((ecart / linky_j1) * 100) | round(1) if linky_j1 > 0 else 0 %} {{ date_j1
+          }} | Linky: {{ linky_j1 | round(2) }} kWh | Nodon: {{ nodon_j1 }} kWh |
+          Ecart: {{ ecart }} ({{ pct }}%)
+
+          '
+  mode: single
