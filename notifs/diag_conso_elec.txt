@@ -27692,3 +27692,4 @@ Home Assistant notifications (Log started: 2025-12-20T19:43:03.751958+00:00)
 [2] en [WIFI] | 31/12 18:30 | Hyg:1.55 | Cuis:1.48 | Froid:0.75 | Chauff:7.61 | Avg 4:411.4 | Multi:2.8 | Lum:0.57 | Autres:0.3 | Ti:20.9°C | Ext:10.98°C | DUT S/R/B/C:5.8/0.8/4.8/8.2
 [2] en [WIFI] | 31/12 18:45 | Hyg:1.55 | Cuis:1.48 | Froid:0.76 | Chauff:7.75 | Avg 4:413.3 | Multi:2.8 | Lum:0.58 | Autres:0.3 | Ti:20.9°C | Ext:10.98°C | DUT S/R/B/C:6.0/0.8/4.8/8.4
 [2] en [WIFI] | 31/12 19:00 | Hyg:1.55 | Cuis:1.48 | Froid:0.76 | Chauff:7.87 | Avg 4:414.1 | Multi:2.9 | Lum:0.59 | Autres:0.3 | Ti:20.9°C | Ext:10.61°C | DUT S/R/B/C:6.1/0.8/4.9/8.5
+[2] en [WIFI] | 31/12 19:15 | Hyg:1.55 | Cuis:1.48 | Froid:0.77 | Chauff:8.01 | Avg 4:416.2 | Multi:2.91 | Lum:0.61 | Autres:0.3 | Ti:21.0°C | Ext:10.61°C | DUT S/R/B/C:6.3/0.8/5.0/8.7
