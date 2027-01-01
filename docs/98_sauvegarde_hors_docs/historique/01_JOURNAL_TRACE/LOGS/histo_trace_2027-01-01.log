@@ -92,3 +92,42 @@
 16:42:04.740 | DEBUT      | export_5B          | check Dashboard_*.yaml
 16:42:04.832 | FIN        | export_5B          | OK deja a jour (Dashboard_2027_01_01.yaml, hist=30)
 16:42:04.888 | DEBUT      | push_docs          | qualite + copie_ref + Push_5C
+16:42:39.040 | FIN        | push_docs          | OK Check_qualite + Copie_ref + Push_5C + Check_XX executes
+16:42:45.857 | DEBUT      | controles_6B       | check_sous_context_ia
+16:42:46.489 | FIN        | controles_6B       | OK check_sous_context_ia execute
+16:42:46.542 | DEBUT      | controles_6C       | check_global_index
+16:42:46.918 | FIN        | controles_6C       | OK check_global_index execute
+16:42:46.972 | DEBUT      | controles_6D       | Verif_emplacements
+16:42:49.588 | FIN        | controles_6D       | OK Verif_emplacements execute
+16:42:49.643 | DEBUT      | controles_6E       | Verif_integrations_file
+16:42:49.779 | FIN        | controles_6E       | OK Verif_integrations_file execute
+16:42:49.832 | DEBUT      | controles_6G       | Check_DEPENDANCES
+16:42:50.011 | FIN        | controles_6G       | OK Check_DEPENDANCES execute
+16:42:50.066 | DEBUT      | controles_6H       | Check_prod_fonctionnelle
+16:43:02.607 | FIN        | controles_6H       | OK Check_prod_fonctionnelle execute
+16:43:02.738 | DEBUT      | verif_headers      | Verif_headers_yaml --erreurs
+16:43:02.901 | FIN        | verif_headers      | OK Verif_headers_yaml execute
+16:43:02.955 | NOTE       | tokens             | fin : inconnu (compteur non visible)
+16:43:03.010 | SEQ_FIN    | SEQUENCE           | fin de sequence
+21:00:34.573 | SEQ_DEBUT  | SEQUENCE           | histo-final
+21:00:34.631 | NOTE       | regles             | ANTIGRAVITY.md lu (MD5 69e32f69), skill et refs lus
+21:00:34.686 | NOTE       | menage             | definitif : oui (histo-final)
+21:00:34.742 | NOTE       | tokens             | inconnu (compteur non visible)
+21:00:34.801 | DEBUT      | automation_off     | 
+21:00:59.519 | FIN        | automation_off     | OK state=off confirme
+21:00:59.582 | DEBUT      | journal            | 
+21:00:59.736 | FIN        | journal            | OK histo_2027-01-01_s4.md (2620 o)
+21:00:59.791 | DEBUT      | sync_index         | 
+21:01:03.282 | FIN        | sync_index         | OK generateurs + Recap_index executes
+21:01:20.448 | DEBUT      | fusionne           | 
+21:01:20.585 | FIN        | fusionne           | OK S4 ajoutee au fusionne 2027-01-01
+21:01:20.640 | DEBUT      | obsidian           | 
+21:01:21.051 | FIN        | obsidian           | OK s4 + fusionne copies, MD5 identiques
+21:01:21.105 | DEBUT      | pages_html         | 
+21:01:22.550 | FIN        | pages_html         | OK histo_2027-01-01.html (4 sections), 4 md a la corbeille
+21:01:38.278 | NOTE       | fusionne           | correction: S4 ajoutee en fin de fichier, Obsidian+HTML mis a jour (6C4AC320F7BD1BADC6EB1FD0790F7CAB)
+21:01:47.531 | DEBUT      | menage             | 
+21:01:49.810 | FIN        | menage             | OK renommes=73 corbeille=54 collisions=3
+21:01:49.868 | DEBUT      | export_5B          | 
+21:01:49.936 | FIN        | export_5B          | OK Dashboard_2027_01_01.yaml deja present aux 3 emplacements
+21:01:54.298 | DEBUT      | push_docs          | 
