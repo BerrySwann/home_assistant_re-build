@@ -218,9 +218,9 @@
 <details>
 <summary><b>timers/P1_Consigne_nuit_21h00_06h00/</b> &nbsp;|&nbsp; Helpers timer de la consigne de nuit (10 mn par pièce, anti-dérive)</summary>
 <blockquote>
-⚙️ <a href="docs/01_docs_config_system/01_config_system_SH_PY_YAML/timers/P1_Consigne_nuit_21h00_06h00/P1_timer_10mn_consigne_nuit_salon.yaml">P1_timer_10mn_consigne_nuit_salon.yaml</a><br>
-⚙️ <a href="docs/01_docs_config_system/01_config_system_SH_PY_YAML/timers/P1_Consigne_nuit_21h00_06h00/P1_timer_10mn_consigne_nuit_bureau.yaml">P1_timer_10mn_consigne_nuit_bureau.yaml</a><br>
-⚙️ <a href="docs/01_docs_config_system/01_config_system_SH_PY_YAML/timers/P1_Consigne_nuit_21h00_06h00/P1_timer_10mn_consigne_nuit_chambre.yaml">P1_timer_10mn_consigne_nuit_chambre.yaml</a>
+⚙️ <a href="docs/01_docs_config_system/01_config_system_SH_PY_YAML/timers/P1_Consigne_nuit_21h00_06h00/P1_timer_consigne_nuit_salon.yaml">P1_timer_consigne_nuit_salon.yaml</a><br>
+⚙️ <a href="docs/01_docs_config_system/01_config_system_SH_PY_YAML/timers/P1_Consigne_nuit_21h00_06h00/P1_timer_consigne_nuit_bureau.yaml">P1_timer_consigne_nuit_bureau.yaml</a><br>
+⚙️ <a href="docs/01_docs_config_system/01_config_system_SH_PY_YAML/timers/P1_Consigne_nuit_21h00_06h00/P1_timer_consigne_nuit_chambre.yaml">P1_timer_consigne_nuit_chambre.yaml</a>
 </blockquote>
 </details>
 
@@ -3772,8 +3772,8 @@ ces entités ne sont pas dans l'automation elle-même, retirées de la liste ci-
 <summary>✅ <b>F - Minuterie Sèche Serviettes Salle de Bain (Timer Absolu 2h)</b> (ex E puis G)</summary>
 <blockquote>
 <i>Timer de 2h après détection de chauffe. Sécurité anti-redémarrage incluse.</i><br><br>
-📄 <a href="docs/03_docs_automations/03_docs_automations_MD/P1_03_Chauffage_salle_de_bain/F_minuterie_seche_serviettes/F_minuterie_seche_serviettes.md">Documentation</a><br>
-⚙️ <a href="docs/03_docs_automations/03_docs_automations_YAML/P1_03_Chauffage_salle_de_bain/F_minuterie_seche_serviettes_salle_de_bain_timer_absolu_2h/F_minuterie_seche_serviettes_salle_de_bain_timer_absolu_2h.yaml">YAML source</a><br>
+📄 <code>F_minuterie_seche_serviettes.md</code> (remplace par F_SDB_seche_serviettes_decompte_2h)<br>
+⚙️ <code>F_minuterie_seche_serviettes_salle_de_bain_timer_absolu_2h.yaml</code> (retire)<br>
 <br><b>Déclencheurs :</b> 📊`numeric_state`<br>
 <br><details>
 <summary>🔌 Entités (2)</summary>
@@ -3842,8 +3842,8 @@ ces entités ne sont pas dans l'automation elle-même, retirées de la liste ci-
 <summary>✅ <b>G - SDB - SECHE-SERVIETTES - DECOMPTE 2 H (timer)</b></summary>
 <blockquote>
 <i>Puissance > 50 W lance le timer 2 h ; fin de timer : coupure, notification, veille. Doublon temporaire avec G (non testé).</i><br><br>
-📄 <a href="docs/03_docs_automations/03_docs_automations_MD/P1_03_Chauffage_salle_de_bain/G_SDB_seche_serviettes_decompte_2h/G_SDB_seche_serviettes_decompte_2h.md">Documentation</a><br>
-⚙️ <a href="docs/03_docs_automations/03_docs_automations_YAML/P1_03_Chauffage_salle_de_bain/G_SDB_seche_serviettes_decompte_2h_timer/G_SDB_seche_serviettes_decompte_2h_timer.yaml">YAML source</a><br>
+📄 <a href="docs/03_docs_automations/03_docs_automations_MD/P1_03_Chauffage_salle_de_bain/F_SDB_seche_serviettes_decompte_2h/F_SDB_seche_serviettes_decompte_2h.md">Documentation</a><br>
+⚙️ <a href="docs/03_docs_automations/03_docs_automations_YAML/P1_03_Chauffage_salle_de_bain/F_SDB_seche_serviettes_decompte_2h_timer/F_SDB_seche_serviettes_decompte_2h_timer.yaml">YAML source</a><br>
 <br><b>Déclencheurs :</b> 📊`numeric_state`, 🔄`state`, ⏱`timer.finished`<br>
 <br><details>
 <summary>🔌 Entités (4)</summary>
@@ -3862,8 +3862,8 @@ ces entités ne sont pas dans l'automation elle-même, retirées de la liste ci-
 <summary>✅ <b>H - SDB - SECHE-SERVIETTES - RATTRAPAGE AU DEMARRAGE DE HA (timer 10 min)</b></summary>
 <blockquote>
 <i>30 s après le démarrage de HA : lance le 10 mn si la prise est en marche sans timer actif (non testé).</i><br><br>
-📄 <a href="docs/03_docs_automations/03_docs_automations_MD/P1_03_Chauffage_salle_de_bain/H_SDB_seche_serviettes_rattrapage_demarrage_ha/H_SDB_seche_serviettes_rattrapage_demarrage_ha.md">Documentation</a><br>
-⚙️ <a href="docs/03_docs_automations/03_docs_automations_YAML/P1_03_Chauffage_salle_de_bain/H_SDB_seche_serviettes_rattrapage_demarrage_ha_timer/H_SDB_seche_serviettes_rattrapage_demarrage_ha_timer.yaml">YAML source</a><br>
+📄 <a href="docs/03_docs_automations/03_docs_automations_MD/P1_03_Chauffage_salle_de_bain/G_SDB_seche_serviettes_rattrapage_demarrage_ha/G_SDB_seche_serviettes_rattrapage_demarrage_ha.md">Documentation</a><br>
+⚙️ <a href="docs/03_docs_automations/03_docs_automations_YAML/P1_03_Chauffage_salle_de_bain/G_SDB_seche_serviettes_rattrapage_demarrage_ha_timer/G_SDB_seche_serviettes_rattrapage_demarrage_ha_timer.yaml">YAML source</a><br>
 <br><b>Déclencheurs :</b> 🏠`homeassistant`<br>
 <br><details>
 <summary>🔌 Entités (3)</summary>
@@ -4087,7 +4087,7 @@ Ajouté : <code>light.hue_smart_eco_tv_chambre</code> (absent de la liste préc�
 <blockquote>
 <i>Rallume les Hue Play si elles sont éteintes manuellement alors que</i><br><br>
 📄 <a href="docs/03_docs_automations/03_docs_automations_MD/P3_Eclairage/Bureau_forcer_play_on/Bureau_forcer_play_on.md">Documentation</a><br>
-⚙️ <a href="docs/03_docs_automations/03_docs_automations_YAML/P3_Eclairage/P3_Bureau_forcer_play_on_si_pc_tourne/P3_Bureau_forcer_play_on_si_pc_tourne.yaml">YAML source</a><br>
+⚙️ <code>P3_Bureau_forcer_play_on_si_pc_tourne.yaml</code> (retire hors prod le 2027-01-01)<br>
 <br><b>Déclencheurs :</b> 🔄`state`<br>
 <br><details>
 <summary>🔌 Entités (1)</summary>
@@ -4873,3 +4873,4 @@ Total : **682 entites**. Origine de chacune : type, puis le nom de l integration
 <!-- annotations_log: [2026-11-28] index_repo : entree controle_caracteres.py ajoutee (section 04 SCRIPTS) et ligne Derniere mise a jour, sur ordre d Eric (option 2) -->
 <!-- annotations_log: [2026-12-12] R104.2 : 4 mentions historique/MD5 corrigees vers historique/03_RAPPORTS/06_MD5 -->
 <!-- annotations_log: [2026-12-12] R126.8 : retrait entite supprimee HACS update (L2567, L2594) -->
+<!-- [2027-01-01] Correction des 10 liens casses 6C (timers nuit, SDB F_/G_, retrait F_minuterie et P3_Bureau_forcer_play_on_si_pc_tourne) -->

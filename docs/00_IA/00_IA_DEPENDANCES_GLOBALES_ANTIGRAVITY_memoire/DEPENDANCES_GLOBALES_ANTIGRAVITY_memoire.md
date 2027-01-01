@@ -12,6 +12,7 @@
 
 </div>
 
+*Derniere mise a jour : 2027-01-01 16h51 (S3 : MOC_AUTOMATIONS_HA, Step 5B Dashboard_2027_01_01, retrait P1_SDB et P3_Bureau_forcer_play_on_si_pc_tourne, liens SDB F_/G_ alignes).*
 *Derniere mise a jour : 2026-12-24 23h18 (L2C1 temps reel : regex exclude dans les 7 auto-entities pour bug locale FR virgule/espace, seuils < 0.5 TV Salon et Tete de Lit Bureau, < 0.1 Horloge ; ajout prise_tete_de_lit_bureau dans P2_UM/P2_AVG, P0_total_pour_les_7_postes, P0_diag_conso Q/H/M/A, L2C1 temps reel et mensuel, couleur rgb(255, 183, 51)).*
 *Derniere mise a jour : 2026-12-23 21h47 (L1C1, L2C1, L2C2, L3C1, L3C2, L4C1, L4C3, L5C1, L5C2, L6C1, L6C2 : cadres, polices, toolbar, legende 24h, uv-index-card.js U.V., rain-gauge-card Cumul du jour ; P0 Histo_linky_quotidien.yaml : recherche J-1 par date exacte).*
 *Derniere mise a jour : 2026-12-17 19h02 (Db_purge_mariadb_repack.yaml/.md alignes sur 20 jours ; P1_Master_gestion_clim_Lisible.yaml aligne sur H:\scripts.yaml ; L6C1_Page_AIR_QUALITE.md mis a jour ; timers/ reorg P1_Consigne_jour_06h00_21h00, P1_Consigne_nuit_21h00_06h00, sous-dossiers 10mn/60mn/2h SDB ; GLOBAL_INDEX_REPO.md et 00_IA corriges).*
@@ -3687,7 +3688,7 @@ Démarrage HA -> delay 30 s -> verrou off
 
 ---
 ### ✅ G - SDB - SECHE-SERVIETTES - DECOMPTE 2 H (TIMER)
-*Fichier : `docs/03_docs_automations/03_docs_automations_YAML/P1_03_Chauffage_salle_de_bain/G_SDB_seche_serviettes_decompte_2h_timer/G_SDB_seche_serviettes_decompte_2h_timer.yaml` (id 1791401998919)*
+*Fichier : `docs/03_docs_automations/03_docs_automations_YAML/P1_03_Chauffage_salle_de_bain/F_SDB_seche_serviettes_decompte_2h_timer/F_SDB_seche_serviettes_decompte_2h_timer.yaml` (id 1791401998919)*
 
 #### A - Rôle
 Sécurité de durée du sèche-serviettes (décision Eric 2026-10-07) : lance `timer.seche_serviettes_sdb_2h` quand la puissance dépasse 50 W, annule à l'arrêt de la prise, et à la fin d'un timer coupe la prise, notifie, attend 1 min puis remet la prise en marche (veille). L'automation F reste active en doublon jusqu'à décision d'Eric. Mode queued, max 5.
@@ -3707,7 +3708,7 @@ Fin de timer (2h ou 10mn) : prise off -> notif Eric -> 1 min -> prise on (veille
 ---
 
 ### ✅ H - SDB - SECHE-SERVIETTES - RATTRAPAGE AU DEMARRAGE DE HA (TIMER 10 MIN)
-*Fichier : `docs/03_docs_automations/03_docs_automations_YAML/P1_03_Chauffage_salle_de_bain/H_SDB_seche_serviettes_rattrapage_demarrage_ha_timer/H_SDB_seche_serviettes_rattrapage_demarrage_ha_timer.yaml` (id 1791402001955)*
+*Fichier : `docs/03_docs_automations/03_docs_automations_YAML/P1_03_Chauffage_salle_de_bain/G_SDB_seche_serviettes_rattrapage_demarrage_ha_timer/G_SDB_seche_serviettes_rattrapage_demarrage_ha_timer.yaml` (id 1791402001955)*
 
 #### A - Rôle
 Au démarrage de HA : attend 30 s, puis si la prise du sèche-serviettes est en marche sans timer actif lance `timer.seche_serviettes_sdb_10mn`. L'automation G coupe la prise à la fin, ou annule ce timer et lance le 2 h si la puissance dépasse 50 W.
@@ -4205,3 +4206,4 @@ automation P1-B (CLIM NUIT) --+--> script.p1_master_gestion_clim [periode, trigg
 [2026-11-23 19h04] histo-final : export local YAML (P_Track_Clim_journal_des_consignes.yaml, extrait de la prod) et fiche .md de Track_Clim crees, palier 1 du controle prod fonctionnelle. -->
 <!-- annotations_log: [2026-11-28] DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire : arbre HOME carte 9 : dependance de visibilite sur sensor.alerte_avalanches + ligne Derniere mise a jour ; bak _2026_11_28_11h42m03s ; non pousse (00_IA hors perimetre push-docs) -->
 <!-- annotations_log: [2026-11-28] DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire : arbre HOME carte 9 : visibilite Jaune, capteur reactive + ligne Derniere mise a jour ; bak _2026_11_28_13h42m23s ; non pousse (00_IA hors perimetre push-docs) -->
+<!-- [2027-01-01] 6G : date en-tete mise a jour et 2 chemins morts SDB G_/H_ alignes sur F_/G_ -->

@@ -1,6 +1,6 @@
-# ╭──────────────────────────────────────────────────────────────────────────╮
+# ╭───────────────────────────────────────────────────────────────────────────────╮
 # │ POLE 1. TIMER : CONSIGNE NUIT SALON (ANTI-DERIVE), PALIER 18 -> 19            │
-# ╰──────────────────────────────────────────────────────────────────────────╯
+# ╰───────────────────────────────────────────────────────────────────────────────╯
 #
 # ## DESCRIPTION :
 # Compte a rebours de 10 minutes qui ramene la consigne de nuit de la piece
@@ -49,3 +49,4 @@ clim_consigne_nuit_salon:
 # [2026-12-29] Renomme sans duree (P1_timer_consigne_nuit_salon.yaml / clim_consigne_nuit_salon), duration alignee 00:10:00.
 # [2026-12-30] duration passee de 00:10:00 a 00:10:00 sur demande d'Eric.
 # [2026-12-31] Rollback duration a 00:10:00 (etat 2026-12-27, GitHub 650a97f4) sur ordre d'Eric.
+# [2027-01-01] verif_headers : restauration depuis P1_timer_consigne_nuit_salon.bak_2027_01_01_16h51m04s.yaml + largeur bordures ASCII alignee (83)

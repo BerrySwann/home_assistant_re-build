@@ -54,3 +54,41 @@
 15:11:25.055 | DEBUT      | export_5B          | Dashboard_2027_01_01.yaml -> 3 dossiers
 15:11:25.490 | FIN        | export_5B          | OK Dashboard_2027_01_01.yaml MD5=d63af566 (3/3)
 15:11:33.964 | DEBUT      | push_docs          | Check_qualite_docs + Copie_reference + Push_5C + Check_XX_presents
+15:12:09.732 | FIN        | push_docs          | OK Step 5C termine
+15:12:16.839 | DEBUT      | controles_6B       | 
+15:12:17.639 | FIN        | controles_6B       | OK exit 0
+15:12:17.696 | DEBUT      | controles_6C       | 
+15:12:18.104 | FIN        | controles_6C       | ATTENTION exit 1
+15:12:18.162 | DEBUT      | controles_6D       | 
+15:12:20.882 | FIN        | controles_6D       | OK exit 0
+15:12:20.937 | DEBUT      | controles_6E       | 
+15:12:21.082 | FIN        | controles_6E       | OK exit 0
+15:12:21.141 | DEBUT      | controles_6G       | 
+15:12:21.343 | FIN        | controles_6G       | ATTENTION exit 1
+15:12:21.407 | DEBUT      | controles_6H       | 
+15:12:34.389 | FIN        | controles_6H       | OK exit 0
+15:12:34.448 | DEBUT      | controles_6J       | 
+15:12:34.586 | FIN        | controles_6J       | ATTENTION exit 1
+15:12:34.644 | DEBUT      | verif_headers      | 
+15:12:34.814 | FIN        | verif_headers      | ATTENTION exit 1
+15:12:34.873 | NOTE       | tokens             | fin : inconnu (compteur non visible)
+15:12:34.927 | SEQ_FIN    | SEQUENCE           | fin de sequence
+16:40:44.059 | SEQ_DEBUT  | SEQUENCE           | histo
+16:40:44.126 | NOTE       | regles             | ANTIGRAVITY.md lu (MD5 69e32f69), skill et refs lus
+16:40:44.185 | NOTE       | menage             | definitif : non (histo seul)
+16:40:44.243 | NOTE       | tokens             | debut : inconnu (compteur non visible)
+16:40:48.767 | DEBUT      | journal            | histo_2027-01-01_s3.md
+16:41:09.422 | FIN        | journal            | OK histo_2027-01-01_s3.md (2926 o)
+16:41:09.482 | DEBUT      | sync_index         | generateurs + Recap_index
+16:41:12.116 | FIN        | sync_index         | OK 4 generateurs + Recap_index executes
+16:41:20.389 | DEBUT      | fusionne           | integration S3
+16:41:20.545 | FIN        | fusionne           | OK S3 integree dans JOURNAL_FUSIONNE_2026-07-15_2027-01-01.md
+16:41:47.090 | FIN        | fusionne           | ECHEC echec script python
+16:41:47.152 | DEBUT      | obsidian           | copie s3 + fusionne
+16:41:47.589 | FIN        | obsidian           | OK S3 + fusionne copies MD5 identiques
+16:41:47.647 | DEBUT      | pages_html         | histo_html.py
+16:41:47.856 | FIN        | pages_html         | OK histo_html.py OK (3 sections)
+16:42:04.137 | FIN        | fusionne           | OK S3 integree et verifiee
+16:42:04.740 | DEBUT      | export_5B          | check Dashboard_*.yaml
+16:42:04.832 | FIN        | export_5B          | OK deja a jour (Dashboard_2027_01_01.yaml, hist=30)
+16:42:04.888 | DEBUT      | push_docs          | qualite + copie_ref + Push_5C

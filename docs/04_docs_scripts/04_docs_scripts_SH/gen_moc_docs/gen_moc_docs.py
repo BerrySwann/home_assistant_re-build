@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""gen_moc_docs.py - genere MOC_AUTOMATIONS.md (docs/03), MOC_SCRIPTS.md (docs/04) et MOC_SKILLS.md (docs/05).
+"""gen_moc_docs.py - genere MOC_SCRIPTS.md (docs/04) et MOC_SKILLS.md (docs/05). (MOC_AUTOMATIONS.md retire le 2027-01-01 : MOC_AUTOMATIONS_HA.md fait foi.)
 Lecture seule sur les sources : n'ecrit que les 3 fichiers MOC (sauvegarde .bak_AAAA_MM_JJ_HHhMMmSSs.md si le contenu change).
 Regle d'Eric (2026-10-28) : 1 source = 1 fiche .md. Rapprochement : nom normalise identique, sinon fiche qui cite le nom du fichier,
 sinon table FORCE. Les fiches proches par le nom mais non rattachees sont proposees comme candidates (a valider, jamais comptees OK).
@@ -371,9 +371,13 @@ def sans_maj(s):
 
 def main():
     dry = "--dry" in sys.argv
-    moc_automations(dry)
+    # [2027-01-01] MOC_AUTOMATIONS.md retire sur ordre d Eric : MOC_AUTOMATIONS_HA.md fait foi (ne plus regenerer MOC_AUTOMATIONS.md)
+    print("03 : MOC_AUTOMATIONS.md desactive (MOC_AUTOMATIONS_HA.md fait foi)")
     moc_scripts(dry)
     moc_skills(dry)
 
 if __name__ == "__main__":
     main()
+
+# annotations_log:
+# [2027-01-01] desactivation generation MOC_AUTOMATIONS.md (MOC_AUTOMATIONS_HA.md fait foi, ordre d Eric) ; bak gen_moc_docs.bak_2027_01_01_16h03m44s.py
