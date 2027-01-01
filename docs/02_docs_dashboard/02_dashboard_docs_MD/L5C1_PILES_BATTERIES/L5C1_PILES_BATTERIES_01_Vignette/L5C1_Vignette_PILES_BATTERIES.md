@@ -335,11 +335,11 @@ custom_fields:
 ## 🔗 FICHIERS LIÉS
 
 - `docs/02_docs_dashboard/02_dashboard_docs_YAML/L5C1_PILES_BATTERIES/L5C1_PILES_BATTERIES_01_Vignette/L5C1_Vignette_PILES_BATTERIES.yaml`
-- `docs/L5C1_PILES_BATTERIES/PAGE_BATTERIES.md`
+- `docs/L5C1_PILES_BATTERIES/L5C1_Page_PILES_BATTERIES.md`
 
 ---
 
-← Retour : `docs/WIFI_PRESENCE/VIGNETTE_WIFI_PRESENCE.md` | → Suivant : `PAGE_BATTERIES.md`
+← Retour : `L0C0_PAGE_Home/11_Carte présence/Card_presence_home.md` | → Suivant : `L5C1_Page_PILES_BATTERIES.md`
 
 
 <!-- obsidian-wikilinks -->
@@ -349,4 +349,5 @@ custom_fields:
 [2026-11-28] L5C1 : lot 2 verif fiches: chemin YAML cite mis au reel (L5C1_Vignette_PILES_BATTERIES.yaml)
 [2026-12-18] L5C1 : passage aspect-ratio 1/1 -> 1/1.1
 [2026-12-18] L5C1 : ajout ligne NODON (group.nodon_devices)
+[2027-01-01] R32.4 : lien VIGNETTE_WIFI_PRESENCE.md -> Card_presence_home.md (et PAGE_BATTERIES.md -> L5C1_Page_PILES_BATTERIES.md) ; bak L5C1_Vignette_PILES_BATTERIES.bak_2027_01_01_14h02m36s.md
 -->

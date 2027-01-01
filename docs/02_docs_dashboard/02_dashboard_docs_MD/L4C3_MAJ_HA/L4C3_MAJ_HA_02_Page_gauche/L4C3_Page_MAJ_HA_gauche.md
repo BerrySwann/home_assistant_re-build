@@ -343,9 +343,9 @@ cards:
 
 Constatés dans le YAML tel qu'exporté le 2026-10-11, **non corrigés** (le fichier reste identique à l'export d'Eric) :
 
-- **Carte Supervisor** : la carte `mushroom-template-card` "Version Information" du Supervisor a pour `entity` `update.home_assistant_core_update` (au lieu de `update.home_assistant_supervisor_update`). Le texte affiché utilise bien les attributs du Supervisor, mais un clic ouvre la fiche du Core. Les cartes Core et OS pointent la bonne entité. (La carte a `tap_action: more-info`, mais le `card_mod` met `pointer-events: none`, donc le clic est probablement désactivé : non testé.)
+- **Carte Supervisor** (resolu, verifie 2027-01-01 / R31.2) : la carte `mushroom-template-card` "Version Information" pointe bien sur `update.home_assistant_supervisor_update`.
 - **Test HACS** : le gabarit utilise `select('is_state','of')`. L'état `of` n'existe pas, le résultat est toujours 0 et la carte affiche toujours "HACS est à jour". Test en direct du 2026-10-11 : `'of'` donne 0, `'off'` donne 1 (affichage faux), `'on'` donne 0. Décision d'Eric le 2026-10-11 : laissé tel quel, "on verra à l'usage".
-- **Faute de frappe** dans le message d'erreur HACS : "HASC" au lieu de "HACS".
+- **Faute de frappe HACS** (obsolete, verifie 2027-01-01 / R31.2) : bloc HACS retire lors du passage a Marketplace (HA 2026.11).
 - **Écart de comptage avec la vignette** : la vignette L4C3 affiche `sensor.available_updates` (toutes les entités `update.*` à `on`, 126 entités au total), alors que cette page ne compte que les 3 entités de `hassio`. Les deux valent 0 aujourd'hui.
 
 ---
@@ -367,4 +367,5 @@ Constatés dans le YAML tel qu'exporté le 2026-10-11, **non corrigés** (le fic
 <!-- annotations_log: [2026-11-28] L4C3 : lot 2 verif fiches: chemin YAML cite mis au reel (L4C3_Page_MAJ_HA_gauche.yaml) -->
 <!-- annotations_log: [2026-12-12] L4C3 (R112) : bloc HACS remplace par Marketplace (integre au Core), ordre Supervisor/Core/OS et correctifs CSS [2026-12-22] L4C3 gauche : ajout cadres style L3C3/L4C1/L4C2 (Audit GitHub, Audit Docs, GitHub, MariaDB)
 -->
-<!-- [2027-01-01] L4C3 (R146.3) : retrait du bloc YAML HACS obsolete (lignes 337-579) ; note ligne 91 conservee -->
+<!-- [2027-01-01] L4C3 (R146.3) : retrait du bloc YAML HACS obsolete (lignes 337-579) ; note ligne 91 conservee [2027-01-01] R31.2 : anomalies Supervisor et faute HACS marquees resolues/obsoletes dans L4C3_Page_MAJ_HA_gauche.md ; bak L4C3_Page_MAJ_HA_gauche.bak_2027_01_01_14h01m31s.md
+-->

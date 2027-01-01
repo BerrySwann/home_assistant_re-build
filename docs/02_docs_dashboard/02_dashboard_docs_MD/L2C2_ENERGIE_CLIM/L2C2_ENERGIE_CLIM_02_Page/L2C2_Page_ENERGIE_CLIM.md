@@ -199,9 +199,9 @@ Salon: {% set t = states(entity) | float(0) %}
 | Bureau | `sensor.dut_clim_bureau` | `mdi:snowflake` / `mdi:fire` |
 | Chambre | `sensor.dut_clim_chambre` | `mdi:snowflake` / `mdi:fire` |
 
-Icône/couleur conditionnelle sur `sensor.ete_hiver` : Été = `#03a9f4`, Hiver = `#ff9800`.
+Icône/couleur conditionnelle sur `sensor.mode_ete_hiver_etat` : `Cool` (Été) = `#03a9f4`, sinon (Hiver) = `#ff9800`.
 
-> ⚠️ **Constaté le 2026-09-20, CORRIGÉ le 2026-11-01** : `sensor.ete_hiver` est introuvable en live (l'entité réelle est `sensor.mode_ete_hiver_etat`, template `P1_UI_DASHBOARD.yaml`) - les icônes saison des chips ne basculent donc jamais ; à repointers (GO attendu).
+> **Constaté le 2026-09-20, CORRIGÉ le 2027-01-01 (R14.1)** : les 6 occurrences de `sensor.ete_hiver` ('Été') ont été remplacées par `sensor.mode_ete_hiver_etat` ('Cool', template `P1_UI_DASHBOARD.yaml`).
 
 > Note : La SdB n'a **pas** de chip DUT dédié ici (le DUT SdB est visible dans la section dédiée).
 
@@ -634,7 +634,7 @@ Affiche le calcul du delta entre T° intérieure moyenne et T° extérieure, ave
 | `sensor.th_balcon_nord_temperature_trend` | Tendance T° (increasing/decreasing/flat) |
 | `sensor.temperature_moyenne_interieure` | T° moyenne intérieure |
 | `sensor.temperature_delta_affichage` | Δ T° intérieur/extérieur (badge en-tête) |
-| `sensor.ete_hiver` | Saison (Été / Hiver) - pour icônes DUT chips |
+| `sensor.mode_ete_hiver_etat` | Mode saison (`Cool` / `Heat` / `Fan` / `Off`) - pour icônes DUT chips |
 
 ---
 
@@ -717,4 +717,5 @@ Le hash `#tendances` doit être déclaré dans la page. Vérifier que la `bubble
 <!-- annotations_log: [2026-12-21] L2C2 : encadrement interne des graphiques dans les 6 tabbed-card (INSTANTANE, MENSUEL, DUT) -->
 <!-- annotations_log: [2026-12-21] L2C2 : ajout sub_button programmation sur les 5 separateurs piece -->
 <!-- annotations_log: [2026-12-21] L2C2 : suppression margin -22px sur les 5 cartes heading (badges decales vers le bas) -->
-<!-- annotations_log: [2026-12-22] L2C2 : suppression des sub_button programmation sur les 5 separateurs piece -->
+<!-- annotations_log: [2026-12-22] L2C2 : suppression des sub_button programmation sur les 5 separateurs piece [2027-01-01] R14.1 : sensor.ete_hiver -> sensor.mode_ete_hiver_etat ('Cool') (L2C2) ; bak L2C2_Page_ENERGIE_CLIM.bak_2027_01_01_13h58m52s.md
+-->
