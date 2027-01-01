@@ -1,0 +1,24 @@
+# ha_mcp_backup
+schema_version: 1
+domain: entity
+entity_id: binary_sensor.zigbee2mqtt_bridge_connection_state_2
+captured: '2027-01-01T13:23:59.546082+00:00'
+tool: ha_set_entity
+config:
+  id: 1481fe56a31abb17ea71d2dc696968a1
+  entity_id: binary_sensor.zigbee2mqtt_bridge_connection_state_2
+  aliases:
+  - null
+  area_id: null
+  categories: {}
+  device_class: null
+  icon: null
+  labels: []
+  name: null
+  disabled_by: null
+  hidden_by: null
+  options:
+    cloud.alexa:
+      should_expose: false
+    conversation:
+      should_expose: false

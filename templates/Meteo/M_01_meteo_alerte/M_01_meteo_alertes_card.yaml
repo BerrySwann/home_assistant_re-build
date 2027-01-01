@@ -168,9 +168,19 @@
     - name: 'Alerte Météo'
       unique_id: alerte_meteo                          # "[L216] modif"
       state: >-
-        {% set wa = states('sensor.06_weather_alert') %}
-        {% set map = {'Vert': 'Vert', 'Jaune': 'Jaune', 'Orange': 'Orange', 'Rouge': 'Rouge', 'green': 'Vert', 'yellow': 'Jaune', 'orange': 'Orange', 'red': 'Rouge'} %}
-        {{ map.get(wa, 'unknown') }}
+        {% set ranks = {'Vert': 0, 'H. saison': 0, 'Jaune': 1, 'Orange': 2, 'Rouge': 3} %}
+        {% set rev = {0: 'Vert', 1: 'Jaune', 2: 'Orange', 3: 'Rouge'} %}
+        {% set vals = [
+          ranks.get(states('sensor.alerte_vent_violent'), 0),
+          ranks.get(states('sensor.alerte_inondation'), 0),
+          ranks.get(states('sensor.alerte_orages'), 0),
+          ranks.get(states('sensor.alerte_pluie_inondation'), 0),
+          ranks.get(states('sensor.alerte_neige_verglas'), 0),
+          ranks.get(states('sensor.alerte_grand_froid'), 0),
+          ranks.get(states('sensor.alerte_canicule'), 0),
+          ranks.get(states('sensor.alerte_vagues_submersion'), 0)
+        ] %}
+        {{ rev.get(vals | max, 'Vert') }}
       attributes:
         attribution: "Data provided by Météo-France"
         Vent violent: "{{ 'Vert' if states('sensor.alerte_vent_violent') == 'H. saison' else states('sensor.alerte_vent_violent') }}"
@@ -180,7 +190,7 @@
         Neige-verglas: "{{ 'Vert' if states('sensor.alerte_neige_verglas') == 'H. saison' else states('sensor.alerte_neige_verglas') }}"
         Grand-froid: "{{ 'Vert' if states('sensor.alerte_grand_froid') == 'H. saison' else states('sensor.alerte_grand_froid') }}"
         Canicule: "{{ 'Vert' if states('sensor.alerte_canicule') == 'H. saison' else states('sensor.alerte_canicule') }}"
-        Avalanches: "{{ 'Vert' if states('sensor.alerte_avalanches') == 'H. saison' else states('sensor.alerte_avalanches') }}"
+        Avalanches: "Vert"
         Vagues-submersion: "{{ 'Vert' if states('sensor.alerte_vagues_submersion') == 'H. saison' else states('sensor.alerte_vagues_submersion') }}"
       icon: mdi:alert-outline
 
@@ -194,3 +204,4 @@
 # [2026-12-06] L1C1 Meteo : support des etats Meteo-France 2026.12.0 (green/yellow/orange/red -> Vert/Jaune/Orange/Rouge) sur les 9 capteurs et alerte_meteo
 # [2026-12-15] L1C1 Meteo : ajout attribution Meteo-France et alignement cles attributs (Vent violent, Pluie-inondation, Neige-verglas, Grand-froid) sur alerte_meteo pour meteoalarm-card
 # [2026-12-20] L1C1 Meteo : conversion 'H. saison' -> 'Vert' dans les attributs de alerte_meteo pour eviter [Alert QA Error] sur meteoalarm-card
+# [2027-01-01] L0C0/L1C1 Meteo : Avalanches exclu de sensor.alerte_meteo (etat = max des 8 autres phenomenes, attribut Avalanches force a Vert ; sensor.alerte_avalanches reste intact) ; bak M_01_meteo_alertes_card.bak_2027_01_01_14h28m11s.yaml

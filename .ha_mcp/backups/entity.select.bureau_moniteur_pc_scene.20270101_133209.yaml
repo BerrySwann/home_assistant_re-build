@@ -1,0 +1,24 @@
+# ha_mcp_backup
+schema_version: 1
+domain: entity
+entity_id: select.bureau_moniteur_pc_scene
+captured: '2027-01-01T13:32:09.122191+00:00'
+tool: ha_set_entity
+config:
+  id: 516e79fa46f528fb62cac49af95b1a60
+  entity_id: select.bureau_moniteur_pc_scene
+  aliases:
+  - null
+  area_id: null
+  categories: {}
+  device_class: null
+  icon: null
+  labels: []
+  name: null
+  disabled_by: null
+  hidden_by: null
+  options:
+    cloud.alexa:
+      should_expose: false
+    conversation:
+      should_expose: false

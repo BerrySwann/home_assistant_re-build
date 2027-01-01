@@ -1,0 +1,24 @@
+# ha_mcp_backup
+schema_version: 1
+domain: entity
+entity_id: button.zigbee2mqtt_bridge_restart_2
+captured: '2027-01-01T13:23:59.826359+00:00'
+tool: ha_set_entity
+config:
+  id: 0e2a2d7cf53afd2cc3d95c6729a1b1f4
+  entity_id: button.zigbee2mqtt_bridge_restart_2
+  aliases:
+  - null
+  area_id: null
+  categories: {}
+  device_class: null
+  icon: null
+  labels: []
+  name: null
+  disabled_by: null
+  hidden_by: null
+  options:
+    cloud.alexa:
+      should_expose: false
+    conversation:
+      should_expose: false

@@ -107,6 +107,17 @@ Scope: all directories and sub-directories of `C:\Users\Berry Swann\Documents\Re
 - Before running the step: no go to wait for, ever, including the first run on a folder and whatever the number of files (Eric, 2026-11-01 and 2026-11-23); write the list (DRY-RUN: planned renamings and recycle bin sends) in historique\03_RAPPORTS\02_MENAGE_BAK\menage_dry_run_AAAA-MM-JJ.txt, cite it in the final report, then execute. Re-read the plan before presenting or executing it: no target must be truncated, no Dashboard export or real file must appear in it, and the cap of 3 (folders outside docs) must be computed after the renamings of family D. Then execute without asking again; the tree (step 6) is done after the cleanup is executed, or the report states that its counts are from before the cleanup.
 - NO VOLUME CAP (Eric, 2026-11-01: "open bar, no limit"): the cleanup runs in one go whatever the number of files. No batch of 19 or 20, no dry-run triggered by a volume, no go to wait for because of a count. No stop is left, even on the very first run on a folder: the list is written and cited, then the cleanup executes. History: the limit was 20, then 30, then dropped by Eric; neither value is valid today.
 
+### Step 5B - Dashboard export at H: root (Eric's exact rule, 2027-01-01 / R25.1)
+
+Check the `Dashboard_*.yaml` file at the root of `H:\` (example: `Dashboard_2026_12_30.yaml`).
+- If its filename has NOT changed since the last run: do nothing.
+- If its filename has changed (new export date): copy it to all three destinations:
+  1. `C:\Users\Berry Swann\Documents\ReBuild\docs\02_docs_dashboard\Dashboard_COMPLET\`
+  2. `C:\Users\Berry Swann\Documents\ReBuild\docs\02_docs_dashboard\02_dashboard_docs_YAML\Dashboard_COMPLET\`
+  3. `H:\docs\02_docs_dashboard\02_dashboard_docs_YAML\Dashboard_COMPLET\`
+- GitHub receives it automatically on the next HA backup.
+- Do NOT touch or delete any other file in those folders ("le reste tu n'y touche pas").
+
 ### Step 5C - reference copies, then push (Eric, 2026-11-02 and 2026-11-03)
 
 Rule of the safeguards (Eric, 2026-11-03): a safeguard protects a piece of DATA; it must never prevent its own repair. Acceptable forms, in this order: report (the work goes on), block a targeted action (this file, not the session), block a non-recoverable action (shutdown, deletion, overwrite without copy). Before adding a safeguard, write in one sentence what it protects and how it is lifted.
@@ -135,3 +146,7 @@ Rule of the safeguards (Eric, 2026-11-03): a safeguard protects a piece of DATA;
 <!-- annotations_log: [2026-11-23] menage : plus de go ni de dry-run bloquant, meme a la premiere execution sur un dossier (open bar, demande d Eric) -->
 <!-- annotations_log: [2026-11-23] regle 1 : lire les regles avant de commencer ; histo-final toujours definitif, sans question (demande d Eric) -->
 <!-- annotations_log: [2027-01-01] alignement Claude md SAVE/CLAUDE.md -> Antigravity md SAVE/ANTIGRAVITY.md -->
+
+<!-- annotations_log:
+[2027-01-01] R25.1 : ajout regle exacte Step 5B (copie nouveau Dashboard_*.yaml vers les 3 dossiers Dashboard_COMPLET sans rien supprimer) ; bak histo_ref_menage.bak_2027_01_01_15h06m37s.md
+-->

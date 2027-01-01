@@ -1,0 +1,24 @@
+# ha_mcp_backup
+schema_version: 1
+domain: entity
+entity_id: switch.zigbee2mqtt_bridge_permit_join_2
+captured: '2027-01-01T13:23:59.755865+00:00'
+tool: ha_set_entity
+config:
+  id: e1ff4818946e291b19d154e76c246ab2
+  entity_id: switch.zigbee2mqtt_bridge_permit_join_2
+  aliases:
+  - null
+  area_id: null
+  categories: {}
+  device_class: null
+  icon: null
+  labels: []
+  name: null
+  disabled_by: null
+  hidden_by: null
+  options:
+    cloud.alexa:
+      should_expose: false
+    conversation:
+      should_expose: false
