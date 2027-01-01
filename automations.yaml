@@ -1333,10 +1333,9 @@
   max_exceeded: silent
 - id: '1775244989013'
   alias: Gestion Optimisée du Store Salon
-  description: 'Priorité Sommeil et Anti-Reflet. Groupe 1 (personne) : fermeture immédiate,
-    sans aucune autre condition. Groupe 2 ou 4 : ouverture selon lever/coucher du
-    soleil et températures. Sécurité : fenêtre ouverte = aucun mouvement (sauf groupe
-    1).'
+  description: 'Priorité Sommeil et Anti-Reflet. Groupe 1 (personne) : fermeture si
+    fenêtre fermée. Groupe 2 ou 4 : ouverture selon lever/coucher du soleil et températures.
+    Sécurité : fenêtre ouverte = aucun mouvement (y compris groupe 1).'
   triggers:
   - at: 07:00:00
     id: reveil
@@ -1366,8 +1365,12 @@
   conditions: []
   actions:
   - choose:
-    - alias: 'GROUPE 1 : Personne, fermeture (priorité absolue, aucune autre condition)'
+    - alias: 'GROUPE 1 : Personne, fermeture (avec sécurité fenêtre fermée)'
       conditions:
+      - alias: 'SÉCURITÉ : La fenêtre doit être FERMÉE pour bouger le store'
+        condition: state
+        entity_id: binary_sensor.contact_fenetre_salon_sonoff_contact
+        state: 'off'
       - condition: state
         entity_id: sensor.groupe
         state: groupe_1

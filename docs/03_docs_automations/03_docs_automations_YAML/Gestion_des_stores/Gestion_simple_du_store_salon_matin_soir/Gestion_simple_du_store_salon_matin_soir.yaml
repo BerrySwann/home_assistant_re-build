@@ -1,9 +1,8 @@
 id: '1775244989013'
 alias: Gestion Optimisée du Store Salon
 description: 'Priorité Sommeil et Anti-Reflet. Groupe 1 (personne) : fermeture
-  immédiate, sans aucune autre condition. Groupe 2 ou 4 : ouverture selon lever/coucher
-  du soleil et températures. Sécurité : fenêtre ouverte = aucun mouvement (sauf
-  groupe 1).'
+  si fenêtre fermée. Groupe 2 ou 4 : ouverture selon lever/coucher du soleil et
+  températures. Sécurité : fenêtre ouverte = aucun mouvement (y compris groupe 1).'
 triggers:
 - id: reveil
   trigger: time
@@ -33,8 +32,12 @@ triggers:
 conditions: []
 actions:
 - choose:
-  - alias: 'GROUPE 1 : Personne, fermeture (priorité absolue, aucune autre condition)'
+  - alias: 'GROUPE 1 : Personne, fermeture (avec sécurité fenêtre fermée)'
     conditions:
+    - alias: 'SÉCURITÉ : La fenêtre doit être FERMÉE pour bouger le store'
+      condition: state
+      entity_id: binary_sensor.contact_fenetre_salon_sonoff_contact
+      state: 'off'
     - condition: state
       entity_id: sensor.groupe
       state: groupe_1
@@ -110,3 +113,4 @@ max_exceeded: silent
 # [2026-11-05] L3C3 - ordre d Eric 07:35 : groupe_2 ou groupe_4 = reaction IMMEDIATE (delai de 5 min retire du declencheur groupe_2_4) ; groupe_1 garde ses 5 min de confirmation ; bak : Gestion_simple_du_store_salon_matin_soir.bak_2026_11_05_07h35m05s.yaml
 # [2026-12-18] L3C3 : remplacement sensor.th_balcon_nord_temperature -> sensor.th_balcon_sud_temperature (3 occurrences) ; bak : Gestion_simple_du_store_salon_matin_soir.bak_2026_12_18_21h28m00s.yaml
 # [2026-12-24] ajout max_exceeded: silent (hygiene logs, suppression warning Already running)
+# [2027-01-01] R142.4 : ajout condition securite fenetre fermee (off) dans GROUPE 1

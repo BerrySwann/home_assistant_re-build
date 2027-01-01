@@ -892,7 +892,7 @@ sections:
               - entity: sensor.th_chambre_humidity
                 name: Chambre
                 color: rgb(177, 194, 158)
-                yaxis_id: TH
+                yaxis_id: humidity
                 stroke_width: 2
                 fill_raw: last
               card_mod:
@@ -4371,3 +4371,4 @@ cards: []
 # [2026-12-22] L1C2 : deplacement button-card Congelateur dans le cadre CONGELATEUR (encadre interne au-dessus du graphique)
 # [2026-12-22] L1C2 : button-card Congelateur placee sous le graphique dans le cadre CONGELATEUR
 # [2026-12-24] L1C2 : titre ApexCharts Consommation "Conso. max. par tranche d'heure" (barres group_by max 1h)
+# [2027-01-01] L1C2 (R146.7) : serie Chambre Humidite yaxis_id TH -> humidity

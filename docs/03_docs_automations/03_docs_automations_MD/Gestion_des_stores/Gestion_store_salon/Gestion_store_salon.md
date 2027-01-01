@@ -108,3 +108,4 @@ Le comportement fonctionnel ne change pas : cela evite simplement de polluer le 
 [2026-12-18] L3C3 : remplacement sensor.th_balcon_nord_temperature -> sensor.th_balcon_sud_temperature
 [2026-12-24] ajout explication max_exceeded: silent (mode: single, suppression warning Already running)
 -->
+<!-- [2027-01-01] R142.4 : ajout condition securite fenetre fermee (binary_sensor.contact_fenetre_salon_sonoff_contact == off) dans la branche GROUPE 1 -->
