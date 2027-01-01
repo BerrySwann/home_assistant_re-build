@@ -1,0 +1,17 @@
+10:54:42.699 | SEQ_DEBUT  | SEQUENCE           | histo
+10:54:43.013 | NOTE       | regles             | ANTIGRAVITY.md lu (MD5 69e32f69), skill et 3 refs lus
+10:54:43.069 | NOTE       | menage             | definitif : non (histo seul)
+10:54:43.124 | NOTE       | tokens             | debut : inconnu (compteur non visible)
+10:54:43.179 | DEBUT      | journal            | ecriture journal S1
+10:54:43.316 | FIN        | journal            | OK histo_2027-01-01_s1.md ecrit et controle_caracteres OK
+10:54:43.371 | DEBUT      | sync_index         | 5 generateurs + Recap_index
+10:54:45.796 | FIN        | sync_index         | OK 5 scripts executes sans erreur
+10:55:01.239 | DEBUT      | fusionne           | JOURNAL_FUSIONNE_2026-07-15_2027-01-01.md
+10:55:01.382 | FIN        | fusionne           | OK JOURNAL_FUSIONNE_2026-07-15_2027-01-01.md ecrit
+10:55:01.436 | DEBUT      | obsidian           | copie vers D:\Cerveau-Obsidian\14 Boulot\Journal
+10:55:01.615 | FIN        | obsidian           | OK copies MD5 identiques
+10:55:01.673 | DEBUT      | pages_html         | histo_html.py
+10:55:01.887 | FIN        | pages_html         | OK pages HTML generees
+10:55:11.099 | DEBUT      | menage             | non definitif (histo seul)
+10:55:11.161 | FIN        | menage             | OK non definitif : docs et Antigravity md SAVE non touches, pas de purge corbeille
+10:55:11.215 | DEBUT      | push_docs          | Check_qualite_docs + Copie_reference + Push_5C exec

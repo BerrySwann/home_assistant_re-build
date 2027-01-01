@@ -321,9 +321,9 @@ cards:
               type: markdown
               content: >-
                 {% set
-                maj=integration_entities('hacs')|select('search','update.')|select('is_state','on')|reject('in','update.hacs_update')|list|count|int(2)
+                maj=integration_entities('hacs')|select('search','update.')|select('is_state','on')|list|count|int(2)
                 %}  {% set
-                total=integration_entities('hacs')|select('search','update.')|reject('in','update.hacs_update')|list|count|int(2)
+                total=integration_entities('hacs')|select('search','update.')|list|count|int(2)
                 %}  {% if maj == 0 %} <ha-alert alert-type="success"
                 title="{{maj}} MàJ sur {{total}}" > {% elif maj == 1 %}
                 <ha-alert alert-type="warning" title="{{maj}} MàJ sur {{total}}"
@@ -517,8 +517,6 @@ cards:
                         perform_action: update.install
                         target:
                           entity_id: '[[[return variables.sensor]]]'
-          exclude:
-            - entity_id: update.hacs_update
           card_param: cards
         sort:
           method: friendly_name
@@ -787,3 +785,4 @@ cards:
 <!-- annotations_log: [2026-11-28] L4C3 : lot 2 verif fiches: chemin YAML cite mis au reel (L4C3_Page_MAJ_HA_droite.yaml) [2026-12-22] L4C3 droite : ajout cadre externe + 3 cadres internes style L3C3/L4C1/L4C2
 [2026-12-22] L4C3 droite (maj) : mise en 3 colonnes (H.A. SERVER, H.A. UPDATE, H.A. ADD-ON) avec cadres style L3C3/L4C1/L4C2
 -->
+<!-- [2027-01-01] L4C3 (R146.3) : retrait des 3 filtres/exclusions redondants update.hacs_update (aligne sur page_L4C3_maj_ha.yaml) -->

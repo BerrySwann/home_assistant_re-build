@@ -1,0 +1,12 @@
+# MODIFS 2026-12-31 - antigravity
+
+- [2026-12-31] Rollback complet vers l'etat du 2026-12-27 (reference GitHub `650a97f4`) sur ordre d'Eric :
+  - `docs/01_docs_config_system/01_config_system_SH_PY_YAML/templates/P1_clim_chauffage/P1_01_MASTER/P1_01_clim_logique_system_autom/P1_01_clim_logique_system_autom.yaml` : restaure depuis `bak_2026_11_28.yaml` (`max_chaud_hiver=22`, `offset_salon=0.3`, `correction_temperature_bureau/chambre=1`, `correction_script_salon=3`, `temperature_corrige_salon` `+1`, replis `float(22)`). Bak local `bak_2026_12_31_00h18m55s.yaml`. Pousse vers `H:\` + `H:\docs\` (MD5 `DA286CD544F47EC1EEB9EBD181DF7157` OK) + `template.reload`.
+  - 6 timers `P1_timer_clim_consigne_jour_{salon,bureau,chambre}.yaml` et `P1_timer_consigne_nuit_{salon,bureau,chambre}.yaml` : `duration` remise a `00:10:00` (noms sans `_10mn` conserves). Bak locaux `bak_2026_12_31_00h18m55s.yaml`. Pousses vers `H:\` + `H:\docs\` (MD5 PR+PM OK) + `timer.reload`.
+  - `M`/`N`/`O` (`M_P1_Clim_Salon_Consigne_jour_anti_derive.yaml`, `N_P1_Clim_Bureau_Consigne_jour_anti_derive.yaml`, `O_P1_Clim_Chambre_Consigne_jour_anti_derive.yaml`) : branche `fin_timer` remise simple (`input_number.set_value` = `0`), horaire `06:00:00` et noms timers sans `_10mn` conserves. Bak locaux `bak_2026_12_31_00h19m41s.yaml`. Pousses en prod par API HA (`ha_config_set_automation`).
+  - `P1_Master_gestion_clim.yaml` / `P1_Master_gestion_clim_Lisible.yaml` : aucune modif (deja identique au 2026-12-27, dernier changement 2026-12-17).
+
+- [2026-12-31] `/ha-maj` HAOS `18.4 -> 19.0` lance apres backup `d0f604c3` (`233.1 Mo`, DB incluse, `hassio.local` + `cloud.cloud`).
+- [2026-12-31] `/ha-maj` HAOS `19.0` confirme post-redemarrage (`hassio.host_reboot`, retour HTTP 200 a 140s, MCP a 160s) : `host_os: Home Assistant OS 19.0` (`6.18.70-haos`), `core-2026.12.4`, `supervisor-2026.12.4` (`healthy: true`, `supported: true`), `disk_used: 11.6 GB / 97.7 GB`, `config_check: valid`, `repairs: 0`, `Spook 6.2.1` (`ghosts_found: 0`, `helpers_linked: 7 of 7`). `TOTAL_ON=1` (nouvelle MAJ detectee : `update.meteofrance_weather_card_update` `v2.0.5 -> v2.1.0`).
+- [2026-12-31] `/ha-maj` `update.meteofrance_weather_card_update` `v2.0.5 -> v2.1.0` installee apres backup `f109147a` (`223.6 MiB`, DB incluse, `hassio.local` + `cloud.cloud`). 4 fichiers `.js`/`.gz` mis a jour dans `H:\www\community\lovelace-meteofrance-weather-card\` (`19:29:01`). `TOTAL_ON=0`, `config_check: valid`, `repairs: 0`, `Spook 6.2.1` (`ghosts_found: 0`, `ghosts_ignored: 5`).
+

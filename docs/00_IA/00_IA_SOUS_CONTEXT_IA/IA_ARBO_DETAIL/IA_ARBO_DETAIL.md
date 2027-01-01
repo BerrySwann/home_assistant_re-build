@@ -1,9 +1,9 @@
 # 🌳 ARBORESCENCES COMPLÈTES & INDEX GITHUB
-*Derniere mise a jour : 2026-12-18 (/histo S1 : docs 2708 ; prod H:/docs 1397 fichiers ; historique 842 ; 01_docs_config_system 287 (yaml 225, md 62), 02_docs_dashboard 553, 03_docs_automations 508, 04_docs_scripts 351, 99_docs_MD_system 12 ; GitHub commit 8ae80975 : 2698 objets dont 1722 dans docs/).*
+*Derniere mise a jour : 2027-01-01 (/histo S1 + update-arbo : docs 2961 ; prod H:/docs 1498 fichiers ; historique 948 ; 01_docs_config_system 325 (SH_PY_YAML 265, MD 60), 02_docs_dashboard 653 (Dashboard_COMPLET 29), 03_docs_automations 527, 04_docs_scripts 354, 99_docs_MD_system 8 ; GitHub commit d2269a18 : 2884 objets dont 1785 dans docs/).*
 <div align="center">
 
 [![Statut](https://img.shields.io/badge/Statut-Actif-0f9d58?style=flat-square)](.)&nbsp;
-[![MàJ](https://img.shields.io/badge/MàJ-2026--11--21-44739e?style=flat-square)](.)&nbsp;
+[![MàJ](https://img.shields.io/badge/MàJ-2027--01--01-44739e?style=flat-square)](.)&nbsp;
 [![HA](https://img.shields.io/badge/HA-2026.10.4-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
 [![IA Partner](https://img.shields.io/badge/IA_Partner-Claude_Sonnet_5.5-blueviolet?style=flat-square)](.)&nbsp;
 [![Source](https://img.shields.io/badge/Source-Interne-2196f3?style=flat-square)](.)&nbsp;
@@ -41,7 +41,7 @@
 
 ---
 
-## 🌳 ARBORESCENCE - LOCAL ReBuild/ (relevé 2026-12-18)
+## 🌳 ARBORESCENCE - LOCAL ReBuild/ (relevé 2027-01-01)
 
 ```text
 ┌───────────────────────────────────────────────┬──────────────────────────────────────────────────────────────────────────────────────┐
@@ -215,7 +215,7 @@ Les anciens dossiers `docs/02_docs_dashboard/02_dashboard_docs_MD/_ARCHIVE/`, `d
 
 ---
 
-## 🌳 ARBORESCENCE - PROD /homeassistant/ (= H:\ - relevé 2026-12-18)
+## 🌳 ARBORESCENCE - PROD /homeassistant/ (= H:\ - relevé 2027-01-01)
 
 ```text
 ┌─────────────────────────────────────────────────┬────────────────────────────────────────────────────────────────────────────────────┐
@@ -250,7 +250,7 @@ Les anciens dossiers `docs/02_docs_dashboard/02_dashboard_docs_MD/_ARCHIVE/`, `d
 │ │   │                                           │                                                                                    │
 │ │   ├── README.md                               │                                                                                    │
 │ │   │                                           │                                                                                    │
-│ │   ├── Dashboard_2026_11_22.yaml               │ (export le plus récent)                                                            │
+│ │   ├── Dashboard_2026_12_30.yaml               │ (export le plus récent)                                                            │
 │ │   │                                           │                                                                                    │
 │ │   ├── .HA_VERSION                             │                                                                                    │
 │ │   │                                           │                                                                                    │
@@ -570,7 +570,7 @@ Les anciens dossiers `docs/02_docs_dashboard/02_dashboard_docs_MD/_ARCHIVE/`, `d
 - **Repo actif unique** : `BerrySwann/home_assistant_re-build` (ancien `home-assistant-config` supprimé le 2026-04-27)
 - **Contenu** : reflet exact de `/homeassistant/` - pushé par `.scripts/ha_git_backup.sh` (boutons page Système L5C3)
 - **Point d'entrée navigation** : [GLOBAL_INDEX_REPO.md](https://github.com/BerrySwann/home_assistant_re-build/blob/main/GLOBAL_INDEX_REPO.md) (copie de navigation a la racine, nom change le 2026-10-13 ; visible sur GitHub apres le prochain backup HA)
-- **Dernier relevé arbre (API git trees)** : 2026-12-12 - **2614 objets** dont 1673 dans docs/ ; dernier commit `ba1f103e` (2026-12-12T10:10:00Z)
+- **Dernier relevé arbre (API git trees)** : 2027-01-01 - **2884 objets** dont 1785 dans docs/ ; dernier commit `d2269a18` (2027-01-01T09:10:00Z)
 - Répartition : `docs/` 1673 · `templates/` 85 · `utility_meter/` 14 · `input_booleans/` 5 · `sensors/` 10
 
 **Patterns URLs :**
@@ -611,3 +611,4 @@ Exemples :
 <!-- annotations_log: [2026-12-12] R125.7 /update-arbo : comptages local, prod H:\docs et GitHub mis a jour + retrait mention obsolete modifs/ L505 -->
 <!-- annotations_log: [2026-12-12] R126.7 : retrait _old_avant_staging/ L89 et mise a jour L210 (archives absentes local et prod) -->
 <!-- annotations_log: [2026-12-12] renommage Claude outputs/ -> Antigravity outputs/ L87 -->
+<!-- annotations_log: [2027-01-01] /histo S1 + update-arbo : comptages local (2961), prod H:\docs (1498), GitHub (d2269a18, 2884/1785) et etape 5B Dashboard_2026_12_30.yaml mis a jour -->

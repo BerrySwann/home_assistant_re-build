@@ -227,9 +227,9 @@ cards:
               type: markdown
               content: >-
                 {% set
-                maj=integration_entities('hacs')|select('search','update.')|select('is_state','on')|reject('in','update.hacs_update')|list|count|int(2)
+                maj=integration_entities('hacs')|select('search','update.')|select('is_state','on')|list|count|int(2)
                 %}  {% set
-                total=integration_entities('hacs')|select('search','update.')|reject('in','update.hacs_update')|list|count|int(2)
+                total=integration_entities('hacs')|select('search','update.')|list|count|int(2)
                 %}  {% if maj == 0 %} <ha-alert alert-type="success"
                 title="{{maj}} MàJ sur {{total}}" ></ha-alert> {% elif maj == 1 %}
                 <ha-alert alert-type="warning" title="{{maj}} MàJ sur {{total}}"></ha-alert> {% elif maj > 1 %} <ha-alert alert-type="warning"
@@ -418,8 +418,6 @@ cards:
                         perform_action: update.install
                         target:
                           entity_id: "[[[return variables.sensor]]]"
-          exclude:
-            - entity_id: update.hacs_update
           card_param: cards
         sort:
           method: friendly_name
@@ -670,3 +668,4 @@ cards:
 # [2026-12-12] R112 : correction debordements/chevauchements (retrait margin-left -3em / margin-right 3em + </ha-alert>, retrait padding-right 8rem / width 13rem / margin-left/right / endif sur HACS, ajout overflow ellipsis)
 # NOTE : animation mdi:rotate-right (rotating 1s linear infinite) sur cardupload pendant install
 # NOTE : icone passe mdi:upload-circle → mdi:rotate-right quand in_progress != false
+# [2027-01-01] L4C3 (R146.3) : retrait des 3 filtres/exclusions redondants update.hacs_update (entite supprimee avec HACS -> Marketplace)

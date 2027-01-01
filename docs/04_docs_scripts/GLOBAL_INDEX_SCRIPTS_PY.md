@@ -3,7 +3,7 @@
 <div align="center">
 
 [![Statut](https://img.shields.io/badge/Statut-Actif-0f9d58?style=flat-square)](.)&nbsp;
-[![MàJ](https://img.shields.io/badge/MàJ-2026--12--29-44739e?style=flat-square)](.)&nbsp;
+[![MàJ](https://img.shields.io/badge/MàJ-2027--01--01-44739e?style=flat-square)](.)&nbsp;
 [![HA](https://img.shields.io/badge/HA-2026.12.4-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
 [![IA Partner](https://img.shields.io/badge/IA_Partner-Claude_Sonnet_5.5-blueviolet?style=flat-square)](.)&nbsp;
 [![Source](https://img.shields.io/badge/Source-Interne-2196f3?style=flat-square)](.)&nbsp;
@@ -13,7 +13,7 @@
 
 </div>
 
-Fichier GENERE le 2026-12-29 21:43 par docs/04_docs_scripts/04_docs_scripts_SH/gen_global_index_scripts/gen_global_index_scripts.py. Ne pas modifier a la main : /histo le regenere et ecrase les modifications.
+Fichier GENERE le 2027-01-01 10:54 par docs/04_docs_scripts/04_docs_scripts_SH/gen_global_index_scripts/gen_global_index_scripts.py. Ne pas modifier a la main : /histo le regenere et ecrase les modifications.
 
 ## Difference entre les index SH, PY et YAML
 
@@ -24,8 +24,8 @@ Fichier GENERE le 2026-12-29 21:43 par docs/04_docs_scripts/04_docs_scripts_SH/g
 
 ## Controle
 
-- Scripts PY indexes : 35
-- Scripts sans fiche dans 04_docs_scripts_SH_MD : 0
+- Scripts PY indexes : 36
+- Scripts sans fiche dans 04_docs_scripts_SH_MD : 1 (Check_histo_manquants.py)
 - Scripts presents dans H:\.scripts avec un contenu different du local : 0
 - Les scripts 'absent de H:\.scripts' tournent sur le PC ou ne sont pas deployes : a lire avec la colonne Skill.
 - Fichiers du dossier 04_docs_scripts_SH ni shell ni python, hors index : aucun
@@ -46,6 +46,7 @@ Fichier GENERE le 2026-12-29 21:43 par docs/04_docs_scripts/04_docs_scripts_SH/g
 | [Check_badges_fiches.py](04_docs_scripts_SH/Check_badges_fiches/Check_badges_fiches.py) | python | absent de H:\.scripts | - | - | - | [Check_badges_fiches.md](04_docs_scripts_SH_MD/Check_badges_fiches/Check_badges_fiches.md) | Check_badges_fiches |
 | [Check_DEPENDANCES.py](04_docs_scripts_SH/Check_DEPENDANCES/Check_DEPENDANCES.py) | python | absent de H:\.scripts | - | - | histo-final | [Check_DEPENDANCES.md](04_docs_scripts_SH_MD/Check_DEPENDANCES/Check_DEPENDANCES.md) | Check_DEPENDANCES |
 | [Check_GLOBAL_INDEX.py](04_docs_scripts_SH/Check_GLOBAL_INDEX/Check_GLOBAL_INDEX.py) | python | absent de H:\.scripts | - | - | - | [Check_GLOBAL_INDEX.md](04_docs_scripts_SH_MD/Check_GLOBAL_INDEX/Check_GLOBAL_INDEX.md) | Check_GLOBAL_INDEX |
+| [Check_histo_manquants.py](04_docs_scripts_SH/Check_histo_manquants/Check_histo_manquants.py) | python | absent de H:\.scripts | - | - | histo, histo-final | aucune | Check_histo_manquants |
 | [Check_prod_fonctionnelle.py](04_docs_scripts_SH/Check_prod_fonctionnelle/Check_prod_fonctionnelle.py) | python | absent de H:\.scripts | - | - | histo-final | [Check_prod_fonctionnelle.md](04_docs_scripts_SH_MD/Check_prod_fonctionnelle/Check_prod_fonctionnelle.md) | Check_prod_fonctionnelle |
 | [Check_qualite_docs.py](04_docs_scripts_SH/Check_qualite_docs/Check_qualite_docs.py) | python | absent de H:\.scripts | - | - | histo, histo-final | [Check_qualite_docs.md](04_docs_scripts_SH_MD/Check_qualite_docs/Check_qualite_docs.md) | Check_qualite_docs |
 | [Check_sous_context_ia.py](04_docs_scripts_SH/Check_sous_context_ia/Check_sous_context_ia.py) | python | absent de H:\.scripts | - | - | - | [Check_sous_context_ia.md](04_docs_scripts_SH_MD/Check_sous_context_ia/Check_sous_context_ia.md) | Check_sous_context_ia |

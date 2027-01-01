@@ -1,0 +1,42 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="generator" content="histo_html.py"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Journal de bord 2026-12-31</title><style>body{font-family:system-ui,Arial,sans-serif;margin:0 auto;padding:20px 16px;max-width:1000px;background:#12181b;color:#e4eaed;font-size:15px;line-height:1.55}
+h1{margin:0 0 4px}h2{margin:34px 0 6px;border-bottom:1px solid #2c383d;padding-bottom:4px}h3{margin:18px 0 4px}h4{margin:16px 0 4px;color:#4fb8c9}
+p{margin:6px 0}.mut,.src{color:#93a3ab;font-size:.85rem}a{color:#4fb8c9}hr{border:0;border-top:1px solid #2c383d;margin:14px 0}
+pre{background:#1a2226;border:1px solid #2c383d;border-radius:4px;padding:10px 12px;white-space:pre-wrap;word-break:break-word;font:13px/1.5 ui-monospace,Consolas,monospace;margin:6px 0}
+code{background:#1a2226;border:1px solid #2c383d;border-radius:3px;padding:0 4px;font:13px ui-monospace,Consolas,monospace}
+ul{margin:4px 0 4px 20px;padding:0}li{margin:2px 0}nav{margin:10px 0}nav a{margin-right:12px}
+table{border-collapse:collapse;width:100%;background:#1a2226;border:1px solid #2c383d}th,td{padding:6px 8px;border-bottom:1px solid #2c383d;text-align:left}th{color:#93a3ab;font-weight:500;font-size:.8rem}</style></head><body>
+<h1>Journal de bord du 2026-12-31</h1><p class="mut">1 session(s)</p>
+<nav><a href="index.html">Liste des jours</a> <a href="#s1">Session S1</a></nav>
+<section id="s1"><h2>Session S1</h2><p class="src">Source : histo_2026-12-31_s1.md</p>
+<h3>Journal HA ReBuild - <strong>2026-12-31</strong> (Session <strong>S1</strong>)</h3>
+<ul>
+<li><strong>Session</strong> : <strong>2026-12-31</strong> (reconstituee le <strong>2027-01-01</strong> depuis <code>MODIFS_2026-12-31_antigravity.md</code>)</li>
+<li><strong>Branche active</strong> : <code>docs/</code></li>
+</ul>
+<h4>Fichiers valides</h4>
+<ul>
+<li><code>docs/01_docs_config_system/01_config_system_SH_PY_YAML/templates/P1_clim_chauffage/P1_01_MASTER/P1_01_clim_logique_system_autom/P1_01_clim_logique_system_autom.yaml</code> - rollback vers etat du <strong>2026-12-27</strong> (ref GitHub <code>650a97f4</code>) depuis <code>bak_2026_11_28.yaml</code> (<code>max_chaud_hiver=22</code>, <code>offset_salon=0.3</code>, <code>correction_temperature_bureau/chambre=1</code>, <code>correction_script_salon=3</code>, <code>temperature_corrige_salon</code> <code>+1</code>, replis <code>float(22)</code>), bak local <code>bak_2026_12_31_00h18m55s.yaml</code>, pousse <code>H:\</code> + <code>H:\docs\</code> (MD5 <code>DA286CD544F47EC1EEB9EBD181DF7157</code> OK) + <code>template.reload</code> <strong>[v]</strong></li>
+<li><code>docs/01_docs_config_system/01_config_system_SH_PY_YAML/timers/P1_Consigne_jour_06h00_21h00/P1_timer_clim_consigne_jour_{salon,bureau,chambre}.yaml</code> et <code>P1_Consigne_nuit_21h00_06h00/P1_timer_consigne_nuit_{salon,bureau,chambre}.yaml</code> - <code>duration</code> remise a <code>00:10:00</code> (noms sans <code>_10mn</code> conserves), bak locaux <code>bak_2026_12_31_00h18m55s.yaml</code>, pousses <code>H:\</code> + <code>H:\docs\</code> (MD5 PR+PM OK) + <code>timer.reload</code> <strong>[v]</strong></li>
+<li><code>docs/03_docs_automations/03_docs_automations_YAML/P1_01_Clim_chauffage/</code> (<code>M_P1_Clim_Salon_Consigne_jour_anti_derive.yaml</code>, <code>N_P1_Clim_Bureau_Consigne_jour_anti_derive.yaml</code>, <code>O_P1_Clim_Chambre_Consigne_jour_anti_derive.yaml</code>) - branche <code>fin_timer</code> remise simple (<code>input_number.set_value</code> = <code>0</code>), horaire <code>06:00:00</code> et noms timers sans <code>_10mn</code> conserves, bak locaux <code>bak_2026_12_31_00h19m41s.yaml</code>, pousses en prod par API HA (<code>ha_config_set_automation</code>) <strong>[v]</strong></li>
+<li><code>P1_Master_gestion_clim.yaml</code> / <code>P1_Master_gestion_clim_Lisible.yaml</code> - aucune modif (deja identique au <strong>2026-12-27</strong>, dernier changement <strong>2026-12-17</strong>) <strong>[v]</strong></li>
+</ul>
+<h4>En cours</h4>
+<ul>
+<li>Aucun fichier en brouillon signale dans <code>MODIFS_2026-12-31_antigravity.md</code>.</li>
+</ul>
+<h4>Erreurs resolues</h4>
+<ul>
+<li><code>/ha-maj</code> HAOS <code>18.4 -&gt; 19.0</code> apres backup <code>d0f604c3</code> (<code>233.1 Mo</code>, DB incluse, <code>hassio.local</code> + <code>cloud.cloud</code>) : confirme post-redemarrage (<code>hassio.host_reboot</code>, retour HTTP 200 a 140s, MCP a 160s), <code>host_os: Home Assistant OS 19.0</code> (<code>6.18.70-haos</code>), <code>core-2026.12.4</code>, <code>supervisor-2026.12.4</code> (<code>healthy: true</code>, <code>supported: true</code>), <code>disk_used: 11.6 GB / 97.7 GB</code>, <code>config_check: valid</code>, <code>repairs: 0</code>, <code>Spook 6.2.1</code> (<code>ghosts_found: 0</code>, <code>helpers_linked: 7 of 7</code>) <strong>[resolu]</strong></li>
+<li><code>/ha-maj</code> <code>update.meteofrance_weather_card_update</code> <code>v2.0.5 -&gt; v2.1.0</code> installee apres backup <code>f109147a</code> (<code>223.6 MiB</code>, DB incluse, <code>hassio.local</code> + <code>cloud.cloud</code>), 4 fichiers <code>.js</code>/<code>.gz</code> mis a jour dans <code>H:\www\community\lovelace-meteofrance-weather-card\</code> (<code>19:29:01</code>), <code>TOTAL_ON=0</code>, <code>config_check: valid</code>, <code>repairs: 0</code>, <code>Spook 6.2.1</code> (<code>ghosts_found: 0</code>, <code>ghosts_ignored: 5</code>) <strong>[resolu]</strong></li>
+</ul>
+<h4>Taches backlog (TODO.html)</h4>
+<ul>
+<li>Non renseigne dans <code>MODIFS_2026-12-31_antigravity.md</code> (journal reconstitue sans l'historique de conversation du <strong>2026-12-31</strong>).</li>
+</ul>
+<h4>Prochaine action</h4>
+<ul>
+<li>Verifier le comportement des clims apres rollback au <strong>2026-12-27</strong> et lancer <code>/ha-trigul</code> si besoin apres les MAJ du <strong>2026-12-31</strong>.</li>
+</ul>
+<p><em>Fin du journal</em></p>
+</section>
+</body></html>

@@ -1,0 +1,77 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="generator" content="histo_html.py"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Journal de bord 2026-12-22</title><style>body{font-family:system-ui,Arial,sans-serif;margin:0 auto;padding:20px 16px;max-width:1000px;background:#12181b;color:#e4eaed;font-size:15px;line-height:1.55}
+h1{margin:0 0 4px}h2{margin:34px 0 6px;border-bottom:1px solid #2c383d;padding-bottom:4px}h3{margin:18px 0 4px}h4{margin:16px 0 4px;color:#4fb8c9}
+p{margin:6px 0}.mut,.src{color:#93a3ab;font-size:.85rem}a{color:#4fb8c9}hr{border:0;border-top:1px solid #2c383d;margin:14px 0}
+pre{background:#1a2226;border:1px solid #2c383d;border-radius:4px;padding:10px 12px;white-space:pre-wrap;word-break:break-word;font:13px/1.5 ui-monospace,Consolas,monospace;margin:6px 0}
+code{background:#1a2226;border:1px solid #2c383d;border-radius:3px;padding:0 4px;font:13px ui-monospace,Consolas,monospace}
+ul{margin:4px 0 4px 20px;padding:0}li{margin:2px 0}nav{margin:10px 0}nav a{margin-right:12px}
+table{border-collapse:collapse;width:100%;background:#1a2226;border:1px solid #2c383d}th,td{padding:6px 8px;border-bottom:1px solid #2c383d;text-align:left}th{color:#93a3ab;font-weight:500;font-size:.8rem}</style></head><body>
+<h1>Journal de bord du 2026-12-22</h1><p class="mut">1 session(s)</p>
+<nav><a href="index.html">Liste des jours</a> <a href="#s1">Session S1</a></nav>
+<section id="s1"><h2>Session S1</h2><p class="src">Source : histo_2026-12-22_s1.md</p>
+<h3>Journal HA ReBuild - <strong>2026-12-22</strong> (Session <strong>S1</strong>)</h3>
+<ul>
+<li><strong>Session</strong> : <strong>2026-12-22</strong> (reconstituee le <strong>2027-01-01</strong> depuis <code>MODIFS_2026-12-22_antigravity.md</code>)</li>
+<li><strong>Branche active</strong> : <code>docs/</code></li>
+</ul>
+<h4>Fichiers et actions journalises (44 lignes sources)</h4>
+<ul>
+<li>[2026-12-22] Card_calcul_consignes_clim.yaml + streamline_templates.calcule_temp_cible : Confort par defaut (Hiver) -&gt; consigne + d1, heures 6h00 &lt;-&gt; 21h00 / 21h00 &lt;-&gt; 6h00, texte eco corrige (push H:\docs\ + dashboard-tablette)</li>
+<li>[2026-12-22] L1C2_Page_TEMPERATURES.yaml / .md : deplacement button-card Congelateur dans le cadre CONGELATEUR (push H:\docs\ + dashboard-tablette)</li>
+<li>[2026-12-22] L1C2_Page_TEMPERATURES.yaml / .md : button-card Congelateur placee sous le graphique dans le cadre CONGELATEUR (push H:\docs\ + dashboard-tablette)</li>
+<li>[2026-12-22] L2C2_Page_ENERGIE_CLIM.yaml / .md : suppression des sub_button programmation (mdi:calendar-clock) sur les 5 separateurs piece (push H:\docs\ + dashboard-tablette)</li>
+<li>[2026-12-22] L2C3_Page_ENERGIE_ECLAIRAGE.yaml / .md : alignement sur prod HA (binary_sensor.moniteur_pc) + encadrement complet des 5 pieces (push H:\docs\ + dashboard-tablette)</li>
+<li>[2026-12-22] L2C3_Page_ENERGIE_ECLAIRAGE.yaml / .md : suppression bordure interne autour des 5 lignes button-card (push H:\docs\ + dashboard-tablette)</li>
+<li>[2026-12-22] L2C3_Page_ENERGIE_ECLAIRAGE.yaml / .md : retablissement des 5 traits blancs button-card (!important) (push H:\docs\ + dashboard-tablette)</li>
+<li>[2026-12-22] L2C3_Page_ENERGIE_ECLAIRAGE.yaml / .md : retablissement des 5 cartes heading Q/H/M/A en bas de chaque piece (push H:\docs\ + dashboard-tablette)</li>
+<li>[2026-12-22] L2C3_Page_ENERGIE_ECLAIRAGE.yaml / .md : encadrement interne des 5 cartes heading Q/H/M/A (push H:\docs\ + dashboard-tablette)</li>
+<li>[2026-12-22] L2C3_Page_ENERGIE_ECLAIRAGE.yaml / .md : margin-top 0px sur les 5 cadres Q/H/M/A (push H:\docs\ + dashboard-tablette)</li>
+<li>[2026-12-22] P3_TPL_AMHQ_2_ZONE.yaml : ajout availability stricte sur 24 sensors multi-sources (push PR + PM, MD5 a04f3ab4)</li>
+<li>[2026-12-22] P3_TPL_AMHQ_3_TOTAL.yaml : ajout availability stricte sur 4 sensors multi-sources (push PR + PM, MD5 02a1d265)</li>
+<li>[2026-12-22] P3_TPL_AMHQ_2_ZONE.yaml / 3_TOTAL.yaml : availability chambre_4 et total_unit assouplie (&gt; 0) car hue_color_candle_chambre_gege unavailable (push PR+PM)</li>
+<li>[2026-12-22] L2C3_Page_ENERGIE_ECLAIRAGE.yaml / .md : icone Q/H/M/A de BUREAU mdi:sofa -&gt; mdi:desktop-tower-monitor (push H:\docs\ + dashboard-tablette)</li>
+<li>[2026-12-22] L2C3 : police uniforme reduite sur onglet MOIS des 5 pieces (L2C3_Page_ENERGIE_ECLAIRAGE.yaml MD5 907e3f8f, L2C3_Page_ENERGIE_ECLAIRAGE.md MD5 f64afb43) ; pousse vers H:\docs\ (MD5 egaux).</li>
+<li>[2026-12-22] L2C3 : correction serie <code>Moy. 1er du mois</code> sur onglet <code>30 JOURS</code> (<code>group_by: { func: last, duration: 24h }</code> sur <code>series[1]</code> des 5 pieces, <code>L2C3_Page_ENERGIE_ECLAIRAGE.yaml</code> MD5 19fb800d, <code>L2C3_Page_ENERGIE_ECLAIRAGE.md</code> MD5 1bfcbd5c) ; pousse vers <code>H:\docs\</code> (MD5 egaux).</li>
+<li>[2026-12-22] L2C3 : serie <code>Conso. par jours</code> onglet <code>30 JOURS</code> passee de <code>*_mensuel_um_kwh_tpl</code> (diff) a <code>*_quotidien_um_kwh_tpl</code> + <code>group_by: { func: max, duration: 24h }</code> sur les 5 pieces (<code>L2C3_Page_ENERGIE_ECLAIRAGE.yaml</code> MD5 321a2634, <code>L2C3_Page_ENERGIE_ECLAIRAGE.md</code> MD5 3ea7c358) ; pousse vers <code>H:\docs\</code> (MD5 egaux).</li>
+<li>[2026-12-22] L3C3 : alignement local <code>L3C3_Page_STORES.yaml</code> (MD5 ad2a11ca) sur la prod HA (<code>config_hash: 56b7a7cbff7a2280</code>, 7 boutons preset Salon/Bureau) ; pousse vers <code>H:\docs\</code> (MD5 egaux).</li>
+<li>[2026-12-22] L3C3 : ajout des cadres externes et internes (style L2C3) sur <code>L3C3_Page_STORES.yaml</code> (MD5 932a3e56) et <code>L3C3_Page_STORES.md</code> (MD5 09218a8b) ; pousse vers <code>H:\docs\</code> (MD5 egaux).</li>
+<li>[2026-12-22] L3C3 : correction ecart vertical des cadres internes (<code>margin-top: 0px !important;</code> + <code>--stack-card-gap: 6px;</code>, <code>L3C3_Page_STORES.yaml</code> MD5 545f1b5f, <code>L3C3_Page_STORES.md</code> MD5 cdd4b93a) ; pousse vers <code>H:\docs\</code> (MD5 egaux).</li>
+<li>[2026-12-22] L4C1 : ajout cadre externe + 6 cadres internes (style L2C3/L3C3, <code>L4C1_Page_MINI_PC.yaml</code> MD5 57c34162, <code>L4C1_Page_MINI_PC.md</code> MD5 44deac35) ; pousse vers <code>H:\docs\</code> (MD5 egaux).</li>
+<li>[2026-12-22] L4C1 : ajout 2 sous-cadres dans Cadre 1 (IP/Uptime + 4 lignes barres CPU/Mem/Disque/Reseau, <code>L4C1_Page_MINI_PC.yaml</code> MD5 20bc00e3, <code>L4C1_Page_MINI_PC.md</code> MD5 b3ba6508) ; pousse vers <code>H:\docs\</code> (MD5 egaux).</li>
+<li>[2026-12-22] L4C1 : alignement icone <code>Uptime</code> sur icone <code>IP Int.</code> (<code>margin-left: -100px</code> -&gt; <code>-78px</code>, <code>L4C1_Page_MINI_PC.yaml</code> MD5 6068646d) ; pousse vers <code>H:\docs\</code> (MD5 egaux).</li>
+<li>[2026-12-22] L4C1 : recul <code>IP Int.</code> (<code>-22px</code>) et <code>IP Ext.</code> (<code>-10px</code>) pour eviter la troncature de l'IP, retour <code>Uptime</code> (<code>-100px</code>) aligne (<code>L4C1_Page_MINI_PC.yaml</code> MD5 ba0ebece) ; pousse vers <code>H:\docs\</code> (MD5 egaux).</li>
+<li>[2026-12-22] L4C1 : recul <code>IP Ext.</code> (<code>-10px</code> -&gt; <code>-22px</code>) pour eviter troncature sur mobile (<code>L4C1_Page_MINI_PC.yaml</code> MD5 70097b60) ; pousse vers <code>H:\docs\</code> (MD5 egaux).</li>
+<li>[2026-12-22] L4C2 : alignement local <code>L4C2_Page_PROXMOX.yaml</code> (MD5 d41dc7ef) sur la prod HA (<code>config_hash: 2ae0077553d4f71d</code>, 6 labels HTML harmonises) ; pousse vers <code>H:\docs\</code> (MD5 egaux).</li>
+<li>[2026-12-22] L4C2 : ajout des cadres externes et internes (style L3C3/L4C1) sur les 6 blocs (<code>L4C2_Page_PROXMOX.yaml</code> MD5 354fd128, <code>L4C2_Page_PROXMOX.md</code> MD5 8552212f) ; pousse vers <code>H:\docs\</code> (MD5 egaux).</li>
+<li>[2026-12-22] L4C2 : echelle Y auto (<code>max: 100</code> retire), <code>tooltip: true</code> et <code>float_precision: 2</code> sur les 6 graphiques CPU (<code>L4C2_Page_PROXMOX.yaml</code> MD5 78139f7d, <code>L4C2_Page_PROXMOX.md</code> MD5 68bd010a) ; pousse vers <code>H:\docs\</code> (MD5 egaux).</li>
+<li>[2026-12-22] L4C2 : ajout <code>color_threshold</code> (0-50 <code>#a0e57c</code>, 50-85 <code>#ff9800</code>, 85-100 <code>#f44336</code>) sur les 6 graphiques CPU (<code>L4C2_Page_PROXMOX.yaml</code> MD5 eee1fefa, <code>L4C2_Page_PROXMOX.md</code> MD5 c27d46a0) ; pousse vers <code>H:\docs\</code> (MD5 egaux).</li>
+<li>[2026-12-22] L4C2 : activation header (<code>title: CPU (1h)</code>, <code>show_states: true</code>, <code>colorize_states: true</code>) sur les 6 graphiques (<code>L4C2_Page_PROXMOX.yaml</code> MD5 8c1b94db, <code>L4C2_Page_PROXMOX.md</code> MD5 1b112273) ; pousse vers <code>H:\docs\</code> (MD5 egaux).</li>
+<li>[2026-12-22] L4C2 : header des 6 graphiques limite au titre <code>CPU (1h)</code> (<code>show_states: false</code>, <code>L4C2_Page_PROXMOX.yaml</code> MD5 4f01a68a) ; pousse vers <code>H:\docs\</code> (MD5 egaux).</li>
+<li>[2026-12-22] L4C3 gauche : alignement local <code>L4C3_Page_MAJ_HA_gauche.yaml</code> (MD5 c4c8acb1) sur la prod HA (vue <code>reserve</code>, <code>config_hash: e76a1203111cb300</code>) ; pousse vers <code>H:\docs\</code> (MD5 egaux).</li>
+<li>[2026-12-22] L4C3 droite : alignement local <code>L4C3_Page_MAJ_HA_droite.yaml</code> (MD5 382455a7) sur la prod HA (vue <code>maj</code>, <code>config_hash: e76a1203111cb300</code>) ; pousse vers <code>H:\docs\</code> (MD5 egaux).</li>
+<li>[2026-12-22] L4C3 : ajout cadres style L3C3/L4C1/L4C2 sur gauche (<code>L4C3_Page_MAJ_HA_gauche.yaml</code> MD5 e87d6760, MD 4fde0537) et droite (<code>L4C3_Page_MAJ_HA_droite.yaml</code> MD5 daf8e78e, MD 6029c861) ; pousse vers <code>H:\docs\</code> (MD5 egaux).</li>
+<li>[2026-12-22] L4C3 droite (<code>maj</code>) : passage en 3 colonnes (<code>H.A. SERVER</code>, <code>H.A. UPDATE</code>, <code>H.A. ADD-ON</code>) avec cadres style L3C3/L4C1/L4C2 (<code>L4C3_Page_MAJ_HA_droite.yaml</code> MD5 97c67e03, MD 1a413678) ; pousse vers <code>H:\docs\</code> (MD5 egaux).</li>
+<li>[2026-12-22] L4C3 droite (<code>maj</code>) : bordures des 6 cartes <code>HA Server</code> / <code>Version Information</code> harmonisees sur <code>1px solid rgba(255, 255, 255, 0.40)</code> (<code>L4C3_Page_MAJ_HA_droite.yaml</code> MD5 b6984716) ; pousse vers <code>H:\docs\</code> (MD5 egaux).</li>
+<li>[2026-12-22] L4C3 droite (<code>maj</code>) : suppression bordure foncee interne (<code>border: none !important;</code>, <code>margin-top: 0px</code>) sur <code>Home Assistant Server</code> et <code>Marketplace</code> (<code>L4C3_Page_MAJ_HA_droite.yaml</code> MD5 9e47da1c) ; pousse vers <code>H:\docs\</code> (MD5 egaux).</li>
+<li>[2026-12-22] L4C3 droite (<code>maj</code>) : suppression bordure foncee interne et <code>margin-top: 0px</code> sur <code>Addons updates</code>, <code>Marketplace updates</code> et <code>ZigBee2MQTT</code> (<code>L4C3_Page_MAJ_HA_droite.yaml</code> MD5 838de669) ; pousse vers <code>H:\docs\</code> (MD5 egaux).</li>
+<li>[2026-12-22] L4C3 droite (<code>maj</code>) : bordures <code>auto-entities</code> (<code>H.A. UPDATE</code>) harmonisees sur <code>1px solid rgba(255, 255, 255, 0.40)</code> et <code>margin-top: 0px</code> sur <code>H.A. ADD-ON</code> (<code>L4C3_Page_MAJ_HA_droite.yaml</code> MD5 2dff7eac) ; pousse vers <code>H:\docs\</code> (MD5 egaux).</li>
+<li>[2026-12-22] L4C3 droite (<code>maj</code>) : ajout <code>visibility</code> template sur le <code>markdown</code> <code>Restart required</code> de <code>Marketplace updates</code> pour supprimer l'espace vide quand vide (<code>L4C3_Page_MAJ_HA_droite.yaml</code> MD5 5db033f8) ; pousse vers <code>H:\docs\</code> (MD5 egaux).</li>
+<li>[2026-12-22] L4C3 droite (<code>maj</code>) : remplacement logo casse <code>proxmoxve</code> par <code>mdi:server</code> orange (<code>#E57000</code>) dans <code>Addons updates</code> (<code>L4C3_Page_MAJ_HA_droite.yaml</code> MD5 b782a6dc) ; pousse vers <code>H:\docs\</code> (MD5 egaux).</li>
+<li>[2026-12-22] L4C3 droite (<code>maj</code>) : logo Proxmox local <code>/local/proxmox.png</code> (<code>H:\www\proxmox.png</code>, 28 299 o, MD5 <code>b4881aeb</code>) pour <code>update.bureau_pve_software_update</code> (<code>L4C3_Page_MAJ_HA_droite.yaml</code> MD5 e17debfa) ; pousse vers <code>H:\docs\</code> (MD5 egaux).</li>
+<li>[2026-12-22] MAJ HA executees apres check_config + backup faacd461 (361 451 520 o, DB+8 apps) : meteofrance_weather_card v2.0.5, mushroom v5.5.0, apexcharts-card v3.3.0-dev.3, Matter Server 9.4.0, Home Assistant Core 2026.12.3 (verifie .HA_VERSION=2026.12.3, healthy=true, ghosts_found=0). Reste : update.bureau_pve_software_update (Proxmox, hors lot HA).</li>
+<li>[2026-12-22] Proxmox pve (SSH) : apt-get full-upgrade termine (exit 0) : proxmox-kernel-7.0.14-36-pve-signed installe, proxmox-kernel-7.0 (7.0.14-36), libpve-access-control (9.2.6), sudo (1.9.16p2-3+deb13u8), spiceterm (3.4.3), vncterm (1.9.3). /var/run/reboot-required present.</li>
+</ul>
+<h4>En cours</h4>
+<ul>
+<li>Journal reconstitue a partir des <code>MODIFS</code> bruts (sans l'historique de conversation complet de ce jour).</li>
+</ul>
+<h4>Erreurs resolues</h4>
+<ul>
+<li>Voir les lignes ci-dessus.</li>
+</ul>
+<h4>Prochaine action</h4>
+<ul>
+<li>Aucune action specifique (reconstitution d'archive <strong><code>R146.4</code></strong>).</li>
+</ul>
+<p><em>Fin du journal</em></p>
+</section>
+</body></html>

@@ -20,3 +20,8 @@
 - [2026-12-30] `automation.p0_histo_linky_quotidien_ecart_j_1` (`1788118118362`, `Histo_linky_quotidien.yaml`) : retours a la ligne en trop retires en prod par API HA (`linky_j1`, `nodon_j1` et les 3 messages `notify`) pour aligner la prod sur le local propre.
 
 - [2026-12-30] `docs/03_docs_automations/03_docs_automations_YAML/P1_03_Chauffage_salle_de_bain/F_SDB_seche_serviettes_decompte_2h_timer/F_SDB_seche_serviettes_decompte_2h_timer.yaml` (`1791401998919`) : `description` alignee sur la prod (ajout `Remplace l'ancienne automation F (delay 2 h), supprimee le 2026-12-29.`) + `annotations_log`. Bak local `F_SDB_seche_serviettes_decompte_2h_timer.bak_2026_12_30_22h23m16s.yaml`.
+
+- [2026-12-30] Alignement `Push_5C.py exec` vers `H:\docs` : `pousses: 23`, `MD5 differents apres push: 0` (copie TEMPO `push_5C_L_vers_P_2026-12-30_22h25m33s` ; 12 `SEUL_EN_PROD` conserves). Pousse `P1_01_clim_logique_system_autom.yaml` vers `H:\templates\P1_clim_chauffage\P1_01_MASTER\P1_01_clim_logique_system_autom\P1_01_clim_logique_system_autom.yaml` (MD5 `EB086D275C919594D264C8402809CDA8` OK).
+
+- [2026-12-30] `/histo-final` : journal `histo_2026-12-30_s1.md`, copie Obsidian (MD5 identique), `histo_2026-12-30.html`, 5 generateurs `sync_index` + `Recap_index.py` (0 lien casse), `Check_qualite_docs` OK, `Copie_reference` OK. Sautes/a revoir : `CLAUDE.md` absent sous `Claude md SAVE\`, `JOURNAL_FUSIONNE_2026-07-15_2026-12-30.md` non ecrit (marqueur RESTE A FAIRE introuvable dans la base), 3 timers nuit prod racine modifies apres push (`Check_prod_fonctionnelle` ECART).
+- [2026-12-30] ACTION | PC | arret programme (histo-final)

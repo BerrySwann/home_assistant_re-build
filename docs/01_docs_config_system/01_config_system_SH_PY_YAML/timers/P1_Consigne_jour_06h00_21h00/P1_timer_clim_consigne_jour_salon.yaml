@@ -6,7 +6,7 @@
 # Timer anti-derive ramenant clim_consigne_jour_salon de -1 a 0.
 #
 # ## CALCUL & SOURCES :
-# duration 00:10:00, restore: true.
+# duration 00:15:00, restore: true.
 #
 # ## CHAINE DE DEPENDANCES :
 # automation clim jour salon -> timer.clim_consigne_jour_salon -> remise a 0.
@@ -20,7 +20,7 @@
 # --- clim_consigne_jour_salon ---
 clim_consigne_jour_salon:
   name: "Clim salon consigne jour"
-  duration: "00:10:00"
+  duration: "00:15:00"
   restore: true
   icon: mdi:timer-sand
 
@@ -31,3 +31,4 @@ clim_consigne_jour_salon:
 # [2026-12-29] Renomme sans duree (P1_timer_clim_consigne_jour_salon.yaml / clim_consigne_jour_salon), duration 00:10:00.
 # [2026-12-30] duration passee de 00:10:00 a 00:10:00 sur demande d'Eric.
 # [2026-12-31] Rollback duration a 00:10:00 (etat 2026-12-27, GitHub 650a97f4) sur ordre d'Eric.
+# [2027-01-01] R146.5 : duration jour passee de 00:10:00 a 00:15:00 (limiter yoyo anti-derive M/N/O), verif dimanche 2027-01-03

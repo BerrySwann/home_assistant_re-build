@@ -1,10 +1,10 @@
 # Reference /histo - Step 5, 5B, 5C: backup cleanup, Dashboard export, push to prod
 
-> Reference file of the histo skill, read only when step 5 is executed. The backup rules are also in CLAUDE.md (section REGLE DE SAUVEGARDE). Everything happens LOCALLY, never on H: or D:. Paths, file names and badge values stay in French on purpose (they are real names on disk).
+> Reference file of the histo skill, read only when step 5 is executed. The backup rules are also in ANTIGRAVITY.md (section REGLE DE SAUVEGARDE). Everything happens LOCALLY, never on H: or D:. Paths, file names and badge values stay in French on purpose (they are real names on disk).
 
 ## Scope and condition
 
-- `docs\00_*` to `05_*` (recursive) and `Claude md SAVE\`: cleanup of the `.bak` ONLY when the histo is definitive (point 8). Otherwise, no cleanup of these two scopes.
+- `docs\00_*` to `05_*` (recursive) and `Antigravity md SAVE\`: cleanup of the `.bak` ONLY when the histo is definitive (point 8). Otherwise, no cleanup of these two scopes.
 - `historique\03_RAPPORTS\06_MD5\`, `historique\01_JOURNAL_TRACE\` (HTML pages and `.bak`, without `LOGS\`), `historique\02_HISTO_ET_FUSIONNE\` (HTML pages, `FUSIONNE\`, `.bak`), `TODO\` (`TODO.bak_*` only), then the rest of `historique\`: cleanup at every /histo, following the chapters below.
 - Out of scope: Github, `historique\01_JOURNAL_TRACE\LOGS\`, `historique\03_RAPPORTS\01_MODIFS_IA\`, Infra_Proxmox, `_old_avant_staging`, the rest of `.claude`, `.claude\ARCHIVE\`, `Dashboard_COMPLET\`, any `_ARCHIVE` / `ARCHIVE` folder, any `*_archive_*` file.
 - Trash = Windows recycle bin, never a permanent deletion (only exception: purging the recycle bin items older than 3 months, point 9):
@@ -13,7 +13,7 @@ Add-Type -AssemblyName Microsoft.VisualBasic
 [Microsoft.VisualBasic.FileIO.FileSystem]::DeleteFile($f,'OnlyErrorDialogs','SendToRecycleBin')
 ```
 
-## Names and Statuts of the backups (docs and Claude md SAVE)
+## Names and Statuts of the backups (docs and Antigravity md SAVE)
 
 - Timestamped (of the day): `fichier.bak_AAAA_MM_JJ_HHhMMmSSs.ext`, 10 at most per file; the 11th sends the oldest to the recycle bin. Statut `bak_h` (orange).
 - Dated (past days): `fichier.bak_AAAA_MM_JJ.ext`, 3 at most per file (3 days back), beyond that the oldest goes to the recycle bin. Statut `bak_d` (orange).
@@ -21,7 +21,7 @@ Add-Type -AssemblyName Microsoft.VisualBasic
 - The badges of the `.bak` are set by `python -I -X utf8 "C:\Users\Berry Swann\Documents\ReBuild\docs\04_docs_scripts\04_docs_scripts_SH\Check_badges_fiches\Check_badges_fiches.py" --bak --fix` (only the Statut changes, a value that cannot be found = `Inconnu`). Skill copies in English (`docs\05_docs_skills\05_docs_skills_PURE`): no badge, same naming rule. The French sheets (`docs\05_docs_skills\05_docs_skills_MD`) are normal sheets: 8 badges, Type `Skill`, their `.bak` follow the normal rule.
 - Other recognized formats (renamed `{working_name}.bak_AAAA_MM_JJ.{ext}`, date read from the name, otherwise modification date): old `.bak` (`.bak_2026-09-28`, `.bak_20260929`, `.bak2_...`, `.bak-...`); dated versions of a working file (`page_..._2026-06-18.yaml`) only if the undated working file exists in the folder; named backups (`CLAUDE_backup_2026-07-31.md`, `fichier_old.md`). An undated file containing `backup`, `save` or `old`, without a neighbouring working version, is a real file: do not process it. A working file name never carries a date.
 
-## Protocol (docs and Claude md SAVE)
+## Protocol (docs and Antigravity md SAVE)
 
 1. Today's date = `Get-Date -Format "yyyy_MM_dd"`. If midnight passes during execution, keep the date of the start.
 2. Group by original file (same folder, same base name), then by day.
@@ -31,7 +31,7 @@ Add-Type -AssemblyName Microsoft.VisualBasic
 5. In `historique\` and `TODO\`: no day cap (dedicated chapters).
 6. No go to wait for, not even on the first execution on a folder (Eric, 2026-11-23). Everything is restorable from the recycle bin.
 7. Statuts: see above. A `.md` whose badges are outside a `<div align="center">` block is "forme a revoir": Claude adds a clean banner under the title.
-8. DEFINITIVE CLEANUP of `docs\00_*` to `05_*` and `Claude md SAVE\` (Eric's rule of 2026-10-31, 13h06): freezes the day to start clean the next day. CONDITION: the histo is definitive, that is launched by /histo-final, which is ALWAYS definitive and asks no question (Eric, 2026-11-23). /histo alone: no cleanup of these two scopes, it will be done at the next /histo-final. Procedure: (i) for each file, the most recent timestamped `.bak` of the day is renamed `.bak_AAAA_MM_JJ` (date of the day); if that name already exists, rename nothing and report the group; (ii) the other timestamped files of the day get the Statut `Trash` then go to the recycle bin; (iii) cap of 3 `.bak_AAAA_MM_JJ` per file, the oldest gets `Trash` then goes to the recycle bin; (iv) any timestamped file of a past day still present (missed cleanup): the most recent of each day becomes `.bak_AAAA_MM_JJ`, the others go to the recycle bin; (v) then run `Check_badges_fiches.py --bak --fix` to put `bak_h` / `bak_d` back; (vi) write the plan in `historique\03_RAPPORTS\02_MENAGE_BAK\menage_dry_run_AAAA-MM-JJ.txt` and cite it in the report. The next day no timestamped `.bak` remains.
+8. DEFINITIVE CLEANUP of `docs\00_*` to `05_*` and `Antigravity md SAVE\` (Eric's rule of 2026-10-31, 13h06): freezes the day to start clean the next day. CONDITION: the histo is definitive, that is launched by /histo-final, which is ALWAYS definitive and asks no question (Eric, 2026-11-23). /histo alone: no cleanup of these two scopes, it will be done at the next /histo-final. Procedure: (i) for each file, the most recent timestamped `.bak` of the day is renamed `.bak_AAAA_MM_JJ` (date of the day); if that name already exists, rename nothing and report the group; (ii) the other timestamped files of the day get the Statut `Trash` then go to the recycle bin; (iii) cap of 3 `.bak_AAAA_MM_JJ` per file, the oldest gets `Trash` then goes to the recycle bin; (iv) any timestamped file of a past day still present (missed cleanup): the most recent of each day becomes `.bak_AAAA_MM_JJ`, the others go to the recycle bin; (v) then run `Check_badges_fiches.py --bak --fix` to put `bak_h` / `bak_d` back; (vi) write the plan in `historique\03_RAPPORTS\02_MENAGE_BAK\menage_dry_run_AAAA-MM-JJ.txt` and cite it in the report. The next day no timestamped `.bak` remains.
 9. Windows recycle bin (decided by Eric on 2026-10-31): the cleanup does not empty it. Once per definitive cleanup, after the sending of point 8, delete from the recycle bin the items whose deletion date is older than 3 months (`Shell.Application`, namespace 10, deletion date of each item). Write the list (original path, date) in the plan before deleting. Unreadable date: delete nothing, report it. First implementation on 2026-10-31: method to verify (no item is older than 3 months yet). CORBEILLE line of the report.
 
 ### Special case: historique\03_RAPPORTS\06_MD5\ (decided by Eric on 2026-10-18, "Hermes included")
@@ -60,7 +60,7 @@ Folder: `C:\Users\Berry Swann\Documents\ReBuild\historique\01_JOURNAL_TRACE\` (f
 
 ### Special case: TODO\ (decided by Eric on 2026-10-24)
 
-Folder: `C:\Users\Berry Swann\Documents\ReBuild\TODO\`. It contains `TODO.html` (the todo: source and view since 2026-10-24) and its backups `TODO.bak_AAAA_MM_JJ_HHhMMmSSs.html`, created at every modification of the todo (TODO rule of CLAUDE.md). The old `TODO.md` and its `.md` backups were sent to the recycle bin on 2026-10-24 on Eric's order.
+Folder: `C:\Users\Berry Swann\Documents\ReBuild\TODO\`. It contains `TODO.html` (the todo: source and view since 2026-10-24) and its backups `TODO.bak_AAAA_MM_JJ_HHhMMmSSs.html`, created at every modification of the todo (TODO rule of ANTIGRAVITY.md). The old `TODO.md` and its `.md` backups were sent to the recycle bin on 2026-10-24 on Eric's order.
 
 - `TODO.html` is never renamed, never sent to the recycle bin, never modified by the cleanup. Families C, D and E do not apply. No more `.md` or `.txt` file in this folder (Eric's order of 2026-10-24): any `TODO.md`, `TODO.bak_*.md` or `.txt` that reappears is reported and sent to the Windows recycle bin.
 - **Group = one extension** (`.html`, `.md`, `.txt`): backups of different formats never mix.
@@ -85,7 +85,7 @@ Folder: `C:\Users\Berry Swann\Documents\ReBuild\historique\02_HISTO_ET_FUSIONNE\
 
 ### Special case: historique\ whole tree (decided by Eric on 2026-10-21)
 
-Scope: all directories and sub-directories of `C:\Users\Berry Swann\Documents\ReBuild\historique\` (root, `03_RAPPORTS\` and all its sub-folders, `save`, old folders `RASPI4`, `FANTOMES...`, `orphelins...`, etc.), EXCEPT `01_JOURNAL_TRACE\LOGS\` (raw `.log` journals) and `03_RAPPORTS\01_MODIFS_IA\` (modification journals, one file per day and per author) which are never touched. The dedicated chapters above (`MD5`, `01_JOURNAL_TRACE`, `02_HISTO_ET_FUSIONNE`) remain valid; this chapter completes them and, in case of conflict on the day cap, prevails. Difference with the "normal" rule (docs): in `historique\` files are kept indefinitely, no day cap. The evening cleanup and the 3-day limit (step 5, point 8) apply only to `docs` and `Claude md SAVE\`, not to `historique\`.
+Scope: all directories and sub-directories of `C:\Users\Berry Swann\Documents\ReBuild\historique\` (root, `03_RAPPORTS\` and all its sub-folders, `save`, old folders `RASPI4`, `FANTOMES...`, `orphelins...`, etc.), EXCEPT `01_JOURNAL_TRACE\LOGS\` (raw `.log` journals) and `03_RAPPORTS\01_MODIFS_IA\` (modification journals, one file per day and per author) which are never touched. The dedicated chapters above (`MD5`, `01_JOURNAL_TRACE`, `02_HISTO_ET_FUSIONNE`) remain valid; this chapter completes them and, in case of conflict on the day cap, prevails. Difference with the "normal" rule (docs): in `historique\` files are kept indefinitely, no day cap. The evening cleanup and the 3-day limit (step 5, point 8) apply only to `docs` and `Antigravity md SAVE\`, not to `historique\`.
 
 1. **One file per day, no day limit**: one `.bak_AAAA_MM_JJ` backup per file and per day, kept indefinitely (the 3-day cap of step 5 does not apply here).
 2. **Timestamped `.bak` (`.bak_AAAA_MM_JJ_HHhMMmSSs`)**: for each file and each day, the most recent (time read from the name) is renamed `.bak_AAAA_MM_JJ` (same extension), the others go to the Windows recycle bin. If the name `.bak_AAAA_MM_JJ` already exists: keep the existing one, send the timestamped ones to the recycle bin and report it. On the same day, timestamped files are kept (10 at most) unless Eric orders otherwise; Eric's order of 2026-10-21: renaming also done for the same day.
@@ -134,3 +134,4 @@ Rule of the safeguards (Eric, 2026-11-03): a safeguard protects a piece of DATA;
 <!-- [2026-11-04] TEMPO purge of the push_5C safety copies older than 7 days, validated by Eric -->
 <!-- annotations_log: [2026-11-23] menage : plus de go ni de dry-run bloquant, meme a la premiere execution sur un dossier (open bar, demande d Eric) -->
 <!-- annotations_log: [2026-11-23] regle 1 : lire les regles avant de commencer ; histo-final toujours definitif, sans question (demande d Eric) -->
+<!-- annotations_log: [2027-01-01] alignement Claude md SAVE/CLAUDE.md -> Antigravity md SAVE/ANTIGRAVITY.md -->

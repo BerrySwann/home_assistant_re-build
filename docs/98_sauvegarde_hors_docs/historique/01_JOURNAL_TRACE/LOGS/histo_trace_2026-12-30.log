@@ -1,0 +1,29 @@
+22:28:32.841 | SEQ_DEBUT  | SEQUENCE           | histo-final
+22:28:32.903 | NOTE       | regles             | CLAUDE.md illisible (absent sous Claude md SAVE), histo-final/histo SKILL.md et 3 refs lus
+22:28:32.962 | NOTE       | menage             | definitif : oui (histo-final)
+22:28:33.019 | NOTE       | tokens             | debut : inconnu (compteur non visible)
+22:28:33.075 | DEBUT      | automation_off     | coupure automation.nouvelle_automatisation
+22:28:48.346 | FIN        | automation_off     | OK etat relu: off
+22:28:48.406 | DEBUT      | journal            | ecriture journal de session
+22:29:16.885 | FIN        | journal            | OK histo_2026-12-30_s1.md ecrit
+22:29:16.947 | DEBUT      | sync_index         | generateurs + Recap_index
+22:29:19.300 | FIN        | sync_index         | OK 5 scripts executes
+22:29:34.619 | DEBUT      | fusionne           | JOURNAL_FUSIONNE_2026-07-15_2026-12-30.md
+22:29:34.738 | FIN        | fusionne           | OK JOURNAL_FUSIONNE_2026-07-15_2026-12-30.md ecrit
+22:30:13.726 | DEBUT      | obsidian           | copie vers D:\Cerveau-Obsidian\14 Boulot\Journal
+22:30:14.396 | FIN        | obsidian           | OK copies MD5 identiques
+22:30:14.449 | DEBUT      | pages_html         | histo_html.py
+22:30:14.699 | FIN        | pages_html         | OK pages generees
+22:30:14.752 | DEBUT      | push_docs          | Check_qualite_docs + Copie_reference
+22:30:18.612 | FIN        | push_docs          | OK qualite et copies reference faites (Push_5C deja execute a 22h25)
+22:30:35.835 | DEBUT      | controles_6G       | Check_DEPENDANCES
+22:30:36.033 | FIN        | controles_6G       | OK execute
+22:30:36.088 | DEBUT      | controles_6H       | Check_prod_fonctionnelle
+22:30:49.241 | FIN        | controles_6H       | ATTENTION voir sortie (github/docs)
+22:32:29.503 | NOTE       | notification       | envoyee via notify.mobile_app_eric (arret 22:36)
+22:32:29.567 | DEBUT      | lumieres           | arret Hue Sync API pont
+22:33:05.154 | FIN        | lumieres           | OK Hue Sync stream.active=false + 3 Hue Play off confirme
+22:33:05.209 | DEBUT      | automation_on      | remise on automation.nouvelle_automatisation
+22:33:05.264 | FIN        | automation_on      | OK etat relu: on
+22:33:05.320 | FIN        | arret_pc           | OK arret programme (shutdown /s /t 300)
+22:33:05.373 | SEQ_FIN    | SEQUENCE           | fin de sequence

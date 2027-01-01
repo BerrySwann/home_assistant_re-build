@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """Verification des en-tetes des YAML de configuration Home Assistant (LECTURE SEULE).
 
-Cree le 2026-10-20 sur demande d'Eric. Normes : Claude md SAVE\\CLAUDE.md, sections 4 (bordures ASCII),
+Cree le 2026-10-20 sur demande d'Eric. Normes : Antigravity md SAVE\\ANTIGRAVITY.md, sections 4 (bordures ASCII),
 5 (headers obligatoires), 7 (slug tertiaire), 8 (name et unique_id).
 
 Usage :

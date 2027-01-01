@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Menage_bak.py - menage des .bak du perimetre docs et Claude md SAVE.
+"""Menage_bak.py - menage des .bak du perimetre docs et Antigravity md SAVE.
 
 Remplace le menage refait a la main a chaque /histo (R77.1, decision d'Eric).
 Les regles sont celles de CLAUDE.md (REGLE DE SAUVEGARDE) et de
@@ -20,7 +20,7 @@ histo_ref_menage.md, recopiees ici pour que le script soit la reference unique :
   - JAMAIS de suppression definitive : tout part a la CORBEILLE WINDOWS,
     l'utilisateur peut restaurer. Le script ne vide jamais la corbeille.
 
-PERIMETRE : docs/00_* a 05_* (recursif) et "Claude md SAVE".
+PERIMETRE : docs/00_* a 05_* (recursif) et "Antigravity md SAVE".
 HORS PERIMETRE : TODO, Github, historique, Infra_Proxmox, _old_avant_staging,
 99_docs_MD_system, TEMPO.
 
@@ -257,7 +257,7 @@ def main():
     a_retirer_avant, a_renommer, a_retirer, collisions_ok, collisions_remplacees = plan(groupes)
 
     print("Menage_bak - %s (mode=%s)" % (AJOURDHUI, "definitif" if DEFINITIF else "courant"))
-    print("perimetre : docs/00_* a 05_*, Claude md SAVE")
+    print("perimetre : docs/00_* a 05_*, Antigravity md SAVE")
     print("fichiers porteurs de .bak : %d | .bak au total : %d" % (len(groupes), total))
     print("plafonds : %d horodates du jour, %d jours passes par fichier"
           % (PLAFOND_JOUR, PLAFOND_JOURS_PASSES))
