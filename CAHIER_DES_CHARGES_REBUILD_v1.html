@@ -149,7 +149,7 @@
 <main>
 <header class="doc-head">
   <div class="kicker">ReBuild - Home Assistant</div>
-  <div class="meta">Document de conception - version 1.0 - genere le 2026-11-22 19:02</div>
+  <div class="meta">Document de conception - version 1.1 - mis a jour le 2026-12-24 (base generee le 2026-11-22 19:02)</div>
 </header>
 <h1 id="cahier-des-charges-rebuild">Cahier des charges - ReBuild</h1>
 <div class="toc"><span class="toctitle">Sommaire</span><ul>
@@ -349,13 +349,18 @@ Auteur : Hermes. A valider par Eric avant toute intégration dans docs/.</p>
 <h3 id="64-securite">6.4 Securite</h3>
 <ul>
 <li>Aucun secret en clair dans les fichiers du projet.</li>
-<li>Acces distants maitrises (Tailscale, tunnel chiffre).</li>
+<li>Acces distants maitrises (Tailscale, tunnel chiffre, Home Assistant Cloud / Nabu Casa avec <code>use_x_forwarded_for: true</code> et <code>ip_ban_enabled: true</code>, seuil 3 essais).</li>
+<li>Restriction <code>allowlist_external_dirs</code> aux seuls sous-dossiers requis par les integrations File et <code>local_file</code> (<code>/config/notifs</code>, <code>/config/.logs</code>, <code>/config/www/weather</code>), jamais tout <code>/config</code>.</li>
 <li>Mots de passe et jetons hors du code.</li>
 </ul>
 <h3 id="65-performance">6.5 Performance</h3>
 <ul>
 <li>Le tableau de bord doit s'afficher sans attente perceptible.</li>
 <li>Les calculs couteux sont evites ou mutualises.</li>
+<li>Recorder MariaDB calibre pour preserver le SSD : <code>purge_keep_days: 15</code>, <code>auto_purge: true</code>, <code>auto_repack: true</code> natifs HA (pas de <code>repack</code> nocturne manuel agressif ; l'automation manuelle <code>db_purge_mariadb_repack</code> reste en <code>off</code>).</li>
+<li>Exclusions recorder ciblees (4 domaines et 26 <code>entity_globs</code>, 659 entites actives / -46.5 % d'ecritures 60 s) en conservant <code>sensor.*_current</code>, <code>mobile_app</code> et les capteurs CPU/RAM/Proxmox.</li>
+<li>Graphiques ApexCharts longs (&gt; 15 jours) adosses aux Long-Term Statistics (<code>statistics:</code>) et <code>state_class: measurement</code> sur les capteurs <code>*_avg_watts_*</code>.</li>
+<li>Hygiene des logs : <code>max_exceeded: silent</code> sur les automations et scripts <code>mode: single</code> sujets aux declenchements simultanes (suppression des warnings <code>Already running</code>).</li>
 </ul>
 <h3 id="66-sauvegarde-versioning-et-retour-arriere">6.6 Sauvegarde, versioning et retour arriere</h3>
 <p>Le systeme devra assurer une sauvegarde systematique de tout fichier versionnable avant modification, avec une retention maitrisee pour ne pas saturer le disque.</p>
@@ -529,11 +534,14 @@ Auteur : Hermes. A valider par Eric avant toute intégration dans docs/.</p>
 </code></pre>
 <p>Regle d adaptation : si le titre ne tient pas dans la largeur standard, on elargit la boite. Le haut, le titre et le bas doivent toujours garder la meme largeur. La largeur n est donc pas une limite, c est un cadre par defaut.</p>
 <h3 id="84-documentation">8.4 Documentation</h3>
+<p>Chaque element de Home Assistant est sauvegarde et documente separement (un morceau = un YAML unitaire + une fiche <code>.md</code> associee), pour permettre une restauration ou une comprehension ciblee sans toucher au reste :</p>
 <ul>
-<li>Une fiche par vignette et par module.</li>
-<li>Une carte de dependances maintenue par generateur.</li>
-<li>Un journal date des modifications.</li>
-<li>Un backlog vivant des taches.</li>
+<li><strong>Config systeme</strong> (<code>docs/01_docs_config_system/</code>) : fichiers racine et sous-dossiers modulaires (<code>configuration.yaml</code>, <code>sensors/</code>, <code>templates/</code>, <code>utility_meter/</code>, <code>command_line/</code>, <code>shell_command/</code>, <code>groups/</code>, <code>sql.yaml</code>), chacun double de sa fiche <code>.md</code>.</li>
+<li><strong>Dashboard</strong> (<code>docs/02_docs_dashboard/</code>) : chaque vignette et chaque page est decoupee en YAML unitaire (<code>02_dashboard_docs_YAML</code>) avec sa fiche <code>.md</code> (<code>02_dashboard_docs_MD</code>), plus un export complet (<code>Dashboard_COMPLET</code>, 1 seul fichier le plus recent en prod).</li>
+<li><strong>Automations</strong> (<code>docs/03_docs_automations/</code>) : chaque automation possede son YAML unitaire et sa fiche <code>.md</code>, en plus des sauvegardes completes horodatees de <code>automations.yaml</code> dans <code>Automations_yaml_original/</code>.</li>
+<li><strong>Scripts</strong> (<code>docs/04_docs_scripts/</code>) : chaque script (YAML, <code>.sh</code>, <code>.py</code>) possede son fichier unitaire et sa fiche <code>.md</code>, en plus des sauvegardes completes horodatees de <code>scripts.yaml</code> dans <code>04_docs_script_ORIGINAL/</code>.</li>
+<li><strong>Badges et tracabilite</strong> : chaque fiche <code>.md</code> porte ses 8 badges shields.io (dont <code>Modifs: Autorisees / INTERDITES</code>, lu avant toute intervention) et un bloc <code>annotations_log:</code> date en bas du fichier.</li>
+<li><strong>Referentiels generes</strong> : carte des dependances maintenue par generateur, journal date des modifications (<code>MODIFS</code>) et suivi vivant des taches (<code>TODO.html</code>).</li>
 </ul>
 <h3 id="85-conventions-specifiques">8.5 Conventions specifiques</h3>
 <ul>
@@ -547,7 +555,7 @@ Auteur : Hermes. A valider par Eric avant toute intégration dans docs/.</p>
 <li>Badges shields.io : une date dans un badge devra utiliser un double tiret, sinon le badge ne s'affiche pas.</li>
 <li>Les trois copies du contexte general devront rester identiques octet pour octet, controlees par MD5.</li>
 <li>L'historique ne devra jamais etre reecrit : journaux et archives restent figes, meme lors d'un grand nettoyage.</li>
-<li>Les automations et les scripts ne devront jamais etre edites directement dans leur fichier live : la modification devra passer par l'interface Home Assistant.</li>
+<li>Les automations et les scripts ne devront jamais etre edites directement dans leur fichier live (<code>automations.yaml</code>, <code>scripts.yaml</code>) : copie locale horodatee du fichier complet + <code>.bak</code> local de l'element + modification locale + push en prod par API HA ou interface HA (regle du 2026-11-28).</li>
 </ul>
 <h3 id="86-pieges-techniques-a-eviter">8.6 Pieges techniques a eviter</h3>
 <ul>
@@ -609,6 +617,7 @@ Auteur : Hermes. A valider par Eric avant toute intégration dans docs/.</p>
 <li>Le projet devra s'appuyer sur des competences outillees (skills) propres a Home Assistant, pas sur la culture generale d'un modele.</li>
 <li>Chaque tache recurrente devra disposer d'une procedure ecrite : push YAML, push docs, audit MD5, trigul, histo, creation de YAML, verification d'en-tete.</li>
 <li>Un agent qui n'a pas la competence correspondante ne devra pas intervenir sur le fichier concerne.</li>
+<li>Les skills, regles et prompts devront etre reexamines et mis a jour regulierement (ex. tous les 6 mois ou a chaque evolution majeure des modeles IA ou de Home Assistant) : une consigne pertinente a une date donnee peut devenir obsolete, contradictoire ou contre-productive avec un modele plus recent.</li>
 </ul>
 <hr />
 <h2 id="11-livrables-et-phases">11. Livrables et phases</h2>
@@ -665,8 +674,13 @@ Auteur : Hermes. A valider par Eric avant toute intégration dans docs/.</p>
 </ul>
 <p>DONE</p>
 <footer>
-  Cahier des charges ReBuild. Document genere depuis le markdown de travail.
+  Cahier des charges ReBuild. Document mis a jour en v1.1 le 2026-12-24 (base generee depuis le markdown de travail).
 </footer>
 </main>
 </body>
 </html>
+<!-- annotations_log:
+[2026-12-24] v1.1 : alignement sections 6.4 (allowlist_external_dirs, Nabu Casa/ip_ban), 6.5 (recorder MariaDB 15 j, excludes, LTS statistics:, max_exceeded: silent) et 8.5 (regle locale du 2026-11-28 pour automations et scripts)
+[2026-12-24] v1.1 : section 10 (Agents IA et competences outillees) — ajout revue periodique des skills, regles et prompts selon l'evolution des IA et de HA
+[2026-12-24] v1.1 : section 8.4 (Documentation) — detail de la sauvegarde et documentation unitaire de chaque morceau (config systeme, dashboard, automations, scripts, sauvegardes originales, badges, annotations_log)
+-->
