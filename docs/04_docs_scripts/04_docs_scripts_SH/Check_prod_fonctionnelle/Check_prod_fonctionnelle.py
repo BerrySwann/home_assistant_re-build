@@ -381,6 +381,20 @@ def main():
 
     # ---------------- IMAGES ----------------
     miss_assets = [a for a in ASSETS if not os.path.exists(H + a.replace("/", "\\"))]
+    assets_gh_ok = 0
+    assets_gh_miss = []
+    assets_gh_diff = []
+    if gh is not None:
+        for a in ASSETS:
+            p = H + a.replace("/", "\\")
+            if not os.path.exists(p):
+                continue
+            if a not in gh:
+                assets_gh_miss.append(a)
+            elif gsha(p) != gh[a]:
+                assets_gh_diff.append(a)
+            else:
+                assets_gh_ok += 1
 
     # ---------------- DERIVE ----------------
     new_items = []
@@ -415,10 +429,15 @@ def main():
         lines.append("   ECART P2 : " + pb)
     for r_ in notif_non_sauv:
         lines.append("   NON SAUVEGARDE SUR GITHUB : " + r_ + " (ignore par le .gitignore de H:)")
-    lines.append("IMAGES du dashboard : %s - %d attendues, %d presentes" % (
-        "OK" if not miss_assets else "ECART", len(ASSETS), len(ASSETS) - len(miss_assets)))
+    gh_img_msg = (", %d sur GitHub (%d identiques)" % (assets_gh_ok + len(assets_gh_diff), assets_gh_ok)) if gh is not None else ""
+    lines.append("IMAGES du dashboard : %s - %d attendues, %d presentes%s" % (
+        "OK" if not miss_assets else "ECART", len(ASSETS), len(ASSETS) - len(miss_assets), gh_img_msg))
     for a in miss_assets:
         lines.append("   IMAGE MANQUANTE : " + a)
+    for a in assets_gh_miss:
+        lines.append("   IMAGE ABSENTE GITHUB : " + a)
+    for a in assets_gh_diff:
+        lines.append("   IMAGE GITHUB DIFFERENTE : " + a)
     if new_items:
         lines.append("DERIVE : %d element(s) a la racine de H: hors manifeste : %s" % (len(new_items), ", ".join(new_items)))
     else:
@@ -459,3 +478,4 @@ if __name__ == "__main__":
 
 # annotations_log:
 # [2026-11-23] KNOWN_ROOT : ajout de CAHIER_DES_CHARGES_REBUILD_v1.html (copie de reference a la racine de H:, identique au local et a docs, decide par Eric) : la derive=1 du controle 6H disparait.
+# [2027-01-01] R128.19 : verification des 18 IMAGES du dashboard aussi contre GitHub (presence + sha1, non bloquant) ; bak Check_prod_fonctionnelle.bak_2027_01_01_13h48m56s.py

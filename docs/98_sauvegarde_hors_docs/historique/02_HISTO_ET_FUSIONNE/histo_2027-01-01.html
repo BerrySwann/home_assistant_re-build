@@ -5,8 +5,8 @@ pre{background:#1a2226;border:1px solid #2c383d;border-radius:4px;padding:10px 1
 code{background:#1a2226;border:1px solid #2c383d;border-radius:3px;padding:0 4px;font:13px ui-monospace,Consolas,monospace}
 ul{margin:4px 0 4px 20px;padding:0}li{margin:2px 0}nav{margin:10px 0}nav a{margin-right:12px}
 table{border-collapse:collapse;width:100%;background:#1a2226;border:1px solid #2c383d}th,td{padding:6px 8px;border-bottom:1px solid #2c383d;text-align:left}th{color:#93a3ab;font-weight:500;font-size:.8rem}</style></head><body>
-<h1>Journal de bord du 2027-01-01</h1><p class="mut">1 session(s)</p>
-<nav><a href="index.html">Liste des jours</a> <a href="#s1">Session S1</a></nav>
+<h1>Journal de bord du 2027-01-01</h1><p class="mut">2 session(s)</p>
+<nav><a href="index.html">Liste des jours</a> <a href="#s1">Session S1</a><a href="#s2">Session S2</a></nav>
 <section id="s1"><h2>Session S1</h2><p class="src">Source : histo_2027-01-01_s1.md</p>
 <h3>Journal HA ReBuild - <strong>2027-01-01</strong> (Session <strong>S1</strong>)</h3>
 <ul>
@@ -44,6 +44,56 @@ table{border-collapse:collapse;width:100%;background:#1a2226;border:1px solid #2
 <h4>Prochaine action</h4>
 <ul>
 <li>Priorite 1 : <code>R146.5</code> (verifier comportement des 3 clims apres rollback <strong>2026-12-27</strong>), puis <code>R146.12</code> (icones cassees <code>L4C3_Page_MAJ_HA</code>) et <code>R146.11</code> (backup HA + <code>/ha-trigul</code>).</li>
+</ul>
+<p><em>Fin du journal</em></p>
+</section>
+<section id="s2"><h2>Session S2</h2><p class="src">Source : histo_2027-01-01_s2.md</p>
+<h3>Journal HA ReBuild - <strong>2027-01-01</strong> (Session <strong>S2</strong>)</h3>
+<ul>
+<li><strong>Session</strong> : 11h00-15h10 (suite de <strong>S1</strong>)</li>
+<li><strong>Branche active</strong> : <code>docs/</code></li>
+</ul>
+<h4>Fichiers valides</h4>
+<ul>
+<li><code>docs/01_docs_config_system/01_config_system_SH_PY_YAML/timers/P1_clim_chauffage/P1_timer_clim_consigne_jour_{salon,bureau,chambre}.yaml</code> - timers jour passes a <code>00:15:00</code> (<code>R146.5</code>) <strong>[a verifier]</strong></li>
+<li><code>docs/02_docs_dashboard/02_dashboard_docs_YAML/L4C3_MAJ_HA/L4C3_MAJ_HA_03_Page_droite/L4C3_Page_MAJ_HA_droite.yaml</code> - icones Marketplace/Z2M/Spook (<code>R146.12</code>) <strong>[v]</strong></li>
+<li><code>docs/02_docs_dashboard/02_dashboard_docs_YAML/L1C2_TEMPERATURES/L1C2_TEMPERATURES_02_Page/L1C2_Page_TEMPERATURES.yaml</code> - <code>sensor.th_chambre_humidity</code> <code>yaxis_id: humidity</code> (<code>R146.7</code>) <strong>[v]</strong></li>
+<li><code>docs/03_docs_automations/03_docs_automations_YAML/P1_01_Clim_chauffage/...</code> - Store Salon <code>1775244989013</code> securite fenetre sur <code>GROUPE 1</code> (<code>R142.4</code>) <strong>[v]</strong></li>
+<li><code>docs/02_docs_dashboard/02_dashboard_docs_YAML/L2C2_ENERGIE_CLIM/L2C2_ENERGIE_CLIM_02_Page/L2C2_Page_ENERGIE_CLIM.yaml</code> + <code>.md</code> - 6 occurrences <code>sensor.ete_hiver</code> -&gt; <code>sensor.mode_ete_hiver_etat</code> (<code>Cool</code>) (<code>R14.1</code>) <strong>[v]</strong></li>
+<li><code>docs/02_docs_dashboard/02_dashboard_docs_MD/L4C3_MAJ_HA/L4C3_MAJ_HA_02_Page_gauche/L4C3_Page_MAJ_HA_gauche.md</code> - notes <code>Supervisor</code> et <code>HASC</code> marquees resolues/obsoletes (<code>R31.2</code>) <strong>[v]</strong></li>
+<li><code>docs/02_docs_dashboard/02_dashboard_docs_MD/L5C1_PILES_BATTERIES/L5C1_PILES_BATTERIES_01_Vignette/L5C1_Vignette_PILES_BATTERIES.md</code> + <code>P4_groupe_presence.yaml</code> + <code>P4_wifi_detection.yaml</code> - 3 refs <code>VIGNETTE_WIFI_PRESENCE</code> -&gt; <code>Card_presence_home</code> (<code>R32.4</code>) <strong>[v]</strong></li>
+<li><code>docs/01_docs_config_system/01_config_system_SH_PY_YAML/templates/Meteo/M_01_meteo_alerte/M_01_meteo_alertes_card.yaml</code> - <code>Avalanches</code> exclu de <code>sensor.alerte_meteo</code> (etat = max des 8 autres phenomenes, <code>Avalanches: Vert</code>) + retrait <code>visibility:</code> sur <code>Page_Home.yaml</code>, <code>Card_meteoalarm_home.yaml</code> et <code>dashboard-tablette</code> <strong>[v]</strong></li>
+<li><code>docs/01_docs_config_system/01_config_system_SH_PY_YAML/templates/P3_eclairage/P3_UI_DASHBOARD/P3_etats_status.yaml</code> - icone <code>sensor.lumiere_bureau_etat</code> corrigee (<code>sensor.lumiere_ecran_etat</code> -&gt; <code>sensor.lumiere_bureau_etat</code>) (<code>L3C1</code>) <strong>[v]</strong></li>
+<li><code>docs/04_docs_scripts/04_docs_scripts_SH/Check_prod_fonctionnelle/Check_prod_fonctionnelle.py</code> - controle des 18 images contre GitHub (<code>18/18 OK</code>, <code>R128.19</code>) <strong>[v]</strong></li>
+<li><code>docs/05_docs_skills/05_docs_skills_PURE/skill_histo/histo_ref_menage.md</code> + <code>histo/SKILL.md</code> - regle exacte <code>Step 5B</code> (<code>Dashboard_*.yaml</code> copie vers les 3 <code>Dashboard_COMPLET</code>, <code>R25.1</code>) <strong>[v]</strong></li>
+<li><code>AppData/Local/hermes/scripts/ha_backups_liste.py</code> - tailles (<code>agents[id].size</code>) et classement <code>manu</code>/<code>auto</code>/<code>app</code> (<code>R130.17</code>) <strong>[v]</strong></li>
+<li><code>AppData/Local/hermes/scripts/boite_claude_watch.sh</code> - etat separe <code>.boite_claude_state_sh</code> (<code>R130.15</code>) <strong>[v]</strong></li>
+<li><code>AppData/Local/hermes/config.yaml</code> - suppression entree morte <code>home-assistant-241</code> (<code>R79.9</code>) <strong>[v]</strong></li>
+<li><code>rebuild-skills/skills/ha-push-md/SKILL.md</code> - 11 <code>H:\Docs</code> -&gt; <code>H:\docs</code> (<code>R24.1</code>) <strong>[v]</strong></li>
+<li><code>TODO/TODO.html</code> + miroir - tri massif <code>A TRIER</code> (<code>65 -&gt; 19</code>), <code>R86b.8</code> fusionne dans <code>R145</code>, <code>R128.14</code>/<code>R130.9</code> fusionnes dans <code>R66.5</code>, <code>R130.16</code> (corbeille <code>D:</code> videe), <code>R40.6</code>, <code>R65.1</code> laisse ouvert, <code>R142.1</code>/<code>R142.2</code> doublons GEMAYA supprimes <strong>[v]</strong></li>
+</ul>
+<h4>En cours</h4>
+<ul>
+<li><code>R146.5</code> (timers jour 15 min) - <strong>[a verifier]</strong> dimanche <strong>2027-01-03</strong></li>
+<li><code>R145</code> (soufflant SDB global, inclut <code>R86b.8</code>) - <strong>[EN COURS]</strong></li>
+<li><code>R145.2</code> (migration SmartIR HA 2027.11) - <strong>[EN COURS]</strong></li>
+<li><code>R65.1</code> (Atmo France, attente release &gt; <code>2.1.5</code>) - <strong>[EN COURS]</strong></li>
+</ul>
+<h4>Erreurs resolues</h4>
+<ul>
+<li><code>bridge Z2M</code> (<code>R15.1</code>) : ancien <code>binary_sensor.zigbee2mqtt_bridge_connection_state</code> (<code>off</code>) supprime, 5 entites actives <code>*_2</code> renommees sans <code>_2</code> <strong>[resolu]</strong></li>
+<li><code>Hue select.*_scene</code> (<code>R18.2</code>) : 13 entites desactivees (<code>enabled: false</code>) <strong>[resolu]</strong></li>
+<li><code>maquette_publique/index.html</code> : 1 jeton <code>ghp_</code> purge (<code>0</code> restant) <strong>[resolu]</strong></li>
+<li><code>12 SEUL_EN_PROD</code> dans <code>H:\docs\</code> (<code>R146.6</code>) : purges apres backup TEMPO <strong>[resolu]</strong></li>
+</ul>
+<h4>Taches backlog (TODO.html)</h4>
+<ul>
+<li><code>A TRIER</code> reduit de <code>65</code> a <code>19</code> lignes.</li>
+<li><code>R146.1</code>-<code>R146.4</code>, <code>R146.6</code>, <code>R146.7</code>, <code>R146.11</code>, <code>R146.12</code>, <code>R130.15</code>-<code>R130.17</code>, <code>R128.19</code>, <code>R79.9</code>, <code>R40.6</code>, <code>R142.1</code>-<code>R142.4</code>, <code>R14.1</code>-<code>R14.3</code>, <code>R15.1</code>, <code>R16.1</code>, <code>R18.1</code>-<code>R18.3</code>, <code>R19.2</code>, <code>R24.1</code>, <code>R25.1</code>, <code>R26.1</code>, <code>R27.1</code>, <code>R31.1</code>, <code>R31.2</code>, <code>R31.4</code>, <code>R32.4</code> fermes.</li>
+</ul>
+<h4>Prochaine action</h4>
+<ul>
+<li>Verifier <code>R146.5</code> (comportement des 3 clims) le <strong>2027-01-03</strong>.</li>
 </ul>
 <p><em>Fin du journal</em></p>
 </section>

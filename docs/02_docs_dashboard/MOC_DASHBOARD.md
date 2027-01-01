@@ -3,8 +3,8 @@
 <div align="center">
 
 [![Statut](https://img.shields.io/badge/Statut-Actif-0f9d58?style=flat-square)](.)&nbsp;
-[![MàJ](https://img.shields.io/badge/MàJ-2026--11--08-44739e?style=flat-square)](.)&nbsp;
-[![HA](https://img.shields.io/badge/HA-2026.10.4-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
+[![MàJ](https://img.shields.io/badge/MàJ-2027--01--01-44739e?style=flat-square)](.)&nbsp;
+[![HA](https://img.shields.io/badge/HA-2026.12.4-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
 [![IA Partner](https://img.shields.io/badge/IA_Partner-Claude_Sonnet_5.5-blueviolet?style=flat-square)](.)&nbsp;
 [![Source](https://img.shields.io/badge/Source-Interne-2196f3?style=flat-square)](.)&nbsp;
 [![Modifs](https://img.shields.io/badge/Modifs-Autorisees-0f9d58?style=flat-square)](.)&nbsp;
@@ -13,14 +13,14 @@
 
 </div>
 
-Genere le 2026-11-08 13:43. Genere par docs/04_docs_scripts/04_docs_scripts_SH/gen_moc_dashboard/gen_moc_dashboard.py. Ne pas modifier a la main : le script ecrase les modifications.
+Genere le 2027-01-01 15:39. Genere par docs/04_docs_scripts/04_docs_scripts_SH/gen_moc_dashboard/gen_moc_dashboard.py. Ne pas modifier a la main : le script ecrase les modifications.
 
 Regle d'Eric (2026-10-28) : chaque YAML de docs/02_docs_dashboard (hors Dashboard_COMPLET) a sa fiche .md. Le rapprochement se fait par le nom du fichier, sinon par une fiche de la meme cellule qui cite le fichier YAML, sinon par un rattachement manuel (table FORCE du script). Sous la ligne de chaque page ou vignette figurent toutes les cartes (autres YAML) de la meme cellule avec leur fiche (Page.md). Sont ignores : sauvegardes .bak, dossiers XX_, Dashboard_COMPLET, *_ORIGINAL, *_archive*, et les fichiers qui ne sont pas des YAML (.js, .svg, .sh). Les liens sont relatifs a ce fichier.
 
 ## Controle
 
-- YAML suivis : 67
-- YAML avec fiche : 67
+- YAML suivis : 71
+- YAML avec fiche : 71
 - YAML sans fiche (MANQUANT) : 0
 - Fiches .md sans YAML correspondant (tutos, fiches renommees, etc.) : 0
 
@@ -96,6 +96,10 @@ Regle d'Eric (2026-10-28) : chaque YAML de docs/02_docs_dashboard (hors Dashboar
 |  |  | - | - | [Card_mariadb.yaml](02_dashboard_docs_YAML/L5C3_MARIADB/Card_mariadb.yaml) | Page.md OK [fiche](02_dashboard_docs_MD/L5C3_MARIADB/Card_mariadb.md) |
 | <br> |  |  |  |  |  |
 | L6C1 | L6C1_AIR_QUALITE | [L6C1_Vignette_AIR_QUALITE.yaml](02_dashboard_docs_YAML/L6C1_AIR_QUALITE/L6C1_AIR_QUALITE_01_Vignette/L6C1_Vignette_AIR_QUALITE.yaml) | Vignette.md OK [fiche](02_dashboard_docs_MD/L6C1_AIR_QUALITE/L6C1_AIR_QUALITE_01_Vignette/L6C1_Vignette_AIR_QUALITE.md) | [L6C1_Page_AIR_QUALITE.yaml](02_dashboard_docs_YAML/L6C1_AIR_QUALITE/L6C1_AIR_QUALITE_02_Page/L6C1_Page_AIR_QUALITE.yaml) | Page.md OK [fiche](02_dashboard_docs_MD/L6C1_AIR_QUALITE/L6C1_AIR_QUALITE_02_Page/L6C1_Page_AIR_QUALITE.md) |
+|  |  | - | - | [L6C1_Carte_PM_BUREAU.yaml](02_dashboard_docs_YAML/L6C1_AIR_QUALITE/L6C1_AIR_QUALITE_03_Carte_PM_Bureau/L6C1_Carte_PM_BUREAU.yaml) | Page.md OK [fiche](02_dashboard_docs_MD/L6C1_AIR_QUALITE/L6C1_AIR_QUALITE_03_Carte_PM_Bureau/L6C1_Carte_PM_BUREAU.md) |
+|  |  | - | - | [L6C1_Carte_VOC_BUREAU.yaml](02_dashboard_docs_YAML/L6C1_AIR_QUALITE/L6C1_AIR_QUALITE_04_Carte_VOC_Bureau/L6C1_Carte_VOC_BUREAU.yaml) | Page.md OK [fiche](02_dashboard_docs_MD/L6C1_AIR_QUALITE/L6C1_AIR_QUALITE_04_Carte_VOC_Bureau/L6C1_Carte_VOC_BUREAU.md) |
+|  |  | - | - | [L6C1_Carte_PM_CHAMBRE.yaml](02_dashboard_docs_YAML/L6C1_AIR_QUALITE/L6C1_AIR_QUALITE_05_Carte_PM_Chambre/L6C1_Carte_PM_CHAMBRE.yaml) | Page.md OK [fiche](02_dashboard_docs_MD/L6C1_AIR_QUALITE/L6C1_AIR_QUALITE_05_Carte_PM_Chambre/L6C1_Carte_PM_CHAMBRE.md) |
+|  |  | - | - | [L6C1_Carte_VOC_CHAMBRE.yaml](02_dashboard_docs_YAML/L6C1_AIR_QUALITE/L6C1_AIR_QUALITE_06_Carte_VOC_Chambre/L6C1_Carte_VOC_CHAMBRE.yaml) | Page.md OK [fiche](02_dashboard_docs_MD/L6C1_AIR_QUALITE/L6C1_AIR_QUALITE_06_Carte_VOC_Chambre/L6C1_Carte_VOC_CHAMBRE.md) |
 | <br> |  |  |  |  |  |
 | L6C2 | L6C2_POLLUTION_POLLEN | [L6C2_Vignette_POLLUTION_POLLEN.yaml](02_dashboard_docs_YAML/L6C2_POLLUTION_POLLEN/L6C2_POLLUTION_POLLEN_01_Vignette/L6C2_Vignette_POLLUTION_POLLEN.yaml) | Vignette.md OK [fiche](02_dashboard_docs_MD/L6C2_POLLUTION_POLLEN/L6C2_POLLUTION_POLLEN_01_Vignette/L6C2_Vignette_POLLUTION_POLLEN.md) | [L6C2_Page_POLLUTION_POLLEN.yaml](02_dashboard_docs_YAML/L6C2_POLLUTION_POLLEN/L6C2_POLLUTION_POLLEN_02_Page/L6C2_Page_POLLUTION_POLLEN.yaml) | Page.md OK [fiche](02_dashboard_docs_MD/L6C2_POLLUTION_POLLEN/L6C2_POLLUTION_POLLEN_02_Page/L6C2_Page_POLLUTION_POLLEN.md) |
 | <br> |  |  |  |  |  |

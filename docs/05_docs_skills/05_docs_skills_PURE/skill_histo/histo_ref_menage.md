@@ -116,7 +116,10 @@ Check the `Dashboard_*.yaml` file at the root of `H:\` (example: `Dashboard_2026
   2. `C:\Users\Berry Swann\Documents\ReBuild\docs\02_docs_dashboard\02_dashboard_docs_YAML\Dashboard_COMPLET\`
   3. `H:\docs\02_docs_dashboard\02_dashboard_docs_YAML\Dashboard_COMPLET\`
 - GitHub receives it automatically on the next HA backup.
-- Do NOT touch or delete any other file in those folders ("le reste tu n'y touche pas").
+- Retention exacte (precisée par Eric avec captures, 2027-01-01) :
+  - `C:\Users\Berry Swann\Documents\ReBuild\docs\02_docs_dashboard\Dashboard_COMPLET\` : **1 seul fichier** (le dernier export en cours ; les anciens vont a la corbeille Windows (et celui de `H:` passe par `TEMPO` avec verification MD5)).
+  - `H:\docs\02_docs_dashboard\02_dashboard_docs_YAML\Dashboard_COMPLET\` : **1 seul fichier** (le dernier export en cours ; les anciens vont a la corbeille Windows (et celui de `H:` passe par `TEMPO` avec verification MD5)).
+  - `C:\Users\Berry Swann\Documents\ReBuild\docs\02_docs_dashboard\02_dashboard_docs_YAML\Dashboard_COMPLET\` : **historique complet intouchable** (ajouter le nouveau, ne jamais supprimer les anciens).
 
 ### Step 5C - reference copies, then push (Eric, 2026-11-02 and 2026-11-03)
 
@@ -149,4 +152,6 @@ Rule of the safeguards (Eric, 2026-11-03): a safeguard protects a piece of DATA;
 
 <!-- annotations_log:
 [2027-01-01] R25.1 : ajout regle exacte Step 5B (copie nouveau Dashboard_*.yaml vers les 3 dossiers Dashboard_COMPLET sans rien supprimer) ; bak histo_ref_menage.bak_2027_01_01_15h06m37s.md
+[2027-01-01] R25.1 precisation finale (captures Eric) : 1 seul fichier dans local Dashboard_COMPLET et prod Dashboard_COMPLET ; historique complet garde dans local 02_dashboard_docs_YAML/Dashboard_COMPLET ; bak histo_ref_menage.bak_2027_01_01_15h20m38s.md
+[2027-01-01] Step 5B precise (Eric) : ancien local -> corbeille Windows, ancien H: -> TEMPO avec MD5 ; bak histo_ref_menage.bak_2027_01_01_15h24m56s.md
 -->

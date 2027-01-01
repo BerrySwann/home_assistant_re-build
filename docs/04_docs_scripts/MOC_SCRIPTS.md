@@ -3,8 +3,8 @@
 <div align="center">
 
 [![Statut](https://img.shields.io/badge/Statut-Actif-0f9d58?style=flat-square)](.)&nbsp;
-[![MàJ](https://img.shields.io/badge/MàJ-2026--11--28-44739e?style=flat-square)](.)&nbsp;
-[![HA](https://img.shields.io/badge/HA-2026.11.3-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
+[![MàJ](https://img.shields.io/badge/MàJ-2027--01--01-44739e?style=flat-square)](.)&nbsp;
+[![HA](https://img.shields.io/badge/HA-2026.12.4-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
 [![IA Partner](https://img.shields.io/badge/IA_Partner-Claude_Sonnet_5.5-blueviolet?style=flat-square)](.)&nbsp;
 [![Source](https://img.shields.io/badge/Source-Interne-2196f3?style=flat-square)](.)&nbsp;
 [![Modifs](https://img.shields.io/badge/Modifs-Autorisees-0f9d58?style=flat-square)](.)&nbsp;
@@ -13,7 +13,7 @@
 
 </div>
 
-Genere le 2026-11-28 20:20 par docs/04_docs_scripts/04_docs_scripts_SH/gen_moc_docs/gen_moc_docs.py (MOC_SCRIPTS). Ne pas modifier a la main : le script ecrase les modifications.
+Genere le 2027-01-01 15:39 par docs/04_docs_scripts/04_docs_scripts_SH/gen_moc_docs/gen_moc_docs.py (MOC_SCRIPTS). Ne pas modifier a la main : le script ecrase les modifications.
 
 Regle d'Eric (2026-10-28) : chaque script de docs/04_docs_scripts a sa fiche .md. Rapprochement par le nom du fichier, sinon par une fiche qui cite le nom du fichier ; fiche proche mais non rattachee = candidate (a valider, jamais comptee OK). Classement (Eric, 2026-10-28) : deux groupes. Home Assistant : les .sh, puis les .py, puis les scripts YAML (les scripts de Home Assistant). Audit interne : les .sh, puis les .py ; ces scripts ne font pas tourner Home Assistant. Un script est range en verification ou audit quand son nom commence par Audit, Check, Verif, Hermes_audit ou trigul_run. La colonne Appele par Home Assistant dit si le nom du fichier apparait dans les YAML de la prod (H:), lecture seule. Voir GLOBAL_INDEX_SCRIPTS_SH.md et GLOBAL_INDEX_SCRIPTS_YAML.md. Les liens sont relatifs a ce fichier.
 
@@ -101,6 +101,8 @@ Outils de controle, pour Eric, Claude et Hermes. Certains sont lances depuis un 
 <tr><td colspan="4">&nbsp;</td></tr>
 <tr><td>Check_GLOBAL_INDEX</td><td><a href="04_docs_scripts_SH/Check_GLOBAL_INDEX/Check_GLOBAL_INDEX.py">Check_GLOBAL_INDEX.py</a></td><td>Fiche OK <a href="04_docs_scripts_SH_MD/Check_GLOBAL_INDEX/Check_GLOBAL_INDEX.md">fiche</a></td><td>non trouve dans les YAML de la prod</td></tr>
 <tr><td colspan="4">&nbsp;</td></tr>
+<tr><td>Check_histo_manquants</td><td><a href="04_docs_scripts_SH/Check_histo_manquants/Check_histo_manquants.py">Check_histo_manquants.py</a></td><td>Fiche MANQUANTE</td><td>non trouve dans les YAML de la prod</td></tr>
+<tr><td colspan="4">&nbsp;</td></tr>
 <tr><td>Check_prod_fonctionnelle</td><td><a href="04_docs_scripts_SH/Check_prod_fonctionnelle/Check_prod_fonctionnelle.py">Check_prod_fonctionnelle.py</a></td><td>Fiche OK <a href="04_docs_scripts_SH_MD/Check_prod_fonctionnelle/Check_prod_fonctionnelle.md">fiche</a></td><td>non trouve dans les YAML de la prod</td></tr>
 <tr><td colspan="4">&nbsp;</td></tr>
 <tr><td>Check_qualite_docs</td><td><a href="04_docs_scripts_SH/Check_qualite_docs/Check_qualite_docs.py">Check_qualite_docs.py</a></td><td>Fiche OK <a href="04_docs_scripts_SH_MD/Check_qualite_docs/Check_qualite_docs.md">fiche</a></td><td>non trouve dans les YAML de la prod</td></tr>
@@ -171,13 +173,13 @@ Outils de controle, pour Eric, Claude et Hermes. Certains sont lances depuis un 
 <tr><td colspan="4">&nbsp;</td></tr>
 <tr><td>audit_huissier_hermes</td><td><a href="04_docs_scripts_SH/audit_huissier_hermes/audit_huissier_hermes.py">audit_huissier_hermes.py</a></td><td>Fiche OK <a href="04_docs_scripts_SH_MD/audit_huissier_hermes/audit_huissier_hermes.md">fiche</a></td><td>non trouve dans les YAML de la prod</td></tr>
 <tr><td colspan="4">&nbsp;</td></tr>
-<tr><td>boite_claude_watch_hermes</td><td><a href="04_docs_scripts_SH/boite_claude_watch_hermes/boite_claude_watch_hermes.py">boite_claude_watch_hermes.py</a></td><td>Fiche OK <a href="04_docs_scripts_SH_MD/boite_claude_watch_hermes/boite_claude_watch_hermes.md">fiche</a></td><td>non trouve dans les YAML de la prod</td></tr>
+<tr><td>boite_antigravity_watch_hermes</td><td><a href="04_docs_scripts_SH/boite_antigravity_watch_hermes/boite_antigravity_watch_hermes.py">boite_antigravity_watch_hermes.py</a></td><td>Fiche OK <a href="04_docs_scripts_SH_MD/boite_antigravity_watch_hermes/boite_antigravity_watch_hermes.md">fiche</a></td><td>non trouve dans les YAML de la prod</td></tr>
 <tr><td colspan="4">&nbsp;</td></tr>
 <tr><td>check_xx_repertoires_hermes</td><td><a href="04_docs_scripts_SH/check_xx_repertoires_hermes/check_xx_repertoires_hermes.py">check_xx_repertoires_hermes.py</a></td><td>Fiche OK <a href="04_docs_scripts_SH_MD/check_xx_repertoires_hermes/check_xx_repertoires_hermes.md">fiche</a></td><td>non trouve dans les YAML de la prod</td></tr>
 <tr><td colspan="4">&nbsp;</td></tr>
 <tr><td>edition_tracee_hermes</td><td><a href="04_docs_scripts_SH/edition_tracee_hermes/edition_tracee_hermes.py">edition_tracee_hermes.py</a></td><td>Fiche OK <a href="04_docs_scripts_SH_MD/edition_tracee_hermes/edition_tracee_hermes.md">fiche</a></td><td>non trouve dans les YAML de la prod</td></tr>
 <tr><td colspan="4">&nbsp;</td></tr>
-<tr><td>Hermes_audit_md5_trigul_3md</td><td><a href="04_docs_scripts_SH/Hermes_audit_md5_trigul_3md/hermes_audit_md5_trigul_unitaire.py">hermes_audit_md5_trigul_unitaire.py</a></td><td>Fiche OK <a href="04_docs_scripts_SH_MD/Hermes_audit_md5_trigul_unitaire/Hermes_audit_md5_trigul_unitaire.md">fiche</a></td><td>non trouve dans les YAML de la prod</td></tr>
+<tr><td>Hermes_audit_md5_trigul_3md</td><td><a href="04_docs_scripts_SH/Hermes_audit_md5_trigul_3md/Hermes_audit_md5_trigul_unitaire.py">Hermes_audit_md5_trigul_unitaire.py</a></td><td>Fiche OK <a href="04_docs_scripts_SH_MD/Hermes_audit_md5_trigul_unitaire/Hermes_audit_md5_trigul_unitaire.md">fiche</a></td><td>non trouve dans les YAML de la prod</td></tr>
 <tr><td></td><td><a href="04_docs_scripts_SH/Hermes_audit_md5_trigul_3md/hermes_audit_trigul_arbres.py">hermes_audit_trigul_arbres.py</a></td><td>Fiche OK <a href="04_docs_scripts_SH_MD/Hermes_audit_trigul_arbres/Hermes_audit_trigul_arbres.md">fiche</a></td><td>non trouve dans les YAML de la prod</td></tr>
 <tr><td colspan="4">&nbsp;</td></tr>
 <tr><td>hermes_gen_dependances</td><td><a href="04_docs_scripts_SH/hermes_gen_dependances/hermes_gen_dependances.py">hermes_gen_dependances.py</a></td><td>Fiche OK <a href="04_docs_scripts_SH_MD/hermes_gen_dependances/hermes_gen_dependances.md">fiche</a></td><td>non trouve dans les YAML de la prod</td></tr>
@@ -191,9 +193,9 @@ Outils de controle, pour Eric, Claude et Hermes. Certains sont lances depuis un 
 
 ## Controle des fiches
 
-- Scripts SH (bash et python) : 42 sources, 42 avec fiche, 0 sans fiche (dont 0 avec candidate a valider), 0 fiches sans source
+- Scripts SH (bash et python) : 43 sources, 42 avec fiche, 1 sans fiche (dont 0 avec candidate a valider), 0 fiches sans source
 - Scripts YAML (Home Assistant) : 12 sources, 12 avec fiche, 0 sans fiche (dont 0 avec candidate a valider), 1 fiches sans source
-- Repartition : 2 scripts bash, 0 scripts python, 12 scripts YAML Home Assistant, 5 verification ou audit en bash, 35 verification ou audit en python
+- Repartition : 2 scripts bash, 0 scripts python, 12 scripts YAML Home Assistant, 5 verification ou audit en bash, 36 verification ou audit en python
 
 - Sans fiche .md mais documentes dans leur en-tete (3 sections ou plus) : 0 ()
 
