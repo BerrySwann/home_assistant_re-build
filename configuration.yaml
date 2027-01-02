@@ -232,9 +232,8 @@ recorder:
       - sensor.radiateur_*_avg_watts_annuel
       - sensor.soufflant_*_avg_watts_annuel
       - sensor.seche_serviette_*_avg_watts_annuel
-      # Mesures tension, couts, max dynamiques et protocole Meross (current, mobile_app, CPU/RAM conserves)
+      # Mesures tension, max dynamiques et protocole Meross (current, couts, mobile_app, CPU/RAM conserves)
       - sensor.*_voltage
-      - sensor.*_cout_*
       - sensor.diag_max_*
       - sensor.diag_total_identifie_*
       - sensor.*_sensor_protocol
@@ -329,3 +328,4 @@ climate:
 # [2026-12-29] recorder: 6 globs *_avg_watts_* (clims/radiateur/soufflant/seche_serviette) remplaces par _mensuel/_annuel pour reenregistrer *_avg_watts_quotidien (N/A W sur 6 cartes apexcharts).
 # [2026-12-29] recorder: retrait des 6 excludes *_avg_watts_mensuel (utilises par Moy. 1er du mois dans les onglets MENSUEL).
 # [2026-12-24] homeassistant: restriction allowlist_external_dirs a /config/notifs, /config/.logs et /config/www/weather (au lieu de /config)
+# [2027-01-02] recorder: retrait de l'exclude - sensor.*_cout_* pour conserver l'enregistrement des 12 capteurs genelec_appart_cout_* (demande d Eric)
