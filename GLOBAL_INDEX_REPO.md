@@ -2471,6 +2471,26 @@ PAS la partie publication (c'est un afficheur terminal) : publieur exact non ide
 </details>
 
 <details>
+<summary><code>P2_AVG_AMHQ_MINI_PC_GEEKOM.yaml</code> - 4 entité(s) - <a href="templates/P2_prise/P2_AVG/P2_AVG_AMHQ_MINI_PC_GEEKOM.yaml">voir fichier</a></summary>
+<blockquote><ul>
+<li><code>sensor.mini_pc_geekom_avg_watts_annuel</code> - <a href="templates/P2_prise/P2_AVG/P2_AVG_AMHQ_MINI_PC_GEEKOM.yaml">voir fichier</a></li>
+<li><code>sensor.mini_pc_geekom_avg_watts_mensuel</code> - <a href="templates/P2_prise/P2_AVG/P2_AVG_AMHQ_MINI_PC_GEEKOM.yaml">voir fichier</a></li>
+<li><code>sensor.mini_pc_geekom_avg_watts_hebdomadaire</code> - <a href="templates/P2_prise/P2_AVG/P2_AVG_AMHQ_MINI_PC_GEEKOM.yaml">voir fichier</a></li>
+<li><code>sensor.mini_pc_geekom_avg_watts_quotidien</code> - <a href="templates/P2_prise/P2_AVG/P2_AVG_AMHQ_MINI_PC_GEEKOM.yaml">voir fichier</a></li>
+</ul></blockquote>
+</details>
+
+<details>
+<summary><code>P2_UM_AMHQ_MINI_PC_GEEKOM.yaml</code> - 4 entité(s) - <a href="utility_meter/P2_prise/P2_UM_AMHQ_MINI_PC_GEEKOM.yaml">voir fichier</a></summary>
+<blockquote><ul>
+<li><code>sensor.prise_mini_pc_geekom_annuel_um</code> - <a href="utility_meter/P2_prise/P2_UM_AMHQ_MINI_PC_GEEKOM.yaml">voir fichier</a></li>
+<li><code>sensor.prise_mini_pc_geekom_mensuel_um</code> - <a href="utility_meter/P2_prise/P2_UM_AMHQ_MINI_PC_GEEKOM.yaml">voir fichier</a></li>
+<li><code>sensor.prise_mini_pc_geekom_hebdomadaire_um</code> - <a href="utility_meter/P2_prise/P2_UM_AMHQ_MINI_PC_GEEKOM.yaml">voir fichier</a></li>
+<li><code>sensor.prise_mini_pc_geekom_quotidien_um</code> - <a href="utility_meter/P2_prise/P2_UM_AMHQ_MINI_PC_GEEKOM.yaml">voir fichier</a></li>
+</ul></blockquote>
+</details>
+
+<details>
 <summary><i>Entités natives HA / intégrations externes (21)</i></summary>
 <blockquote><ul>
 <li><code>sensor.cpu_speed</code></li>
@@ -4813,13 +4833,13 @@ n'est presente dans HA aujourd'hui : le Pi 4 4 Go est hors tension et le bloc GP
 
 ## Recapitulatif des entites citees par cet index
 
-Total : **682 entites**. Origine de chacune : type, puis le nom de l integration telle qu elle apparait dans Appareils et services.
+Total : **690 entites**. Origine de chacune : type, puis le nom de l integration telle qu elle apparait dans Appareils et services.
 
 | origine | nombre | explication |
 |:---|---:|:---|
-| CREE template | 249 | creee par un YAML du depot, dossier `template`, sans aucune integration dans Appareils et services |
+| CREE template | 253 | creee par un YAML du depot, dossier `template`, sans aucune integration dans Appareils et services |
 | NAT mqtt | 127 | chaine a trois maillons, verifiee le 2026-11-03 : Zigbee2MQTT (conteneur 200, Proxmox 10.32.154.244) publie vers le broker `core-mosquitto` (add-on Mosquitto, port 1883), que consomme l integration `mqtt` d Appareils et services. Si un des trois manque, les entites tombent |
-| CREE utility_meter | 76 | creee par un YAML du depot, dossier `utility_meter`, sans aucune integration dans Appareils et services |
+| CREE utility_meter | 80 | creee par un YAML du depot, dossier `utility_meter`, sans aucune integration dans Appareils et services |
 | NAT mobile_app | 49 | integration `mobile_app` du coeur de Home Assistant, installee et visible dans Appareils et services |
 | NAT hue | 35 | integration `hue` du coeur de Home Assistant, installee et visible dans Appareils et services |
 | HACS atmofrance | 19 | deux temps : installee via HACS (qui va etre renomme marketplace), puis ajoutee dans Appareils et services sous le nom `Atmo France - Vence` |

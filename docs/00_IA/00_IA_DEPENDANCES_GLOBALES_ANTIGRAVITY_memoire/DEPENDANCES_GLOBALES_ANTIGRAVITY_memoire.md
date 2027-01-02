@@ -12,6 +12,7 @@
 
 </div>
 
+*Derniere mise a jour : 2027-01-02 10h47 (ajout P2 Mini PC GEEKOM : P2_UM_AMHQ_MINI_PC_GEEKOM.yaml et P2_AVG_AMHQ_MINI_PC_GEEKOM.yaml sous L4C1).*
 *Derniere mise a jour : 2027-01-01 16h51 (S3 : MOC_AUTOMATIONS_HA, Step 5B Dashboard_2027_01_01, retrait P1_SDB et P3_Bureau_forcer_play_on_si_pc_tourne, liens SDB F_/G_ alignes).*
 *Derniere mise a jour : 2026-12-24 23h18 (L2C1 temps reel : regex exclude dans les 7 auto-entities pour bug locale FR virgule/espace, seuils < 0.5 TV Salon et Tete de Lit Bureau, < 0.1 Horloge ; ajout prise_tete_de_lit_bureau dans P2_UM/P2_AVG, P0_total_pour_les_7_postes, P0_diag_conso Q/H/M/A, L2C1 temps reel et mensuel, couleur rgb(255, 183, 51)).*
 *Derniere mise a jour : 2026-12-23 21h47 (L1C1, L2C1, L2C2, L3C1, L3C2, L4C1, L4C3, L5C1, L5C2, L6C1, L6C2 : cadres, polices, toolbar, legende 24h, uv-index-card.js U.V., rain-gauge-card Cumul du jour ; P0 Histo_linky_quotidien.yaml : recherche J-1 par date exacte).*
@@ -1421,6 +1422,8 @@ MATÉRIEL / INTÉGRATION
 | `docs/02_docs_dashboard/02_dashboard_docs_YAML/L4C1_MINI_PC/Card_popup_memory.yaml` | ✅ |
 | `utility_meter/P2_prise/P2_UM_AMHQ_MINI_PC.yaml` | ✅ |
 | `templates/P2_prise/P2_AVG/P2_AVG_AMHQ_MINI_PC.yaml` | ✅ |
+| `utility_meter/P2_prise/P2_UM_AMHQ_MINI_PC_GEEKOM.yaml` | ✅ (2027-01-02) |
+| `templates/P2_prise/P2_AVG/P2_AVG_AMHQ_MINI_PC_GEEKOM.yaml` | ✅ (2027-01-02) |
 
 ---
 

@@ -25,3 +25,21 @@
 08:49:23.045 | DEBUT      | export_5B          | verification H:\Dashboard_*.yaml
 08:49:23.779 | FIN        | export_5B          | OK Dashboard_2027_01_01.yaml deja present et identique aux 3 destinations
 08:49:23.835 | DEBUT      | push_docs          | Check_qualite_docs + Copie_reference + Push_5C + Check_XX_presents
+08:50:04.352 | FIN        | push_docs          | OK Copie_reference + Push_5C RC=0 + Check_XX OK
+08:50:12.893 | DEBUT      | controles_6B       | check_sous_context_ia.py
+08:50:13.534 | FIN        | controles_6B       | OK check_sous_context_ia execute
+08:50:13.596 | DEBUT      | controles_6C       | check_global_index.py
+08:50:13.966 | FIN        | controles_6C       | OK check_global_index execute
+08:50:14.021 | DEBUT      | controles_6D       | Verif_emplacements.py
+08:50:16.622 | FIN        | controles_6D       | OK Verif_emplacements execute
+08:50:16.678 | DEBUT      | controles_6E       | Verif_integrations_file.py
+08:50:16.847 | FIN        | controles_6E       | OK Verif_integrations_file execute
+08:50:16.910 | DEBUT      | controles_6F       | Check_badges_fiches
+08:50:21.390 | FIN        | controles_6F       | OK Check_badges_fiches execute
+08:50:21.445 | DEBUT      | controles_6G       | Check_DEPENDANCES.py
+08:50:21.638 | FIN        | controles_6G       | OK Check_DEPENDANCES execute
+08:50:21.692 | DEBUT      | controles_6H       | Check_prod_fonctionnelle.py
+08:50:35.166 | FIN        | controles_6H       | OK Check_prod_fonctionnelle execute
+08:50:35.298 | DEBUT      | verif_headers      | Verif_headers_yaml.py --erreurs
+08:50:35.469 | FIN        | verif_headers      | OK Verif_headers_yaml execute
+08:50:41.828 | SEQ_FIN    | SEQUENCE           | fin de sequence
