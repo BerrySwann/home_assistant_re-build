@@ -5,8 +5,8 @@ pre{background:#1a2226;border:1px solid #2c383d;border-radius:4px;padding:10px 1
 code{background:#1a2226;border:1px solid #2c383d;border-radius:3px;padding:0 4px;font:13px ui-monospace,Consolas,monospace}
 ul{margin:4px 0 4px 20px;padding:0}li{margin:2px 0}nav{margin:10px 0}nav a{margin-right:12px}
 table{border-collapse:collapse;width:100%;background:#1a2226;border:1px solid #2c383d}th,td{padding:6px 8px;border-bottom:1px solid #2c383d;text-align:left}th{color:#93a3ab;font-weight:500;font-size:.8rem}</style></head><body>
-<h1>Journal de bord du 2027-01-02</h1><p class="mut">1 session(s)</p>
-<nav><a href="index.html">Liste des jours</a> <a href="#s1">Session S1</a></nav>
+<h1>Journal de bord du 2027-01-02</h1><p class="mut">2 session(s)</p>
+<nav><a href="index.html">Liste des jours</a> <a href="#s1">Session S1</a><a href="#s2">Session S2</a></nav>
 <section id="s1"><h2>Session S1</h2><p class="src">Source : histo_2027-01-02_s1.md</p>
 <h3>Journal HA ReBuild - <strong>2027-01-02</strong> (Session <strong>S1</strong>)</h3>
 <ul>
@@ -43,6 +43,45 @@ table{border-collapse:collapse;width:100%;background:#1a2226;border:1px solid #2
 <h4>Prochaine action</h4>
 <ul>
 <li>Attendre le GO d'Eric (<code>go</code> ou <code>go sans powercalc</code>) pour executer la sauvegarde manuelle complete <code>Avant_maj_2027-01-02</code> et installer les 4 MAJ (ou les 3 cartes seules).</li>
+</ul>
+<p><em>Fin du journal</em></p>
+</section>
+<section id="s2"><h2>Session S2</h2><p class="src">Source : histo_2027-01-02_s2.md</p>
+<h3>Journal HA ReBuild - <strong>2027-01-02</strong> (Session <strong>S2</strong>)</h3>
+<ul>
+<li><strong>Session</strong> : <strong>2027-01-02</strong> (~09:36 - 11:00)</li>
+<li><strong>Branche active</strong> : <code>docs/</code></li>
+</ul>
+<h4>Fichiers valides</h4>
+<ul>
+<li><code>docs/01_docs_config_system/01_config_system_SH_PY_YAML/utility_meter/P2_prise/P2_UM_AMHQ_MINI_PC_GEEKOM.yaml</code> - <code>sensor.prise_mini_pc_geekom_{annuel,mensuel,hebdomadaire,quotidien}_um</code> <strong>[v]</strong></li>
+<li><code>docs/01_docs_config_system/01_config_system_SH_PY_YAML/templates/P2_prise/P2_AVG/P2_AVG_AMHQ_MINI_PC_GEEKOM.yaml</code> - <code>sensor.mini_pc_geekom_avg_watts_{annuel,mensuel,hebdomadaire,quotidien}</code> <strong>[v]</strong></li>
+<li><code>docs/00_IA/00_IA_DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire/DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire.md</code> - indexation GEEKOM sous <code>L4C1</code> (<code>2027-01-02 10h47</code>) <strong>[v]</strong></li>
+<li><code>docs/01_docs_config_system/01_config_system_MD/GLOBAL_INDEX_REPO/GLOBAL_INDEX_REPO.md</code> - 2 blocs GEEKOM (+8 entites, MD5 L = PR = PM <code>68DE5B0169BF20FD27478146F3017C02</code>) <strong>[v]</strong></li>
+<li><code>dashboard-tablette</code> vue 24 (<code>pollen-pollution</code>, <code>config_hash: 5a17e0da5967ff94</code>) - 2 cartes <code>Qualite Pollens</code> et <code>Qualite Air</code> passees en <code>custom:entity-progress-card-template</code> <strong>[v]</strong></li>
+<li><code>dashboard-tablette</code> vue 25 (<code>vigieau</code>, <code>config_hash: c66e51adfeb0cbbf</code>) - bloc <code>button-card</code> + <code>bar-card</code> remplace par <code>custom:entity-progress-card-template</code> <strong>[v]</strong></li>
+</ul>
+<h4>En cours</h4>
+<ul>
+<li>(aucun - <code>/ha-maj</code>, ajouts GEEKOM, indexation, <code>Push_5C</code> et <code>/ha-trigul</code> termines au vert)</li>
+</ul>
+<h4>Erreurs resolues</h4>
+<ul>
+<li><code>dashboard-tablette</code> vue 24 (<code>POLLEN - POLLUTION</code>) : cartes configurees en <code>custom:entity-progress-card</code> avec templates Jinja ignores (affichaient <code>1 %</code>/<code>2 %</code> barre grise) -&gt; passees en <code>custom:entity-progress-card-template</code> <strong>[resolu]</strong></li>
+</ul>
+<h4>Constats</h4>
+<ul>
+<li><code>/ha-maj</code> : 5 MAJ installees (backup manuel complet <code>Avant_maj_2027-01-02</code> / <code>25f0ba3d</code>, <code>223.0 Mo</code>, <code>hassio.local</code> + <code>cloud.cloud</code>) : <code>custom_brand_icons 2027.01.0</code>, <code>text_divider_row 2.0.2</code>, <code>entity_progress_card 1.6.5</code>, <code>powercalc v1.29.0</code> (migration <code>core.config_entries</code> : 19 en v10, 1 en v9 <code>Radiateur elec. Cuisine - MQTT</code>, 19 en v7), <code>ha-mcp v10.1.0</code> (sans nouvelle save). <code>TOTAL_ON=0</code>, <code>config_check: valid</code>, <code>repairs: 0</code>, <code>Spook 6.2.2</code> (<code>ghosts_found: 0</code>).</li>
+<li>Prise <code>prise mini pc GEEKOM (NOUS A7Z)</code> (ex-<code>prise reserve (NOUS A7Z)</code> renommee, index <code>7.61 kWh</code>) : <code>6.4 W</code> contre <code>17.3 W</code> (moy. <code>17.3 W</code>) sur l'ancien mini PC IKEA (~<code>0.91 EUR/mois</code> contre ~<code>2.47 EUR/mois</code> aux tarifs <code>TarifElecInfo</code>).</li>
+<li><code>/ha-trigul</code> (commit GitHub <code>44d3fbdc</code>, <code>2027-01-02 10:50:38 CET</code>) : <code>A_arbres</code> <code>SYNC 1130</code>, <code>a traiter 2</code> (<code>LOCAL seul</code> attendus), <code>B1_profond</code> <code>68/68</code> automations / <code>9/9</code> scripts, <code>C_emplacements</code> <code>ANOMALIES : aucune</code> (<code>119/119 SYNC</code>), <code>D_prod_fonctionnelle</code> <code>palier1=OK palier2=OK images=OK derive=0</code>.</li>
+</ul>
+<h4>Taches backlog (TODO.html)</h4>
+<ul>
+<li>(non modifie en cette session)</li>
+</ul>
+<h4>Prochaine action</h4>
+<ul>
+<li>Nettoyer si souhaite l'ancienne entree Powercalc <code>prise reserve (NOUS A1Z) (nous A1Z)</code> (<code>core.config_entries</code>, v7) et la ligne <code>switch.prise_reserve_nous_a1z</code> dans <code>IA_PRISE_eCO.md</code>.</li>
 </ul>
 <p><em>Fin du journal</em></p>
 </section>

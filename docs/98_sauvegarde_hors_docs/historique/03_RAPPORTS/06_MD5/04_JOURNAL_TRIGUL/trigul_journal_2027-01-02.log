@@ -1,0 +1,124 @@
+10:48:26.635 | INFO      | LANCEUR        | DEBUT du trigul, python 3.14.7, journal C:\Users\Berry Swann\Documents\ReBuild\historique\03_RAPPORTS\06_MD5\04_JOURNAL_TRIGUL\trigul_journal_2027-01-02.log
+10:48:26.639 | INFO      | LANCEUR        | H: accessible : True
+10:48:26.642 | INFO      | A_arbres       | DEBUT C:\Users\Berry Swann\Documents\ReBuild\docs\04_docs_scripts\04_docs_scripts_SH\hermes_audit_md5_trigul_3md\hermes_audit_trigul_arbres.py
+10:48:37.782 | INFO      | A_arbres       | FIN code de retour 0 en 11.1 s, 3 lignes de sortie
+10:48:37.785 | SORTIE    | A_arbres       | RESULTAT : 1535 chemins ; SYNC 1118 ; a traiter 14 ; ecarts attendus 403 ; erreurs du script 0
+10:48:37.786 | SORTIE    | A_arbres       | rapport : C:\Users\Berry Swann\Documents\ReBuild\historique\03_RAPPORTS\06_MD5\00_VERIF_FINAL_TRIGUL_ARBRES\trigul_arbres_2027-01-02.txt
+10:48:37.787 | SORTIE    | A_arbres       | rapport html : C:\Users\Berry Swann\Documents\ReBuild\historique\03_RAPPORTS\06_MD5\00_VERIF_FINAL_TRIGUL_ARBRES\trigul_arbres_2027-01-02.html
+10:48:37.789 | INFO      | A_arbres       | rapport ecrit 71452 octets : C:\Users\Berry Swann\Documents\ReBuild\historique\03_RAPPORTS\06_MD5\00_VERIF_FINAL_TRIGUL_ARBRES\trigul_arbres_2027-01-02.txt
+10:48:37.795 | INFO      | A_arbres       | rapport ecrit 409783 octets : C:\Users\Berry Swann\Documents\ReBuild\historique\03_RAPPORTS\06_MD5\00_VERIF_FINAL_TRIGUL_ARBRES\trigul_arbres_2027-01-02.html
+10:48:37.797 | OK        | A_arbres       | verdict de l etape
+10:48:37.798 | INFO      | B1_profond     | DEBUT C:\Users\Berry Swann\Documents\ReBuild\docs\04_docs_scripts\04_docs_scripts_SH\hermes_audit_md5_trigul_3md\hermes_audit_md5_trigul_unitaire.py
+10:48:38.538 | INFO      | B1_profond     | FIN code de retour 0 en 0.7 s, 24 lignes de sortie
+10:48:38.540 | SORTIE    | B1_profond     | 
+10:48:38.541 | SORTIE    | B1_profond     | [AUTOMATIONS] statut | id | prod | local | fichier local | alias
+10:48:38.542 | SORTIE    | B1_profond     | 
+10:48:38.544 | SORTIE    | B1_profond     | [SCRIPTS] statut | nom | prod | local | fichier local
+10:48:38.545 | SORTIE    | B1_profond     | rapport : C:\Users\Berry Swann\Documents\ReBuild\historique\03_RAPPORTS\06_MD5\01_TRIGUL_PROFOND\trigul_profond_2027-01-02.txt 0104F06C
+10:48:38.546 | INFO      | B1_profond     | rapport ecrit 18064 octets : C:\Users\Berry Swann\Documents\ReBuild\historique\03_RAPPORTS\06_MD5\01_TRIGUL_PROFOND\trigul_profond_2027-01-02.txt
+10:48:38.548 | OK        | B1_profond     | verdict de l etape
+10:48:38.549 | INFO      | C_emplacements | DEBUT C:\Users\Berry Swann\Documents\ReBuild\docs\04_docs_scripts\04_docs_scripts_SH\Verif_emplacements\Verif_emplacements.py
+10:48:41.052 | INFO      | C_emplacements | FIN code de retour 0 en 2.5 s, 4 lignes de sortie
+10:48:41.054 | SORTIE    | C_emplacements | rapport : C:\Users\Berry Swann\Documents\ReBuild\historique\03_RAPPORTS\06_MD5\03_VERIF_EMPLACEMENTS\verif_emplacements_2027-01-02.txt
+10:48:41.055 | SORTIE    | C_emplacements | GitHub : commit 32b6898c du 2027-01-02T09:43:00Z (HAOS auto-backup: 2027-01-02 10:43:00 CET (HA 2026.12.4))
+10:48:41.056 | SORTIE    | C_emplacements | ANOMALIES : x 1
+10:48:41.057 | SORTIE    | C_emplacements | RESULTAT : 119 fichiers suivis - GITHUB 1 - SYNC 118 - presents ailleurs qu en local 0 - structure non conforme 0
+10:48:41.059 | INFO      | C_emplacements | rapport ecrit 19509 octets : C:\Users\Berry Swann\Documents\ReBuild\historique\03_RAPPORTS\06_MD5\03_VERIF_EMPLACEMENTS\verif_emplacements_2027-01-02.txt
+10:48:41.065 | OK        | C_emplacements | verdict de l etape
+10:48:41.066 | INFO      | D_prod_fonctionnelle | DEBUT C:\Users\Berry Swann\Documents\ReBuild\docs\04_docs_scripts\04_docs_scripts_SH\Check_prod_fonctionnelle\Check_prod_fonctionnelle.py
+10:48:53.562 | INFO      | D_prod_fonctionnelle | FIN code de retour 0 en 12.5 s, 190 lignes de sortie
+10:48:53.564 | SORTIE    | D_prod_fonctionnelle | IMAGES du dashboard : OK - 18 attendues, 18 presentes, 18 sur GitHub (18 identiques)
+10:48:53.565 | SORTIE    | D_prod_fonctionnelle | DERIVE : aucun element inconnu a la racine de H:
+10:48:53.566 | SORTIE    | D_prod_fonctionnelle | RESULTAT : palier1=OK palier2=OK images=OK derive=0
+10:48:53.567 | SORTIE    | D_prod_fonctionnelle | qualite prod : 1353 fichier(s) texte, octets de controle=0, YAML invalide=0, BOM=34 -> OK
+10:48:53.569 | SORTIE    | D_prod_fonctionnelle | rapport : C:\Users\Berry Swann\Documents\ReBuild\historique\03_RAPPORTS\06_MD5\06_PROD_FONCTIONNELLE\prod_fonctionnelle_2027-01-02.txt
+10:48:53.570 | INFO      | D_prod_fonctionnelle | rapport ecrit 17384 octets : C:\Users\Berry Swann\Documents\ReBuild\historique\03_RAPPORTS\06_MD5\06_PROD_FONCTIONNELLE\prod_fonctionnelle_2027-01-02.txt
+10:48:53.576 | OK        | D_prod_fonctionnelle | verdict de l etape
+10:48:53.578 | OK        | SYNTHESE       | A_arbres
+10:48:53.579 | OK        | SYNTHESE       | B1_profond
+10:48:53.580 | OK        | SYNTHESE       | C_emplacements
+10:48:53.581 | OK        | SYNTHESE       | D_prod_fonctionnelle
+10:48:53.583 | INFO      | LANCEUR        | FIN DU LANCEUR - code 0
+10:49:03.807 | NOTE      | B2_categories_ha | 15 categories automation, 0 script (ecrit categories_ha_2027-01-02.txt)
+10:50:55.066 | INFO      | LANCEUR        | DEBUT du trigul, python 3.14.7, journal C:\Users\Berry Swann\Documents\ReBuild\historique\03_RAPPORTS\06_MD5\04_JOURNAL_TRIGUL\trigul_journal_2027-01-02.log
+10:50:55.070 | INFO      | LANCEUR        | H: accessible : True
+10:50:55.071 | INFO      | A_arbres       | DEBUT C:\Users\Berry Swann\Documents\ReBuild\docs\04_docs_scripts\04_docs_scripts_SH\hermes_audit_md5_trigul_3md\hermes_audit_trigul_arbres.py
+10:51:05.382 | INFO      | A_arbres       | FIN code de retour 0 en 10.3 s, 3 lignes de sortie
+10:51:05.383 | SORTIE    | A_arbres       | RESULTAT : 1535 chemins ; SYNC 1118 ; a traiter 14 ; ecarts attendus 403 ; erreurs du script 0
+10:51:05.384 | SORTIE    | A_arbres       | rapport : C:\Users\Berry Swann\Documents\ReBuild\historique\03_RAPPORTS\06_MD5\00_VERIF_FINAL_TRIGUL_ARBRES\trigul_arbres_2027-01-02.txt
+10:51:05.386 | SORTIE    | A_arbres       | rapport html : C:\Users\Berry Swann\Documents\ReBuild\historique\03_RAPPORTS\06_MD5\00_VERIF_FINAL_TRIGUL_ARBRES\trigul_arbres_2027-01-02.html
+10:51:05.387 | INFO      | A_arbres       | rapport ecrit 71452 octets : C:\Users\Berry Swann\Documents\ReBuild\historique\03_RAPPORTS\06_MD5\00_VERIF_FINAL_TRIGUL_ARBRES\trigul_arbres_2027-01-02.txt
+10:51:05.394 | INFO      | A_arbres       | rapport ecrit 409783 octets : C:\Users\Berry Swann\Documents\ReBuild\historique\03_RAPPORTS\06_MD5\00_VERIF_FINAL_TRIGUL_ARBRES\trigul_arbres_2027-01-02.html
+10:51:05.395 | OK        | A_arbres       | verdict de l etape
+10:51:05.396 | INFO      | B1_profond     | DEBUT C:\Users\Berry Swann\Documents\ReBuild\docs\04_docs_scripts\04_docs_scripts_SH\hermes_audit_md5_trigul_3md\hermes_audit_md5_trigul_unitaire.py
+10:51:06.132 | INFO      | B1_profond     | FIN code de retour 0 en 0.7 s, 24 lignes de sortie
+10:51:06.134 | SORTIE    | B1_profond     | 
+10:51:06.135 | SORTIE    | B1_profond     | [AUTOMATIONS] statut | id | prod | local | fichier local | alias
+10:51:06.136 | SORTIE    | B1_profond     | 
+10:51:06.138 | SORTIE    | B1_profond     | [SCRIPTS] statut | nom | prod | local | fichier local
+10:51:06.139 | SORTIE    | B1_profond     | rapport : C:\Users\Berry Swann\Documents\ReBuild\historique\03_RAPPORTS\06_MD5\01_TRIGUL_PROFOND\trigul_profond_2027-01-02.txt 504D3B7F
+10:51:06.140 | INFO      | B1_profond     | rapport ecrit 18064 octets : C:\Users\Berry Swann\Documents\ReBuild\historique\03_RAPPORTS\06_MD5\01_TRIGUL_PROFOND\trigul_profond_2027-01-02.txt
+10:51:06.142 | OK        | B1_profond     | verdict de l etape
+10:51:06.143 | INFO      | C_emplacements | DEBUT C:\Users\Berry Swann\Documents\ReBuild\docs\04_docs_scripts\04_docs_scripts_SH\Verif_emplacements\Verif_emplacements.py
+10:51:08.033 | INFO      | C_emplacements | FIN code de retour 0 en 1.9 s, 4 lignes de sortie
+10:51:08.035 | SORTIE    | C_emplacements | rapport : C:\Users\Berry Swann\Documents\ReBuild\historique\03_RAPPORTS\06_MD5\03_VERIF_EMPLACEMENTS\verif_emplacements_2027-01-02.txt
+10:51:08.036 | SORTIE    | C_emplacements | GitHub : commit 32b6898c du 2027-01-02T09:43:00Z (HAOS auto-backup: 2027-01-02 10:43:00 CET (HA 2026.12.4))
+10:51:08.038 | SORTIE    | C_emplacements | ANOMALIES : x 1
+10:51:08.039 | SORTIE    | C_emplacements | RESULTAT : 119 fichiers suivis - GITHUB 1 - SYNC 118 - presents ailleurs qu en local 0 - structure non conforme 0
+10:51:08.040 | INFO      | C_emplacements | rapport ecrit 19509 octets : C:\Users\Berry Swann\Documents\ReBuild\historique\03_RAPPORTS\06_MD5\03_VERIF_EMPLACEMENTS\verif_emplacements_2027-01-02.txt
+10:51:08.047 | OK        | C_emplacements | verdict de l etape
+10:51:08.048 | INFO      | D_prod_fonctionnelle | DEBUT C:\Users\Berry Swann\Documents\ReBuild\docs\04_docs_scripts\04_docs_scripts_SH\Check_prod_fonctionnelle\Check_prod_fonctionnelle.py
+10:51:20.439 | INFO      | D_prod_fonctionnelle | FIN code de retour 0 en 12.4 s, 190 lignes de sortie
+10:51:20.440 | SORTIE    | D_prod_fonctionnelle | IMAGES du dashboard : OK - 18 attendues, 18 presentes, 18 sur GitHub (18 identiques)
+10:51:20.441 | SORTIE    | D_prod_fonctionnelle | DERIVE : aucun element inconnu a la racine de H:
+10:51:20.443 | SORTIE    | D_prod_fonctionnelle | RESULTAT : palier1=OK palier2=OK images=OK derive=0
+10:51:20.444 | SORTIE    | D_prod_fonctionnelle | qualite prod : 1353 fichier(s) texte, octets de controle=0, YAML invalide=0, BOM=34 -> OK
+10:51:20.445 | SORTIE    | D_prod_fonctionnelle | rapport : C:\Users\Berry Swann\Documents\ReBuild\historique\03_RAPPORTS\06_MD5\06_PROD_FONCTIONNELLE\prod_fonctionnelle_2027-01-02.txt
+10:51:20.447 | INFO      | D_prod_fonctionnelle | rapport ecrit 17384 octets : C:\Users\Berry Swann\Documents\ReBuild\historique\03_RAPPORTS\06_MD5\06_PROD_FONCTIONNELLE\prod_fonctionnelle_2027-01-02.txt
+10:51:20.453 | OK        | D_prod_fonctionnelle | verdict de l etape
+10:51:20.454 | OK        | SYNTHESE       | A_arbres
+10:51:20.455 | OK        | SYNTHESE       | B1_profond
+10:51:20.457 | OK        | SYNTHESE       | C_emplacements
+10:51:20.458 | OK        | SYNTHESE       | D_prod_fonctionnelle
+10:51:20.459 | INFO      | LANCEUR        | FIN DU LANCEUR - code 0
+10:59:31.564 | INFO      | LANCEUR        | DEBUT du trigul, python 3.14.7, journal C:\Users\Berry Swann\Documents\ReBuild\historique\03_RAPPORTS\06_MD5\04_JOURNAL_TRIGUL\trigul_journal_2027-01-02.log
+10:59:31.567 | INFO      | LANCEUR        | H: accessible : True
+10:59:31.568 | INFO      | A_arbres       | DEBUT C:\Users\Berry Swann\Documents\ReBuild\docs\04_docs_scripts\04_docs_scripts_SH\hermes_audit_md5_trigul_3md\hermes_audit_trigul_arbres.py
+10:59:42.518 | INFO      | A_arbres       | FIN code de retour 0 en 11.0 s, 3 lignes de sortie
+10:59:42.520 | SORTIE    | A_arbres       | RESULTAT : 1535 chemins ; SYNC 1130 ; a traiter 2 ; ecarts attendus 403 ; erreurs du script 0
+10:59:42.521 | SORTIE    | A_arbres       | rapport : C:\Users\Berry Swann\Documents\ReBuild\historique\03_RAPPORTS\06_MD5\00_VERIF_FINAL_TRIGUL_ARBRES\trigul_arbres_2027-01-02.txt
+10:59:42.522 | SORTIE    | A_arbres       | rapport html : C:\Users\Berry Swann\Documents\ReBuild\historique\03_RAPPORTS\06_MD5\00_VERIF_FINAL_TRIGUL_ARBRES\trigul_arbres_2027-01-02.html
+10:59:42.523 | INFO      | A_arbres       | rapport ecrit 69660 octets : C:\Users\Berry Swann\Documents\ReBuild\historique\03_RAPPORTS\06_MD5\00_VERIF_FINAL_TRIGUL_ARBRES\trigul_arbres_2027-01-02.txt
+10:59:42.530 | INFO      | A_arbres       | rapport ecrit 406008 octets : C:\Users\Berry Swann\Documents\ReBuild\historique\03_RAPPORTS\06_MD5\00_VERIF_FINAL_TRIGUL_ARBRES\trigul_arbres_2027-01-02.html
+10:59:42.531 | OK        | A_arbres       | verdict de l etape
+10:59:42.533 | INFO      | B1_profond     | DEBUT C:\Users\Berry Swann\Documents\ReBuild\docs\04_docs_scripts\04_docs_scripts_SH\hermes_audit_md5_trigul_3md\hermes_audit_md5_trigul_unitaire.py
+10:59:43.273 | INFO      | B1_profond     | FIN code de retour 0 en 0.7 s, 24 lignes de sortie
+10:59:43.275 | SORTIE    | B1_profond     | 
+10:59:43.276 | SORTIE    | B1_profond     | [AUTOMATIONS] statut | id | prod | local | fichier local | alias
+10:59:43.277 | SORTIE    | B1_profond     | 
+10:59:43.279 | SORTIE    | B1_profond     | [SCRIPTS] statut | nom | prod | local | fichier local
+10:59:43.280 | SORTIE    | B1_profond     | rapport : C:\Users\Berry Swann\Documents\ReBuild\historique\03_RAPPORTS\06_MD5\01_TRIGUL_PROFOND\trigul_profond_2027-01-02.txt 3B383B4A
+10:59:43.281 | INFO      | B1_profond     | rapport ecrit 18064 octets : C:\Users\Berry Swann\Documents\ReBuild\historique\03_RAPPORTS\06_MD5\01_TRIGUL_PROFOND\trigul_profond_2027-01-02.txt
+10:59:43.282 | OK        | B1_profond     | verdict de l etape
+10:59:43.284 | INFO      | C_emplacements | DEBUT C:\Users\Berry Swann\Documents\ReBuild\docs\04_docs_scripts\04_docs_scripts_SH\Verif_emplacements\Verif_emplacements.py
+10:59:45.277 | INFO      | C_emplacements | FIN code de retour 0 en 2.0 s, 4 lignes de sortie
+10:59:45.279 | SORTIE    | C_emplacements | rapport : C:\Users\Berry Swann\Documents\ReBuild\historique\03_RAPPORTS\06_MD5\03_VERIF_EMPLACEMENTS\verif_emplacements_2027-01-02.txt
+10:59:45.280 | SORTIE    | C_emplacements | GitHub : commit 44d3fbdc du 2027-01-02T09:50:38Z (HAOS MANUEL-backup: 2027-01-02 10:50:38 CET (HA 2026.12.4))
+10:59:45.281 | SORTIE    | C_emplacements | ANOMALIES : aucune
+10:59:45.282 | SORTIE    | C_emplacements | RESULTAT : 119 fichiers suivis - SYNC 119 - presents ailleurs qu en local 0 - structure non conforme 0
+10:59:45.284 | INFO      | C_emplacements | rapport ecrit 19503 octets : C:\Users\Berry Swann\Documents\ReBuild\historique\03_RAPPORTS\06_MD5\03_VERIF_EMPLACEMENTS\verif_emplacements_2027-01-02.txt
+10:59:45.290 | OK        | C_emplacements | verdict de l etape
+10:59:45.291 | INFO      | D_prod_fonctionnelle | DEBUT C:\Users\Berry Swann\Documents\ReBuild\docs\04_docs_scripts\04_docs_scripts_SH\Check_prod_fonctionnelle\Check_prod_fonctionnelle.py
+10:59:57.885 | INFO      | D_prod_fonctionnelle | FIN code de retour 0 en 12.6 s, 190 lignes de sortie
+10:59:57.887 | SORTIE    | D_prod_fonctionnelle | IMAGES du dashboard : OK - 18 attendues, 18 presentes, 18 sur GitHub (18 identiques)
+10:59:57.888 | SORTIE    | D_prod_fonctionnelle | DERIVE : aucun element inconnu a la racine de H:
+10:59:57.889 | SORTIE    | D_prod_fonctionnelle | RESULTAT : palier1=OK palier2=OK images=OK derive=0
+10:59:57.891 | SORTIE    | D_prod_fonctionnelle | qualite prod : 1353 fichier(s) texte, octets de controle=0, YAML invalide=0, BOM=34 -> OK
+10:59:57.892 | SORTIE    | D_prod_fonctionnelle | rapport : C:\Users\Berry Swann\Documents\ReBuild\historique\03_RAPPORTS\06_MD5\06_PROD_FONCTIONNELLE\prod_fonctionnelle_2027-01-02.txt
+10:59:57.893 | INFO      | D_prod_fonctionnelle | rapport ecrit 17384 octets : C:\Users\Berry Swann\Documents\ReBuild\historique\03_RAPPORTS\06_MD5\06_PROD_FONCTIONNELLE\prod_fonctionnelle_2027-01-02.txt
+10:59:57.899 | OK        | D_prod_fonctionnelle | verdict de l etape
+10:59:57.901 | OK        | SYNTHESE       | A_arbres
+10:59:57.902 | OK        | SYNTHESE       | B1_profond
+10:59:57.903 | OK        | SYNTHESE       | C_emplacements
+10:59:57.905 | OK        | SYNTHESE       | D_prod_fonctionnelle
+10:59:57.906 | INFO      | LANCEUR        | FIN DU LANCEUR - code 0

@@ -14,6 +14,10 @@
   - `docs/01_docs_config_system/01_config_system_SH_PY_YAML/utility_meter/P2_prise/P2_UM_AMHQ_MINI_PC_GEEKOM.yaml` (MD5 `D4899065BEC540697D4D3495D4ECCB82`) : 4 UM `sensor.prise_mini_pc_geekom_{annuel,mensuel,hebdomadaire,quotidien}_um`.
   - `docs/01_docs_config_system/01_config_system_SH_PY_YAML/templates/P2_prise/P2_AVG/P2_AVG_AMHQ_MINI_PC_GEEKOM.yaml` (MD5 `47764265E3B1B99A3ACD1E9D3B409A75`) : 4 AVG `sensor.mini_pc_geekom_avg_watts_{annuel,mensuel,hebdomadaire,quotidien}` (`state_class: measurement`).
   - Redemarrage HA (`ha_restart`, retour HTTP 200 + MCP a 27 s) : 8 entites live confirmees, `config_check: valid`, `repairs: 0`.
+- [2027-01-02] Indexation GEEKOM et sync prod : `DEPENDANCES_GLOBALES_ANTIGRAVITY_memoire.md` (bak `2027_01_02_10h46m58s`, date `2027-01-02 10h47`), `GLOBAL_INDEX_REPO.md` (bak `2027_01_02_10h46m58s`, 2 blocs +8 entites, MD5 L=PR=PM `68DE5B0169BF20FD27478146F3017C02`), `Recap_index.py` (`682 -> 690` entites), `Push_5C exec` (13 pousses, 0 MD5 diff). Controles : `check_global_index: index=8 liens=1057 casses=0 ecarts=0`, `Check_DEPENDANCES: ecarts=0 | OK`.
+- [2027-01-02] `/ha-trigul` LOT rapports (`trigul_run.py` code 0, `palier1=OK palier2=OK images=OK derive=0`, `68/68` automations, `9/9` scripts, `118/119` emplacements SYNC, 15 categories automation / 0 script) dans `historique\03_RAPPORTS\06_MD5\`.
+
+
 
 
 

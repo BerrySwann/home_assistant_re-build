@@ -1,0 +1,22 @@
+# ha_mcp_backup
+schema_version: 1
+domain: entity
+entity_id: sensor.prise_reserve_nous_a1z_last_seen
+captured: '2027-01-02T10:05:26.372812+00:00'
+tool: ha_remove_entity
+config:
+  id: da63fd010e32fd5fa79369ac7b198caa
+  entity_id: sensor.prise_reserve_nous_a1z_last_seen
+  aliases:
+  - null
+  area_id: null
+  categories: {}
+  device_class: null
+  icon: null
+  labels: []
+  name: null
+  disabled_by: integration
+  hidden_by: null
+  options:
+    cloud.alexa:
+      should_expose: false

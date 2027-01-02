@@ -43,3 +43,20 @@
 08:50:35.298 | DEBUT      | verif_headers      | Verif_headers_yaml.py --erreurs
 08:50:35.469 | FIN        | verif_headers      | OK Verif_headers_yaml execute
 08:50:41.828 | SEQ_FIN    | SEQUENCE           | fin de sequence
+11:00:32.904 | SEQ_DEBUT  | SEQUENCE           | histo
+11:00:32.962 | NOTE       | regles             | ANTIGRAVITY.md lu (MD5 69e32f69), skill et refs deja en contexte
+11:00:33.015 | NOTE       | menage             | definitif : non (histo seul)
+11:00:33.072 | NOTE       | tokens             | inconnu (compteur non visible)
+11:00:33.129 | DEBUT      | journal            | creation histo_2027-01-02_s2.md
+11:00:52.061 | FIN        | journal            | OK histo_2027-01-02_s2.md (2941 o)
+11:00:52.115 | DEBUT      | sync_index         | controle index deja mis a jour a 10h47
+11:00:52.804 | FIN        | sync_index         | OK check_global_index ecarts=0, Check_DEPENDANCES ecarts=0
+11:00:52.858 | DEBUT      | fusionne           | JOURNAL_FUSIONNE_2026-07-15_2027-01-02.md (ajout S2)
+11:00:53.028 | FIN        | fusionne           | OK bak_2027_01_02_11h00m52s + ajout S2 verifie
+11:00:53.082 | DEBUT      | obsidian           | copie histo_2027-01-02_s2.md + fusionne mis a jour
+11:00:53.440 | FIN        | obsidian           | OK copies Obsidian MD5 identiques
+11:00:53.493 | DEBUT      | pages_html         | histo_html.py (S2)
+11:00:53.802 | FIN        | pages_html         | OK pages HTML S2 OK, original s2 corbeille
+11:00:59.522 | DEBUT      | menage             | histo seul S2 (non definitif)
+11:00:59.584 | FIN        | menage             | OK non definitif : docs/Antigravity md SAVE non touches
+11:00:59.640 | DEBUT      | push_docs          | Push_5C exec (sync historique 98_sauvegarde)

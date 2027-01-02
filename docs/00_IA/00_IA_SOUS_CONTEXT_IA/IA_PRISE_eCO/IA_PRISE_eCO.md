@@ -82,7 +82,7 @@
 
 ### 1. Prise eco tete de lit (chambre) : `switch.prise_tete_de_lit_chambre`
 
-- Dit par Eric le 2026-11-09 18:45 : "prise tete de lit chambre", c'est le seul eCO a compter l'energie, entre autres. Elle remplace une phrase precedente d'Eric (18:13) qui designait `prise_reserve_nous_a1z` : c'est la plus recente qui fait foi, et elle colle avec la liste eco de HA (`sensor.eco_prises_config`, groupes 2 et 4).
+- Dit par Eric le 2026-11-09 18:45 : "prise tete de lit chambre", c'est le seul eCO a compter l'energie, entre autres. Elle remplace une phrase precedente d'Eric (18:13) qui designait l'ancienne prise reserve `NOUS A1Z` (supprimee et remplacee par la prise H24 `prise mini pc GEEKOM (NOUS A7Z)` le 2027-01-02) : c'est la plus recente qui fait foi, et elle colle avec la liste eco de HA (`sensor.eco_prises_config`, groupes 2 et 4).
 - Etat releve 2026-11-09 18:12 : `off` (depuis 17:50). Ses entites sont disponibles.
 - Ce qu'elle coupe (dit par Eric) :
   - les bougies Hue chambre_eric et chambre_gege
@@ -109,7 +109,7 @@
 
 ## Prise retiree
 
-- `switch.prise_reserve_nous_a1z` : Eric l'a retiree ("j'ai vire la prise reserve", 2026-11-09 18:45). Ses entites indisponibles (switch, child lock, countdown, 3 selects, puissance, courant, tension, energie) sont donc orphelines, pas une panne. Nettoyage possible dans Zigbee2MQTT / HA seulement sur ordre d'Eric.
+- Ancienne prise reserve (`NOUS A1Z`) : retiree par Eric le 2026-11-09, entree Powercalc `prise reserve (NOUS A1Z) (nous A1Z)` (`01KSDQBBA64YDV9KZ0NHCC0KPH`) et entite orpheline `last_seen` supprimees le 2027-01-02. La prise physique est desormais utilisee en H24 (hors eco) pour `prise mini pc GEEKOM (NOUS A7Z)`.
 
 ## Pas dans cette liste (restent a traiter)
 
@@ -118,3 +118,4 @@
 
 *Fin de fiche*
 <!-- annotations_log: [2026-11-28] corrections_refonte : renvoi CLAUDE.md -> IA_P4_PRESENCE pour le referentiel sensor.groupe (section deplacee, demande d'Eric 2026-11-28) -->
+<!-- annotations_log: [2027-01-02] nettoyage prise reserve (NOUS A1Z) : reference entity morte retiree suite suppression Powercalc 01KSDQBBA64YDV9KZ0NHCC0KPH et last_seen ; reaffectee H24 sur prise mini pc GEEKOM (NOUS A7Z) (P2) -->
