@@ -1,0 +1,27 @@
+08:47:44.620 | SEQ_DEBUT  | SEQUENCE           | histo
+08:47:44.679 | NOTE       | regles             | ANTIGRAVITY.md lu (MD5 69e32f69), skill et refs lus
+08:47:44.737 | NOTE       | menage             | definitif : non (histo seul)
+08:47:44.793 | NOTE       | tokens             | inconnu (compteur non visible)
+08:47:56.662 | DEBUT      | journal            | creation histo_2027-01-02_s1.md
+08:48:04.314 | FIN        | journal            | OK histo_2027-01-02_s1.md (2349 o)
+08:48:04.375 | DEBUT      | sync_index         | generateurs + Recap_index + GLOBAL_INDEX_REPO
+08:48:09.356 | FIN        | sync_index         | OK generateurs + Recap_index + GLOBAL_INDEX_REPO MD5 OK
+08:48:40.633 | DEBUT      | fusionne           | JOURNAL_FUSIONNE_2026-07-15_2027-01-02.md
+08:48:40.784 | FIN        | fusionne           | ECHEC erreur update_fusionne.py
+08:48:40.839 | DEBUT      | obsidian           | copie journal + fusionne vers D:\Cerveau-Obsidian\14 Boulot\Journal
+08:48:41.417 | FIN        | obsidian           | OK copies Obsidian MD5 identiques
+08:48:41.472 | DEBUT      | pages_html         | histo_html.py
+08:48:42.701 | FIN        | pages_html         | ATTENTION page HTML attendue absente
+08:48:57.055 | DEBUT      | fusionne           | reprise JOURNAL_FUSIONNE_2026-07-15_2027-01-02.md
+08:48:57.201 | FIN        | fusionne           | ECHEC erreur update_fusionne.py
+08:49:12.849 | DEBUT      | fusionne           | reprise JOURNAL_FUSIONNE_2026-07-15_2027-01-02.md
+08:49:12.962 | FIN        | fusionne           | OK JOURNAL_FUSIONNE_2026-07-15_2027-01-02.md ecrit et verifie
+08:49:13.246 | DEBUT      | obsidian           | copie fusionne 2027-01-02
+08:49:13.783 | FIN        | obsidian           | OK journal + fusionne MD5 identiques
+08:49:13.839 | DEBUT      | pages_html         | histo_html.py reprise
+08:49:14.255 | FIN        | pages_html         | OK pages HTML OK, 2 originaux corbeille
+08:49:22.911 | DEBUT      | menage             | histo seul (non definitif)
+08:49:22.979 | FIN        | menage             | OK non definitif : docs/Antigravity md SAVE non touches
+08:49:23.045 | DEBUT      | export_5B          | verification H:\Dashboard_*.yaml
+08:49:23.779 | FIN        | export_5B          | OK Dashboard_2027_01_01.yaml deja present et identique aux 3 destinations
+08:49:23.835 | DEBUT      | push_docs          | Check_qualite_docs + Copie_reference + Push_5C + Check_XX_presents

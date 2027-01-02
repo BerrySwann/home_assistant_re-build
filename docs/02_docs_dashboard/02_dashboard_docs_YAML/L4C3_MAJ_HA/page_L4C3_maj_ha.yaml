@@ -94,7 +94,7 @@ cards:
                 show_name: true
                 show_icon: true
                 show_state: true
-                show_entity_picture: true
+                show_entity_picture: false
                 variables:
                   sensor: |
                     [[[
@@ -292,7 +292,7 @@ cards:
                 show_name: true
                 show_icon: true
                 show_state: true
-                show_entity_picture: true
+                show_entity_picture: false
                 variables:
                   url: |
                     [[[
@@ -500,7 +500,7 @@ cards:
                 show_name: true
                 show_icon: true
                 show_state: true
-                show_entity_picture: true
+                show_entity_picture: false
                 variables:
                   sensor: |
                     [[[
@@ -669,3 +669,4 @@ cards:
 # NOTE : animation mdi:rotate-right (rotating 1s linear infinite) sur cardupload pendant install
 # NOTE : icone passe mdi:upload-circle → mdi:rotate-right quand in_progress != false
 # [2027-01-01] L4C3 (R146.3) : retrait des 3 filtres/exclusions redondants update.hacs_update (entite supprimee avec HACS -> Marketplace)
+# [2027-01-02] L4C3 : show_entity_picture true -> false sur les 3 listes auto-entities (Addons, Marketplace, ZigBee2MQTT) car /api/brands/.../icon.png renvoie HTTP 403

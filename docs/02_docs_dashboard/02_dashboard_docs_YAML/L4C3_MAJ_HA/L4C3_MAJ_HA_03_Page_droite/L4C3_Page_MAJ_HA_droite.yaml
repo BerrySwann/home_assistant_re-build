@@ -520,7 +520,7 @@ sections:
               show_name: true
               show_icon: true
               show_state: true
-              show_entity_picture: true
+              show_entity_picture: false
               variables:
                 sensor: |
                   [[[
@@ -738,7 +738,7 @@ sections:
               show_name: true
               show_icon: true
               show_state: true
-              show_entity_picture: true
+              show_entity_picture: false
               entity_picture: "[[[ return entity.entity_id === 'update.spook_your_homie_update' ? '' : entity.attributes.entity_picture; ]]]"
               icon: "[[[ return entity.entity_id === 'update.spook_your_homie_update' ? 'mdi:ghost' : (entity.attributes.icon || 'mdi:package-up'); ]]]"
               variables:
@@ -962,7 +962,7 @@ sections:
               show_name: true
               show_icon: true
               show_state: true
-              show_entity_picture: true
+              show_entity_picture: false
               icon: "[[[ return entity.attributes.icon || 'mdi:zigbee'; ]]]"
               variables:
                 sensor: |
@@ -1207,3 +1207,4 @@ sections:
 # [2026-12-23] L4C3 droite (maj) : grid-template-columns 1fr auto 0.02fr + white-space nowrap sur Addons updates, Marketplace updates et ZigBee2MQTT (evite retour a la ligne mobile)
 # [2027-01-01] L4C3 (R146.12) : ajout icon fallback mdi:package-up (Marketplace) et mdi:zigbee (ZigBee2MQTT) pour update.* sans entity_picture
 # [2027-01-01] L4C3 (R146.12) : bypass /api/brands/integration/spook/icon.png casse -> icon mdi:ghost
+# [2027-01-02] L4C3 : show_entity_picture true -> false sur les 3 listes auto-entities (Addons, Marketplace, ZigBee2MQTT) car /api/brands/.../icon.png renvoie HTTP 403
