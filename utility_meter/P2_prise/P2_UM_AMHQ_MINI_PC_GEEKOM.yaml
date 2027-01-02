@@ -1,0 +1,55 @@
+# +--------------------------------------------------------------------------+
+# | POLE 2. UTILITY METER AMHQ : MINI PC GEEKOM (BUREAU) - ENERGIE kWh       |
+# +--------------------------------------------------------------------------+
+#
+# ## DESCRIPTION :
+# Compteurs periodiques (Annuel / Mensuel / Hebdo / Quotidien) pour le Mini PC GEEKOM.
+# Source directe firmware NOUS A7Z (kWh natif).
+#
+# ## CALCUL & SOURCES :
+# - Source : sensor.prise_mini_pc_geekom_nous_a7z_energy (NOUS A7Z Z2M - kWh natif direct)
+# - Remise a zero : Quotidien = minuit / Hebdo = lundi / Mensuel = 1er / Annuel = 1er jan
+#
+# ## CHAINE DE DEPENDANCES :
+#
+# | MATERIEL            | CAPTEUR BRUT (source)                      | CE FICHIER (unique_id)             | AVAL                                   |
+# |:--------------------|:-------------------------------------------|:-----------------------------------|:---------------------------------------|
+# | NOUS A7Z plug (Z2M) | sensor.prise_mini_pc_geekom_nous_a7z_energy| prise_mini_pc_geekom_*_um          | P2_AVG_AMHQ_MINI_PC_GEEKOM.yaml        |
+#
+# ## TABLEAU DE BORD (VIGNETTES PRINCIPALES) :
+# - Pret pour L4C2 / Systeme Mini PC (via P2_AVG_AMHQ_MINI_PC_GEEKOM.yaml)
+
+# +---------------------------------+
+# | 7. BUREAU                       |
+# +---------------------------------+
+
+# --- prise_mini_pc_geekom_annuel_um ---
+prise_mini_pc_geekom_annuel_um:
+  source: sensor.prise_mini_pc_geekom_nous_a7z_energy
+  name: "Prise Mini PC GEEKOM Annuel UM"
+  unique_id: prise_mini_pc_geekom_annuel_um
+  cycle: yearly
+
+# --- prise_mini_pc_geekom_mensuel_um ---
+prise_mini_pc_geekom_mensuel_um:
+  source: sensor.prise_mini_pc_geekom_nous_a7z_energy
+  name: "Prise Mini PC GEEKOM Mensuel UM"
+  unique_id: prise_mini_pc_geekom_mensuel_um
+  cycle: monthly
+
+# --- prise_mini_pc_geekom_hebdomadaire_um ---
+prise_mini_pc_geekom_hebdomadaire_um:
+  source: sensor.prise_mini_pc_geekom_nous_a7z_energy
+  name: "Prise Mini PC GEEKOM Hebdomadaire UM"
+  unique_id: prise_mini_pc_geekom_hebdomadaire_um
+  cycle: weekly
+
+# --- prise_mini_pc_geekom_quotidien_um ---
+prise_mini_pc_geekom_quotidien_um:
+  source: sensor.prise_mini_pc_geekom_nous_a7z_energy
+  name: "Prise Mini PC GEEKOM Quotidien UM"
+  unique_id: prise_mini_pc_geekom_quotidien_um
+  cycle: daily
+
+# annotations_log:
+# [2027-01-02] Creation (P2) : compteurs AMHQ pour prise_mini_pc_geekom_nous_a7z_energy (copie du modele P2_UM_AMHQ_MINI_PC.yaml, demande d'Eric)
