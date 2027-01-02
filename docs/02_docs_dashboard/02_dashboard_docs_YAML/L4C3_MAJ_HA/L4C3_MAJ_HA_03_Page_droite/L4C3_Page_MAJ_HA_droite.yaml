@@ -608,7 +608,7 @@ sections:
                     border: 1px solid rgba(255, 255, 255, 0.40) !important;
                   }
               entity_picture: '[[[ return entity.entity_id === ''update.bureau_pve_software_update'' ? ''/local/proxmox.png'' : entity.attributes.entity_picture; ]]]'
-              icon: '[[[ return entity.entity_id === ''update.bureau_pve_software_update'' ? ''mdi:server'' : (entity.attributes.icon || ''mdi:package-up''); ]]]'
+              icon: "[[[ return entity.attributes.icon || 'mdi:package-up'; ]]]"
           exclude:
           - name: Home*
           - integration: marketplace
@@ -736,11 +736,9 @@ sections:
             options:
               type: custom:button-card
               show_name: true
-              show_icon: true
+              show_icon: false
               show_state: true
               show_entity_picture: false
-              entity_picture: "[[[ return entity.entity_id === 'update.spook_your_homie_update' ? '' : entity.attributes.entity_picture; ]]]"
-              icon: "[[[ return entity.entity_id === 'update.spook_your_homie_update' ? 'mdi:ghost' : (entity.attributes.icon || 'mdi:package-up'); ]]]"
               variables:
                 url: |
                   [[[
@@ -788,12 +786,32 @@ sections:
                 - text-overflow: ellipsis
                 - white-space: nowrap
                 custom_fields:
+                  i:
+                  - align-self: center
+                  - justify-self: center
+                  - display: flex
+                  - align-items: center
+                  - justify-content: center
+                  - margin-left: 12%
                   cardurl:
                   - justify-self: center
                   - margin-bottom: 0.7em
                   - max-width: 100%
                   - overflow: hidden
               custom_fields:
+                i: |
+                  [[[
+                    let pic = entity.attributes.entity_picture || '';
+                    if (pic.startsWith('/api/brands/integration/')) {
+                      pic = pic.replace('/api/brands/integration/', 'https://brands.home-assistant.io/_/');
+                    }
+                    if (!pic) {
+                      const ic = entity.attributes.icon || 'mdi:package-up';
+                      return '<ha-icon icon="' + ic + '" style="--mdc-icon-size:30px;color:orange;"></ha-icon>';
+                    }
+                    return '<img src="' + pic + '" style="width:30px;height:30px;object-fit:contain;display:block;filter:grayscale(1) brightness(0.95) sepia(1) saturate(5) hue-rotate(-5deg);" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'inline-flex\';">' +
+                           '<ha-icon icon="mdi:package-up" style="display:none;--mdc-icon-size:30px;color:orange;"></ha-icon>';
+                  ]]]
                 cardurl:
                   card:
                     type: custom:button-card
@@ -1208,3 +1226,7 @@ sections:
 # [2027-01-01] L4C3 (R146.12) : ajout icon fallback mdi:package-up (Marketplace) et mdi:zigbee (ZigBee2MQTT) pour update.* sans entity_picture
 # [2027-01-01] L4C3 (R146.12) : bypass /api/brands/integration/spook/icon.png casse -> icon mdi:ghost
 # [2027-01-02] L4C3 : show_entity_picture true -> false sur les 3 listes auto-entities (Addons, Marketplace, ZigBee2MQTT) car /api/brands/.../icon.png renvoie HTTP 403
+# [2027-01-02] L4C3 droite (Addons) : update.bureau_pve_software_update mdi:server -> phu:proxmox (verifie dans custom-brand-icons cbi-21.js)
+# [2027-01-02] L4C3 droite (Marketplace) : custom_fields.i avec reecriture /api/brands/integration/ -> brands.home-assistant.io/_/ + fallback onerror vers mdi:package-up orange
+# [2027-01-02] L4C3 droite (Marketplace) : filtre CSS orange sur les logos <img> (grayscale/brightness/sepia/saturate/hue-rotate) pour uniformiser avec les icones orange
+# [2027-01-02] L4C3 droite : suppression des 2 exceptions codees (spook -> mdi:ghost, bureau_pve -> phu:proxmox) ; logique 100% generique

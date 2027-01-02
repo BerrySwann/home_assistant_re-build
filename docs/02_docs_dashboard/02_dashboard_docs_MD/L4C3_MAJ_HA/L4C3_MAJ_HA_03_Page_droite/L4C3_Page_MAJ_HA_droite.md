@@ -1,7 +1,7 @@
 <div align="center">
 
 [![Statut](https://img.shields.io/badge/Statut-Actif-0f9d58?style=flat-square)](.)&nbsp;
-[![Modifié](https://img.shields.io/badge/MàJ-2026--11--28-44739e?style=flat-square)](.)&nbsp;
+[![Modifié](https://img.shields.io/badge/MàJ-2027--01--02-44739e?style=flat-square)](.)&nbsp;
 [![HA](https://img.shields.io/badge/HA-2026.11.3-03a9f4?style=flat-square&logo=home-assistant&logoColor=white)](.)&nbsp;
 [![IA Partner](https://img.shields.io/badge/IA_Partner-Claude_Sonnet_5.5-blueviolet?style=flat-square)](.)&nbsp;
 [![Source](https://img.shields.io/badge/Source-Interne-2196f3?style=flat-square)](.)&nbsp;
@@ -778,11 +778,33 @@ cards:
 
 ← Retour : [`L4C3_Vignette_MAJ_HA.md`](../01_vignette/L4C3_Vignette_MAJ_HA.md)
 
+## Subtilites de choix, chargement et couleur des icones
+
+1. **Pourquoi `/api/brands/integration/...` casse en `<img>` (HTTP 403)** :
+   - Certaines entites `update.*` (ex. `update.powercalc_update`) renvoient un attribut `entity_picture` pointant vers `/api/brands/integration/<domaine>/icon.png`.
+   - Cette route API interne de Home Assistant exige une authentification : demandee directement par une balise `<img>` dans `custom:button-card`, elle renvoie HTTP 403 (icone cassee).
+   - Par defaut, `show_entity_picture: false` est donc active sur les 3 listes `auto-entities` (`Addons`, `Marketplace`, `ZigBee2MQTT`) pour eviter les images cassees.
+
+2. **Logique d'affichage de la liste `Marketplace` (`custom_fields.i`)** :
+   - Aucune exception codee en dur (ni `spook`, ni `proxmox`).
+   - Si `entity_picture` commence par `/api/brands/integration/`, l'URL est reecrite automatiquement vers le miroir public `https://brands.home-assistant.io/_/<domaine>/icon.png` (teste HTTP 200 pour `powercalc`).
+   - En cas d'erreur de chargement (`onerror` : 404, 403, reseau coupe), l'image est masquee automatiquement et remplacee par `mdi:package-up` en orange.
+   - Sans `entity_picture`, l'icone utilise `entity.attributes.icon` ou `mdi:package-up` en orange.
+
+3. **Uniformisation des couleurs en orange** :
+   - Les logos PNG charges via `<img>` (souvent bleus comme `Powercalc`) recoivent le filtre CSS `grayscale(1) brightness(0.95) sepia(1) saturate(5) hue-rotate(-5deg)` pour s'harmoniser avec les icones `<ha-icon>` orange.
+
+4. **Prefixes d'icones (`mdi:` vs `phu:`)** :
+   - `Addons`, `Marketplace` et `ZigBee2MQTT` n'ont plus d'exception codee en dur (repli generique `entity.attributes.icon || 'mdi:package-up'` ou `'mdi:zigbee'`).
+   - Les icones generiques (`mdi:upload-circle`, `mdi:rotate-right`, `mdi:package-up`, `mdi:zigbee`, `mdi:home-assistant`, `mdi:web`) restent en `mdi:`.
+   - `custom-brand-icons` (`H:\www\community\custom-brand-icons\`, chunks `cbi-*.js`, prefixe `phu:`) ne couvre pas les cartes HACS (`powercalc`, `apexcharts`, `mushroom`, etc.) : il ne faut donc pas telecharger les 1 891 SVG dans `H:\www\` pour `L4C3`.
 
 <!-- obsidian-wikilinks -->
 ---
 *Liens : [[DEPENDANCES_GLOBALES]]  [[L4C3_Vignette_MAJ_HA]]  [[PAGE_MAJ_GAUCHE]]*
 <!-- annotations_log: [2026-11-28] L4C3 : lot 2 verif fiches: chemin YAML cite mis au reel (L4C3_Page_MAJ_HA_droite.yaml) [2026-12-22] L4C3 droite : ajout cadre externe + 3 cadres internes style L3C3/L4C1/L4C2
 [2026-12-22] L4C3 droite (maj) : mise en 3 colonnes (H.A. SERVER, H.A. UPDATE, H.A. ADD-ON) avec cadres style L3C3/L4C1/L4C2
+[2027-01-02] L4C3 droite : ajout section subtilites choix/chargement/couleur des icones (HTTP 403 /api/brands, reecriture brands.home-assistant.io + onerror, filtre orange, mdi: vs phu:proxmox)
+[2027-01-02] L4C3 droite : retrait des 2 exceptions codees (spook/proxmox), logique 100% generique
 -->
 <!-- [2027-01-01] L4C3 (R146.3) : retrait des 3 filtres/exclusions redondants update.hacs_update (aligne sur page_L4C3_maj_ha.yaml) -->
